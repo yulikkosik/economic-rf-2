@@ -33,18 +33,13 @@ def check():
             if name in ("bofit", "bofit_fi"):
                 text = html.unescape(body.decode())
                 clean = " ".join(re.sub("<[^>]+>", " ", text).split())
-                for sentence in re.findall(r".{0,75}5[.,]2 .{0,110}",clean)[:2]:
-                    print("::notice::",name,sentence)
+                item["amounts"] = re.findall(r".{0,65}5[.,]2 .{0,90}", clean)[:2]
                 item["translations"] = list(dict.fromkeys(re.findall(r'href="([^"]*/fi/[^"]*202647[^"]*)"', text)))
-                print("::notice::Мовні версії",item["translations"][:3])
-                print("::notice::Дата",re.findall(r"(?:.{0,25}2026-11-..|.{0,15}(?:November|Nov) .{0,12}2026|.{0,10}11/..?/2026)", text)[:5])
                 paragraphs = [" ".join(re.sub("<[^>]+>", " ", p).split()) for p in
                               re.findall("<p(?: [^>]*)?>(.*?)</p>", text, re.S)]
                 snippets = [p for p in paragraphs if re.search(r"budget|deficit|alijääm|budjet|ruplaa", p, re.I)]
                 item["fragments"] = [p[:360] for p in snippets[:2]]
-                print("::notice::",name,item["sha256"],re.findall(r"\d{1,2}\.\d{1,2}\.2026",text)[:3])
-                for p in snippets[:2]:
-                    print("::notice::",name,p[:220])
+                print("::notice::", name, item["sha256"], item["amounts"])
             if name == "minfin":
                 path, = re.findall(r'href="(/common/upload/library/\d{4}/\d{2}/main/Prilozhenie_3_dannye_109-111_[^"/]*_mes.xlsx)"', body.decode())
                 item["workbook"] = BASE + quote(path, safe="/%")
