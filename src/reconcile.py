@@ -4,6 +4,7 @@ import csv
 from collections import Counter
 from contextlib import closing
 from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -16,6 +17,17 @@ def compare(rows, expected):
     """Звіряє всі поля, крім дати повторного отримання файла."""
     def record(row):
         fields = dict(row)
+        if None in fields or any(not (v or "").strip() for v in fields.values()):
+            raise ValueError("Порожнє поле або зайвий стовпець")
+        try:
+            number = Decimal(fields["value"])
+            if not number.is_finite() or number < 0 or "_" in fields["value"]:
+                raise ValueError("Неприпустимий обсяг")
+        except InvalidOperation as error:
+            raise ValueError("Некоректне число") from error
+        if "reporter" in fields and (fields["series"] not in ("FROM_RU", "TO_RU")
+                or fields["reporter"] not in ("US", "IN") or fields["unit"] != comparisons.USD):
+            raise ValueError("Неправильна торгова пара, напрям або одиниця")
         received = fields.pop("retrieved_at")
         day = date.fromisoformat(received)
         if (day.isoformat() != received or
@@ -24,8 +36,12 @@ def compare(rows, expected):
         return tuple(sorted(fields.items()))
 
     reference = Counter(map(record, expected))
-    if not reference or Counter(map(record, rows)) != reference:
-        raise ValueError("Склад або вміст рядків не відповідає джерелам")
+    actual = Counter(map(record, rows))
+    if not reference or actual != reference:
+        diff = (reference - actual) + (actual - reference)
+        labels = [(r.get("reporter", ""), r.get("series"), r.get("period"), r.get("value"))
+                  for r in map(dict, list(diff)[:6])]
+        raise ValueError(f"Розбіжності (спершу очікувані, потім зайві) {labels}")
     return sum(reference.values())
 
 

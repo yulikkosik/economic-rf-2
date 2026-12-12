@@ -21,3 +21,16 @@ class ReconcileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(sample, rows)
         self.assertEqual(compare(reversed(rows), rows), 3)
+
+    def test_invalid_even_if_repeated(self):
+        for field, value in (("value", "NaN"), ("value", "-1"), ("value", "abc"),
+                             ("source", " "), ("published_at", "2099-01-01")):
+            sample = [dict(self.row, **{field: value})]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                compare(sample, sample)
+
+    def test_trade_direction(self):
+        row = dict(self.row, reporter="US", series="TO_RU", unit="дол. США")
+        for change in (dict(series="FROM_RU"), dict(reporter="IN"), dict(unit="млн дол.")):
+            with self.assertRaises(ValueError):
+                compare([{**row, **change}], [row])
