@@ -9,14 +9,14 @@ from decimal import Decimal, InvalidOperation
 FIELDS = ["indicator", "period", "value", "unit", "source", "retrieved_at", "confidence"]
 
 
-def valid_period(period: str) -> bool:
+def valid_period(period: str, *, quarterly=False) -> bool:
     """Перевіряє період з урахуванням зміни частоти у 2022 році."""
     if not re.fullmatch(r"[0-9]{4}-(Q[1-4]|0[1-9]|1[0-2])", period):
         return False
     year = int(period[:4])
     if period[5] == "Q":
-        return 1991 <= year <= 2021
-    return year >= 2022
+        return year >= 1991 and (quarterly or year <= 2021)
+    return not quarterly and year >= 2022
 
 
 def finite_number(value: str) -> bool:
@@ -29,14 +29,14 @@ def finite_number(value: str) -> bool:
         return False
 
 
-def validate_row(row: dict) -> None:
+def validate_row(row: dict, *, quarterly=False) -> None:
     """Відхиляє неповний запис або некоректне значення."""
     if None in row:
         raise ValueError("Зайві значення в рядку")
     for field in FIELDS:
         if not (row.get(field) or "").strip():
             raise ValueError(f"Не заповнено поле {field}")
-    if not valid_period(row["period"]):
+    if not valid_period(row["period"], quarterly=quarterly):
         raise ValueError("Неприпустимий період")
     if not finite_number(row["value"]):
         raise ValueError("Потрібне скінченне десяткове число")
