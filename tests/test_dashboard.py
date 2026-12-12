@@ -28,6 +28,10 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("Пропущених місяців між першою та останньою датою: 1", rendered)
         self.assertEqual(rendered.count("<polyline"), 2)
 
+    def test_light_grid_on_both_axes(self):
+        rendered = chart("Тест", ("ряд", "од."), [("2025-01", 1.0, "потребує перевірки")], "#2563eb")
+        self.assertEqual(rendered.count('class="gridline"'), 18)
+
     def test_generates_offline_html(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "dashboard.html"
