@@ -1,0 +1,44 @@
+{
+  "india": {
+    "source": "Know More India",
+    "origin": "DGCI&S",
+    "url": "https://raw.githubusercontent.com/knowmoreindia/trade-data/4db490fd2d483155cb68b68337f72117f6e5ae82/data/monthly/countries.csv",
+    "published_at": "2026-11-29",
+    "sha256": "53bfab8a6e372eba8332e0ca6e9bb4814e3190a8b00ee54ad6b2df9ed0354568"
+  },
+  "us": {
+    "source": "Tanmay-hub · таблиця США",
+    "origin": "US Census Bureau",
+    "url": "https://raw.githubusercontent.com/Tanmay-hub/us-import-elasticity/4e7f04cff40e15a854753b253c5890f746fb3641/us_import_elasticity/datasets/us_monthly_imports_by_country.xlsx",
+    "published_at": "2026-03-19",
+    "sha256": "c999970a01d8ee336a6f253b1820671728bc45a62ee136f0500136073c20375d"
+  },
+  "price2025": {
+    "source": "FuelPulse RT · 2025",
+    "origin": "Росстат",
+    "url": "https://raw.githubusercontent.com/farkhad-gazizov/fuelpulse-rt/121108da8d20cd2c1cf67a84c9cfdf4537af8e50/data/raw/rosstat/fuel_prices/sred_potreb_cen_2025.xlsx",
+    "published_at": "2026-12-08",
+    "sha256": "0ac8adc81a31bd2d13018538475d1d875a74b3dae48e02c6b60e178403d567ec"
+  },
+  "price10-2026": {
+    "source": "FuelPulse RT · 2026",
+    "origin": "Росстат",
+    "url": "https://raw.githubusercontent.com/farkhad-gazizov/fuelpulse-rt/121108da8d20cd2c1cf67a84c9cfdf4537af8e50/data/raw/rosstat/fuel_prices/sred_potreb_cen_10-2026.xlsx",
+    "published_at": "2026-12-08",
+    "sha256": "036df6d693df9a75b5e85a27952da6e95bd576cc6edff2dab3e8a47ce6b7bd56"
+  },
+  "wto": {
+    "source": "CapstonePowerRangers · WDI",
+    "origin": "СОТ через Світовий банк",
+    "url": "https://raw.githubusercontent.com/CapstonePowerRangers/power-emissions/5e636343e93d87046a77ae9ad4e46a104bba6c04/data/raw/manifest/API_TM.VAL.MRCH.CD.WT_DS2_en_csv_v2_3159105.csv",
+    "published_at": "2021-11-14",
+    "sha256": "0da987766a33145541973a68a3b9c4b028fbb03cab89303d90c8d4d4b4783028"
+  },
+  "wm": {
+    "source": "Опис ряду WDI",
+    "origin": "Світовий банк",
+    "url": "https://raw.githubusercontent.com/Mulc1b3R/world-bank-document-maker/73aac2382014924b3f341dd9965a57c8ddc0ad5e/metadata/TM.VAL.MRCH.CD.WT_metadata.json",
+    "published_at": "2024-10-02",
+    "sha256": "3f1dbec07c9aec353b30f290df622efbb64756e15aaa706caeef33d17a925ab0"
+  }
+}
