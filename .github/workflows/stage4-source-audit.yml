@@ -1,0 +1,42 @@
+name: Аудит джерел двічі на день
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 06:00 і 18:00 за Києвом взимку; 07:00 і 19:00 влітку.
+    # GitHub cron використовує UTC; для постійного київського часу потрібна окрема корекція DST.
+    - cron: "0 4,16 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage4-source-audit
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Перевірка CSV та контрольних сум
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+      - name: Налаштувати Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Перевірити структуру даних
+        run: python src/provenance_audit.py
+      - name: Звірити байти чотирьох джерел
+        run: python src/source_hash_audit.py
+      - name: Зберегти звіти навіть за помилки
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4-source-audit
+          path: |
+            reports/stage4_provenance_audit.json
+            reports/stage4_source_hash_audit.json
+          if-no-files-found: warn
+          retention-days: 30
