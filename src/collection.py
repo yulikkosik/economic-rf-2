@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sqlite3
 import urllib.request
 from contextlib import closing
@@ -51,8 +52,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def download(key, folder):
     meta = PILOT[key]
     url = providers()[meta["source"]]["url"]
-    if not url.startswith("https://raw.githubusercontent.com/"):
-        raise ValueError("Недозволена адреса")
+    if url != meta["url"]:
+        raise ValueError("Адреса джерела змінилася")
+    return fetch(meta, folder)
+
+
+def fetch(meta, folder):
+    url = meta["url"]
+    if not re.fullmatch(r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[a-f0-9]{40}/[^?#]+", url):
+        raise ValueError("Потрібна фіксована версія публікації")
+    if not re.fullmatch("[a-f0-9]{64}", meta["sha256"]):
+        raise ValueError("Некоректний SHA-256")
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / meta["sha256"]
     if not path.exists():
@@ -139,11 +149,15 @@ def ingest(db, key, raw, received, *, catalog):
     provider = providers()[source]
     url = provider["url"]
     digest = hashlib.sha256(raw).hexdigest()
-    if digest != meta["sha256"]:
+    if url != meta.get("url", url) or digest != meta["sha256"]:
         raise ValueError("Непідтверджене походження файла")
     published = date.fromisoformat(meta["published_at"])
-    if not published <= date.fromisoformat(received) <= datetime.now(timezone.utc).date():
+    if (published.isoformat() != meta["published_at"] or date.fromisoformat(received).isoformat() != received
+            or not published <= date.fromisoformat(received) <= datetime.now(timezone.utc).date()):
         raise ValueError("Порушено хронологію дат")
+    if db.execute("SELECT 1 FROM collected WHERE sha256=? AND source<>?",
+                  (digest, source)).fetchone():
+        raise ValueError("Та сама копія вже внесена під іншим джерелом")
     existing = db.execute("SELECT reference FROM sources WHERE source=?", (source,)).fetchone()
     if not existing:
         register_source(db, source, url)
@@ -171,6 +185,12 @@ def ingest(db, key, raw, received, *, catalog):
             (:code,:period,:territory,:value,:unit,:source,:url,:published_at,
              :retrieved_at,:methodology,:confidence,:sha256,:reason)
             ON CONFLICT(code,period,territory,source,sha256) DO NOTHING""", row)
+        if not cursor.rowcount:
+            stored = db.execute("""SELECT value,unit,url,published_at FROM collected
+                WHERE code=:code AND period=:period AND territory=:territory
+                AND source=:source AND sha256=:sha256""", row).fetchone()
+            if tuple(stored) != tuple(row[k] for k in ("value", "unit", "url", "published_at")):
+                raise ValueError("Дублікат із суперечливими даними")
         if cursor.rowcount:
             if not reason:
                 save_observation(db, catalog, dict(row, kind="оцінка"))

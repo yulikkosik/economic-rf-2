@@ -2,16 +2,22 @@
   "rev": {
     "source": "Alex Isakov · FederalRevenues",
     "published_at": "2017-10-05",
-    "sha256": "d9db18412a64a0b2665192d4db66fd44972b1d22745299659e5735b3963efdce"
+    "sha256": "d9db18412a64a0b2665192d4db66fd44972b1d22745299659e5735b3963efdce",
+    "url": "https://raw.githubusercontent.com/alexisakov/FederalRevenues/923532bba8c0cc47ab0d0cc0f98c722a48118d46/DistributionFile.xlsx",
+    "origin": "FederalRevenues · першоджерело не встановлено"
   },
   "steel": {
     "source": "Worldsteel · steernick",
     "published_at": "2024-01-16",
-    "sha256": "05b08051d87e19192c0f84e696b5d6795e3f3049719f71c7678589b1689470be"
+    "sha256": "05b08051d87e19192c0f84e696b5d6795e3f3049719f71c7678589b1689470be",
+    "url": "https://raw.githubusercontent.com/steernick/ocr-crude-steel-production/44e24bf4f563571590fff80d19c8130018756918/examples/csv%20files/after-cleaning/2019.csv",
+    "origin": "Worldsteel"
   },
   "gas": {
     "source": "Energy Institute · nfcd",
     "published_at": "2026-01-09",
-    "sha256": "a66c96494b7e0f149077446f7ed4df74ac39e288acfc498062baa147abbe3da7"
+    "sha256": "a66c96494b7e0f149077446f7ed4df74ac39e288acfc498062baa147abbe3da7",
+    "url": "https://raw.githubusercontent.com/nfcd/energyPlots/0312d4d30937f9329e55e7e43afbb20632e4dba4/data/Statistical%20Review%20of%20World%20Energy%20Data.xlsx",
+    "origin": "Energy Institute"
   }
 }

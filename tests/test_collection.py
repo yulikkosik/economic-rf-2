@@ -50,6 +50,12 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(self.count("history"), 4)
         self.assertFalse(self.db.execute("PRAGMA foreign_key_check").fetchall())
 
+    def test_same_file_is_not_independent(self):
+        self.ingest("steel", CSV)
+        with self.assertRaisesRegex(ValueError, "Та сама копія"):
+            self.ingest("steel", CSV, source="Передрук")
+        self.assertEqual(self.count("history"), 2)
+
     def test_integrity_and_dates(self):
         with self.assertRaises(ValueError):
             c.ingest(self.db, "steel", CSV, "2025-01-01", catalog=self.catalog)
