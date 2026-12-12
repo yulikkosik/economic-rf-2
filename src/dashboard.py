@@ -1,6 +1,7 @@
 """Статична аналітична панель без зовнішніх залежностей та мережевих запитів."""
 import csv
 import html
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def read_series(path, group, period, value, unit):
             if len(month) != 7 or month[4] != "-" or not month[:4].isdigit() or not month[5:].isdigit() or not 1 <= int(month[5:]) <= 12:
                 raise ValueError(f"Невірний місяць: {month}")
             number = float(row[value])
-            if not __import__("math").isfinite(number):
+            if not math.isfinite(number):
                 raise ValueError("Нескінченне значення")
             data[key].append((month, number, row.get("status", "потребує перевірки")))
     for items in data.values():
@@ -36,22 +37,37 @@ def chart(title, key, items, color):
     top = max(values) if values else 1
     top = max(top, 1)
     width, height = 760, 235
-    pts = []
-    for index, (_, value, _) in enumerate(items):
-        x = 48 + (index * 682 / max(len(items) - 1, 1))
+    def month_number(period):
+        return int(period[:4]) * 12 + int(period[5:]) - 1
+
+    start, end = month_number(items[0][0]), month_number(items[-1][0])
+    segments, segment = [], []
+    for month, value, _ in items:
+        x = 48 + (month_number(month) - start) * 682 / max(end - start, 1)
         y = 195 - value / top * 160
-        pts.append(f"{x:.1f},{y:.1f}")
+        if segment and month_number(month) != previous + 1:
+            segments.append(segment)
+            segment = []
+        segment.append(f"{x:.1f},{y:.1f}")
+        previous = month_number(month)
+    if segment:
+        segments.append(segment)
+    missing = end - start + 1 - len(set(month_number(month) for month, _, _ in items))
+    paths = "".join(
+        f'<polyline fill="none" stroke="{color}" stroke-width="3" points="{" ".join(points)}"/>'
+        for points in segments
+    )
     heading = html.escape(title + " · " + key[0] + " (" + key[1] + ")")
     first, last = items[0][0], items[-1][0]
     return (f'<section class="panel"><h2>{heading}</h2>'
             f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{heading}">'
             f'<line x1="48" y1="35" x2="48" y2="195" stroke="#94a3b8"/>'
             f'<line x1="48" y1="195" x2="730" y2="195" stroke="#94a3b8"/>'
-            f'<polyline fill="none" stroke="{color}" stroke-width="3" points="{" ".join(pts)}"/>'
+            f'{paths}'
             f'<text x="48" y="220" font-size="13">{html.escape(first)}</text>'
             f'<text x="660" y="220" font-size="13">{html.escape(last)}</text>'
             f'<text x="50" y="27" font-size="13">Максимум: {top:,.2f}</text></svg>'
-            f'<p>Записів: {len(items)}. Статус: потребує незалежної перевірки.</p></section>')
+            f'<p>Записів: {len(items)}. Пропущених місяців між першою та останньою датою: {missing}. Статус: потребує незалежної перевірки.</p></section>')
 
 
 def build(output):
