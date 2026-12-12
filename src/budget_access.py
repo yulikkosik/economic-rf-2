@@ -40,6 +40,8 @@ def check():
                 snippets = [p for p in paragraphs if re.search(r"budget|deficit|alijääm|budjet|ruplaa", p, re.I)]
                 item["fragments"] = [p[:360] for p in snippets[:2]]
                 print("::notice::", name, item["sha256"], item["amounts"])
+                if name == "bofit_fi":
+                    print("::notice::",re.findall(r".{0,55}(?:alijääm|mrd\.|miljardia|biljoonaa).{0,95}",clean,re.I)[:4])
             if name == "minfin":
                 path, = re.findall(r'href="(/common/upload/library/\d{4}/\d{2}/main/Prilozhenie_3_dannye_109-111_[^"/]*_mes.xlsx)"', body.decode())
                 item["workbook"] = BASE + quote(path, safe="/%")
