@@ -202,8 +202,12 @@ def validate(key, values, cutoff):
             raise ValueError("Недопустимий місяць")
         routes.amount(value)
         series[prefix].add(month)
-    if len(series) != (2 if key in ("us", "india", "census") else 1):
-        raise ValueError("Неповні напрямки")
+    required = {"india": {"IN/FROM_RU", "IN/TO_RU"},
+                "us": {"US/FROM_RU", "US/TO_RU"},
+                "census": {"US/FROM_RU", "US/TO_RU"},
+                "lng": {"/lng"}, "pipe": {"/pipe"}, "entsog": {"BG/ITP00549_KWH"}}
+    if set(series) != required.get(key):
+        raise ValueError("Невідповідна країна, маршрут або напрямки")
     last = max(max(group) for group in series.values())
     n = (int(last[:4])-2025)*12+int(last[5:])
     expected = {f"{2025+i//12}-{i%12+1:02}" for i in range(n)}
@@ -211,7 +215,15 @@ def validate(key, values, cutoff):
         raise ValueError("Пропуски місяців")
 
 
-def monitor(folder, today):
+def check_history(item):
+    """Не замінювати останній повний зріз, якщо публікація втратила місяці."""
+    missing = {entry["key"] for group in ("comparison", "revisions")
+               for entry in item.get(group, []) if entry["kind"] == "відсутній"}
+    if missing:
+        raise ValueError(f"Зникли записи ({len(missing)}), перший — {min(missing)}")
+
+
+def monitor(folder, today, report_file=None):
     folder.mkdir(exist_ok=True, parents=True)
     base = baseline()
     report = {"date": str(today), "coverage": coverage(base, today), "sources": {}}
@@ -260,6 +272,7 @@ def monitor(folder, today):
             previous = history / "last.json"
             if previous.exists():
                 item["revisions"] = changes(json.loads(previous.read_text())["values"], values)
+            check_history(item)
             (history / digest).write_bytes(raw)
             snapshot = json.dumps({f:v for f,v in item.items() if f not in ("comparison","revisions")}, ensure_ascii=False)
             version = history / (digest+".json")
@@ -274,13 +287,13 @@ def monitor(folder, today):
             item["error"] = f"{type(error).__name__} {error}"
         label = item.get("error") or f'{len(item.get("values", {}))} рядків, {len(item.get("comparison", []))} відмінностей'
         print(f"::{'warning' if 'error' in item else 'notice'}::{k} {label.splitlines()[0][:180]}")
-    (folder/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (report_file or folder/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     lines = ["## Контроль актуальності", "Пропущені завершені місяці після кінця ряду", ""]
     for key, info in report["coverage"].items():
         lines.append(f'- {key} — {info["last"]}, бракує {info["missing"]}')
     for key, item in report["sources"].items():
         if "error" in item:
-            lines.append(f"- {key} — помилка отримання або структури, див. report.json")
+            lines.append(f"- {key} — помилка отримання або структури, див. звіт поточного запуску")
         elif "values" in item:
             lines.append(f'- {key} — {len(item["values"])} записів, відмінностей від бази {len(item["comparison"])}, '
                          f'змін від попередньої перевірки {len(item.get("revisions", []))}')
@@ -295,6 +308,8 @@ def monitor(folder, today):
                 stamp = item["last_update_by_month"].get(month, "невідомо")
                 lines.append(f"| {month} | {value} | {stamp} |")
             lines.append("")
+        if "error" in item:
+            continue
         for diff in item.get("revisions", item.get("comparison", [])):
             lines.append(f'- {key} {diff["key"]} — {diff["kind"]}, {diff["before"]} → {diff["after"]} {item["unit"]}')
     lines.append("Результати ізольовані. Достовірність потребує окремого підтвердження.")
@@ -307,5 +322,7 @@ def monitor(folder, today):
 
 
 if __name__ == "__main__":
-    result = monitor(Path("history"), datetime.now(timezone.utc).date())
+    target = os.environ.get("AUDIT_REPORT")
+    result = monitor(Path("history"), datetime.now(timezone.utc).date(),
+                     Path(target) if target else None)
     raise SystemExit(int(any("error" in result["sources"][k] for k in SOURCES)))

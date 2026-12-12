@@ -34,3 +34,15 @@ class ReconcileTests(unittest.TestCase):
         for change in (dict(series="FROM_RU"), dict(reporter="IN"), dict(unit="млн дол.")):
             with self.assertRaises(ValueError):
                 compare([{**row, **change}], [row])
+
+    def test_unfinished_period(self):
+        for change in (dict(published_at="2025-01-01"), dict(period="2025"),
+                       dict(published_at="20250201")):
+            rows = [{**self.row, **change}]
+            with self.assertRaises(ValueError):
+                compare(rows, rows)
+
+    def test_duplicate_in_both_inputs(self):
+        rows = [self.row, dict(self.row, value="2")]
+        with self.assertRaisesRegex(ValueError, "Повтор"):
+            compare(rows, rows)

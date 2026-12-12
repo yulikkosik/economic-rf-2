@@ -56,6 +56,7 @@ jobs:
       - name: Перевірити редакції та актуальність
         id: monitor
         env:
+          AUDIT_REPORT: reports/current_monitor.json
           GH_TOKEN: ${{ github.token }}
         if: always() && steps.time.outputs.run == 'true'
         run: python -m src.monitor
@@ -74,7 +75,7 @@ jobs:
           name: audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             reports/stage4_provenance_audit.json
-            history/report.json
+            reports/current_monitor.json
           retention-days: 90
           if-no-files-found: error
       - name: Зафіксувати успішне виконання

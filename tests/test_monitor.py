@@ -67,3 +67,20 @@ class MonitorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.extract("india", b"month,flow,country,value_inr,value_usd\n" +
                       b"2025-01,exports,RUSSIA,,1\n"*2, "2025-01")
+
+    def test_country_and_flow(self):
+        values = {"US/TO_RU/2025-01": "1", "US/FROM_RU/2025-01": "2"}
+        m.validate("us", values, "2025-01")
+        for key, rows in (("india", values), ("lng", {"/pipe/2025-01":"1"}),
+                          ("us", {"US/TO_RU/2025-01":"1", "US/EXPORT/2025-01":"2"})):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                m.validate(key, rows, "2025-01")
+
+    def test_lost_tail(self):
+        full = {"/lng/2025-01":"1", "/lng/2025-02":"2"}
+        short = {"/lng/2025-01":"1"}
+        m.validate("lng", short, "2025-02")
+        for group in ("comparison", "revisions"):
+            with self.assertRaisesRegex(ValueError, "2025-02"):
+                m.check_history({group: m.changes(full, short)})
+        m.check_history({"comparison": m.changes(short, full)})

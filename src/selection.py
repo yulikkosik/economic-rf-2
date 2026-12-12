@@ -10,7 +10,7 @@ from datetime import date
 from statistics import mean, correlation, StatisticsError
 
 from .catalog import load_catalog
-from .validate import valid_period
+from .validate import finite_number, valid_period
 
 
 def period_info(p, quarterly):
@@ -29,6 +29,8 @@ def end(index, quarterly):
 
 def prepare(records, quarterly, asof):
     """Ключ ряду включає територію та походження. Відомі лише схвалені редакції."""
+    if asof > date.today():
+        raise ValueError("Майбутня дата зрізу")
     catalog = load_catalog()
     series = defaultdict(lambda: defaultdict(list))
     for r in records:
@@ -50,6 +52,8 @@ def prepare(records, quarterly, asof):
             raise ValueError("Неповне походження")
         name = json.dumps([code, r["territory"], r["origin"]], ensure_ascii=False)
         versions = series[name][idx]
+        if not finite_number(r["value"]):
+            raise ValueError("Некоректний запис числа")
         value = float(r["value"])
         if not math.isfinite(value) or any(d == reviewed for d, _ in versions):
             raise ValueError("Неоднозначна редакція або хибне число")
@@ -71,7 +75,9 @@ def corr(pairs):
 
 def evaluate(x, y, lag, horizon, quarterly=False):
     """Розширюване навчання, перша відома оцінка цілі та останнє доступне значення як база."""
-    if lag < 0 or not 1 <= horizon <= (2 if quarterly else 6):
+    limit = 2 if quarterly else 6
+    if (type(lag) is not int or type(horizon) is not int
+            or not 0 <= lag <= limit or not 1 <= horizon <= limit):
         raise ValueError("Недопустима затримка або горизонт")
     samples, errors = [], []
     for t, versions in sorted(y.items()):
@@ -108,7 +114,7 @@ def evaluate(x, y, lag, horizon, quarterly=False):
 
 
 def select(series, target, quarterly=False):
-    if target not in series:
+    if not series.get(target):
         raise ValueError("Немає перевіреного цільового ряду")
     results, active = {}, []
     limit = 2 if quarterly else 6

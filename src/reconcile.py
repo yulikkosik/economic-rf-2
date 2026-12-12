@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import comparisons, routes
-from .collection import fetch
+from .collection import check_period, fetch
 from .database import connect
 
 
@@ -30,13 +30,29 @@ def compare(rows, expected):
             raise ValueError("Неправильна торгова пара, напрям або одиниця")
         received = fields.pop("retrieved_at")
         day = date.fromisoformat(received)
+        published = date.fromisoformat(fields["published_at"])
+        if published.isoformat() != fields["published_at"] or len(fields["period"]) != 7:
+            raise ValueError("Потрібні календарна дата та місячний період")
+        check_period(fields["period"], "M", published)
         if (day.isoformat() != received or
-                not date.fromisoformat(fields["published_at"]) <= day <= datetime.now(timezone.utc).date()):
+                not published <= day <= datetime.now(timezone.utc).date()):
             raise ValueError("Помилкова дата отримання")
         return tuple(sorted(fields.items()))
 
-    reference = Counter(map(record, expected))
-    actual = Counter(map(record, rows))
+    def index(entries):
+        seen = set()
+        result = Counter()
+        for entry in entries:
+            fields = dict(entry)
+            identity = (fields.get("reporter"), fields.get("series"), fields["period"])
+            if identity in seen:
+                raise ValueError(f"Повтор місяця {identity}")
+            seen.add(identity)
+            result[record(fields)] += 1
+        return result
+
+    reference = index(expected)
+    actual = index(rows)
     if not reference or actual != reference:
         diff = (reference - actual) + (actual - reference)
         labels = [(r.get("reporter", ""), r.get("series"), r.get("period"), r.get("value"))

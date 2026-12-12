@@ -63,3 +63,12 @@ class SelectionTests(unittest.TestCase):
         trend = {i: [(end(i, False), i)] for i in self.x}
         result = select({"y":trend, "x":self.x}, "y")
         self.assertEqual(result["x"]["group"], "архівний")
+
+    def test_invalid_limits(self):
+        for lag, h, q in ((7,1,False), (3,1,True), (1.5,1,False), (0,3,True)):
+            with self.assertRaises(ValueError):
+                evaluate(self.x,self.y,lag,h,q)
+        with self.assertRaises(ValueError):
+            prepare([],False,date.max)
+        with self.assertRaises(ValueError):
+            select({"y":{}}, "y")
