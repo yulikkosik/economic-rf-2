@@ -29,7 +29,7 @@ ENTSOG = ("https://transparency.entsog.eu/api/v1/operationalData?"
           "pointDirection=bg-tso-0001itp-00549entry&from=2025-01-01&to={}"
           "&indicator=Physical%20Flow&periodType=day&timezone=CET&limit=-1")
 PORTALS = {"Bruegel": "https://www.bruegel.org/dataset/european-natural-gas-imports",
-           "DGCI&S": "https://tradestat.commerce.gov.in/meidb/"}
+           "DGCI&S": "https://tradestat.commerce.gov.in/meidb/default.asp"}
 
 
 def slot(now):
@@ -130,7 +130,7 @@ def census(raw):
     return result
 
 
-def pipeline(raw):
+def pipeline(raw, cutoff=None):
     days = defaultdict(dict)
     for row in json.loads(raw)["operationalData"]:
         if (row["pointKey"].upper() != "ITP-00549" or row["directionKey"] != "entry"
@@ -138,6 +138,8 @@ def pipeline(raw):
                 or row["periodType"] != "day" or row["unit"].lower() != "kwh/d"):
             raise ValueError("Перевірити точку, напрям або одиниці ENTSOG")
         day = date.fromisoformat(row["periodFrom"][:10])
+        if cutoff and day.isoformat()[:7] > cutoff:
+            continue
         group = days[day.isoformat()[:7]]
         if day.day in group:
             raise ValueError("Повтор доби ENTSOG")
@@ -160,7 +162,7 @@ def extract(key, raw, cutoff):
     if key == "census":
         return census(raw)
     if key == "entsog":
-        return pipeline(raw)
+        return pipeline(raw, cutoff)
     if key in routes.BOUNDS:
         rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
         if key == "lng":
@@ -235,6 +237,16 @@ def monitor(folder, today):
             cutoff = ((date.fromisoformat(pub) if pub else today).replace(day=1)-timedelta(days=1)).isoformat()[:7]
             values = extract(k, raw, cutoff)
             validate(k, values, cutoff)
+            if k == "entsog":
+                updates = defaultdict(list)
+                for row in json.loads(raw)["operationalData"]:
+                    month = row["periodFrom"][:7]
+                    stamp = row.get("lastUpdateDateTime")
+                    if stamp and f"BG/ITP00549_KWH/{month}" in values:
+                        updates[month].append(stamp)
+                item["last_update_by_month"] = {m:max(stamps) for m, stamps in updates.items()}
+                print(f"::notice::ENTSOG місяців із позначкою оновлення {len(updates)}")
+            item["publication_basis"] = "дата копії GitHub" if pub else "дату першої публікації не встановлено"
             old = {name: v for name, v in base.items() if name.startswith(
                 {"india":"IN/", "us":"US/", "census":"US/", "pipe":"/pipe/", "lng":"/lng/", "entsog":"BG/"}[k])}
             item.update(methodology=methods[k], unit="кВт·год" if k == "entsog" else
@@ -275,6 +287,14 @@ def monitor(folder, today):
         else:
             lines.append(f"- {key} — лише доступність сторінки")
     for key, item in report["sources"].items():
+        if key == "entsog" and "values" in item:
+            lines += ["", "### ENTSOG — вхід ITP-00549, походження не встановлено",
+                      "| Місяць | кВт·год | Останнє оновлення джерела |", "|---|---:|---|"]
+            for name, value in sorted(item["values"].items()):
+                month = name[-7:]
+                stamp = item["last_update_by_month"].get(month, "невідомо")
+                lines.append(f"| {month} | {value} | {stamp} |")
+            lines.append("")
         for diff in item.get("revisions", item.get("comparison", [])):
             lines.append(f'- {key} {diff["key"]} — {diff["kind"]}, {diff["before"]} → {diff["after"]} {item["unit"]}')
     lines.append("Результати ізольовані. Достовірність потребує окремого підтвердження.")

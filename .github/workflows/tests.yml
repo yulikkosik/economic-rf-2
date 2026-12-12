@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Встановити модуль читання XLSX
@@ -19,3 +19,5 @@ jobs:
         run: python -m src.catalog
       - name: Запустити всі тести
         run: python -m unittest discover -v
+      - name: Відтворити два звіти за чотирма закріпленими файлами
+        run: python -m src.reconcile
