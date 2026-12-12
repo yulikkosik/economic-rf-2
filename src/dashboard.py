@@ -17,7 +17,7 @@ def read_series(path, group, period, value, unit):
     data = defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
-            key = (row[group], row[unit])
+            key = (row[group] + (" · " + row["reporter"] if row.get("reporter") else ""), row[unit])
             month = row[period]
             if len(month) != 7 or month[4] != "-" or not month[:4].isdigit() or not month[5:].isdigit() or not 1 <= int(month[5:]) <= 12:
                 raise ValueError(f"Невірний місяць: {month}")
