@@ -7,6 +7,9 @@ import json
 import re
 import sqlite3
 import urllib.request
+import time
+from functools import wraps
+from urllib.error import HTTPError, URLError
 from contextlib import closing
 from datetime import date, datetime, timezone
 from decimal import Decimal
@@ -57,6 +60,24 @@ def download(key, folder):
     return fetch(meta, folder)
 
 
+def retry(operation):
+    """До трьох спроб лише за тимчасових помилок."""
+    @wraps(operation)
+    def run(*args, **kwargs):
+        for attempt in range(3):
+            try:
+                return operation(*args, **kwargs)
+            except HTTPError as error:
+                if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+            except (URLError, TimeoutError, ConnectionError):
+                if attempt == 2:
+                    raise
+            time.sleep(2**attempt)
+    return run
+
+
+@retry
 def fetch(meta, folder):
     url = meta["url"]
     if not re.fullmatch(r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[a-f0-9]{40}/[^?#]+", url):
