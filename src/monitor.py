@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import build_opener
+from urllib.request import build_opener, Request
 from zoneinfo import ZoneInfo
 
 from openpyxl import load_workbook
@@ -39,7 +39,10 @@ def slot(now):
 
 @retry
 def read(url):
-    with build_opener(NoRedirect).open(url, timeout=25) as response:
+    request = Request(url)
+    if url.startswith("https://api.github.com/repos/") and os.environ.get("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+    with build_opener(NoRedirect).open(request, timeout=25) as response:
         data = response.read(20_000_001)
         if not data or len(data) > 20_000_000:
             raise ValueError("Неприпустимий розмір")
