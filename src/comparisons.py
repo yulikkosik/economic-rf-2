@@ -50,7 +50,7 @@ def india(raw):
                "IN", "DGCI&S, RUSSIA, value_usd. Імпорт за походженням, експорт за призначенням.")
 
 
-def usa(sheet):
+def usa(sheet, *, dynamic=False):
     rows = sheet.values
     expected = ["year", "CTY_CODE", "CTYNAME"]
     for prefix in "IE":
@@ -61,9 +61,11 @@ def usa(sheet):
         if str(row[1]) != "4621":
             continue
         year = str(row[0])
-        if row[2] != "Russia" or year not in ("2025", "2026"):
+        if row[2] != "Russia" or not (year.isdigit() and 2025 <= int(year) <= (date.today().year if dynamic else 2026)):
             raise ValueError("Невідома країна або рік")
         n = 12 if year == "2025" else 1
+        if dynamic:
+            n = max(i for i in range(1, 13) if row[2+i] or row[15+i])
         for offset, flow in ((3, "FROM_RU"), (16, "TO_RU")):
             values = [positive(v) for v in row[offset:offset+n]]
             if (any(v not in (None, 0) for v in row[offset+n:offset+12])
