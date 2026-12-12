@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from src.dashboard import build, read_series, chart
+from src.dashboard import build, read_series, chart, quality_summary, quality_html
 
 
 class DashboardTests(unittest.TestCase):
@@ -31,6 +31,19 @@ class DashboardTests(unittest.TestCase):
     def test_light_grid_on_both_axes(self):
         rendered = chart("Тест", ("ряд", "од."), [("2025-01", 1.0, "потребує перевірки")], "#2563eb")
         self.assertEqual(rendered.count('class="gridline"'), 18)
+
+    def test_quality_counts_gaps_and_statuses(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "sample.csv"
+            file.write_text(
+                "series,period,value,unit,status,confidence\\n"
+                "A,2025-01,1,од.,потребує перевірки,середній\\n"
+                "A,2025-03,2,од.,підтверджено,високий\\n",
+                encoding="utf-8")
+            result = quality_html(quality_summary(file)[("A", "од.")])
+            self.assertIn("2/3 місяців (66.7%)", result)
+            self.assertIn("підтверджено: 1", result)
+            self.assertIn("середній: 1", result)
 
     def test_generates_offline_html(self):
         with tempfile.TemporaryDirectory() as folder:
