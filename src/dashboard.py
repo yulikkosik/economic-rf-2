@@ -16,12 +16,17 @@ PALETTE = ("#2563eb", "#d97706", "#059669", "#9333ea", "#dc2626", "#0891b2")
 def read_series(path, group, period, value, unit):
     """Читає тільки числові записи з явними статусами та одиницями."""
     data = defaultdict(list)
+    seen = set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             key = (row[group] + (" · " + row["reporter"] if row.get("reporter") else ""), row[unit])
             month = row[period]
             if len(month) != 7 or month[4] != "-" or not month[:4].isdigit() or not month[5:].isdigit() or not 1 <= int(month[5:]) <= 12:
                 raise ValueError(f"Невірний місяць: {month}")
+            identity = (key, month)
+            if identity in seen:
+                raise ValueError(f"Повторний запис місяця для {key[0]}: {month}")
+            seen.add(identity)
             number = float(row[value])
             if not math.isfinite(number):
                 raise ValueError("Нескінченне значення")
@@ -42,6 +47,9 @@ def quality_summary(path):
             if len(month) != 7 or month[4] != "-" or not month[:4].isdigit() or not month[5:].isdigit() or not 1 <= int(month[5:]) <= 12:
                 raise ValueError(f"Невірний місяць: {month}")
             entry = groups[key]
+            month_id = int(month[:4]) * 12 + int(month[5:])
+            if month_id in entry["months"]:
+                raise ValueError(f"Повторний запис місяця для {key[0]}: {month}")
             entry["rows"] += 1
             entry["months"].add(int(month[:4]) * 12 + int(month[5:]))
             entry["statuses"][row.get("status", "").strip() or "не вказано"] += 1
