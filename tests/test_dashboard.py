@@ -20,6 +20,19 @@ class DashboardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_series(file, "series", "period", "value", "unit")
 
+    def test_rejects_duplicate_month_in_both_readers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "sample.csv"
+            file.write_text(
+                "series,period,value,unit,status,confidence\n"
+                "A,2025-01,1,од.,потребує перевірки,середній\n"
+                "A,2025-01,2,од.,потребує перевірки,середній\n",
+                encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Повторний запис місяця"):
+                read_series(file, "series", "period", "value", "unit")
+            with self.assertRaisesRegex(ValueError, "Повторний запис місяця"):
+                quality_summary(file)
+
     def test_gap_is_not_connected(self):
         rendered = chart("Тест", ("ряд", "од."), [
             ("2025-01", 1.0, "потребує перевірки"),
