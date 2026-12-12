@@ -29,8 +29,26 @@ def check():
             print(f"::notice::{name} отримано {len(body)} байтів")
             if name == "bofit":
                 links = list(dict.fromkeys(re.findall(r'href="([^"]*weekly[^"]*)"',body.decode())))
-                for url in [link for link in links if any(word in link.lower() for word in ("budget","2026","2025","russia"))][:12]:
-                    print("::notice::BOFIT",url)
+                for link in links[:20]:
+                    if not re.fullmatch(r"/en/monitoring/weekly/202[56]/vw[0-9_]+/",link):
+                        continue
+                    article = "https://www.bofit.fi"+link
+                    try:
+                        raw = read(article)
+                    except (OSError, ValueError) as error:
+                        print(f"::warning::{link} {error}")
+                        continue
+                    text = raw.decode()
+                    title = re.search("<title>(.*?)</title>", text, re.S)
+                    print("::notice::",link, title[1].strip() if title else "—")
+                    paragraphs = [" ".join(re.sub("<[^>]+>", " ", p).split()) for p in
+                                  re.findall("<p(?: [^>]*)?>(.*?)</p>", text, re.S)]
+                    relevant = [p for p in paragraphs if re.search(r"budget|deficit|expenditure", p, re.I)]
+                    if relevant:
+                        item.setdefault("articles", {})[article] = hashlib.sha256(raw).hexdigest()
+                        print("::notice::",link,item["articles"][article])
+                        for p in relevant[:4]:
+                            print("::notice::", link, p[:850])
             if name == "minfin":
                 path, = re.findall(r'href="(/common/upload/library/\d{4}/\d{2}/main/Prilozhenie_3_dannye_109-111_[^"/]*_mes.xlsx)"', body.decode())
                 item["workbook"] = BASE + quote(path, safe="/%")
