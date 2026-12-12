@@ -1,6 +1,7 @@
 """Окрема звірка двох звітів із чотирма закріпленими файлами."""
 
 import csv
+import re
 from collections import Counter
 from contextlib import closing
 from datetime import date, datetime, timezone
@@ -31,7 +32,8 @@ def compare(rows, expected):
         received = fields.pop("retrieved_at")
         day = date.fromisoformat(received)
         published = date.fromisoformat(fields["published_at"])
-        if published.isoformat() != fields["published_at"] or len(fields["period"]) != 7:
+        if (published.isoformat() != fields["published_at"] or
+                not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", fields["period"])):
             raise ValueError("Потрібні календарна дата та місячний період")
         check_period(fields["period"], "M", published)
         if (day.isoformat() != received or

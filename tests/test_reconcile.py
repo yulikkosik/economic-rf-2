@@ -9,6 +9,24 @@ class ReconcileTests(unittest.TestCase):
     row = dict(period="2025-01", value="1", unit="т", status="потребує перевірки",
                published_at="2025-02-01", retrieved_at="2025-02-02")
 
+    def test_rejects_quarter(self):
+        row = dict(self.row, period="2021-Q1")
+        with self.assertRaises(ValueError):
+            compare([row], [row])
+
+    def test_rejects_invalid_month(self):
+        row = dict(self.row, period="2025-13")
+        with self.assertRaises(ValueError):
+            compare([row], [row])
+
+    def test_rejects_slash_separator(self):
+        row = dict(self.row, period="2025/01")
+        with self.assertRaises(ValueError):
+            compare([row], [row])
+
+    def test_accepts_month_published_after_period(self):
+        self.assertEqual(compare([self.row], [self.row]), 1)
+
     def test_modified(self):
         for field, value in (("value", "2"), ("unit", "кг"), ("status", ""),
                              ("retrieved_at", "2024-01-01"), ("period", "2025-03")):
