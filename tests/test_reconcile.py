@@ -46,3 +46,12 @@ class ReconcileTests(unittest.TestCase):
         rows = [self.row, dict(self.row, value="2")]
         with self.assertRaisesRegex(ValueError, "Повтор"):
             compare(rows, rows)
+
+    def test_months_only_even_if_both_files_agree(self):
+        for period in ("2021-Q1", "2020", "2024-00", "2024-13", "2024-1"):
+            row = dict(self.row, period=period)
+            with self.subTest(period=period), self.assertRaises(ValueError):
+                compare([row], [row])
+        for period in ("2022-01", "2024-12"):
+            row = dict(self.row, period=period)
+            self.assertEqual(compare([row], [row]), 1)

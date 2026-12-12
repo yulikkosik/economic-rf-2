@@ -323,6 +323,6 @@ def monitor(folder, today, report_file=None):
 
 if __name__ == "__main__":
     target = os.environ.get("AUDIT_REPORT")
-    result = monitor(Path("history"), datetime.now(timezone.utc).date(),
+    result = monitor(ROOT / "history", datetime.now(timezone.utc).date(),
                      Path(target) if target else None)
     raise SystemExit(int(any("error" in result["sources"][k] for k in SOURCES)))
