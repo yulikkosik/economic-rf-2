@@ -56,3 +56,11 @@ class BudgetTest(unittest.TestCase):
         self.assertEqual(sum(r["comparison"]=="розбіжність" for r in rows),14)
         for row in rows:
             self.assertEqual(D(row["october_edition_bn"])-D(row["earlier_bn"]),D(row["delta_bn"]))
+
+    def test_documentation(self):
+        folder = b.DATA.parent/"reports"
+        table = (folder/"budget.md").read_text(encoding="utf8").splitlines()
+        with (folder/"budget_month.csv").open(encoding="utf8") as f:
+            for row in csv.DictReader(f):
+                values = [row[k].replace(".", ",") or "—" for k in b.FIELDS]
+                self.assertIn("| "+row["period"]+" | "+" | ".join(values)+" |",table)
