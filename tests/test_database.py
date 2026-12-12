@@ -69,3 +69,46 @@ class DatabaseTests(unittest.TestCase):
                         dict(kind="?"), dict(period="2021", value="NaN"), dict(confidence="?")):
             with self.subTest(changes=changes), self.assertRaises((ValueError, sqlite3.IntegrityError)):
                 save(self.db, dict(ROW, **changes))
+
+
+class IndependentEstimateTests(unittest.TestCase):
+    """Синтетичні оцінки одного показника за той самий місяць."""
+
+    def setUp(self):
+        self.db = connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.initial = []
+        for number in range(1, 4):
+            source = f"Тестове джерело {number}"
+            register_source(self.db, source, f"Технічний опис {number}")
+            row = dict(ROW, code="TEST_INFLATION", indicator="Інфляція (тест)",
+                       kind="оцінка", period="2025-03", published_at="2025-04-01",
+                       retrieved_at="2025-04-02", source=source, value=str(number),
+                       methodology=f"Тестова методика {number}")
+            save(self.db, row)
+            self.initial.append(row)
+
+    def assert_estimates(self, table, expected):
+        actual = self.db.execute(
+            f"SELECT source, value, methodology, revision FROM {table}"
+        )
+        self.assertCountEqual(
+            [tuple(record) for record in actual],
+            [(row["source"], row["value"], row["methodology"], revision)
+             for row, revision in expected],
+        )
+
+    def test_all_sources_visible(self):
+        for table in ("history", "latest", "observations"):
+            with self.subTest(table=table):
+                self.assert_estimates(table, [(row, 1) for row in self.initial])
+
+    def test_revision_affects_only_one_source(self):
+        first, second, third = self.initial
+        revised = dict(second, value="4", methodology="Уточнена тестова методика")
+        save(self.db, revised, previous=1)
+        current = [(first, 1), (revised, 2), (third, 1)]
+        self.assert_estimates("history", current + [(second, 1)])
+        for table in ("latest", "observations"):
+            with self.subTest(table=table):
+                self.assert_estimates(table, current)
