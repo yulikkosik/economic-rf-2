@@ -31,6 +31,36 @@ def read_series(path, group, period, value, unit):
     return data
 
 
+def quality_summary(path):
+    """Підрахунок покриття та статусів без оцінювання правдивості джерела."""
+    groups = defaultdict(lambda: {"months": set(), "rows": 0, "statuses": defaultdict(int), "confidence": defaultdict(int)})
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            name = row["series"] + (" · " + row["reporter"] if row.get("reporter") else "")
+            key = (name, row["unit"])
+            month = row["period"]
+            if len(month) != 7 or month[4] != "-" or not month[:4].isdigit() or not month[5:].isdigit() or not 1 <= int(month[5:]) <= 12:
+                raise ValueError(f"Невірний місяць: {month}")
+            entry = groups[key]
+            entry["rows"] += 1
+            entry["months"].add(int(month[:4]) * 12 + int(month[5:]))
+            entry["statuses"][row.get("status", "").strip() or "не вказано"] += 1
+            entry["confidence"][row.get("confidence", "").strip() or "не вказано"] += 1
+    return groups
+
+
+def quality_html(entry):
+    months = entry["months"]
+    span = max(months) - min(months) + 1
+    coverage = 100 * len(months) / span
+    statuses = ", ".join(f"{html.escape(k)}: {v}" for k, v in sorted(entry["statuses"].items()))
+    confidence = ", ".join(f"{html.escape(k)}: {v}" for k, v in sorted(entry["confidence"].items()))
+    return (f'<p>Повнота між першою та останньою датою: {len(months)}/{span} місяців '
+            f'({coverage:.1f}%). Статуси: {statuses}. '
+            f'Заявлена впевненість джерела: {confidence}. '
+            'Повнота не означає достовірності; оцінки джерел не є незалежною перевіркою.</p>')
+
+
 def chart(title, key, items, color):
     """SVG із незалежною шкалою для кожного показника."""
     values = [v for _, v, _ in items]
@@ -75,8 +105,10 @@ def chart(title, key, items, color):
 def build(output):
     panels = []
     for title, path, group, period, value, unit in INPUTS:
+        quality = quality_summary(path)
         for index, (key, items) in enumerate(sorted(read_series(path, group, period, value, unit).items())):
-            panels.append(chart(title, key, items, PALETTE[index % len(PALETTE)]))
+            rendered = chart(title, key, items, PALETTE[index % len(PALETTE)])
+            panels.append(rendered.replace("</section>", quality_html(quality[key]) + "</section>"))
     page = ('<!doctype html><html lang="uk"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>Економіка РФ 2.0 — аналітична панель</title>'
