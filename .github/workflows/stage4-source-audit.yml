@@ -1,0 +1,61 @@
+name: Аудит джерел двічі на день
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Запасні години UTC для переходів на літній/зимовий час.
+    # Наступний крок допускає лише 06:00 або 18:00 Europe/Kyiv.
+    - cron: "0 3,4,15,16 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage4-source-audit
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Перевірка CSV та контрольних сум
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Перевірити київський час
+        id: time
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import datetime
+          import os
+          from zoneinfo import ZoneInfo
+          hour = datetime.datetime.now(ZoneInfo("Europe/Kyiv")).hour
+          allowed = os.environ["EVENT_NAME"] != "schedule" or hour in (6, 18)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"run={'true' if allowed else 'false'}\n")
+          print(f"Київська година: {hour}; виконувати: {allowed}")
+          PY
+      - name: Отримати код
+        if: steps.time.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - name: Налаштувати Python
+        if: steps.time.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Перевірити структуру даних
+        if: steps.time.outputs.run == 'true'
+        run: python src/provenance_audit.py
+      - name: Звірити байти чотирьох джерел
+        if: steps.time.outputs.run == 'true'
+        run: python src/source_hash_audit.py
+      - name: Зберегти звіти навіть за помилки
+        if: always() && steps.time.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4-source-audit
+          path: |
+            reports/stage4_provenance_audit.json
+            reports/stage4_source_hash_audit.json
+          if-no-files-found: warn
+          retention-days: 30
