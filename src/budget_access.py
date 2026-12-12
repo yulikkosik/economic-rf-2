@@ -14,6 +14,7 @@ PAGES = {
     "minfin_oct": BASE + "/common/upload/library/2026/10/main/Prilozhenie_3_dannye_109-111_%E2%80%94_mes.xlsx",
     "treasury": "https://roskazna.gov.ru/ispolnenie-byudzhetov/federalnyj-byudzhet/",
     "bofit": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202647_1/",
+    "bofit_fi": "https://www.bofit.fi/fi/seuranta/viikkokatsaus/2026/vw202647_1/",
     "kse": "https://kse.ua/russia-chartbook/",
 }
 
@@ -39,7 +40,7 @@ def check():
                 item["fragments"] = [p[:360] for p in snippets[:2]]
                 print("::notice::",name,item["sha256"],re.findall(r"\d{1,2}\.\d{1,2}\.2026",text)[:3])
                 for p in snippets[:2]:
-                    print("::notice::",name,p[:560])
+                    print("::notice::",name,p[:800])
             if name == "minfin":
                 path, = re.findall(r'href="(/common/upload/library/\d{4}/\d{2}/main/Prilozhenie_3_dannye_109-111_[^"/]*_mes.xlsx)"', body.decode())
                 item["workbook"] = BASE + quote(path, safe="/%")
