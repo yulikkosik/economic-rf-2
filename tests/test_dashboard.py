@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from src.dashboard import build, read_series
+from src.dashboard import build, read_series, chart
 
 
 class DashboardTests(unittest.TestCase):
@@ -19,6 +19,14 @@ class DashboardTests(unittest.TestCase):
             file.write_text("series,period,value,unit\nA,2025-13,1,млн м³\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 read_series(file, "series", "period", "value", "unit")
+
+    def test_gap_is_not_connected(self):
+        rendered = chart("Тест", ("ряд", "од."), [
+            ("2025-01", 1.0, "потребує перевірки"),
+            ("2025-03", 3.0, "потребує перевірки"),
+        ], "#2563eb")
+        self.assertIn("Пропущених місяців між першою та останньою датою: 1", rendered)
+        self.assertEqual(rendered.count("<polyline"), 2)
 
     def test_generates_offline_html(self):
         with tempfile.TemporaryDirectory() as folder:
