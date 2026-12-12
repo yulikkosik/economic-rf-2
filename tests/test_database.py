@@ -23,6 +23,18 @@ class DatabaseTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             save(self.db, dict(ROW, source="невідоме"))
 
+    def test_source_reference_preserved(self):
+        save(self.db, ROW)
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT OR REPLACE INTO sources VALUES ('тест', 'інше')")
+        self.assertEqual(self.db.execute("SELECT reference FROM sources").fetchone()[0],
+                         "технічне джерело")
+
+    def test_malformed_number(self):
+        for period in ("2021", "2021-Q4", "2022-01"):
+            with self.subTest(period=period), self.assertRaises((ValueError, sqlite3.IntegrityError)):
+                save(self.db, dict(ROW, period=period, value="1__2"))
+
     def test_history(self):
         save(self.db, ROW)
         with self.assertRaises(sqlite3.IntegrityError):

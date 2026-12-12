@@ -52,3 +52,7 @@ CREATE TRIGGER IF NOT EXISTS history_delete BEFORE DELETE ON history
 BEGIN SELECT RAISE(ABORT, 'Видалення історії заборонено'); END;
 CREATE TRIGGER IF NOT EXISTS source_update BEFORE UPDATE ON sources
 BEGIN SELECT RAISE(ABORT, 'Зареєструйте нове джерело'); END;
+
+-- REPLACE видаляє попередній рядок перед вставкою нового.
+CREATE TRIGGER IF NOT EXISTS source_delete BEFORE DELETE ON sources
+BEGIN SELECT RAISE(ABORT, 'Видалення зареєстрованого джерела заборонено'); END;

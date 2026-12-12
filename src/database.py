@@ -2,10 +2,9 @@
 
 import sqlite3
 from datetime import date
-from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from .validate import validate_row, valid_period
+from .validate import finite_number, validate_row, valid_period
 
 KEY = ("code", "territory", "source", "kind")
 FIELDS = KEY + ("period", "indicator", "value", "unit", "published_at",
@@ -20,13 +19,6 @@ def valid_date(value):
     try:
         return date.fromisoformat(value).isoformat() == value
     except ValueError:
-        return False
-
-
-def finite_number(value):
-    try:
-        return Decimal(value).is_finite()
-    except InvalidOperation:
         return False
 
 

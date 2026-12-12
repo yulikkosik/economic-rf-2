@@ -19,6 +19,16 @@ def valid_period(period: str) -> bool:
     return year >= 2022
 
 
+def finite_number(value: str) -> bool:
+    """Перевіряє десятковий запис без роздільників груп цифр."""
+    if not isinstance(value, str) or "_" in value:
+        return False
+    try:
+        return Decimal(value).is_finite()
+    except InvalidOperation:
+        return False
+
+
 def validate_row(row: dict) -> None:
     """Відхиляє неповний запис або некоректне значення."""
     if None in row:
@@ -28,12 +38,8 @@ def validate_row(row: dict) -> None:
             raise ValueError(f"Не заповнено поле {field}")
     if not valid_period(row["period"]):
         raise ValueError("Неприпустимий період")
-    try:
-        value = Decimal(row["value"])
-    except InvalidOperation:
-        raise ValueError("Показник має бути числом") from None
-    if not value.is_finite():
-        raise ValueError("Значення має бути скінченним")
+    if not finite_number(row["value"]):
+        raise ValueError("Потрібне скінченне десяткове число")
     received = row["retrieved_at"]
     try:
         if date.fromisoformat(received).isoformat() != received:
