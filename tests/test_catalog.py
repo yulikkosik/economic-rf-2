@@ -72,19 +72,19 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT count(*) FROM observations").fetchone()[0], 9)
 
     def test_partner_groups(self):
-        self.assertEqual(partner_group("BY", members={"BY", "KZ"}), "ЄАЕС")
-        self.assertEqual(partner_group("BY", members=set()), "Інші пострадянські країни")
-        self.assertEqual(partner_group("FR", members=set()), "Далеке зарубіжжя")
+        self.assertEqual(partner_group("BY", transaction_date="2025-03-01"), "ЄАЕС")
+        self.assertEqual(partner_group("BY", transaction_date="2014-12-31"), "Інші пострадянські країни")
+        self.assertEqual(partner_group("FR", transaction_date="2014-12-31"), "Далеке зарубіжжя")
         with self.assertRaises(ValueError):
-            partner_group("RU", members=set())
+            partner_group("RU", transaction_date="2014-12-31")
 
     def test_shipment_details(self):
-        entry = dict(origin="XX", dispatch="XX", transit="BY", destination="RU",
+        entry = dict(transaction_date="2025-03-10", origin="FR", dispatch="DE", transit="BY", destination="RU",
                      hs="000000", quantity="0", unit="т", amount="0", currency="USD",
                      document="тест")
         self.write(code="REEXPORT", territory="BY", methodology=trade_methodology("тест", [entry]))
         stored = self.db.execute("SELECT methodology FROM latest").fetchone()[0]
-        self.assertEqual(json.loads(stored)["shipments"], [entry])
+        self.assertEqual(json.loads(stored)["shipments"], [dict(entry, group="ЄАЕС")])
         with self.assertRaises(ValueError):
             trade_methodology("тест", [dict(entry, document="")])
 
@@ -123,19 +123,20 @@ class ExtendedCatalogTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT count(*) FROM observations").fetchone()[0], 7)
 
     def test_partner_records(self):
-        entry = dict(origin="FR", dispatch="DE", transit="PL>BY", destination="RU",
+        entry = dict(transaction_date="2025-03-10", origin="FR", dispatch="DE", transit="PL>BY", destination="RU",
                      hs="000000", quantity="0", unit="т", amount="0", currency="USD",
                      document="тест")
         for partner in ("BY", "KZ", "DE", "GE"):
             row = dict(ROW, territory=partner, code="IMPORT")
-            save_observation(self.db, self.catalog, row, shipments=[entry], members={"BY", "KZ"})
+            save_observation(self.db, self.catalog, row, shipments=[dict(entry, partner_document="договір")])
         save_observation(self.db, self.catalog, dict(ROW, territory="ЄАЕС", code="IMPORT"))
         row = dict(ROW, territory="BY", code="IMPORT")
-        save_observation(self.db, self.catalog, row, previous=1, members={"BY", "KZ"},
-                         shipments=[dict(entry, transit="без транзиту")])
+        save_observation(self.db, self.catalog, row, previous=1,
+                         shipments=[dict(entry, transit="без транзиту", partner_document="договір")])
         records = dict(self.db.execute("SELECT territory,methodology FROM observations"))
         self.assertEqual(len(records), 5)
-        self.assertEqual(json.loads(records["KZ"])["shipments"], [entry])
+        self.assertEqual(json.loads(records["KZ"])["shipments"],
+                         [dict(entry, group="ЄАЕС", partner_document="договір")])
         self.assertEqual(json.loads(records["BY"])["shipments"][0]["transit"], "без транзиту")
         for partner, group in (("BY", "ЄАЕС"), ("KZ", "ЄАЕС"), ("DE", "Далеке зарубіжжя"),
                                ("GE", "Інші пострадянські країни")):
@@ -144,17 +145,17 @@ class ExtendedCatalogTests(unittest.TestCase):
 
     def test_invalid_partner_records(self):
         row = dict(ROW, territory="DE", code="EXPORT")
-        entry = dict(origin="RU", dispatch="RU", transit="BY", destination="DE",
+        entry = dict(transaction_date="2025-03-10", origin="RU", dispatch="RU", transit="BY", destination="DE",
                      hs="000000", quantity="0", unit="т", amount="0", currency="USD",
                      document="тест")
         for changes in (dict(origin=""), dict(dispatch="DEU"), dict(transit="BY>"),
                         dict(destination="1")):
             with self.assertRaises(ValueError):
                 save_observation(self.db, self.catalog, row,
-                                 shipments=[dict(entry, **changes)], members=set())
+                                 shipments=[dict(entry, **changes)])
         with self.assertRaises(ValueError):
             save_observation(self.db, self.catalog, row)
-        save_observation(self.db, self.catalog, row, shipments=[entry], members=set())
+        save_observation(self.db, self.catalog, row, shipments=[entry])
 
     def test_reopen_mixed_calendar(self):
         from contextlib import closing
