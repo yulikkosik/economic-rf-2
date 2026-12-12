@@ -68,8 +68,8 @@ class TradeTests(unittest.TestCase):
         self.write([ENTRY], territory="FR")
         self.write([dict(ENTRY, origin="RU", return_document="документ")])
         with self.assertRaises(ValueError):
-            self.write([ENTRY], code="REEXPORT", territory="BY")
-        self.write([ENTRY], code="REEXPORT", territory="KZ")
+            self.write([ENTRY], code="ANOMALY", territory="BY")
+        self.write([ENTRY], code="ANOMALY", territory="KZ")
 
     def test_export_direction(self):
         with self.assertRaises(ValueError):

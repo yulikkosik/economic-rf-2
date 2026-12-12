@@ -1,6 +1,9 @@
 """Сховище економічних спостережень і незмінних версій."""
 
+import json
 import sqlite3
+
+from .trade import check_shipment, evidence_status
 from datetime import date
 from pathlib import Path
 
@@ -42,6 +45,23 @@ def register_source(db, source, reference):
     db.execute("INSERT INTO sources VALUES (?, ?)", (source.strip(), reference.strip()))
 
 
+def validate_evidence(db, data):
+    """Захищає також прямий запис через save від непідтвердженої класифікації."""
+    try:
+        details = json.loads(data["methodology"])
+        entries, evidence = details["shipments"], details["evidence"]
+        if not entries or not isinstance(entries, list) or not isinstance(evidence, list):
+            raise ValueError("Потрібні поставки та незалежні висновки")
+        for entry, result in zip(entries, evidence, strict=True):
+            check_shipment(entry, data["code"], data["territory"], data["period"])
+            review = result["review"]
+            if review is None:
+                raise ValueError("Потрібне незалежне підтвердження кожної поставки")
+            evidence_status(db, entry, data["source"], data["code"], review)
+    except (json.JSONDecodeError, KeyError, TypeError, AttributeError) as error:
+        raise ValueError("Немає належних підтверджень поставки") from error
+
+
 def save(db, row, *, previous=0, quarterly=False):
     """Додає запис або виправлення із зазначенням попередньої версії."""
     data = {}
@@ -52,6 +72,8 @@ def save(db, row, *, previous=0, quarterly=False):
         data[field] = str(value).strip()
     if not annual(data["period"]):
         validate_row(data, quarterly=quarterly)
+    if data["code"] in {"REEXPORT", "VIOLATION"}:
+        validate_evidence(db, data)
     if previous:
         old = db.execute(
             "SELECT * FROM latest WHERE code=? AND territory=? AND source=? "

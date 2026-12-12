@@ -84,3 +84,34 @@ def check_shipment(entry, code, partner, period):
 
 def documented(entry, field):
     return isinstance(entry.get(field), str) and bool(entry[field].strip())
+
+
+def evidence_status(db, entry, source, code, review=None):
+    """Відрізняє відсутні реквізити, посилання та зафіксований висновок."""
+    if not documented(entry, "document"):
+        if review is not None:
+            raise ValueError("Немає документа для перевірки")
+        return "без посилання"
+    if review is None:
+        return "лише посилання"
+    fields = ("document", "reviewer", "reference", "checked_at", "conclusion")
+    if not isinstance(review, dict) or not all(documented(review, k) for k in fields):
+        raise ValueError("Неповний висновок перевірки")
+    reviewer = review["reviewer"]
+    if reviewer.strip().casefold() == source.strip().casefold() or not db.execute(
+        "SELECT 1 FROM sources WHERE source=?", (reviewer,)
+    ).fetchone():
+        raise ValueError("Потрібне інше зареєстроване джерело перевірки")
+    if (review["document"] != entry["document"]
+            or review["reference"].strip() == entry["document"].strip()
+            or review.get("authentic") is not True or review["conclusion"] != code):
+        raise ValueError("Висновок не підтверджує цей документ і вид операції")
+    checked = operation_date(review["checked_at"])
+    if not operation_date(entry["transaction_date"]) <= checked <= date.today():
+        raise ValueError("Некоректна дата перевірки")
+    if code == "VIOLATION":
+        if (review.get("final") is not True
+                or not all(documented(review, k) for k in ("authority", "case", "decision_date"))
+                or not operation_date(entry["transaction_date"]) <= operation_date(review["decision_date"]) <= checked):
+            raise ValueError("Потрібне остаточне рішення компетентного органу")
+    return "незалежна перевірка зафіксована"

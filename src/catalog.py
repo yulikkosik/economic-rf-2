@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .database import annual, save
-from .trade import ACCESSION, COUNTRIES, check_shipment, partner_group, route
+from .trade import ACCESSION, COUNTRIES, check_shipment, evidence_status, partner_group, route
 from .validate import finite_number, valid_period
 
 PATH = Path(__file__).resolve().parents[1] / "data" / "catalog.csv"
@@ -67,7 +67,7 @@ def check_territory(geography, territory):
 def trade_methodology(method, shipments):
     """Кодує опис і склад поставок в одному полі methodology агрегованої оцінки."""
     required = {"origin", "dispatch", "transit", "destination", "hs",
-                "quantity", "unit", "amount", "currency", "document"}
+                "quantity", "unit", "amount", "currency"}
     if not method.strip() or not shipments:
         raise ValueError("Потрібні методика та поставки")
     for entry in shipments:
@@ -75,6 +75,8 @@ def trade_methodology(method, shipments):
             raise ValueError("Очікується опис поставки")
         if any(not isinstance(entry.get(k), str) or not entry[k].strip() for k in required):
             raise ValueError("Неповний опис поставки")
+        if "document" in entry and (not isinstance(entry["document"], str) or not entry["document"].strip()):
+            raise ValueError("Пропустіть поле document, якщо посилання відсутнє")
         route(entry)
         if not re.fullmatch(r"[0-9]{6}", entry["hs"]):
             raise ValueError("Потрібен шестизначний код HS")
@@ -96,7 +98,7 @@ def checked_methodology(method, shipments, code, partner, period):
     return json.dumps(details, ensure_ascii=False)
 
 
-def save_observation(db, catalog, row, *, previous=0, shipments=None):
+def save_observation(db, catalog, row, *, previous=0, shipments=None, reviews=None):
     """Додає назву й одиницю за кодом і зберігає незалежну версію джерела."""
     item = catalog.get(row.get("code"))
     if item is None:
@@ -113,21 +115,29 @@ def save_observation(db, catalog, row, *, previous=0, shipments=None):
     if not annual(period) and item["frequency"] == "Y":
         raise ValueError("Очікується рік")
     partner = data["territory"]
-    if item["category"] == "trade" and partner not in PARTNERS:
+    detailed = item["category"] == "trade" and partner not in PARTNERS
+    if (item["category"] == "transit" and shipments is None
+            and isinstance(data.get("methodology"), str)
+            and data["methodology"].lstrip().startswith("{")):
+        payload = json.loads(data["methodology"])
+        shipments = payload.get("shipments")
+        data["methodology"] = payload.get("method")
+    if detailed or (item["category"] == "transit" and shipments is not None):
         data["methodology"] = checked_methodology(
             data.get("methodology"), shipments, data["code"], partner, period
         )
-    elif item["category"] == "transit" and shipments is not None:
-        data["methodology"] = checked_methodology(
-            data.get("methodology"), shipments, data["code"], partner, period
-        )
-    elif (item["category"] == "transit" and isinstance(data.get("methodology"), str)
-          and data["methodology"].lstrip().startswith("{")):
         details = json.loads(data["methodology"])
-        data["methodology"] = checked_methodology(
-            details.get("method"), details.get("shipments"), data["code"], partner, period
-        )
-    elif shipments is not None:
+        if reviews is None:
+            reviews = [None] * len(shipments)
+        if not isinstance(reviews, list) or len(reviews) != len(shipments):
+            raise ValueError("Перевірки мають відповідати переліку поставок")
+        details["evidence"] = [
+            {"status": evidence_status(db, entry, data["source"], data["code"], review),
+             "review": review}
+            for entry, review in zip(shipments, reviews)
+        ]
+        data["methodology"] = json.dumps(details, ensure_ascii=False)
+    elif shipments is not None or reviews is not None:
         raise ValueError("Для поставок укажіть конкретного торговельного партнера")
     elif partner == "ЄАЕС" and int(period[:4]) < ACCESSION["RU"].year:
         raise ValueError("ЄАЕС ще не існував у цей період")

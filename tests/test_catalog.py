@@ -68,8 +68,12 @@ class CatalogTests(unittest.TestCase):
     def test_routes(self):
         for country in ("BY", "KZ", "GE"):
             for code in ("ANOMALY", "REEXPORT", "VIOLATION"):
-                self.write(territory=country, code=code)
-        self.assertEqual(self.db.execute("SELECT count(*) FROM observations").fetchone()[0], 9)
+                if code == "ANOMALY":
+                    self.write(territory=country, code=code)
+                else:
+                    with self.assertRaises(ValueError):
+                        self.write(territory=country, code=code)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM observations").fetchone()[0], 3)
 
     def test_partner_groups(self):
         self.assertEqual(partner_group("BY", transaction_date="2025-03-01"), "ЄАЕС")
@@ -82,7 +86,7 @@ class CatalogTests(unittest.TestCase):
         entry = dict(transaction_date="2025-03-10", origin="FR", dispatch="DE", transit="BY", destination="RU",
                      hs="000000", quantity="0", unit="т", amount="0", currency="USD",
                      document="тест")
-        self.write(code="REEXPORT", territory="BY", methodology=trade_methodology("тест", [entry]))
+        self.write(code="ANOMALY", territory="BY", methodology=trade_methodology("тест", [entry]))
         stored = self.db.execute("SELECT methodology FROM latest").fetchone()[0]
         self.assertEqual(json.loads(stored)["shipments"], [dict(entry, group="ЄАЕС")])
         with self.assertRaises(ValueError):
