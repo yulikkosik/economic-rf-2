@@ -7,14 +7,12 @@ import io
 import json
 import os
 import re
-import time
 from collections import defaultdict
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import HTTPError, URLError
 from urllib.request import build_opener
 from zoneinfo import ZoneInfo
 
@@ -31,7 +29,7 @@ ENTSOG = ("https://transparency.entsog.eu/api/v1/operationalData?"
           "pointDirection=bg-tso-0001itp-00549entry&from=2025-01-01&to={}"
           "&indicator=Physical%20Flow&periodType=day&timezone=CET&limit=-1")
 PORTALS = {"Bruegel": "https://www.bruegel.org/dataset/european-natural-gas-imports",
-           "DGCI&S": "https://tradestat.commerce.gov.in/eidb/"}
+           "DGCI&S": "https://tradestat.commerce.gov.in/meidb/"}
 
 
 def slot(now):
@@ -180,7 +178,13 @@ def extract(key, raw, cutoff):
             values[name] = str(v)
         return values
     with closing(load_workbook(io.BytesIO(raw), read_only=True, data_only=True)) as book:
-        return {f"US/{s}/{m}": str(v) for m, s, v, *_ in c.usa(book["Sheet1"], dynamic=True)}
+        values = {}
+        for m, s, v, *_ in c.usa(book["Sheet1"], dynamic=True):
+            name = f"US/{s}/{m}"
+            if name in values:
+                raise ValueError("Повтор США")
+            values[name] = str(v)
+        return values
 
 
 def validate(key, values, cutoff):
@@ -247,6 +251,10 @@ def monitor(folder, today):
             if not version.exists():
                 version.write_text(snapshot)
             previous.write_text(snapshot)
+            if k == "entsog":
+                print(f"::notice::ENTSOG {digest} {min(values)} … {max(values)} кВт·год")
+            if "revisions" in item:
+                print(f"::notice::{k} змін від попереднього запуску {len(item['revisions'])}")
         except Exception as error:
             item["error"] = f"{type(error).__name__} {error}"
         label = item.get("error") or f'{len(item.get("values", {}))} рядків, {len(item.get("comparison", []))} відмінностей'
@@ -263,9 +271,15 @@ def monitor(folder, today):
                          f'змін від попередньої перевірки {len(item.get("revisions", []))}')
         else:
             lines.append(f"- {key} — лише доступність сторінки")
+    for key, item in report["sources"].items():
+        for diff in item.get("revisions", item.get("comparison", [])):
+            lines.append(f'- {key} {diff["key"]} — {diff["kind"]}, {diff["before"]} → {diff["after"]} {item["unit"]}')
     lines.append("Результати ізольовані. Достовірність потребує окремого підтвердження.")
     with open(os.environ.get("GITHUB_STEP_SUMMARY", folder/"summary.md"), "a") as out:
         print("\n".join(lines), file=out)
+    for key, info in report["coverage"].items():
+        if info["missing"]:
+            print(f'::warning::{key} бракує завершених місяців — {info["missing"]}')
     return report
 
 

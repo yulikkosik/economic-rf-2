@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
@@ -58,8 +58,8 @@ jobs:
         if: always() && steps.time.outputs.run == 'true'
         run: python -m src.monitor
       - name: Зберегти історію
-        if: always() && steps.monitor.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        if: success() && steps.monitor.outcome == 'success'
+        uses: actions/upload-artifact@v6
         with:
           name: history-${{ github.ref_name }}
           path: history/
@@ -67,7 +67,7 @@ jobs:
           if-no-files-found: error
       - name: Зберегти звіти
         if: always() && steps.time.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -77,7 +77,7 @@ jobs:
           if-no-files-found: error
       - name: Зафіксувати успішне виконання
         if: success() && steps.time.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: done-${{ steps.time.outputs.slot }}
           path: reports/stage4_provenance_audit.json
