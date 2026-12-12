@@ -28,7 +28,7 @@ def connect(path):
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.execute("PRAGMA recursive_triggers = ON")
-    db.create_function("valid_period_or_year", 1, lambda p: bool(p and (annual(p) or valid_period(p))))
+    db.create_function("valid_period_or_year", 1, lambda p: bool(p and (annual(p) or valid_period(p, quarterly="Q" in p))))
     db.create_function("valid_date", 1, valid_date)
     db.create_function("finite_number", 1, finite_number)
     db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
@@ -42,7 +42,7 @@ def register_source(db, source, reference):
     db.execute("INSERT INTO sources VALUES (?, ?)", (source.strip(), reference.strip()))
 
 
-def save(db, row, *, previous=0):
+def save(db, row, *, previous=0, quarterly=False):
     """Додає запис або виправлення із зазначенням попередньої версії."""
     data = {}
     for field in FIELDS:
@@ -51,7 +51,7 @@ def save(db, row, *, previous=0):
             raise ValueError(f"Не заповнено поле {field}")
         data[field] = str(value).strip()
     if not annual(data["period"]):
-        validate_row(data)
+        validate_row(data, quarterly=quarterly)
     if previous:
         old = db.execute(
             "SELECT * FROM latest WHERE code=? AND territory=? AND source=? "
@@ -71,7 +71,10 @@ def save(db, row, *, previous=0):
 
 def missing_periods(db, *, code, territory, source, kind, start, end):
     """Повертає пропуски деталізованого ряду включно з межами."""
-    if not valid_period(start) or not valid_period(end) or start > end:
+    quarterly = "Q" in end
+    if (not valid_period(start, quarterly=quarterly)
+            or not valid_period(end, quarterly=quarterly)
+            or start > end):
         raise ValueError("Некоректні межі періоду")
     present = {r[0] for r in db.execute(
         "SELECT period FROM observations WHERE code=? AND territory=? AND source=? "
@@ -79,8 +82,9 @@ def missing_periods(db, *, code, territory, source, kind, start, end):
     )}
     gaps = []
     for year in range(int(start[:4]), int(end[:4]) + 1):
-        for n in range(1, 5 if year < 2022 else 13):
-            period = f"{year}-Q{n}" if year < 2022 else f"{year}-{n:02}"
+        use_quarters = quarterly or year < 2022
+        for n in range(1, 5 if use_quarters else 13):
+            period = f"{year}-Q{n}" if use_quarters else f"{year}-{n:02}"
             if start <= period <= end and period not in present:
                 gaps.append(period)
     return gaps
