@@ -10,9 +10,11 @@ from .monitor import read
 
 BASE = "https://minfin.gov.ru"
 PAGES = {
-    "minfin": BASE + "/ru/statistics/fedbud/execute",
+    "minfin": BASE + "/ru/document?id_4=80042-kratkaya_ezhemesyachnaya_informatsiya_ob_ispolnenii_federalnogo_byudzheta_mlrd_rub._nakopleno_s_nachala_goda",
+    "minfin_oct": BASE + "/common/upload/library/2026/10/main/Prilozhenie_3_dannye_109-111_%E2%80%94_mes.xlsx",
+    "bofit_fi": "https://www.bofit.fi/fi/seuranta/viikkokatsaus/2026/v202647_1/",
     "treasury": "https://roskazna.gov.ru/ispolnenie-byudzhetov/federalnyj-byudzhet/",
-    "bofit": "https://www.bofit.fi/en/monitoring/weekly/",
+    "bofit": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202647_1/",
     "kse": "https://kse.ua/russia-chartbook/",
 }
 
@@ -27,28 +29,15 @@ def check():
             body = read(url)
             item["sha256"] = hashlib.sha256(body).hexdigest()
             print(f"::notice::{name} отримано {len(body)} байтів")
-            if name == "bofit":
-                links = list(dict.fromkeys(re.findall(r'href="([^"]*weekly[^"]*)"',body.decode())))
-                for link in links[:20]:
-                    if not re.fullmatch(r"/en/monitoring/weekly/202[56]/vw[0-9_]+/",link):
-                        continue
-                    article = "https://www.bofit.fi"+link
-                    try:
-                        raw = read(article)
-                    except (OSError, ValueError) as error:
-                        print(f"::warning::{link} {error}")
-                        continue
-                    text = raw.decode()
-                    title = re.search("<title>(.*?)</title>", text, re.S)
-                    print("::notice::",link, title[1].strip() if title else "—")
-                    paragraphs = [" ".join(re.sub("<[^>]+>", " ", p).split()) for p in
-                                  re.findall("<p(?: [^>]*)?>(.*?)</p>", text, re.S)]
-                    relevant = [p for p in paragraphs if re.search(r"budget|deficit|expenditure", p, re.I)]
-                    if relevant:
-                        item.setdefault("articles", {})[article] = hashlib.sha256(raw).hexdigest()
-                        print("::notice::",link,item["articles"][article])
-                        for p in relevant[:4]:
-                            print("::notice::", link, p[:850])
+            if name in ("bofit", "bofit_fi"):
+                text = body.decode()
+                paragraphs = [" ".join(re.sub("<[^>]+>", " ", p).split()) for p in
+                              re.findall("<p(?: [^>]*)?>(.*?)</p>", text, re.S)]
+                snippets = [p for p in paragraphs if re.search(r"budget|deficit|alijääm|budjet", p, re.I)]
+                item["fragments"] = [p[:360] for p in snippets[:2]]
+                print("::notice::",name,item["sha256"],re.findall(r"\d{1,2}\.\d{1,2}\.2026",text)[:3])
+                for p in snippets[:2]:
+                    print("::notice::",name,p[:560])
             if name == "minfin":
                 path, = re.findall(r'href="(/common/upload/library/\d{4}/\d{2}/main/Prilozhenie_3_dannye_109-111_[^"/]*_mes.xlsx)"', body.decode())
                 item["workbook"] = BASE + quote(path, safe="/%")
