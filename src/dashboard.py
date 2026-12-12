@@ -57,13 +57,15 @@ def chart(title, key, items, color):
         f'<polyline fill="none" stroke="{color}" stroke-width="3" points="{" ".join(points)}"/>'
         for points in segments
     )
+    grid = "".join(f'<line class="gridline" x1="48" y1="{195 - i * 40}" x2="730" y2="{195 - i * 40}"/>' for i in range(5))
+    grid += "".join(f'<line class="gridline" x1="{48 + i * 682 / 12:.1f}" y1="35" x2="{48 + i * 682 / 12:.1f}" y2="195"/>' for i in range(13))
     heading = html.escape(title + " · " + key[0] + " (" + key[1] + ")")
     first, last = items[0][0], items[-1][0]
     return (f'<section class="panel"><h2>{heading}</h2>'
             f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{heading}">'
             f'<line x1="48" y1="35" x2="48" y2="195" stroke="#94a3b8"/>'
             f'<line x1="48" y1="195" x2="730" y2="195" stroke="#94a3b8"/>'
-            f'{paths}'
+            f'{grid}{paths}'
             f'<text x="48" y="220" font-size="13">{html.escape(first)}</text>'
             f'<text x="660" y="220" font-size="13">{html.escape(last)}</text>'
             f'<text x="50" y="27" font-size="13">Максимум: {top:,.2f}</text></svg>'
@@ -81,6 +83,8 @@ def build(output):
             '<style>body{font-family:system-ui;background:#f3f6fb;color:#14243a;margin:0;padding:20px}'
             'main{max-width:1100px;margin:auto}.panel{background:white;border-radius:12px;'
             'padding:18px;margin:18px 0;box-shadow:0 2px 8px #0001}svg{width:100%;height:auto}'
+            '.gridline{stroke:#b8b8b8;stroke-opacity:.45;stroke-width:.8}'
+            '@media(max-width:600px){body{padding:10px}.panel{padding:10px;margin:12px 0}}'
             'h1{font-size:1.7rem}h2{font-size:1.1rem}p{line-height:1.5}</style>'
             '<main><h1>Економіка РФ 2.0</h1><p>Етап 4: попередня панель. '
             'Показано лише наявні газові маршрути та двосторонню торгівлю. '
