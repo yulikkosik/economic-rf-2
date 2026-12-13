@@ -117,10 +117,74 @@ def build(catalog, estimates, confirmed):
     return rows
 
 
+def grain(path=ROOT / "data/history_grain.csv"):
+    """Лише річні оцінки чистої ваги в межах РФ з однаковим складом культур."""
+    from datetime import date
+    values, notes, seen = {}, [], set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, []) != "year published IKAR_Mt status weight territory crops url".split():
+            raise ValueError("Перевірте заголовок ІКАР")
+        for year, published, mt, status, weight, territory, crops, url in reader:
+            date.fromisoformat(published)
+            if (year in seen or year not in periods("Y") or year < "2022"
+                    or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", mt)
+                    or not url.startswith("https://")):
+                raise ValueError(f"Перевірте дані ІКАР за {year}")
+            seen.add(year)
+            if (status, weight, territory, crops) == ("estimate", "clean", "RF", "cereals"):
+                values["GRAIN", year] = format(Decimal(mt) * 1000, "f")
+            notes.append((year, published, mt, status, weight, territory, crops, url))
+    return values, notes
+
+
+def grain_index(values, year):
+    base = Decimal(values.get(("GRAIN", "2022"), "0"))
+    current = values.get(("GRAIN", year))
+    if not base or current is None:
+        return ""
+    return f"{Decimal(current) * 100 / base:.2f}"
+
+
+def grain_report(out, values, notes):
+    with (out / "grain.md").open("w", encoding="utf-8") as stream:
+        print("""# Збір зерна РФ за 2022–2025 роки
+
+[Дані ІКАР](../data/history_grain.csv) · [Таблиця №1](table1.md)
+
+Дати посилань — дати публікацій, а рік у першій колонці — рік урожаю.
+Взято лише оцінки приватного ІКАР, наведені у ЗМІ. Офіційні цифри зі статей
+не використовувалися. Незалежність первинних даних ІКАР не встановлена.
+
+| Рік | Публікація | ІКАР, млн т | Статус | Вага | Межі | Культури | GRAIN, тис. т | 2022 = 100% |
+|---|---|---:|---|---|---|---|---:|---:|""", file=stream)
+        labels = {"estimate": "оцінка", "forecast": "прогноз", "approximate": "орієнтир",
+                  "clean": "чиста", "unknown": "не уточнено", "RF": "РФ",
+                  "cereals": "зернові", "including_pulses": "із зернобобовими"}
+        for year, published, mt, status, weight, territory, crops, url in notes:
+            details = " | ".join(labels.get(x, x) for x in (status, weight, territory, crops))
+            amount = values.get(("GRAIN", year), "—")
+            index = grain_index(values, year) or "—"
+            print(f"| {year} | [{published}]({url}) | {mt} | {details} | {amount} | {index} |",
+                  file=stream)
+        print("""
+Для GRAIN потрібна оцінка зернових після очищення без окупованих територій
+України, зокрема Криму. Назва країни у статті не встановлює цих меж.
+Не переносимо ознаки ваги чи території з інших оцінок у тій самій статті.
+За 2024 рік використано прогноз ІКАР, який можна розпізнати за компонентом
+81,8 млн т пшениці, а не схожу за величиною оцінку іншого аналітика.
+За 2025 рік 139 млн т — наближене значення із зернобобовими.
+
+Індекс = 100 × GRAIN року / GRAIN 2022. Без зіставної ненульової бази
+вся колонка індексу порожня. Тире означає брак зіставних даних.""", file=stream)
+
+
 def main(out=ROOT / "reports"):
     # Немає незалежно підтверджених записів цього зрізу.
-    rows = build(load_catalog(), research(), {})
+    values, notes = grain()
+    rows = build(load_catalog(), {**research(), **values}, {})
     out.mkdir(exist_ok=True, parents=True)
+    grain_report(out, values, notes)
     with (out / "table1.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         fields = ["expected", "filled", "filled_pct", "confirmed", "confirmed_pct"]
@@ -131,10 +195,10 @@ def main(out=ROOT / "reports"):
     with (out / "table1.md").open("w", encoding="utf-8") as stream:
         print("""# Таблиця №1 · Історія показників РФ до листопада 2026 року
 
-[Таблиця CSV](table1.csv) · [Публікації worldsteel за місяцями](../data/history_steel.csv)
+[Зерно та індекс до 2022 року](grain.md) · [Таблиця CSV](table1.csv) · [Публікації worldsteel за місяцями](../data/history_steel.csv)
 
 Відкрийте `table1.py` у Pydroid 3 або виконайте `python table1.py` з кореня проєкту.
-Скрипт перезаписує обидва звіти без мережі. Змінюйте вхідні дані, а не звіт.
+Скрипт перезаписує звіти без мережі. Змінюйте вхідні дані, а не звіт.
 
 Усі внесені значення дослідницькі. World Steel Association оцінює виплавку сирої
 сталі для Russia (e), окремо від регіональної суми. Беремо місячний обсяг із публікації
