@@ -35,12 +35,14 @@ def source_url(period):
     """Точна адреса випуску з урахуванням архівних PDF і грудневих підсумків."""
     year, month = map(int, period.split("-"))
     name = MONTHS[month - 1]
-    if year == 2019:
-        if month == 10:
+    if period == "2018-05":
+        return "https://www.jisf.or.jp/data/iisi/documents/worldsteel_2018_05.pdf#page=1"
+    if year in (2018, 2019):
+        if period == "2019-10":
             return (BASE + "wp-content/uploads/Press-release-%E2%80%93-"
                     "October-2019-crude-steel-production.pdf#page=3")
-        suffix = "?x98447=#page=1" if month == 7 else ""
-        return f"{BASE}wp-content/uploads/{name.title()}-2019-steel-production-data-table.pdf{suffix}"
+        suffix = "?x98447=#page=1" if period == "2019-07" else ""
+        return f"{BASE}wp-content/uploads/{name.title()}-{year}-steel-production-data-table.pdf{suffix}"
     if year == 2020:
         prefix = "crude-" if month in (10, 12) else ""
         return f"{BASE}wp-content/uploads/{name.title()}-2020-{prefix}steel-production-data-table.pdf"
@@ -69,7 +71,7 @@ def research(path=ROOT / "data/history_steel.csv"):
             if (None in row or period in monthly
                     or not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", period or "")
                     or not "1991-01" <= period <= GRID[-1]
-                    or not re.fullmatch(r"[0-9]+\.[0-9]{3}" if period.startswith(("2019-", "2020-"))
+                    or not re.fullmatch(r"[0-9]+\.[0-9]{3}" if "2018" <= period[:4] <= "2020"
                                         else r"[0-9]+\.[0-9]", mt or "")
                     or url != source_url(period)):
                 raise ValueError(f"Перевірте рядок worldsteel за {period}")
@@ -212,15 +214,22 @@ def main(out=ROOT / "reports"):
 
 Усі внесені значення дослідницькі. World Steel Association оцінює виплавку сирої
 сталі для Russia (e), окремо від регіональної суми. Беремо місячний обсяг із публікації
-за відповідний період, млн т × 1000 = тис. т. За 2019–2020 роки у PDF наведено тис. т,
+за відповідний період, млн т × 1000 = тис. т. За 2018–2020 роки у PDF наведено тис. т,
 тому в CSV збережено три знаки після крапки в млн т. Від 2021 року крок
 округлення вхідних даних становить 100 тис. т. Різні випуски можуть переглядати історію. Накопичені підсумки
 не використано. Незалежного другого підтвердження немає. Походження всіх
 вхідних даних асоціації не встановлено. Офіційні джерела РФ не залучалися.
 
-Для 2019–2021 років кожна квартальна оцінка є сумою трьох місячних
+Для 2018–2021 років кожна квартальна оцінка є сумою трьох місячних
 оцінок із різних випусків. Якщо хоча б одного місяця бракує, квартал порожній.
 Через перегляди суми можуть відрізнятися від пізніших річних підсумків.
+За 2018 рік сума місячних оцінок становить 70 750 тис. т.
+У [грудневому випуску](https://worldsteel.org/wp-content/uploads/December-2018-steel-production-data-table.pdf)
+накопичений підсумок становить 71 680 тис. т. Різницю 930 тис. т між кварталами
+не розподілено. Оцінку за травень (6 230 тис. т) взято зі сторінки 1
+[таблиці worldsteel від 25 червня 2018 року](https://www.jisf.or.jp/data/iisi/documents/worldsteel_2018_05.pdf#page=1)
+в архіві Японської федерації сталі (JISF).
+
 За 2019 рік сума 12 первинних місячних оцінок становить 69 480 тис. т.
 У [грудневому випуску](https://worldsteel.org/wp-content/uploads/December-2019-steel-production-data-table.pdf)
 накопичений підсумок вищий на 2 090 тис. т і становить 71 570 тис. т.
