@@ -1,0 +1,17 @@
+﻿statistic,item,unit,period,rub,yoy_pct,published,url
+mean,Картопля,1 кг,2025-04-15/2025-04-28,96,60,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Картопля,1 кг,2026-06-01/2026-06-15,64,-25,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Квас,1 л,2025-04-15/2025-04-28,119,25,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Квас,1 л,2026-06-01/2026-06-15,135,12,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Варена ковбаса,300 г,2025-04-15/2025-04-28,243,9,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Варена ковбаса,300 г,2026-06-01/2026-06-15,263,8,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Огірки,1 кг,2025-04-15/2025-04-28,205,13,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Огірки,1 кг,2026-06-01/2026-06-15,190,14,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Редиска,1 кг,2025-04-15/2025-04-28,208,22,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Редиска,1 кг,2026-06-01/2026-06-15,243,21,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Сметана,250 г,2025-04-15/2025-04-28,115,22,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Сметана,250 г,2026-06-01/2026-06-15,121,2,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+mean,Яйця,10 шт.,2025-04-15/2025-04-28,120,-14,2025-05-05,https://checkindex.ru/issledovaniya/okroshki-chas/
+median,Яйця,10 шт.,2026-06-01/2026-06-15,128,16,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+median_set,Набір для окрошки,набір,2025-06-01/2025-06-15,1127,,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
+median_set,Набір для окрошки,набір,2026-06-01/2026-06-15,1235,9.58,2026-06-23,https://checkindex.ru/issledovaniya/okroshka-indeks-nabiraet/
