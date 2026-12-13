@@ -32,7 +32,7 @@ class HistoryTests(unittest.TestCase):
     def test_duplicate(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "repeat.csv"
-            line = "2022-01,6.6,https://worldsteel.org/media/press-releases/example/\n"
+            line = "2022-01,6.6,https://worldsteel.org/media/press-releases/2022/january-2022-crude-steel-production/\n"
             path.write_text("period,Russia_Mt,url\n" + line * 2, encoding="utf8")
             with self.assertRaises(ValueError):
                 t.research(path)
@@ -50,5 +50,32 @@ class HistoryTests(unittest.TestCase):
             steel = next(r for r in rows if r["code"] == "STEEL")
             self.assertEqual(steel["2022-01"], "6600")
             self.assertEqual(steel["2026-11"], "")
-            self.assertEqual(steel["filled_pct"], "31.69")
+            self.assertEqual(steel["filled_pct"], "33.88")
             self.assertTrue(all(r["confirmed"] == "0" for r in rows))
+
+    def test_quarters(self):
+        values = t.research()
+        self.assertEqual([values["STEEL", f"2021-Q{i}"] for i in range(1, 5)],
+                         ["19000", "19500", "18900", "19200"])
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "missing.csv"
+            lines = (t.ROOT / "data/history_steel.csv").read_text().splitlines(True)
+            path.write_text("".join(line for line in lines if not line.startswith("2021-02,")))
+            self.assertNotIn(("STEEL", "2021-Q1"), t.research(path))
+            self.assertEqual(t.research(path)["STEEL", "2021-Q2"], "19500")
+
+    def test_period_binding(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "wrong.csv"
+            for period, other in [("2021-02", "2021-03"), ("2022-01", "2023-01"),
+                                  ("2023-12", "2023-11"), ("2025-08", "2025-09")]:
+                path.write_text(f"period,Russia_Mt,url\n{period},6.1,{t.source_url(other)}\n")
+                with self.assertRaises(ValueError):
+                    t.research(path)
+
+    def test_split(self):
+        rows = {r[0]: r for r in t.build(t.load_catalog(), t.research(), {("GRAIN", "2021"): 0})}
+        for code, sizes in [("STEEL", (124, 59)), ("GDP_REAL", (124, 19)), ("GRAIN", (31, 4))]:
+            self.assertEqual((rows[code][-10], rows[code][-5]), sizes)
+        self.assertEqual(rows["STEEL"][-10:], [124, 4, "3.23", 0, "0.00", 59, 58, "98.31", 0, "0.00"])
+        self.assertEqual(rows["GRAIN"][-7:-5], [1, "3.23"])
