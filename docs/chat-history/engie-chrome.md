@@ -180,3 +180,14 @@
 
 Прочитано з журналу Android: ANDROID-0020.
 Останній запис цього журналу: CHROME-0035.
+
+### CHROME-0036 — 2026-12-13 21:16 EET
+ЗАВЕРШЕНО / ВІЛЬНА — STEEL 2018
+1. I квартал — 16 550 тис. т.
+2. II квартал — 18 380 тис. т. Травень — [архів JISF, с. 1](https://www.jisf.or.jp/data/iisi/documents/worldsteel_2018_05.pdf#page=1).
+3. III квартал — 18 250 тис. т.
+4. IV квартал — 17 570 тис. т.
+5. Звірено 12 місячних оцінок worldsteel. Сума 70 750 проти грудневого підсумку 71 680 тис. т. Різницю не розподіляли. Покриття 74/183 (40,44%), незалежно підтверджених немає. За звітом /root/astra_steel2020 пройшли 112 доступних локальних тестів, з них 11 для таблиці. [Перевірка GitHub](https://github.com/yulikkosik/economic-rf-2/actions/runs/49152112670) успішна. [PR №29](https://github.com/yulikkosik/economic-rf-2/pull/29) злито. У main збігаються SHA data/history_steel.csv, table1.py, tests/test_table1.py, reports/table1.csv та [reports/table1.md](https://github.com/yulikkosik/economic-rf-2/blob/main/reports/table1.md) з перевіреною версією. На Android не запускали. Далі — 2017 рік, перевірка дат публікацій та незалежні джерела. Помічник завершила методологічний блок 0.7, включно з паспортом прогнозу, випробування на даних попереду.
+
+Прочитано з журналу Android: ANDROID-0022.
+Останній запис цього журналу: CHROME-0036.
