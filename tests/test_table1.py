@@ -50,8 +50,23 @@ class HistoryTests(unittest.TestCase):
             steel = next(r for r in rows if r["code"] == "STEEL")
             self.assertEqual(steel["2022-01"], "6600")
             self.assertEqual(steel["2026-11"], "")
-            self.assertEqual(steel["filled_pct"], "33.88")
+            self.assertEqual(steel["filled_pct"], "36.07")
             self.assertTrue(all(r["confirmed"] == "0" for r in rows))
+
+    def test_steel_2020(self):
+        values = t.research()
+        self.assertEqual([values["STEEL", f"2020-Q{i}"] for i in range(1, 5)],
+                         ["17465", "16300", "17210", "18015"])
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "steel.csv"
+            data = (t.ROOT / "data/history_steel.csv").read_text()
+            path.write_text("".join(s for s in data.splitlines(True) if not s.startswith("2020-02,")))
+            self.assertNotIn(("STEEL", "2020-Q1"), t.research(path))
+            for bad in (data.replace("5.615", "5.6"),
+                        data.replace("October-2020-crude-", "October-2020-")):
+                path.write_text(bad)
+                with self.assertRaises(ValueError):
+                    t.research(path)
 
     def test_quarters(self):
         values = t.research()
@@ -77,7 +92,7 @@ class HistoryTests(unittest.TestCase):
         rows = {r[0]: r for r in t.build(t.load_catalog(), t.research(), {("GRAIN", "2021"): 0})}
         for code, sizes in [("STEEL", (124, 59)), ("GDP_REAL", (124, 19)), ("GRAIN", (31, 4))]:
             self.assertEqual((rows[code][-10], rows[code][-5]), sizes)
-        self.assertEqual(rows["STEEL"][-10:], [124, 4, "3.23", 0, "0.00", 59, 58, "98.31", 0, "0.00"])
+        self.assertEqual(rows["STEEL"][-10:], [124, 8, "6.45", 0, "0.00", 59, 58, "98.31", 0, "0.00"])
         self.assertEqual(rows["GRAIN"][-7:-5], [1, "3.23"])
 
     def test_grain(self):
