@@ -4,6 +4,7 @@ import csv
 import re
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import quote
 
 from src.catalog import load_catalog
 
@@ -35,9 +36,15 @@ def source_url(period):
     """Точна адреса випуску з урахуванням архівних PDF і грудневих підсумків."""
     year, month = map(int, period.split("-"))
     name = MONTHS[month - 1]
+    if period == "2017-08":
+        return "https://www.jisf.or.jp/data/iisi/documents/worldsteel_2017_088.pdf#page=1"
+    if year == 2017 and month in (2, 3, 4, 5, 9, 11, 12):
+        filename = quote(f"2017年{month}月全球粗钢产量数据表.pdf")
+        page = "#page=4" if month == 12 else ""
+        return f"{BASE}wp-content/uploads/{filename}{page}"
     if period == "2018-05":
         return "https://www.jisf.or.jp/data/iisi/documents/worldsteel_2018_05.pdf#page=1"
-    if year in (2018, 2019):
+    if 2017 <= year <= 2019:
         if period == "2019-10":
             return (BASE + "wp-content/uploads/Press-release-%E2%80%93-"
                     "October-2019-crude-steel-production.pdf#page=3")
@@ -71,7 +78,7 @@ def research(path=ROOT / "data/history_steel.csv"):
             if (None in row or period in monthly
                     or not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", period or "")
                     or not "1991-01" <= period <= GRID[-1]
-                    or not re.fullmatch(r"[0-9]+\.[0-9]{3}" if "2018" <= period[:4] <= "2020"
+                    or not re.fullmatch(r"[0-9]+\.[0-9]{3}" if "2017" <= period[:4] <= "2020"
                                         else r"[0-9]+\.[0-9]", mt or "")
                     or url != source_url(period)):
                 raise ValueError(f"Перевірте рядок worldsteel за {period}")
@@ -205,24 +212,31 @@ def main(out=ROOT / "reports"):
                          *fields, *GRID, *split])
         writer.writerows(rows)
     with (out / "table1.md").open("w", encoding="utf-8") as stream:
-        print("""# Таблиця №1 · Історія показників РФ до листопада 2026 року
+        print(f"""# Таблиця №1 · Історія показників РФ до листопада 2026 року
 
 [Зерно та індекс до 2022 року](grain.md) · [Таблиця CSV](table1.csv) · [Публікації worldsteel за місяцями](../data/history_steel.csv)
 
 Відкрийте `table1.py` у Pydroid 3 або виконайте `python table1.py` з кореня проєкту.
 Скрипт перезаписує звіти без мережі. Змінюйте вхідні дані, а не звіт.
 
-Усі внесені значення дослідницькі. World Steel Association оцінює виплавку сирої
-сталі для Russia (e), окремо від регіональної суми. Беремо місячний обсяг із публікації
-за відповідний період, млн т × 1000 = тис. т. За 2018–2020 роки у PDF наведено тис. т,
+Усі внесені значення дослідницькі. World Steel Association публікує дані
+про виплавку сирої сталі для Russia (俄罗斯) окремо від регіональної суми.
+Позначка e означає оцінку. Беремо місячний обсяг із публікації
+за відповідний період, млн т × 1000 = тис. т. За 2017–2020 роки у PDF наведено тис. т,
 тому в CSV збережено три знаки після крапки в млн т. Від 2021 року крок
 округлення вхідних даних становить 100 тис. т. Різні випуски можуть переглядати історію. Накопичені підсумки
 не використано. Незалежного другого підтвердження немає. Походження всіх
 вхідних даних асоціації не встановлено. Офіційні джерела РФ не залучалися.
 
-Для 2018–2021 років кожна квартальна оцінка є сумою трьох місячних
+Для 2017–2021 років кожна квартальна оцінка є сумою трьох місячних
 оцінок із різних випусків. Якщо хоча б одного місяця бракує, квартал порожній.
 Через перегляди суми можуть відрізнятися від пізніших річних підсумків.
+За 2017 рік сума місячних значень становить 70 849 тис. т.
+На [сторінці 4 грудневого випуску]({source_url("2017-12")})
+накопичений підсумок становить 71 340 тис. т. Різницю 491 тис. т між кварталами
+не розподілено. У січні та квітні–червні рядок РФ опубліковано без позначки e.
+За серпень взято 5 600 тис. т зі [сторінки 1 таблиці worldsteel в архіві JISF]({source_url("2017-08")}).
+
 За 2018 рік сума місячних оцінок становить 70 750 тис. т.
 У [грудневому випуску](https://worldsteel.org/wp-content/uploads/December-2018-steel-production-data-table.pdf)
 накопичений підсумок становить 71 680 тис. т. Різницю 930 тис. т між кварталами
