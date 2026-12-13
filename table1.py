@@ -26,18 +26,61 @@ def periods(freq):
     raise ValueError(freq)
 
 
+MONTHS = ("january february march april may june july august september october "
+          "november december").split()
+BASE = "https://worldsteel.org/"
+
+
+def source_url(period):
+    """Точна адреса випуску з урахуванням архівних PDF і грудневих підсумків."""
+    year, month = map(int, period.split("-"))
+    name = MONTHS[month - 1]
+    if year == 2021 and month < 12:
+        prefix = "" if month in (1, 11) else "Press-release-%E2%80%93-"
+        suffix = {1: "-production-data-table", 9: "", 11: "-production-press-release"}
+        slug = f"{prefix}{name.title()}-2021-crude-steel{suffix.get(month, '-production')}"
+        return f"{BASE}wp-content/uploads/{slug}.pdf"
+    slug = f"{name}-{year}-crude-steel-production"
+    if period == "2022-04":
+        slug += "-copy"
+    if month == 12:
+        slug += ("-2025-global-crude-steel-production" if year == 2025
+                 else f"-and-{year}-global-totals")
+    return f"{BASE}media/press-releases/{year + (month == 12)}/{slug}/"
+
+
 def research(path=ROOT / "data/history_steel.csv"):
-    result = {}
+    monthly = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream, strict=True):
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != ["period", "Russia_Mt", "url"]:
+            raise ValueError("Невірний заголовок worldsteel")
+        for row in reader:
             period, mt, url = row["period"], row["Russia_Mt"], row["url"]
-            key = ("STEEL", period)
-            if (None in row or key in result or period not in GRID or "Q" in period
+            if (None in row or period in monthly
+                    or not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", period or "")
+                    or not "1991-01" <= period <= GRID[-1]
                     or not re.fullmatch(r"[0-9]+\.[0-9]", mt or "")
-                    or not (url or "").startswith("https://worldsteel.org/media/press-releases/")):
+                    or url != source_url(period)):
                 raise ValueError(f"Перевірте рядок worldsteel за {period}")
-            result[key] = str(int(Decimal(mt) * 1000))
+            monthly[period] = int(Decimal(mt) * 1000)
+    result = {}
+    for period in GRID:
+        if "Q" in period:
+            end = 3 * int(period[-1])
+            months = [f"{period[:4]}-{m:02}" for m in range(end - 2, end + 1)]
+        else:
+            months = [period]
+        if all(m in monthly for m in months):
+            result["STEEL", period] = str(sum(monthly[m] for m in months))
     return result
+
+
+def coverage(columns, cells, accepted):
+    total = len(columns)
+    filled = len(columns.intersection(cells))
+    count = len(columns.intersection(accepted))
+    return [total, filled, f"{100 * filled / total:.2f}", count, f"{100 * count / total:.2f}"]
 
 
 def build(catalog, estimates, confirmed):
@@ -56,18 +99,21 @@ def build(catalog, estimates, confirmed):
         freq = info["frequency"]
         slots = periods(freq)
         cells = {}
-        accepted = 0
+        accepted = set()
         for p, col in slots.items():
             key = (code, p)
             if key in confirmed:
-                accepted += 1
+                accepted.add(col)
                 cells[col] = confirmed[key]
             elif key in estimates:
                 cells[col] = estimates[key]
-        n = len(slots)
+        columns = set(slots.values())
+        before = {c for c in columns if c[:4] < "2022"}
         rows.append([code, info["indicator"], info["geography"], info["unit"], freq,
-                     n, len(cells), f"{100 * len(cells) / n:.2f}", accepted,
-                     f"{100 * accepted / n:.2f}", *(cells.get(p, "") for p in GRID)])
+                     *coverage(columns, cells, accepted),
+                     *(cells.get(p, "") for p in GRID),
+                     *coverage(before, cells, accepted),
+                     *coverage(columns - before, cells, accepted)])
     return rows
 
 
@@ -77,8 +123,10 @@ def main(out=ROOT / "reports"):
     out.mkdir(exist_ok=True, parents=True)
     with (out / "table1.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
+        fields = ["expected", "filled", "filled_pct", "confirmed", "confirmed_pct"]
+        split = [f"{field}_{era}" for era in ("before_2022", "since_2022") for field in fields]
         writer.writerow(["code", "indicator", "geography", "unit", "frequency",
-                         "expected", "filled", "filled_pct", "confirmed", "confirmed_pct", *GRID])
+                         *fields, *GRID, *split])
         writer.writerows(rows)
     with (out / "table1.md").open("w", encoding="utf-8") as stream:
         print("""# Таблиця №1 · Історія показників РФ до листопада 2026 року
@@ -95,6 +143,12 @@ def main(out=ROOT / "reports"):
 не використано. Незалежного другого підтвердження немає. Походження всіх
 вхідних даних асоціації не встановлено. Офіційні джерела РФ не залучалися.
 
+Для 2021 року кожна квартальна оцінка є сумою трьох округлених місячних
+оцінок із різних випусків. Якщо хоча б одного місяця бракує, квартал порожній.
+Через перегляди суми можуть відрізнятися від пізніших річних підсумків.
+Перевірка адреси зіставляє місяць і рік з назвою випуску без перевірки
+вмісту сайту. Грудневі огляди виходять у січні наступного року.
+
 У CSV перші 124 колонки часу є кварталами 1991–2021, наступні 59 є місяцями.
 M має 183 позиції. Q має 143 завершені квартали, з 2022 року значення стоїть
 у колонці останнього місяця кварталу. Y має 35 завершених років у Q4 або грудні.
@@ -106,11 +160,15 @@ M має 183 позиції. Q має 143 завершені квартали, �
 Заповнення = 100 × кількість унікальних наявних періодів / очікувані періоди.
 Підтвердження рахується окремо з тим самим знаменником. Нуль є значенням.
 
-| Код | Показник | Частота | Є / очікується | Заповнено, % | Підтверджено, % |
-|---|---|---|---:|---:|---:|""", file=stream)
+Останні десять полів CSV повторюють розрахунок для 1991–2021 і від січня 2022.
+В останніх двох колонках нижче наведено наявні / очікувані періоди та відсоток.
+
+| Код | Показник | Частота | Є / очікується | Заповнено, % | Підтверджено, % | 1991–2021 | 2022–11.2026 |
+|---|---|---|---:|---:|---:|---:|---:|""", file=stream)
         for row in rows:
             print(f"| {row[0]} | {row[1]} | {row[4]} | {row[6]} / {row[5]} | "
-                  f"{row[7]} | {row[9]} |", file=stream)
+                  f"{row[7]} | {row[9]} | {row[-9]}/{row[-10]} ({row[-8]}%) | "
+                  f"{row[-4]}/{row[-5]} ({row[-3]}%) |", file=stream)
     print(out / "table1.csv", out / "table1.md", sep="\n")
 
 
