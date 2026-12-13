@@ -79,3 +79,24 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual((rows[code][-10], rows[code][-5]), sizes)
         self.assertEqual(rows["STEEL"][-10:], [124, 4, "3.23", 0, "0.00", 59, 58, "98.31", 0, "0.00"])
         self.assertEqual(rows["GRAIN"][-7:-5], [1, "3.23"])
+
+    def test_grain(self):
+        values, notes = t.grain()
+        self.assertEqual(values, {})
+        self.assertEqual([r[0] for r in notes], ["2022", "2023", "2024", "2025"])
+        self.assertEqual(t.grain_index(values, "2022"), "")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "grain.csv"
+            header = (t.ROOT / "data/history_grain.csv").read_text().splitlines()[0]
+            path.write_text(header + "\n" +
+                            "2022,2023-01-01,2,estimate,clean,RF,cereals,https://example.org/a\n"
+                            "2023,2024-01-01,1.5,estimate,clean,RF,cereals,https://example.org/b\n"
+                            "2024,2025-01-01,1,forecast,clean,RF,cereals,https://example.org/c\n"
+                            "2025,2026-01-01,1,estimate,unknown,RF,cereals,https://example.org/d\n")
+            values, _ = t.grain(path)
+            self.assertEqual(values, {("GRAIN", "2022"): "2000", ("GRAIN", "2023"): "1500.0"})
+            self.assertEqual(t.grain_index(values, "2022"), "100.00")
+            self.assertEqual(t.grain_index(values, "2023"), "75.00")
+            self.assertEqual(t.grain_index(values, "2024"), "")
+            values["GRAIN", "2022"] = "0"
+            self.assertEqual(t.grain_index(values, "2023"), "")
