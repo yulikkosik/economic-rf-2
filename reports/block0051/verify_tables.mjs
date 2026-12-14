@@ -21,7 +21,7 @@ function verify(files){
  }
  for(const r of t2.filter(r=>r.status==="blocked"))ok(r.forecast===""&&r.horizon_aggregate==="","blocked future blank");
  for(const r of t4.filter(r=>r.status==="blocked"))ok(r.holdout_mae===""&&r.holdout_wape_pct==="","blocked metrics blank");
- ok(summary.catalog_cells===149&&summary.confirmed_cells===0&&summary.catalog_nonempty===1,"core coverage");ok(parsed["gaps.csv"].rows.length===47&&parsed["quarantine.csv"].rows.length===12,"audit rows");
+ ok(summary.catalog_cells===165&&summary.confirmed_cells===0&&summary.catalog_nonempty===1,"core coverage");ok(parsed["gaps.csv"].rows.length===47&&parsed["quarantine.csv"].rows.length===12,"audit rows");
  return {checks,all_passed:true,files_verified:Object.keys(files).length,method:"Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."}
 }
 console.log(JSON.stringify(verify(files),null,2));
