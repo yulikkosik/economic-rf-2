@@ -5,7 +5,7 @@ on:
     branches: [engie-chat-sync]
     paths:
       - '.github/workflows/economic-bulk-pilot.yml'
-      - 'scripts/bulk_ingest/**'
+      - 'scripts/bulk_v2/**'
 permissions:
   contents: read
 concurrency:
@@ -26,11 +26,11 @@ jobs:
         with:
           node-version: '22'
       - name: Test parser safeguards
-        run: node scripts/bulk_ingest/worker.mjs --self-test
+        run: node scripts/bulk_v2/worker.mjs --self-test
       - name: Acquire source
         env:
           SOURCE: ${{ matrix.source }}
-        run: node scripts/bulk_ingest/worker.mjs "$SOURCE"
+        run: node scripts/bulk_v2/worker.mjs "$SOURCE"
       - name: Preserve output and failures
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,26 +44,28 @@ jobs:
     needs: acquire
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
       - uses: actions/download-artifact@v4
         with:
           pattern: bulk-*
           path: collected
-      - name: Report actual acquisition status
+      - name: Verify and persist normalized data
         run: |
-          python - <<'PY'
-          import pathlib,json
-          expected=['census','brent','comtrade_china','comtrade_india','comtrade_other','comext','ofac','eu_fsf','levada','usda']
-          out=[]
-          for name in expected:
-              p=pathlib.Path('collected')/('bulk-'+name)/'manifest.json'
-              out.append(json.loads(p.read_text()) if p.exists() else {'source':name,'status':'missing_manifest','normalized_rows':0})
-          result={'sources':out,'normalized_rows':sum(x.get('normalized_rows',0) for x in out),'admitted_core_cells':0,'admission':'review required; raw downloads are not verified economic observations'}
-          pathlib.Path('summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-          print(json.dumps(result,ensure_ascii=False,indent=2))
-          PY
+          python scripts/bulk_v2/collect.py
+          git add -- "data/bulk_ingest/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bulk acquisition snapshot ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: bulk-pilot-summary
-          path: summary.json
+          path: data/bulk_ingest/runs/${{ github.run_id }}-${{ github.run_attempt }}/
           retention-days: 7
