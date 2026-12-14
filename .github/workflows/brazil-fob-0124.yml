@@ -1,0 +1,28 @@
+name: Brazil primary FOB 0124
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/brazil-fob-0124.yml']
+permissions: {}
+concurrency:
+  group: brazil-fob-0124
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/brazil_fob_0124/run.py
+      - name: Publish validated snapshot
+        run: |
+          set -euo pipefail
+          git add -- "data/brazil_fob_0124/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish Brazil FOB source snapshot ${GITHUB_RUN_ID}"
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
