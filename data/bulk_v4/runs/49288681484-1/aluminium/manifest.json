@@ -1,0 +1,15 @@
+{
+  "source": "aluminium",
+  "started": "2026-12-14T12:42:11.046708+00:00",
+  "status": "parsed",
+  "rows": 1332,
+  "admission": "research only",
+  "source_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=EN&freq=M&reporter=EU27_2020&partner=RU&product=76&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&sinceTimePeriod=1992-01",
+  "sha256": "fb5126db4e36d35fadfbb949c330d1c0056163069c23560922ce6a57425d68b3",
+  "bytes": 37602,
+  "retrieved": "2026-12-14T12:42:12.967154+00:00",
+  "first_period": "1999-01",
+  "last_period": "2026-09",
+  "scope": "EU27 reporting aggregate; partner RU; CIF/FOB on EU side; no Russian valuation conversion",
+  "finished": "2026-12-14T12:42:12.971933+00:00"
+}

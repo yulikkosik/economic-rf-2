@@ -1,0 +1,15 @@
+{
+  "source": "fertilizer",
+  "started": "2026-12-14T12:42:06.620921+00:00",
+  "status": "parsed",
+  "rows": 1332,
+  "admission": "research only",
+  "source_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=EN&freq=M&reporter=EU27_2020&partner=RU&product=31&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&sinceTimePeriod=1992-01",
+  "sha256": "460df2a7eb9a92bb7f5a2d7ce9e5be8acc7374b819a40d4ed30bd7002f3607d0",
+  "bytes": 37081,
+  "retrieved": "2026-12-14T12:42:08.328017+00:00",
+  "first_period": "1999-01",
+  "last_period": "2026-09",
+  "scope": "EU27 reporting aggregate; partner RU; CIF/FOB on EU side; no Russian valuation conversion",
+  "finished": "2026-12-14T12:42:08.334421+00:00"
+}

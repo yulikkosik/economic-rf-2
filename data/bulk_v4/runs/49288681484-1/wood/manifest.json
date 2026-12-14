@@ -1,0 +1,15 @@
+{
+  "source": "wood",
+  "started": "2026-12-14T12:42:05.024162+00:00",
+  "status": "parsed",
+  "rows": 1332,
+  "admission": "research only",
+  "source_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=EN&freq=M&reporter=EU27_2020&partner=RU&product=44&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&sinceTimePeriod=1992-01",
+  "sha256": "f9200f19295803b7d9a922841f9c8eda84e09dd60bb1270094759a6d21091059",
+  "bytes": 37840,
+  "retrieved": "2026-12-14T12:42:06.787688+00:00",
+  "first_period": "1999-01",
+  "last_period": "2026-09",
+  "scope": "EU27 reporting aggregate; partner RU; CIF/FOB on EU side; no Russian valuation conversion",
+  "finished": "2026-12-14T12:42:06.792536+00:00"
+}
