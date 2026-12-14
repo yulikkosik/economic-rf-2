@@ -1,0 +1,44 @@
+{
+  "task": "industry",
+  "query": "Россия промышленность 2026 ноябрь выпуск производство загрузка предприятия опрос PMI S&P Global",
+  "domains": [
+    "spglobal.com",
+    "kommersant.ru",
+    "thebell.io"
+  ],
+  "retrieved_utc": "2026-12-14T19:00:45.315744+00:00",
+  "search_requests": 1,
+  "scrape_requests": 1,
+  "core_admitted": 0,
+  "status": "numeric_context_candidate",
+  "sources": [
+    {
+      "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/d49d91d11a39492b98c507f27d67da82",
+      "title": "News Release",
+      "search_score": 0.5910743,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/4f116fa235c44787b93018d472c623e8",
+      "title": "News Release",
+      "search_score": 0.55655026,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/0a905329d78c4b549c264d61a9c89791",
+      "title": "News Release",
+      "search_score": 0.5521473,
+      "classification": "discovery_only"
+    }
+  ],
+  "evidence": {
+    "source_url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/d49d91d11a39492b98c507f27d67da82",
+    "markdown_sha256": "1f54e5329da2be1eb897e6053b3bb463264f425b4156a904c7d1f1831ac0f643",
+    "markdown_chars": 9644,
+    "published_hint": "",
+    "excerpt": "average of the following five indices: New Orders (30%), Output (25%), Employment (20%), Suppliers’ Delivery Times (15%) and Stocks of Purchases (10%).",
+    "classification": "unverified_numeric_context_candidate",
+    "core_admitted": false,
+    "limitations": "Date, measurement period, unit, origin, definition and independence require review. Not a verified economic observation."
+  }
+}

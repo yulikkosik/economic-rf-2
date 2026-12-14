@@ -1,0 +1,35 @@
+{
+  "task": "banking",
+  "query": "Россия банки просрочка корпоративных кредитов 2026 ноябрь данные банков независимый анализ",
+  "domains": [
+    "frankmedia.ru",
+    "thebell.io",
+    "kommersant.ru"
+  ],
+  "retrieved_utc": "2026-12-14T19:00:45.958772+00:00",
+  "search_requests": 1,
+  "scrape_requests": 1,
+  "core_admitted": 0,
+  "status": "blocked",
+  "sources": [
+    {
+      "url": "https://thebell.io/khorosho-upravlyaemyy-krizis-kak-rossiyskie-banki-kopyat-problemy",
+      "title": "Хорошо управляемый кризис. Как российские банки копят проблемы / 04.11.2026",
+      "search_score": 0.48986953,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://www.kommersant.ru/doc/8270555",
+      "title": "Банковский сектор России: анализ 2025 года и прогноз на 2026 год",
+      "search_score": 0.40521333,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://www.kommersant.ru/doc/1222479",
+      "title": "Банки увеличили судный процент - Коммерсантъ",
+      "search_score": 0.30673468,
+      "classification": "discovery_only"
+    }
+  ],
+  "reason": "source_invalid"
+}

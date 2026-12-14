@@ -1,0 +1,30 @@
+{
+  "planned_topics": [
+    "agriculture",
+    "banking",
+    "corporate",
+    "industry",
+    "prices",
+    "regional_budget",
+    "trade",
+    "transport"
+  ],
+  "missing_topics": [],
+  "reports": 8,
+  "search_requests": 8,
+  "scrape_requests": 8,
+  "numeric_context_candidates": 2,
+  "source_links": 24,
+  "statuses": {
+    "prices": "blocked",
+    "corporate": "blocked",
+    "industry": "numeric_context_candidate",
+    "regional_budget": "blocked",
+    "agriculture": "numeric_context_candidate",
+    "transport": "blocked",
+    "banking": "blocked",
+    "trade": "blocked"
+  },
+  "audit_published": true,
+  "core_admissions": 0
+}

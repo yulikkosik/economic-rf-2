@@ -1,0 +1,64 @@
+{
+  "snapshots": {
+    "agriculture_trade": {
+      "path": "research_products/runs/49293793470-1/summary.json",
+      "sha256": "1d639dc34a3ab037d50fdb5f5cdc2f481d3ed4c5d0cf0d9f8ad78ba967640a01",
+      "core_admissions": 0,
+      "counts": {
+        "agricultural_input_rows": 18764,
+        "agricultural_candidate_rows": 506,
+        "agricultural_candidate_series": 16,
+        "exact_duplicates_removed": 0,
+        "trade_candidate_rows": 356,
+        "core_expected": 6230,
+        "core_research_filled": 149,
+        "core_confirmed": 0,
+        "new_core_admissions": 0
+      }
+    },
+    "prices": {
+      "path": "price_research/runs/49320166440-1/summary.json",
+      "sha256": "e714e322b8022e2141fc3bc323fc9379f0510016c91ea6607e6e47ec37f776c7",
+      "core_admissions": 0,
+      "counts": {
+        "planned": 13,
+        "received": 13,
+        "success": 11,
+        "retail_observations": 8936849,
+        "appliance_observations": 463502,
+        "fuel_observations": 53,
+        "core_admissions": 0
+      }
+    },
+    "panel": {
+      "path": "automation/runs/49288976873-1/summary.json",
+      "sha256": "26e4508ec0f537c6e67b9f00bddb67f035f844aa6304e605d28f2e58233f569d",
+      "core_admissions": 0,
+      "counts": {
+        "base_series": 53,
+        "base_cells": 3907,
+        "new_series": 40,
+        "new_cells": 5930,
+        "outside_grid": 0,
+        "combined_series": 93,
+        "combined_cells": 9837,
+        "baseline_comparisons": 354,
+        "new_core_admissions": 0
+      }
+    },
+    "energy": {
+      "path": "firecrawl_economic/runs/49363609768-1/summary.json",
+      "sha256": "8b9b3bb92344fda5692e669adc7fa58cccc782d4cf95a8c3966f90d03c48f71f",
+      "core_admissions": 0,
+      "counts": {
+        "planned": 5,
+        "attempted": 5,
+        "source_complete": 4,
+        "candidate_rows": 12,
+        "core_admissions": 0
+      },
+      "validated_csv_rows": 12
+    }
+  },
+  "limitations": "Counts refer to existing snapshots, not newly acquired data. No core admission."
+}

@@ -1,0 +1,34 @@
+{
+  "task": "prices",
+  "query": "Russia retail actual consumer spending prices 2026 November Romir чек покупки индекс",
+  "domains": [
+    "romir.ru",
+    "kommersant.ru"
+  ],
+  "retrieved_utc": "2026-12-14T19:00:52.710168+00:00",
+  "search_requests": 1,
+  "scrape_requests": 1,
+  "core_admitted": 0,
+  "status": "blocked",
+  "sources": [
+    {
+      "url": "https://romir.ru/feed/romir-dinamika-indeksa-pokupatelskoy-aktivnosti-za-tri-goda",
+      "title": "Ромир: динамика Индекса покупательской активности за четыре года | 2022-01-17",
+      "search_score": 0.31320965,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://romir.ru/feed/romir-indeksy-nedelnyh-rashodov-i-srednego-cheka",
+      "title": "​Ромир: индексы недельных расходов и среднего чека | 2022-03-01",
+      "search_score": 0.30964965,
+      "classification": "discovery_only"
+    },
+    {
+      "url": "https://romir.ru/feed/sredniy-chek-dostig-s-maksimuma-s-nachala-maya",
+      "title": "Средний чек достиг с максимума с начала мая | 2021-09-09",
+      "search_score": 0.29007506,
+      "classification": "discovery_only"
+    }
+  ],
+  "reason": "source_invalid"
+}
