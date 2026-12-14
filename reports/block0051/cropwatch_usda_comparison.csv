@@ -1,0 +1,3 @@
+harvest_year,cropwatch_area_thousand_ha,cropwatch_yield_kg_ha,cropwatch_production_million_t,area_yield_product_million_t,rounding_difference_million_t,usda_wheat_million_t,difference_million_t,difference_pct_of_usda
+2024,29367.1,3248.8,95.41,95.4078,-0.0022,81.6,13.81,16.92
+2025,30226.3,3115.5,94.17,94.17,0,90.3,3.87,4.29
