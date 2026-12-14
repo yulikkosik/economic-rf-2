@@ -1,0 +1,23 @@
+{
+  "all_passed": true,
+  "exactly_reproduced_outputs": {
+    "corporate_financial_metrics.csv": "9c775b81e67281de590cdb15bc06e0191e6580cf",
+    "sector_business_dynamics.csv": "b224d06c7ad0f01615eb477d4f6ec96a412782b5",
+    "direct_source_recheck.csv": "b8246a6446411a225d4a5d2ffe5abe093ba2dac7",
+    "structural_signal_screen.csv": "c5701b1b9b54e69b9c0b78644bc0d794d3a2a224",
+    "normalized_macro_scenarios.csv": "ea1fe866d584f0c482678406c3712571631fbd06",
+    "research_summary.json": "59f211197f1da5c0d9a184dc09f520adc791b132"
+  },
+  "reexecuted_research_checks": 1116,
+  "reexecuted_parser_positive": 2,
+  "reexecuted_parser_negative": 8,
+  "previous_checkpoint_verification_sha": "b01d914d998fbf4924617566485e1d0604b30bd2",
+  "source_68_values_directly_rechecked": true,
+  "parallel_fetches_and_independent_output_writes": true,
+  "model_ready": false,
+  "core_independent_cells": 0,
+  "core_research_cells": 149,
+  "main_changed": false,
+  "live_acquisition_not_tested": true,
+  "limits": "Reproduction and fixtures verify computation and parser safeguards, not independence of all inputs or full live HTML compatibility. Prior checkpoint verification was read, not rerun."
+}
