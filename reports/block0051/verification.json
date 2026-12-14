@@ -1,20 +1,6 @@
 {
-  "checks": 7731,
+  "checks": 7875,
   "all_passed": true,
   "files_verified": 10,
-  "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability.",
-  "blob_sha": {
-    "table1.csv": "a4bab2528016020423e1aff10dd434ddd8acf1f1",
-    "table1_auxiliary.csv": "8fa18b7e1b1cb49ae340930b667ae92cd5cff384",
-    "table2.csv": "432f7c1f67c73f6fca25f10e168380604c37a5ca",
-    "table3.csv": "e5739a15e1e8bb9aa31349d30fdece2ac2092b24",
-    "table4.csv": "c4093d76d707f71ccf51f4bc0658b75f667b7ff9",
-    "model_candidates.csv": "330b219f471b15f1a12a3c45c25f32d6bb37f316",
-    "gaps.csv": "189b4c6650787f50e6cc43f4bfa844130ea7eb86",
-    "quarantine.csv": "b064cf8e833487701189913f5797a6af062e29be",
-    "lineage.csv": "831b5f30d24515280e64810295a863495145fb8c",
-    "summary.json": "abd3c29ee66bd3e5c276877a405647e4f46dd13e"
-  },
-  "environment": "Code Mode JavaScript: executed verification function on files read back from GitHub; Node CLI not separately run",
-  "checkpoint": "ANDROID-0063 oil and price auxiliary extension"
+  "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
 }
