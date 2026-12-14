@@ -3,6 +3,8 @@
 import {execFileSync} from 'node:child_process';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const pins={
+  "brazilFobMonthly": {"ref":"engie-chat-sync","path":"data/brazil_fob_0124/runs/49394313815-1/monthly.csv","blob":"6a747ed5805ae7d364ebcf5b69091202cc98758c"},
+  "brazilFobPassport": {"ref":"engie-chat-sync","path":"reports/block0051/brazil_fob_admission_0124/passport.json","blob":"654fd8f5035110bdd257d5b65a09f468e15436fa"},
   "catalog": {
     "ref": "main",
     "path": "data/catalog.csv",
@@ -121,6 +123,15 @@ function build(inputs){
    add(legal,m,v,source,legalStatus);legal.confirmedMonths.add(m);
    lineage.at(-1)[7]="EU legal issuer; initial list; dates from original annex; zero only in documented no-addition months; see core_admission_0118/eu_admission_passport.json";
  }
+ const brazil=series.get("EXPORT"), brPassport=JSON.parse(inputs.brazilFobPassport), brRows=parse(inputs.brazilFobMonthly);
+ assert(brPassport.code==="EXPORT"&&brPassport.unit===brazil.unit&&brPassport.confirmed_cells===0&&brPassport.monthly_rows===330&&brPassport.calendar_cells===130,"Brazil restricted admission");
+ assert(catalog.find(r=>r.code==="EXPORT").meaning.includes("FOB"),"catalog FOB definition");
+ brazil.geo=brPassport.geography;brazil.status=brPassport.source_status;brazil.source="Comex Stat (Brazil): reported import from Russian origin, FOB; mirror research estimate, not RF declaration; missing Decembers not imputed";
+ assert(brRows.length===330,"Brazil monthly cardinality");
+ for(const r of brRows){assert(r.reporter==="Brazil"&&r.origin==="Russia"&&r.flow==="import"&&r.valuation==="FOB"&&r.source_sha256===brPassport.raw_sha256&&/^\\d+$/.test(r.value_usd)&&Number.isSafeInteger(+r.value_usd)&&r.period>="1997-01"&&r.period<="2026-11"&&!r.period.endsWith("-12"),"Brazil source passport or scope");
+   add(brazil,r.period,Number(r.value_usd)/1000,brPassport.source_url);
+   lineage.at(-1)[7]="Brazil-origin attribution for imports from RF; mirror FOB research estimate; original release vintage not established; passport brazil_fob_admission_0124/passport.json";
+ }
  const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
  const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
  for(const k of ["usEarly","usLate"])for(const r of parse(inputs[k])){add(ux,r.period,Number(r.us_imports_from_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html");add(ui,r.period,Number(r.us_exports_to_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html")}
@@ -138,7 +149,7 @@ function build(inputs){
  for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
  function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
  for(const s of series.values())for(const p of grid){if(!expected(s,p))continue;if(p.includes("Q")){const y=Number(p.slice(0,4)),q=Number(p.at(-1)),ms=[1,2,3].map(i=>s.monthly.get(month(y,3*(q-1)+i)));if(ms.every(finite))s.cells.set(p,s.agg==="mean"?mean(ms):sum(ms))}else if(s.monthly.has(p))s.cells.set(p,s.monthly.get(p))}
- assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(legal.cells.size===2&&legal.cells.get("2014-Q1")===33&&legal.cells.get("2014-Q2")===30,"EU quarter coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
+ assert(brazil.monthly.size===330&&brazil.cells.size===130,"Brazil full-period coverage");assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(legal.cells.size===2&&legal.cells.get("2014-Q1")===33&&legal.cells.get("2014-Q2")===30,"EU quarter coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
  const factHead=["code","indicator","geography","unit","frequency","status","expected","filled","filled_pct","confirmed",...grid];
  function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);const confirmed=[...s.cells.keys()].filter(p=>{if(!p.includes("Q"))return s.confirmedMonths.has(p);const y=Number(p.slice(0,4)),q=Number(p.at(-1));return [1,2,3].every(i=>s.confirmedMonths.has(month(y,3*(q-1)+i)))}).length;return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,confirmed,...grid.map(p=>s.cells.get(p)??"")]}
  const primary=[],aux=[];for(const s of series.values())(s.layer==="catalog"?primary:aux).push(factRow(s));
