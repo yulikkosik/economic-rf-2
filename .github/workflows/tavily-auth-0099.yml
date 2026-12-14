@@ -1,0 +1,39 @@
+name: Tavily authenticated bounded test
+on:
+  push:
+    branches: ['android/tavily-auth-0099']
+    paths: ['.github/workflows/tavily-auth-0099.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check key and at most one basic request
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error,urllib.parse
+          key=os.environ.get("TAVILY_API_KEY","")
+          if not key:
+              raise SystemExit("Tavily secret missing; zero requests")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          req=urllib.request.Request("https://api.tavily.com/search",
+              data=json.dumps({"query":"CREA Russian fossil fuel exports November 2026 monthly analysis","search_depth":"basic","auto_parameters":False,"max_results":3,"include_answer":False,"include_raw_content":False}).encode(),
+              headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(req,timeout=50) as resp:
+                  print("Tavily HTTP status:",resp.status)
+                  obj=json.load(resp)
+          except urllib.error.HTTPError as e:
+              raise SystemExit("Tavily HTTP failure "+str(e.code)) from None
+          except (OSError,ValueError):
+              raise SystemExit("Tavily network or JSON failure") from None
+          rows=obj.get("results") if isinstance(obj,dict) else None
+          if not isinstance(rows,list) or not rows or not any(isinstance(x,dict) and isinstance(x.get("url"),str) and urllib.parse.urlsplit(x["url"]).scheme in ("http","https") for x in rows):
+              raise SystemExit("Tavily response validation failed")
+          print("Tavily authenticated search verified; results:",len(rows))
+          PY
