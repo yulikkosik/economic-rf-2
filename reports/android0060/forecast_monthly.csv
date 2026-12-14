@@ -1,0 +1,13 @@
+flow,model,origin_last_observed,period,forecast_m_usd
+RU_export_to_US_mirror,last,2026-10,2026-11,359.9
+RU_export_to_US_mirror,last,2026-10,2026-12,359.9
+RU_export_to_US_mirror,last,2026-10,2027-01,359.9
+RU_export_to_US_mirror,last,2026-10,2027-02,359.9
+RU_export_to_US_mirror,last,2026-10,2027-03,359.9
+RU_export_to_US_mirror,last,2026-10,2027-04,359.9
+RU_import_from_US_mirror,mean6,2026-10,2026-11,52.8
+RU_import_from_US_mirror,mean6,2026-10,2026-12,52.8
+RU_import_from_US_mirror,mean6,2026-10,2027-01,52.8
+RU_import_from_US_mirror,mean6,2026-10,2027-02,52.8
+RU_import_from_US_mirror,mean6,2026-10,2027-03,52.8
+RU_import_from_US_mirror,mean6,2026-10,2027-04,52.8
