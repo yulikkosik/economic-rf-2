@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "REG_BALANCE",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_REG_BALANCE",
+  "files": {
+    "gaps.csv": "1d90db2f5971195c3f197e20ca0c536c4d26653e2f1adf24c24e46813ec3e8e5"
+  }
+}

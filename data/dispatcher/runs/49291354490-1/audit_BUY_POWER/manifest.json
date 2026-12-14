@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "BUY_POWER",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "prices",
+    "levada"
+  ],
+  "task": "audit_BUY_POWER",
+  "files": {
+    "gaps.csv": "2149b67e8929ec9a3e2c55053b48f4b8bff935183eac1d0d7fe3be0416db8e54"
+  }
+}

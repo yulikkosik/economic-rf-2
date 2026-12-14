@@ -1,0 +1,9 @@
+{
+  "status": "inventoried",
+  "rows": 59,
+  "limitations": "inventory not source approval",
+  "task": "registry_audit",
+  "files": {
+    "source_inventory.csv": "80f515e2dc8639c2812801402305a79940e3980befe8e379ecc24e3ed13ddd2c"
+  }
+}

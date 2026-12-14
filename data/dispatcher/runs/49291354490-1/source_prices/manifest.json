@@ -1,0 +1,23 @@
+{
+  "url": "https://data.mendeley.com/datasets/n3zjsfdbvr/2",
+  "final_host": "data.mendeley.com",
+  "bytes": 124385,
+  "sha256": "984b534493ecc09d91155a4374517c3ebb0cdfe82f3fd4c8fe85e5ce691f51d2",
+  "content_type": "text/html; charset=utf-8",
+  "etag": "W/\"1e5e1-l7lW6f3pHsicc9xT6lc0L5RJ2ak\"",
+  "last_modified": null,
+  "retrieved": "2026-12-14T12:57:04.026715+00:00",
+  "targets": [
+    "CPI_YOY",
+    "FOOD_COST",
+    "RETAIL_REAL",
+    "BUY_POWER"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "Sanctions and Russian Online Prices - Replication Data - Mendeley Data",
+  "task": "source_prices",
+  "files": {}
+}
