@@ -1,0 +1,17 @@
+commodity,attribute,unit,years,first,last
+barley,area harvested,(1000 HA),36,1991,2026
+barley,production,(1000 MT),36,1991,2026
+corn,area harvested,(1000 HA),36,1991,2026
+corn,production,(1000 MT),36,1991,2026
+millet,area harvested,(1000 HA),36,1991,2026
+millet,production,(1000 MT),36,1991,2026
+oats,area harvested,(1000 HA),36,1991,2026
+oats,production,(1000 MT),36,1991,2026
+"rice, milled",area harvested,(1000 HA),36,1991,2026
+"rice, milled",production,(1000 MT),36,1991,2026
+rye,area harvested,(1000 HA),36,1991,2026
+rye,production,(1000 MT),36,1991,2026
+sorghum,area harvested,(1000 HA),1,1994,1994
+sorghum,production,(1000 MT),1,1994,1994
+wheat,area harvested,(1000 HA),36,1991,2026
+wheat,production,(1000 MT),36,1991,2026

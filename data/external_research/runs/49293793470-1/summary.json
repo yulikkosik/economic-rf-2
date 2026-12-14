@@ -1,0 +1,123 @@
+{
+  "planned_external": 7,
+  "received_external": 7,
+  "successful_external": 6,
+  "climate_rows": 3360,
+  "news_candidates": 0,
+  "metadata_sources": 2,
+  "agriculture_job": "success",
+  "core_admissions": 0,
+  "tasks": [
+    {
+      "status": "failed",
+      "rows": 0,
+      "requests": [],
+      "errors": [
+        {
+          "topic": "prices",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
+      "scope": "news discovery index, not independent facts or frequency of economic events",
+      "task": "gdelt",
+      "core_admissions": 0,
+      "files": {
+        "article_candidates.csv": "ef1c76ef1faa224a73c1aad24585fc35982636653c2950ce220f6b4ceecd851a"
+      }
+    },
+    {
+      "url": "https://api.datacite.org/dois/10.17632/wt93jy5f2x.2",
+      "sha256": "42149579813a912eefd5049c43284ffabdc17bbbe291faf76c7e4e8b60f0e0b7",
+      "bytes": 7585,
+      "retrieved": "2026-12-14T13:10:07.409783+00:00",
+      "final_host": "api.datacite.org",
+      "status": "metadata_verified",
+      "rows": 0,
+      "scope": "metadata only, not observations; review licence and file sizes before download",
+      "task": "meta_appliances",
+      "core_admissions": 0,
+      "files": {
+        "dataset_metadata.json": "be9c76a7a45801cef935b1a21292b506ccbadd028df0dc473b80f8a24398adce"
+      }
+    },
+    {
+      "url": "https://api.datacite.org/dois/10.17632/n3zjsfdbvr.2",
+      "sha256": "04d9107b5cfce2b5d72450058f5e7a71f15927559902edb336cf1b88a3950dc8",
+      "bytes": 7180,
+      "retrieved": "2026-12-14T13:10:08.452633+00:00",
+      "final_host": "api.datacite.org",
+      "status": "metadata_verified",
+      "rows": 0,
+      "scope": "metadata only, not observations; review licence and file sizes before download",
+      "task": "meta_retail",
+      "core_admissions": 0,
+      "files": {
+        "dataset_metadata.json": "c18704879a6fa8884e2d29304bce20cb77258aa23c10d2a83ad43563d02c15d7"
+      }
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR&community=AG&longitude=39&latitude=52.5&format=JSON&start=1991&end=2025",
+      "sha256": "834aa63d32b5646410e9ea9124f511809c1fae54e942b91e1c0771851da89f50",
+      "bytes": 13578,
+      "retrieved": "2026-12-14T13:10:11.922491+00:00",
+      "final_host": "power.larc.nasa.gov",
+      "rows": 840,
+      "missing": 0,
+      "status": "research_extract",
+      "scope": "four illustrative climate grid points; not representative national agricultural or yield statistic",
+      "task": "nasa_central",
+      "core_admissions": 0,
+      "files": {
+        "climate.csv": "831e6db27127f0d810b245f8a4f4ec10b54151c1ef04053bf76bab1ff7397e77"
+      }
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR&community=AG&longitude=73&latitude=55&format=JSON&start=1991&end=2025",
+      "sha256": "a74b064b127592f483fd8b9daae19558e212c70c1a9d4186e1a5d39f3798ce1f",
+      "bytes": 13704,
+      "retrieved": "2026-12-14T13:10:07.911045+00:00",
+      "final_host": "power.larc.nasa.gov",
+      "rows": 840,
+      "missing": 0,
+      "status": "research_extract",
+      "scope": "four illustrative climate grid points; not representative national agricultural or yield statistic",
+      "task": "nasa_siberia",
+      "core_admissions": 0,
+      "files": {
+        "climate.csv": "fd896b3c1e2786a5a8e55c07ee9f6d5f2a3b2e5214a2f6f15ad0cd338e803d07"
+      }
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR&community=AG&longitude=39&latitude=45&format=JSON&start=1991&end=2025",
+      "sha256": "c04c32162acb97605deb346e90f7c274d3ef49e9fd64f967e8e7ebf0aba0e51d",
+      "bytes": 13517,
+      "retrieved": "2026-12-14T13:10:09.497661+00:00",
+      "final_host": "power.larc.nasa.gov",
+      "rows": 840,
+      "missing": 0,
+      "status": "research_extract",
+      "scope": "four illustrative climate grid points; not representative national agricultural or yield statistic",
+      "task": "nasa_south",
+      "core_admissions": 0,
+      "files": {
+        "climate.csv": "8a73ca0111fa7d7c8b79d2609ff5cb4dfd9bd80346b4085f8f762bef18843601"
+      }
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR&community=AG&longitude=46&latitude=51.5&format=JSON&start=1991&end=2025",
+      "sha256": "1deb3221ea04a4dba470cef88b11f73a6f6c88c204284c3bdb5078a3fd0e4555",
+      "bytes": 13612,
+      "retrieved": "2026-12-14T13:10:07.228269+00:00",
+      "final_host": "power.larc.nasa.gov",
+      "rows": 840,
+      "missing": 0,
+      "status": "research_extract",
+      "scope": "four illustrative climate grid points; not representative national agricultural or yield statistic",
+      "task": "nasa_volga",
+      "core_admissions": 0,
+      "files": {
+        "climate.csv": "c4a7ff4ec0c6a1757932adde58c45e2cdbc3718be52b029ecaac838bc2e06878"
+      }
+    }
+  ]
+}

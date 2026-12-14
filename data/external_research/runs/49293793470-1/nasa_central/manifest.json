@@ -1,0 +1,16 @@
+{
+  "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M%2CPRECTOTCORR&community=AG&longitude=39&latitude=52.5&format=JSON&start=1991&end=2025",
+  "sha256": "834aa63d32b5646410e9ea9124f511809c1fae54e942b91e1c0771851da89f50",
+  "bytes": 13578,
+  "retrieved": "2026-12-14T13:10:11.922491+00:00",
+  "final_host": "power.larc.nasa.gov",
+  "rows": 840,
+  "missing": 0,
+  "status": "research_extract",
+  "scope": "four illustrative climate grid points; not representative national agricultural or yield statistic",
+  "task": "nasa_central",
+  "core_admissions": 0,
+  "files": {
+    "climate.csv": "831e6db27127f0d810b245f8a4f4ec10b54151c1ef04053bf76bab1ff7397e77"
+  }
+}

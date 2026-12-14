@@ -1,0 +1,15 @@
+{
+  "url": "https://api.datacite.org/dois/10.17632/wt93jy5f2x.2",
+  "sha256": "42149579813a912eefd5049c43284ffabdc17bbbe291faf76c7e4e8b60f0e0b7",
+  "bytes": 7585,
+  "retrieved": "2026-12-14T13:10:07.409783+00:00",
+  "final_host": "api.datacite.org",
+  "status": "metadata_verified",
+  "rows": 0,
+  "scope": "metadata only, not observations; review licence and file sizes before download",
+  "task": "meta_appliances",
+  "core_admissions": 0,
+  "files": {
+    "dataset_metadata.json": "be9c76a7a45801cef935b1a21292b506ccbadd028df0dc473b80f8a24398adce"
+  }
+}
