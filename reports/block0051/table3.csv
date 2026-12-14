@@ -113,8 +113,8 @@ REFINING,catalog,РФ,тис. т,3,,,,,,,,blocked: no admitted observations at m
 REFINING,catalog,РФ,тис. т,6,,,,,,,,blocked: no admitted observations at matching definition
 PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,,blocked: no admitted observations at matching definition
 PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,,blocked: no admitted observations at matching definition
-EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
-EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
 IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
 IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
 SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
