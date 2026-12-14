@@ -1,0 +1,69 @@
+name: Economic RF bulk pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/economic-bulk-pilot.yml'
+      - 'scripts/bulk_ingest/**'
+permissions:
+  contents: read
+concurrency:
+  group: economic-bulk-pilot
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        source: [census, brent, comtrade_china, comtrade_india, comtrade_other, comext, ofac, eu_fsf, levada, usda]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test parser safeguards
+        run: node scripts/bulk_ingest/worker.mjs --self-test
+      - name: Acquire source
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: node scripts/bulk_ingest/worker.mjs "$SOURCE"
+      - name: Preserve output and failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-${{ matrix.source }}
+          path: bulk-output/${{ matrix.source }}/
+          if-no-files-found: warn
+          retention-days: 3
+  summary:
+    if: always()
+    needs: acquire
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bulk-*
+          path: collected
+      - name: Report actual acquisition status
+        run: |
+          python - <<'PY'
+          import pathlib,json
+          expected=['census','brent','comtrade_china','comtrade_india','comtrade_other','comext','ofac','eu_fsf','levada','usda']
+          out=[]
+          for name in expected:
+              p=pathlib.Path('collected')/('bulk-'+name)/'manifest.json'
+              out.append(json.loads(p.read_text()) if p.exists() else {'source':name,'status':'missing_manifest','normalized_rows':0})
+          result={'sources':out,'normalized_rows':sum(x.get('normalized_rows',0) for x in out),'admitted_core_cells':0,'admission':'review required; raw downloads are not verified economic observations'}
+          pathlib.Path('summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bulk-pilot-summary
+          path: summary.json
+          retention-days: 7
