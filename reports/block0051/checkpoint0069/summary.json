@@ -1,0 +1,24 @@
+{
+  "checks": 5312,
+  "raw_survey_waves": 184,
+  "survey_values": 736,
+  "energy_report_rates": 12,
+  "energy_rates_admitted_auxiliary": 8,
+  "new_auxiliary_cells": 552,
+  "auxiliary_series": 14,
+  "auxiliary_cells": 1194,
+  "core_research_cells": 149,
+  "core_independent_cells": 0,
+  "added_6month_survey_model_pairs": 8,
+  "added_holdout_rows": 72,
+  "core_production_forecasts": 0,
+  "latest_survey_values": {
+    "LEVADA_FAMILY": 122,
+    "LEVADA_COUNTRY": 101,
+    "LEVADA_EXPECTATIONS": 116,
+    "LEVADA_SOCIAL": 119
+  },
+  "energy_november_eur_m_per_day": 689,
+  "energy_november_eur_bn": 20.67,
+  "limitations": "survey quarterly averages use only observed waves; 3-month forecast blocked; CREA conflicting/superseded report values excluded; no real-time historical vintages"
+}
