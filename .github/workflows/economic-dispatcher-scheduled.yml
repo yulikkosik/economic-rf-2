@@ -1,0 +1,15 @@
+name: Economic RF autonomous dispatcher
+on:
+  schedule:
+    - cron: '37 4 * * 2,5'
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    if: ${{ github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.comment.user.login == 'yulikkosik' && github.event.comment.author_association == 'OWNER' && (github.event.comment.body == '/collect all' || github.event.comment.body == '/audit')) }}
+    permissions:
+      contents: write
+    uses: yulikkosik/economic-rf-2/.github/workflows/economic-dispatcher.yml@engie-chat-sync
