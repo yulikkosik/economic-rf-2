@@ -33,6 +33,27 @@ class PreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Помилка API"):
             self.check({"error": "invalid", "data": [self.record]})
 
+    def test_error_without_data(self):
+        with self.assertRaisesRegex(ValueError, "Помилка API: invalid"):
+            self.check({"error": "invalid"})
+
+    def test_invalid_values(self):
+        for value in (float("nan"), float("inf"), float("-inf"), -1, -0.01, True, "0", None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "primaryValue"):
+                self.check({"data": [dict(self.record, primaryValue=value)]})
+
+    def test_zero(self):
+        self.assertEqual(self.check({"data": [dict(self.record, primaryValue=0)]}), 1)
+
+    def test_reordered_duplicate(self):
+        duplicate = dict(reversed(list(self.record.items())))
+        with self.assertRaisesRegex(ValueError, "дублікат"):
+            self.check({"data": [self.record, duplicate]})
+
+    def test_distinct_rows(self):
+        rows = [dict(self.record, customsCode=code) for code in ("C01", "C02")]
+        self.assertEqual(self.check({"data": rows}), 2)
+
     def test_mismatch(self):
         with self.assertRaisesRegex(ValueError, "partnerCode"):
             self.check({"data": [dict(self.record, partnerCode=999)]})
@@ -50,6 +71,25 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), raw)
             passport = json.loads(Path(folder, path.stem + ".passport.json").read_text())
             self.assertEqual(passport["raw_sha256"], path.stem)
+
+    def test_repeat_snapshot(self):
+        raw = json.dumps({"data": [self.record]}).encode()
+        url = build_url("202301")
+        with tempfile.TemporaryDirectory() as folder:
+            path = save_snapshot(raw, folder, url, 1)
+            original = path.with_suffix(".passport.json")
+            first = original.read_bytes()
+            for _ in range(2):
+                self.assertEqual(save_snapshot(raw, folder, url + "&format=JSON", 1), path)
+            self.assertEqual(original.read_bytes(), first)
+            self.assertEqual(path.read_bytes(), raw)
+            repeats = list(Path(folder).glob(path.stem + ".*.passport.json"))
+            self.assertEqual(len(repeats), 2)
+            for repeat in repeats:
+                passport = json.loads(repeat.read_bytes())
+                self.assertEqual(passport["request_url"], url + "&format=JSON")
+                self.assertEqual(passport["raw_sha256"], path.stem)
+                self.assertEqual(passport["raw_filename"], path.name)
 
 if __name__ == "__main__":
     unittest.main()
