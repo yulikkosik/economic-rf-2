@@ -3,6 +3,8 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
+import uuid
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -20,13 +22,14 @@ def build_url(period, reporter="276", partner="643", commodity="TOTAL", flow="M"
         partnerCode=partner, cmdCode=commodity, flowCode=flow))
 
 def validate(payload, period, reporter, partner, flow, commodity):
+    if isinstance(payload, dict) and payload.get("error"):
+        raise ValueError("Помилка API: " + str(payload["error"]))
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise ValueError("Очікується JSON із data[]")
-    if payload.get("error"):
-        raise ValueError("Помилка API: " + str(payload["error"]))
     rows = payload["data"]
     if not rows:
         raise ValueError("Порожня вибірка НЕ означає нульову торгівлю")
+    seen = set()
     for i, row in enumerate(rows):
         if not isinstance(row, dict):
             raise ValueError(f"Рядок {i} не об'єкт")
@@ -34,8 +37,15 @@ def validate(payload, period, reporter, partner, flow, commodity):
                 partnerCode=partner, flowCode=flow, cmdCode=commodity).items():
             if key not in row or str(row[key]) != expected:
                 raise ValueError(f"Рядок {i}: невідповідність {key}")
-        if isinstance(row.get("primaryValue"), bool) or not isinstance(row.get("primaryValue"), (int, float)):
+        value = row.get("primaryValue")
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError(f"Рядок {i}: немає числового primaryValue")
+        if value < 0 or (isinstance(value, float) and not math.isfinite(value)):
+            raise ValueError(f"Рядок {i}: primaryValue має бути скінченним і невід’ємним")
+        signature = json.dumps(row, sort_keys=True, separators=(",", ":"))
+        if signature in seen:
+            raise ValueError(f"Рядок {i}: повний дублікат")
+        seen.add(signature)
     return len(rows)
 
 def save_snapshot(raw, output_dir, url, count):
@@ -51,8 +61,15 @@ def save_snapshot(raw, output_dir, url, count):
         raw_sha256=digest, records=count, raw_filename=target.name,
         status="preview_only_not_independently_verified",
         warning="Дата отримання не дорівнює даті первинної публікації")
-    (folder / (digest + ".passport.json")).write_text(
-        json.dumps(passport, ensure_ascii=False, indent=2), encoding="utf-8")
+    path = folder / (digest + ".passport.json")
+    while True:
+        try:
+            stream = path.open("x", encoding="utf-8")
+            break
+        except FileExistsError:
+            path = folder / f"{digest}.{uuid.uuid4().hex}.passport.json"
+    with stream:
+        json.dump(passport, stream, ensure_ascii=False, indent=2)
     return target
 
 def main():
