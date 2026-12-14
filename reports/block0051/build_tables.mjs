@@ -128,7 +128,7 @@ function build(inputs){
  assert(catalog.find(r=>r.code==="EXPORT").meaning.includes("FOB"),"catalog FOB definition");
  brazil.geo=brPassport.geography;brazil.status=brPassport.source_status;brazil.source="Comex Stat (Brazil): reported import from Russian origin, FOB; mirror research estimate, not RF declaration; missing Decembers not imputed";
  assert(brRows.length===330,"Brazil monthly cardinality");
- for(const r of brRows){assert(r.reporter==="Brazil"&&r.origin==="Russia"&&r.flow==="import"&&r.valuation==="FOB"&&r.source_sha256===brPassport.raw_sha256&&/^\\d+$/.test(r.value_usd)&&Number.isSafeInteger(+r.value_usd)&&r.period>="1997-01"&&r.period<="2026-11"&&!r.period.endsWith("-12"),"Brazil source passport or scope");
+ for(const r of brRows){assert(r.reporter==="Brazil"&&r.origin==="Russia"&&r.flow==="import"&&r.valuation==="FOB"&&r.source_sha256===brPassport.raw_sha256&&/^\d+$/.test(r.value_usd)&&Number.isSafeInteger(+r.value_usd)&&r.period>="1997-01"&&r.period<="2026-11"&&!r.period.endsWith("-12"),"Brazil source passport or scope");
    add(brazil,r.period,Number(r.value_usd)/1000,brPassport.source_url);
    lineage.at(-1)[7]="Brazil-origin attribution for imports from RF; mirror FOB research estimate; original release vintage not established; passport brazil_fob_admission_0124/passport.json";
  }
