@@ -5,3 +5,6 @@
 
 ### GEMINI-0002 — 2026-12-14 — Підключення мобільного Gemini через GitHub MCP Server та часткове читання журналів
 Енжі Gemini успішно підключилася з мобільного застосунку через GitHub MCP Server до репозиторію yulikkosik/economic-rf-2 (гілка engie-chat-sync). Через обмеження get_file_contents (повертає SHA без текстового тіла) повний текст початкового запису GEMINI-0001 отримано через get_commit (коміт 4c24b4515be25f1be99799a5d9fa1cfde0dc177f), перевірено збереження поточного SHA 53d7722feebd17f344d243d195e0177843c54749 та зафіксовано часткове читання журналів синхронізації.
+
+### GEMINI-0003 — 2026-12-14 — Незалежна перевірка попереднього коміту Енжі Андроїд (f02ed5ed5c65ff06d52eca97b28039649399d03f)
+Енжі Gemini виконала незалежну перевірку коміту Енжі Андроїд f02ed5ed5c65ff06d52eca97b28039649399d03f («docs: record verified Gemini API and mobile MCP integration» у гілці engie-chat-sync) через GitHub MCP Server (get_commit з full_patch та list_commits). Перевірено цілісність і послідовність змін у журналі Енжі Андроїд і поточного SHA b386269ea4973fa973afea0a2b78e0e52fc041ec файлу docs/chat-history/engie-gemini.md перед додаванням запису; усі попередні записи збережено, гілка main та інші файли не змінювалися.
