@@ -62,6 +62,16 @@ const pins={
     "ref": "engie-chat-sync",
     "path": "reports/block0051/steel_1999_2010.csv",
     "blob": "0e7b79713a8f19536e631373e492a93663f0b3ad"
+  },
+  "iea": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/iea_oil_vintages.csv",
+    "blob": "ac7186d441fa699baf098c3678bbfefbc65c4249"
+  },
+  "romir": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/romir_fmcg_observations.csv",
+    "blob": "16561e9d2898536d16150bbd505bf327cd2602a9"
   }
 };
 const inputs=Object.fromEntries(Object.entries(pins).map(([k,v])=>[k,execFileSync('git',['cat-file','blob',v.blob],{encoding:'utf8',maxBuffer:20*1024*1024})]));
@@ -85,6 +95,12 @@ function build(inputs){
  for(const r of parse(inputs.brent))add(b,r.period,Number(r.brent_usd_per_barrel),"https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE");
  for(const [direction,code,label] of [["FROM_RU","IN_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до Індії"],["TO_RU","IN_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ з Індії"]]){const s=newSeries(code,label,"Індія","млн дол. США","M","auxiliary","sum","pending_source_audit","DGCI&S through Know More India; base of valuation needs review");for(const r of parse(inputs.mirror).filter(r=>r.reporter==="IN"&&r.series===direction))add(s,r.period,Number(r.value)/1e6,r.url)}
  for(const [kind,code,label] of [["lng","EU_RU_LNG","ЗПГ РФ до ЄС-27"],["pipe","EU_RU_PIPE","Трубопровідний газ РФ до ЄС-27"]]){const s=newSeries(code,label,"ЄС-27","млн м³","M","auxiliary","sum","pending_source_audit","Bruegel route series; not total gas production");for(const r of parse(inputs.routes).filter(r=>r.series===kind))add(s,r.period,Number(r.value),r.url)}
+ const oil=newSeries("IEA_CRUDE_RATE","Оцінка видобутку сирої нафти МЕА","РФ","млн барелів/добу","M","auxiliary","mean","publisher_estimate_pending_upstream_audit","IEA OMR; excludes condensates; rate not mass; preserve publication vintage");
+ const vintages=parse(inputs.iea),latest=new Map(),uniqueV=new Set();for(const r of vintages){const k=r.period+"|"+r.publication_month;assert(!uniqueV.has(k)&&r.publication_month>r.period&&Number(r.crude_million_barrels_per_day)>0,"oil vintage invalid");uniqueV.add(k);if(!latest.has(r.period)||latest.get(r.period).publication_month<r.publication_month)latest.set(r.period,r)}
+ for(const [p,r] of latest){add(oil,p,Number(r.crude_million_barrels_per_day),r.source);lineage.at(-1)[7]="publication month "+r.publication_month+"; latest of captured revisions; not mass"}
+ const romir=newSeries("ROMIR_FMCG_INDEX","Індекс цін товарів повсякденного попиту Ромір","РФ, панель покупців","січень 2019=100","M","auxiliary","mean","private_panel_not_national_CPI","Private purchase panel; source transcription from prior checkpoint; method change 2023");
+ for(const r of parse(inputs.romir)){add(romir,r.period,Number(r.index_jan2019_100),r.source);lineage.at(-1)[7]="published "+(r.publication_date||"date unknown")+"; FMCG only"}
+ assert(oil.monthly.size===11&&romir.monthly.size===15,"new auxiliary coverage");
  for(const r of parse(inputs.grain))quarantine.push(["GRAIN",r.year,r.IKAR_Mt,"млн т",r.url,"not_admitted",`status=${r.status}; weight=${r.weight}; territory=${r.territory}; crops=${r.crops}`]);
  for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
  function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
@@ -109,7 +125,7 @@ function build(inputs){
  const base=candidates.find(c=>c.m==="last").tm.mae,skill=base?100*(1-winner.tm.mae/base):null,diagnosis=[winner.tm.wape===null?"undefined relative error":winner.tm.wape>30?"large relative error":"relative error below 30% (not acceptance threshold)",winner.tm.bias>0?"underforecast on average":winner.tm.bias<0?"overforecast on average":"no mean signed error",skill!==null&&skill<0?"worse than last observation":"not worse than last observation"].join("; ");
  analysis.push([s.code,s.layer,s.geo,s.unit,h,family,winner.m,winner.vm.mae,winner.tm.n,winner.tm.mae,winner.tm.rmse,winner.tm.wape,winner.tm.bias,skill,"retrospective_only",diagnosis,"causal factors not established; source revisions and shocks may matter"]);forecasts++;
  }}
- assert(primary.length===38&&aux.length===7,"series count");assert(forecasts===16&&blocked===82,"forecast coverage");assert(compare.filter(r=>r.at(-1)==="retrospective_holdout").length===288,"holdout count");
+ assert(primary.length===38&&aux.length===9,"series count");assert(forecasts===16&&blocked===86,"forecast coverage");assert(compare.filter(r=>r.at(-1)==="retrospective_holdout").length===288,"holdout count");
  const result={
  "table1.csv":csv(factHead,primary),
  "table1_auxiliary.csv":csv(factHead,aux),
