@@ -1,0 +1,117 @@
+name: Economic RF 256-task matrix
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/matrix256-0105.yml']
+permissions: {}
+concurrency:
+  group: economic-matrix256-0105
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/matrix256_0105/worker.py test
+      - id: matrix
+        run: |
+          echo "matrix=$(python3 scripts/matrix256_0105/worker.py plan)" >> "$GITHUB_OUTPUT"
+  acquire:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix:
+        country: [AT, BE, BG, HR, CY, CZ, DK, EE, EL, ES, FI, FR, DE, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, SE]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: One bounded public source request
+        env:
+          COUNTRY: ${{ matrix.country }}
+        run: python3 scripts/matrix256_0105/worker.py fetch "$COUNTRY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: country-${{ matrix.country }}
+          path: country-output/
+          retention-days: 1
+  work:
+    if: always() && needs.plan.result == 'success' && !cancelled() && github.run_attempt == 1
+    needs: [plan, acquire]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: matrix.kind == 'trade'
+        continue-on-error: true
+        with:
+          name: country-${{ matrix.country }}
+          path: country-input
+      - name: Normalize or audit one distinct research unit
+        env:
+          TASK: ${{ matrix.id }}
+          KIND: ${{ matrix.kind }}
+          COUNTRY: ${{ matrix.country }}
+          PRODUCT: ${{ matrix.product }}
+          CODE: ${{ matrix.code }}
+        run: python3 scripts/matrix256_0105/worker.py work "$TASK" "$KIND" "$COUNTRY" "$PRODUCT" "$CODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: processed-${{ matrix.id }}
+          path: processed/
+          retention-days: 1
+  publish:
+    if: always() && needs.plan.result == 'success' && !cancelled() && github.run_attempt == 1
+    needs: [plan, acquire, work]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: processed-*
+          path: gathered
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: country-*
+          path: raw-gathered
+      - name: Validate and integrate source-versioned auxiliary results
+        run: python3 scripts/matrix256_0105/worker.py collect
+      - name: Publish only new research snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- "data/matrix256_0105/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish economic matrix256 snapshot ${GITHUB_RUN_ID}"
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
