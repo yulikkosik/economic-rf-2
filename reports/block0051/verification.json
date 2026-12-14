@@ -1,19 +1,20 @@
 {
-  "checks": 7172,
+  "checks": 7595,
   "all_passed": true,
   "files_verified": 10,
   "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability.",
   "blob_sha": {
-    "table1.csv": "d60be5d1bc34a30f648df67a2aa4aa1487081093",
+    "table1.csv": "a4bab2528016020423e1aff10dd434ddd8acf1f1",
     "table1_auxiliary.csv": "3325364d59b9703fad0a007a8592679f568139ea",
-    "table2.csv": "60fad8e49d020f135ac0fe3f3afe93c5cb397dd4",
-    "table3.csv": "f3f729af5e699767e4391b7f591ca3da2941c8d8",
-    "table4.csv": "9f5aa8a1b8ae713627a78e8ccbacbd3f45a62270",
-    "model_candidates.csv": "24e0a01200fdb22eb815cd6c1189aa002a503acc",
-    "gaps.csv": "2dd55547c0665b2a6c890a20b6c337cac29b20d6",
+    "table2.csv": "0777db33c04a7932321e798868da1809949872f9",
+    "table3.csv": "c88575645861bd962a21a8f38fa6adc59150a12e",
+    "table4.csv": "06c5d0550c252fc6bad1da298f78e992ed9a101a",
+    "model_candidates.csv": "330b219f471b15f1a12a3c45c25f32d6bb37f316",
+    "gaps.csv": "a0af3e67f23047f04623b451bd98638c231e62c5",
     "quarantine.csv": "b064cf8e833487701189913f5797a6af062e29be",
-    "lineage.csv": "b43452c7525686167d583eb81c4a8af1c1647cca",
-    "summary.json": "1e462d7f3eed2b18736e3689754945a73b71c852"
+    "lineage.csv": "8683105226b8983bfa5b79805f1a326aa4359d28",
+    "summary.json": "239d58c97dc095e3600e630462643a390e4e04fc"
   },
-  "environment": "Code Mode JavaScript; executed same function against GitHub readback; Node CLI not separately run"
+  "environment": "Code Mode JavaScript: executed verification function on files read back from GitHub; Node CLI not separately run",
+  "checkpoint": "ANDROID-0063 historical extension 1999–2010"
 }
