@@ -153,3 +153,7 @@ EU_RU_LNG,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked,insufficient contiguous
 EU_RU_LNG,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
 EU_RU_PIPE,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
 EU_RU_PIPE,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
+IEA_CRUDE_RATE,auxiliary,РФ,млн барелів/добу,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+IEA_CRUDE_RATE,auxiliary,РФ,млн барелів/добу,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
+ROMIR_FMCG_INDEX,auxiliary,"РФ, панель покупців",січень 2019=100,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+ROMIR_FMCG_INDEX,auxiliary,"РФ, панель покупців",січень 2019=100,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
