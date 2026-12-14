@@ -78,7 +78,7 @@ def main():
             key=(r["code"],r["period"]);need(key not in local and r["unit"]=="млн дол. США" and r["source"]==URL,"lineage unit/duplicate/source")
             v=Decimal(r["value"]);need(v.is_finite() and v>=0,"lineage value")
             local[key]=v
-    mappings={"EXPORT":("US_RU_IMPORT_MIRROR",1,"US general import customs value; mirror of RF exports to US"),"IMPORT":("US_RU_EXPORT_MIRROR",0,"US exports FAS; mirror of RF imports from US")}
+    mappings={"EXPORT":("US_RU_EXPORT_MIRROR",1,"US general import customs value; mirror of RF exports to US"),"IMPORT":("US_RU_IMPORT_MIRROR",0,"US exports FAS; mirror of RF imports from US")}
     # Select recent periods with complete saved monthly data in both directions, only missing core cells.
     eligible=[p for p in periods if all(not core[k][p].strip() and all((v[0],m) in local for m in months(p)) for k,v in mappings.items())]
     selected=eligible[-102:];need(len(selected)==102,"insufficient eligible trade periods")
