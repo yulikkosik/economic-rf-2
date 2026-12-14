@@ -1,0 +1,44 @@
+name: Economic RF research integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/economic-research-integration.yml'
+      - 'scripts/automation/**'
+permissions:
+  contents: read
+concurrency:
+  group: economic-research-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python scripts/automation/integrate_research.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economic-research-report
+          path: data/automation/runs/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 7
+      - name: Publish validated report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "data/automation/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git commit -m "Research integration ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for i in 1 2 3 4 5; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
