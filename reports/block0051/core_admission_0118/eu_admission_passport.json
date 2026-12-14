@@ -1,0 +1,36 @@
+{
+  "code": "SANCTION_ADD",
+  "scope": "EU targeted asset-freeze list established by Regulation 269/2014 in response to Russia's actions against Ukraine; counts persons and entities, regardless of nationality, first listed within that Russia-related regime. No extrapolation to sectoral restrictions or other regimes.",
+  "first_listing_dates": {
+    "2014-03-17": 21,
+    "2014-03-21": 12,
+    "2014-04-29": 15,
+    "2014-05-12": 15
+  },
+  "monthly": {
+    "2014-01": 0,
+    "2014-02": 0,
+    "2014-03": 33,
+    "2014-04": 15,
+    "2014-05": 15,
+    "2014-06": 0
+  },
+  "quarters": {
+    "2014-Q1": 33,
+    "2014-Q2": 30
+  },
+  "sources": [
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R0269",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R0284",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R0433",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R0477",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?from=en&uri=CELEX%3A02014R0269-20140512",
+    "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+    "https://eur-lex.europa.eu/eli/reg/2014/269/2014-07-12/eng"
+  ],
+  "checks": "63 unique names (61 persons, 2 entities), initial first-listing dates and contiguous annex ordinals 1–63 reviewed against consolidated March/May text and original acts. Jan/Feb predate establishment of the list; June import ban is not a new named listing and next amendment of 269/2014 in July. Zero values only within the documented first six months. No other Russia-targeted named-list regime identified in EU chronology in H1; Ukrainian misappropriation regime not included. PDF page screenshot retrieval blocked; parsed original texts available. From July 2014 other regimes and identity cross-check needed.",
+  "independence": "EU legal issuer, not Russian official economic statistics",
+  "source_blob": "bf00cd28a60d4c2f75119bc02877faeeca51b49d",
+  "core_confirmed": 2,
+  "limitations": "Quarterly cells count the first targeted legal list; not the number of all sanction instruments or trade restrictions. No claim of full historical series."
+}
