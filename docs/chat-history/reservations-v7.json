@@ -1,7 +1,20 @@
 {
   "version": 1,
   "plans": {
-    "android": null,
+    "android": {
+      "id": "ANDROID-0058",
+      "owner": "android",
+      "status": "ПРАЦЮЄ",
+      "started_at": "2026-12-14",
+      "tasks": [
+        "Метод дзеркального експорту РФ",
+        "Метод дзеркального імпорту РФ",
+        "Контроль реекспорту",
+        "Оцінка похибок митних даних",
+        "Критерії незалежності джерел"
+      ],
+      "scope": "reports/mirror_trade_method_0058.md; без коду, таблиць і main"
+    },
     "astra": null
   },
   "history": [
