@@ -6,7 +6,7 @@ function verify(files){
  function parse(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"'&&!f)q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else f+=c}if(f||row.length){row.push(f);rows.push(row)}ok(!q,"CSV quoting");const h=rows.shift();return {h,rows:rows.map(r=>{ok(r.length===h.length,"CSV width");return Object.fromEntries(h.map((k,i)=>[k,r[i]]))})}}
  const parsed=Object.fromEntries(Object.entries(files).filter(([n])=>n.endsWith(".csv")).map(([n,v])=>[n,parse(v)]));
  const fact=parsed["table1.csv"],aux=parsed["table1_auxiliary.csv"],grid=fact.h.slice(10),summary=JSON.parse(files["summary.json"]);
- ok(grid.length===183&&grid[0]==="1991-Q1"&&grid.at(-1)==="2026-11","calendar");ok(fact.rows.length===38&&aux.rows.length===7,"catalog dimensions");
+ ok(grid.length===183&&grid[0]==="1991-Q1"&&grid.at(-1)==="2026-11","calendar");ok(fact.rows.length===38&&aux.rows.length===9,"catalog dimensions");
  const all=[...fact.rows,...aux.rows],sum=x=>x.reduce((s,v)=>s+v,0),mean=x=>sum(x)/x.length;
  const lin=parsed["lineage.csv"].rows,lk=new Map();for(const r of lin){const k=r.code+"|"+r.period;ok(!lk.has(k)&&r.source.startsWith("https://")&&Number.isFinite(+r.value)&&r.value!=="","unique sourced value");lk.set(k,+r.value)}
  for(const r of all){let n=0,expected=0;for(const p of grid){const allowed=r.frequency==="M"||(r.frequency==="Q"&&(p.includes("Q")||+p.slice(-2)%3===0))||(r.frequency==="Y"&&(p.endsWith("-Q4")||p.endsWith("-12")));if(allowed)expected++;if(r[p]==="")continue;n++;ok(allowed,"frequency");let v;if(p.includes("Q")){const end=+p.at(-1)*3;const m=Array.from({length:3},(_,i)=>lk.get(r.code+"|"+p.slice(0,4)+"-"+String(end-2+i).padStart(2,"0")));ok(m.every(Number.isFinite),"complete quarter");v=r.code==="BRENT"?mean(m):sum(m)}else v=lk.get(r.code+"|"+p);near(r[p],v,.00001,"fact lineage")}ok(n===+r.filled&&expected===+r.expected&&+r.confirmed===0,"coverage counts");near(r.filled_pct,100*n/expected,.00001,"coverage pct")}
@@ -21,7 +21,7 @@ function verify(files){
  }
  for(const r of t2.filter(r=>r.status==="blocked"))ok(r.forecast===""&&r.horizon_aggregate==="","blocked future blank");
  for(const r of t4.filter(r=>r.status==="blocked"))ok(r.holdout_mae===""&&r.holdout_wape_pct==="","blocked metrics blank");
- ok(summary.catalog_cells===149&&summary.confirmed_cells===0&&summary.catalog_nonempty===1,"core coverage");ok(parsed["gaps.csv"].rows.length===45&&parsed["quarantine.csv"].rows.length===12,"audit rows");
+ ok(summary.catalog_cells===149&&summary.confirmed_cells===0&&summary.catalog_nonempty===1,"core coverage");ok(parsed["gaps.csv"].rows.length===47&&parsed["quarantine.csv"].rows.length===12,"audit rows");
  return {checks,all_passed:true,files_verified:Object.keys(files).length,method:"Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."}
 }
 console.log(JSON.stringify(verify(files),null,2));
