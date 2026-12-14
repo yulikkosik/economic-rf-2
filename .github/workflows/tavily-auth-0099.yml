@@ -37,3 +37,4 @@ jobs:
               raise SystemExit("Tavily response validation failed")
           print("Tavily authenticated search verified; results:",len(rows))
           PY
+# ANDROID-0101: one fresh push after user added repository secret.
