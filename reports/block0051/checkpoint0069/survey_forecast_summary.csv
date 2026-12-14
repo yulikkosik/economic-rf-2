@@ -1,0 +1,9 @@
+code,family,model,holdout_wape_pct,skill_vs_last_pct,forecast_mean_of_3_waves
+LEVADA_FAMILY,academic,mean3,4.21,18.08,118.33
+LEVADA_FAMILY,experimental,damped_trend,4.63,9.93,117.25
+LEVADA_COUNTRY,academic,mean3,6.25,-5.65,97.33
+LEVADA_COUNTRY,experimental,damped_trend,6.55,-10.74,94.85
+LEVADA_EXPECTATIONS,academic,seasonal6,7.62,1.15,115.33
+LEVADA_EXPECTATIONS,experimental,median3,7.98,-3.45,110
+LEVADA_SOCIAL,academic,mean3,5.44,3.59,115
+LEVADA_SOCIAL,experimental,median3,6.69,-18.46,115
