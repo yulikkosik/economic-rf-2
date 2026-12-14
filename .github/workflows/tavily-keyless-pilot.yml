@@ -1,0 +1,37 @@
+name: Tavily keyless pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/tavily-keyless-pilot.yml'
+      - 'scripts/tavily_pilot/**'
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python scripts/tavily_pilot/keyless.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tavily-keyless-pilot
+          path: data/tavily_pilot/runs/
+          retention-days: 3
+      - name: Save result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "data/tavily_pilot/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git commit -m "Tavily keyless verification ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
