@@ -1,0 +1,70 @@
+{
+  "source": "comtrade_india",
+  "started": "2026-12-14T11:56:22.484Z",
+  "status": "parsed",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202601&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:56:26.533Z",
+      "sha256": "c0236886e9221f345cb811bc6fc7a9252681c5de825926dbef43834ba00b7f83",
+      "bytes": 1855,
+      "raw": "202601.json",
+      "status": "parsed",
+      "rows": 2
+    },
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202602&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:56:34.710Z",
+      "sha256": "4202f7372725474fe1e5b85294c43f6d5cda23d04308a4c132f677b7ec513e90",
+      "bytes": 1856,
+      "raw": "202602.json",
+      "status": "parsed",
+      "rows": 2
+    },
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202603&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:56:41.365Z",
+      "sha256": "ed1c08eb737d29a80d0a535af2ff5877be81ec48f58c41c18948eb8f7cce895e",
+      "bytes": 1859,
+      "raw": "202603.json",
+      "status": "parsed",
+      "rows": 2
+    },
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202604&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:56:48.353Z",
+      "sha256": "38bd7d71163a312eee9aad017721f3335a23451de71f25c60c7339dcc809c264",
+      "bytes": 1858,
+      "raw": "202604.json",
+      "status": "parsed",
+      "rows": 2
+    },
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202605&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:56:55.027Z",
+      "sha256": "51e0baf9d2cee364b1335c216ff23faf03b19408ff8d2f727649ac4d71c7c71d",
+      "bytes": 1859,
+      "raw": "202605.json",
+      "status": "parsed",
+      "rows": 2
+    },
+    {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202606&partnerCode=643&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "final_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+      "retrieved": "2026-12-14T11:57:02.193Z",
+      "sha256": "a4c1fb97106d8b5195da74c18fc4d2e5558b2f9038e8de733d8b783905871de7",
+      "bytes": 1859,
+      "raw": "202606.json",
+      "status": "parsed",
+      "rows": 2
+    }
+  ],
+  "normalized_rows": 12,
+  "finished": "2026-12-14T11:57:07.195Z"
+}

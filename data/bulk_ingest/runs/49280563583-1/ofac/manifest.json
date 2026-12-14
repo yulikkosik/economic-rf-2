@@ -1,0 +1,19 @@
+{
+  "source": "ofac",
+  "started": "2026-12-14T11:56:22.197Z",
+  "status": "raw_downloaded",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+      "final_url": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/579a0602-bb3e-4924-9658-a13ac60313bc/2026-12-09/30d36ec1-0acc-4973-92aa-0a45691fda91/SDN.XML",
+      "retrieved": "2026-12-14T11:56:23.772Z",
+      "sha256": "741826d2ddc3ec608c71eaa76b39031020dfd82808036b88aaff607ade464682",
+      "bytes": 29686636,
+      "raw": "raw.xml"
+    }
+  ],
+  "normalized_rows": 0,
+  "finished": "2026-12-14T11:56:23.796Z",
+  "derived_program_rows": 72
+}

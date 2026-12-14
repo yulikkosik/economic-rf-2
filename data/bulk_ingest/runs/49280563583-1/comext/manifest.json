@@ -1,0 +1,18 @@
+{
+  "source": "comext",
+  "started": "2026-12-14T11:56:33.137Z",
+  "status": "parsed",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=EN&freq=M&reporter=EU27_2020&partner=RU&product=TOTAL&flow=1&flow=2&indicators=VALUE_IN_EUROS&sinceTimePeriod=2022-01",
+      "final_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+      "retrieved": "2026-12-14T11:56:34.786Z",
+      "sha256": "51013d85a98d68fa204444d9a255c3ccc376e18e1a2ab6d77928bcdbcef2c57f",
+      "bytes": 5685,
+      "raw": "raw.json"
+    }
+  ],
+  "normalized_rows": 114,
+  "finished": "2026-12-14T11:56:34.787Z"
+}

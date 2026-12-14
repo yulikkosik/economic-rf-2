@@ -1,0 +1,18 @@
+{
+  "source": "brent",
+  "started": "2026-12-14T11:56:23.407Z",
+  "status": "parsed",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE",
+      "final_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx",
+      "retrieved": "2026-12-14T11:56:23.748Z",
+      "sha256": "6391c5d82c13b14e4524238de16c968f5c87a83c92a3643667ea78c328a76e4b",
+      "bytes": 20127,
+      "raw": "raw.html"
+    }
+  ],
+  "normalized_rows": 431,
+  "finished": "2026-12-14T11:56:23.770Z"
+}

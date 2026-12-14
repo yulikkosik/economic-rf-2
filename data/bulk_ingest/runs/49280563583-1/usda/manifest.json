@@ -1,0 +1,18 @@
+{
+  "source": "usda",
+  "started": "2026-12-14T11:56:23.022Z",
+  "status": "raw_downloaded",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://apps.fas.usda.gov/psdonline/circulars/grain.pdf",
+      "final_url": "https://apps.fas.usda.gov/psdonline/circulars/grain.pdf",
+      "retrieved": "2026-12-14T11:56:23.463Z",
+      "sha256": "084a8a2e993dc60aaf563e7f5675d8b7071ac263aa1ace574d82363f29d7b98a",
+      "bytes": 1172278,
+      "raw": "raw.pdf"
+    }
+  ],
+  "normalized_rows": 0,
+  "finished": "2026-12-14T11:56:23.466Z"
+}

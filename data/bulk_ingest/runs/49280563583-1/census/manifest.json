@@ -1,0 +1,18 @@
+{
+  "source": "census",
+  "started": "2026-12-14T11:56:21.447Z",
+  "status": "parsed",
+  "admission": "raw_or_research_only",
+  "requests": [
+    {
+      "url": "https://www.census.gov/foreign-trade/balance/c4621.html",
+      "final_url": "https://www.census.gov/foreign-trade/balance/c4621.html",
+      "retrieved": "2026-12-14T11:56:21.641Z",
+      "sha256": "0980114f53c2c066ab6ca24bce90cb7de8bd61f4b2f5d9237c8abea512f21318",
+      "bytes": 189683,
+      "raw": "raw.html"
+    }
+  ],
+  "normalized_rows": 418,
+  "finished": "2026-12-14T11:56:21.663Z"
+}
