@@ -1,18 +1,18 @@
 code,layer,geography,unit,horizon_months,model_family,model,last_training_period,target_period,actual,prediction,error_actual_minus_prediction,status_or_reason
-GDP_REAL,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-GDP_REAL,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,3,,,,,,,blocked,no admitted observations at matching definition
-ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,6,,,,,,,blocked,no admitted observations at matching definition
-CPI_YOY,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-CPI_YOY,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-FOOD_COST,catalog,РФ,руб.,3,,,,,,,blocked,no admitted observations at matching definition
-FOOD_COST,catalog,РФ,руб.,6,,,,,,,blocked,no admitted observations at matching definition
-FED_SPEND,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-FED_SPEND,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-REG_BALANCE,catalog,Регіон РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-REG_BALANCE,catalog,Регіон РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-IND_OUTPUT,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-IND_OUTPUT,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+GDP_REAL,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+GDP_REAL,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,3,,,,,,,,blocked: no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,6,,,,,,,,blocked: no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
 STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-01,6000,5837.560736,162.439264,retrospective_holdout
 STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-02,5800,5888.672237,-88.672237,retrospective_holdout
 STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-03,6200,5907.663016,292.336984,retrospective_holdout
@@ -85,66 +85,66 @@ STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-03,5400,5971.3
 STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-04,5000,5813,-813,retrospective_holdout
 STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-05,5600,6028.666667,-428.666667,retrospective_holdout
 STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-06,5600,5718.333333,-118.333333,retrospective_holdout
-GRAIN,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
-GRAIN,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
-CROP_AREA,catalog,РФ,тис. га,3,,,,,,,blocked,no admitted observations at matching definition
-CROP_AREA,catalog,РФ,тис. га,6,,,,,,,blocked,no admitted observations at matching definition
-REAL_INCOME,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-REAL_INCOME,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-RETAIL_REAL,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-RETAIL_REAL,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-BUY_POWER,catalog,РФ,кошиків,3,,,,,,,blocked,no admitted observations at matching definition
-BUY_POWER,catalog,РФ,кошиків,6,,,,,,,blocked,no admitted observations at matching definition
-EMP_RATE,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-EMP_RATE,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-WAGE_MEDIAN,catalog,РФ,руб.,3,,,,,,,blocked,no admitted observations at matching definition
-WAGE_MEDIAN,catalog,РФ,руб.,6,,,,,,,blocked,no admitted observations at matching definition
-WAGE_DUE,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-WAGE_DUE,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-BANK_LOANS,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-BANK_LOANS,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-NPL_90,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-NPL_90,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-OIL_OUTPUT,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
-OIL_OUTPUT,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
-GAS_OUTPUT,catalog,РФ,млн м³,3,,,,,,,blocked,no admitted observations at matching definition
-GAS_OUTPUT,catalog,РФ,млн м³,6,,,,,,,blocked,no admitted observations at matching definition
-REFINING,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
-REFINING,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
-PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,blocked,no admitted observations at matching definition
-PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,blocked,no admitted observations at matching definition
-EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
-EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
-IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
-IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ADD,catalog,РФ,од.,3,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ADD,catalog,РФ,од.,6,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,blocked,no admitted observations at matching definition
-REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
-REEXPORT,catalog,Посередник,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
-ANOMALY,catalog,Посередник,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
-ANOMALY,catalog,Посередник,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
-VIOLATION,catalog,Посередник,справ,3,,,,,,,blocked,no admitted observations at matching definition
-VIOLATION,catalog,Посередник,справ,6,,,,,,,blocked,no admitted observations at matching definition
-GRP_REAL,catalog,Регіон РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-GRP_REAL,catalog,Регіон РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-REG_RENT,catalog,Регіон РФ,руб./м²,3,,,,,,,blocked,no admitted observations at matching definition
-REG_RENT,catalog,Регіон РФ,руб./м²,6,,,,,,,blocked,no admitted observations at matching definition
-FED_REVENUE,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-FED_REVENUE,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-M2_RUB,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-M2_RUB,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-CORP_FAILURES,catalog,РФ,підприємств,3,,,,,,,blocked,no admitted observations at matching definition
-CORP_FAILURES,catalog,РФ,підприємств,6,,,,,,,blocked,no admitted observations at matching definition
-CORP_DEBT,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-CORP_DEBT,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-BANK_LCR,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
-BANK_LCR,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
-CASH_WITHDRAWALS,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
-CASH_WITHDRAWALS,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
-ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,3,,,,,,,blocked,no admitted observations at matching definition
-ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,6,,,,,,,blocked,no admitted observations at matching definition
+GRAIN,catalog,РФ,тис. т,3,,,,,,,,blocked: no admitted observations at matching definition
+GRAIN,catalog,РФ,тис. т,6,,,,,,,,blocked: no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,3,,,,,,,,blocked: no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,6,,,,,,,,blocked: no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,3,,,,,,,,blocked: no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,6,,,,,,,,blocked: no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+NPL_90,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+NPL_90,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,3,,,,,,,,blocked: no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,6,,,,,,,,blocked: no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,3,,,,,,,,blocked: no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,6,,,,,,,,blocked: no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,3,,,,,,,,blocked: no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,6,,,,,,,,blocked: no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,,blocked: no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,,blocked: no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked: no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,blocked: no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,,blocked: no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,,blocked: no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,3,,,,,,,,blocked: no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,6,,,,,,,,blocked: no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,3,,,,,,,,blocked: no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,6,,,,,,,,blocked: no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,3,,,,,,,,blocked: no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,6,,,,,,,,blocked: no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,3,,,,,,,,blocked: no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,6,,,,,,,,blocked: no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,3,,,,,,,,blocked: no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,6,,,,,,,,blocked: no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,3,,,,,,,,blocked: no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,6,,,,,,,,blocked: no admitted observations at matching definition
 US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-01,196,125.9,70.1,retrospective_holdout
 US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-02,344.3,125.9,218.4,retrospective_holdout
 US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-03,523.2,125.9,397.3,retrospective_holdout
@@ -361,11 +361,11 @@ BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025
 BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-04,117.29,66.205,51.085,retrospective_holdout
 BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-05,107.14,66.205,40.935,retrospective_holdout
 BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-06,85.4,66.205,19.195,retrospective_holdout
-IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,blocked,insufficient contiguous history / source audit pending
-IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,blocked,insufficient contiguous history / source audit pending
-IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,blocked,insufficient contiguous history / source audit pending
-IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,blocked,insufficient contiguous history / source audit pending
-EU_RU_LNG,auxiliary,ЄС-27,млн м³,3,,,,,,,blocked,insufficient contiguous history / source audit pending
-EU_RU_LNG,auxiliary,ЄС-27,млн м³,6,,,,,,,blocked,insufficient contiguous history / source audit pending
-EU_RU_PIPE,auxiliary,ЄС-27,млн м³,3,,,,,,,blocked,insufficient contiguous history / source audit pending
-EU_RU_PIPE,auxiliary,ЄС-27,млн м³,6,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
