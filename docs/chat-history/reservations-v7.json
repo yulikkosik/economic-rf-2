@@ -1,20 +1,7 @@
 {
   "version": 1,
   "plans": {
-    "android": {
-      "id": "ANDROID-0058",
-      "owner": "android",
-      "status": "ПРАЦЮЄ",
-      "started_at": "2026-12-14",
-      "tasks": [
-        "Метод дзеркального експорту РФ",
-        "Метод дзеркального імпорту РФ",
-        "Контроль реекспорту",
-        "Оцінка похибок митних даних",
-        "Критерії незалежності джерел"
-      ],
-      "scope": "reports/mirror_trade_method_0058.md; без коду, таблиць і main"
-    },
+    "android": null,
     "astra": null
   },
   "history": [
@@ -64,6 +51,29 @@
         "https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/scripts/comtrade_preview.py",
         "https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/tests/test_comtrade_preview.py"
       ]
+    },
+    {
+      "id": "ANDROID-0058",
+      "owner": "android",
+      "status": "ЗАВЕРШЕНО / ВІЛЬНА",
+      "started_at": "2026-12-14",
+      "tasks": [
+        "Метод дзеркального експорту РФ",
+        "Метод дзеркального імпорту РФ",
+        "Контроль реекспорту",
+        "Оцінка похибок митних даних",
+        "Критерії незалежності джерел"
+      ],
+      "scope": "reports/mirror_trade_method_0058.md; без коду, таблиць і main",
+      "finished_at": "2026-12-14",
+      "results": [
+        "Метод експорту описано",
+        "Метод імпорту описано",
+        "Правила реекспорту описано",
+        "Метод похибки і сценарії описано; емпірична похибка не виміряна",
+        "Критерії допуску описано; конкретні записи не перевірено"
+      ],
+      "report": "reports/mirror_trade_method_0058.md"
     }
   ]
 }
