@@ -1,0 +1,5 @@
+period,persons,entities,total,scope,limitation
+2014-Q1,33,0,33,legal_annex_entries_as_of_2014-11-29,single_regime_no_cross_regime_dedup
+2014-Q2,28,2,30,legal_annex_entries_as_of_2014-11-29,single_regime_no_cross_regime_dedup
+2014-Q3,58,21,79,legal_annex_entries_as_of_2014-11-29,single_regime_no_cross_regime_dedup
+2014-Q4,13,5,18,legal_annex_entries_as_of_2014-11-29,single_regime_no_cross_regime_dedup
