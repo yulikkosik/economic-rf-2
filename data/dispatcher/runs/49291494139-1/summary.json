@@ -1,0 +1,929 @@
+{
+  "planned_tasks": 53,
+  "received_tasks": 53,
+  "successful_tasks": 51,
+  "failed_tasks": [
+    {
+      "status": "failed",
+      "error": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.cropwatch.com.cn'. (_ssl.c:1081)\"))",
+      "task": "source_cropwatch",
+      "files": {}
+    },
+    {
+      "status": "failed",
+      "error": "<HTTPError 403: 'Forbidden'>",
+      "task": "source_kontur",
+      "files": {}
+    }
+  ],
+  "core_expected": 6230,
+  "core_filled": 149,
+  "core_confirmed": 0,
+  "core_admissions": 0,
+  "grid_rule_mismatches": [],
+  "tasks": [
+    {
+      "status": "audited",
+      "code": "ACTIVITY_LIGHT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_ACTIVITY_LIGHT",
+      "files": {
+        "gaps.csv": "bc2f686472e44e81c7b7a5634a4729b9d0560d041fcb3b61182661ba505dd1b5"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "ANOMALY",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_ANOMALY",
+      "files": {
+        "gaps.csv": "87c258eb9c7e22c0d0104ef5a868aa8aa4442669b6b8fa6539ab8d80211abe28"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "BANK_LCR",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bis"
+      ],
+      "task": "audit_BANK_LCR",
+      "files": {
+        "gaps.csv": "fa93441cbcf08e93b329f7095610cd554567a2511c797d226c5f49d267b128ff"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "BANK_LOANS",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bis"
+      ],
+      "task": "audit_BANK_LOANS",
+      "files": {
+        "gaps.csv": "579a3e0e4842db788edba579a607e2b6db228ca0f19746e4d92ff070d1ab0a1b"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "BUY_POWER",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "prices",
+        "levada"
+      ],
+      "task": "audit_BUY_POWER",
+      "files": {
+        "gaps.csv": "2149b67e8929ec9a3e2c55053b48f4b8bff935183eac1d0d7fe3be0416db8e54"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "CASH_WITHDRAWALS",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_CASH_WITHDRAWALS",
+      "files": {
+        "gaps.csv": "4057878a057c5ef69e726babf7058649bb86e8713315b447ed3b32177535f97d"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "CORP_DEBT",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "novatek",
+        "bis"
+      ],
+      "task": "audit_CORP_DEBT",
+      "files": {
+        "gaps.csv": "faa72f5f5314a359b1b76ce3680801b6227c83c2ebed3a9d2fdf4a8893122bee"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "CORP_FAILURES",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "kontur"
+      ],
+      "task": "audit_CORP_FAILURES",
+      "files": {
+        "gaps.csv": "9a4f43e1ae9396e88a97b2393a054e2e66b44afce5a400c39976870d3367425d"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "CPI_YOY",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "prices",
+        "prices_old"
+      ],
+      "task": "audit_CPI_YOY",
+      "files": {
+        "gaps.csv": "6d4f31ebb5b7df775ea00892fbf7c9f819eae4d7188781b08d68c304ac9d7bb5"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "CROP_AREA",
+      "expected": 35,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 35,
+      "enumerated_gaps": 35,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "usda",
+        "cropwatch"
+      ],
+      "task": "audit_CROP_AREA",
+      "files": {
+        "gaps.csv": "8a1ada1b5a91f1c049cb8f1968c293f00548f629369d21ccc9da0cd69a19ba43"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "EMP_RATE",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "levada"
+      ],
+      "task": "audit_EMP_RATE",
+      "files": {
+        "gaps.csv": "046390865a1872801a8bd2fa18573816db9eb70002385f373e35c3c91a2862d6"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "ENERGY_OUTAGE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_ENERGY_OUTAGE",
+      "files": {
+        "gaps.csv": "89b14f54ed34f4cb35160e16bacc5ee02156709d3944d5922e208c4b93b7a2c3"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "EXPORT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "portwatch",
+        "crea"
+      ],
+      "task": "audit_EXPORT",
+      "files": {
+        "gaps.csv": "a6794d90420025adbfae223e98712b6495261b9ce5b01a9d9cdcb61e1cc23607"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "FED_REVENUE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "crea",
+        "bofit"
+      ],
+      "task": "audit_FED_REVENUE",
+      "files": {
+        "gaps.csv": "876a6aef4c33eef1f7c362657256e2131e29cdf8f1af44b61f01077828a26b7b"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "FED_SPEND",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bofit"
+      ],
+      "task": "audit_FED_SPEND",
+      "files": {
+        "gaps.csv": "529be1f1a4f9b239de1f10093230b65f28c7535a65cd67a776254372562e38e5"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "FOOD_COST",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "prices"
+      ],
+      "task": "audit_FOOD_COST",
+      "files": {
+        "gaps.csv": "4cb243f3c5934ac0ff4aff25fdf45cc4bd764661c3fe2cd1f76771fb9de84717"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "GAS_OUTPUT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "novatek",
+        "jodi"
+      ],
+      "task": "audit_GAS_OUTPUT",
+      "files": {
+        "gaps.csv": "cdb8dfb54fc53b6292608b19471856747db297a583bc55f681684e5b572488b5"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "GDP_REAL",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bofit"
+      ],
+      "task": "audit_GDP_REAL",
+      "files": {
+        "gaps.csv": "14d19bfdd167d7202c64ff792e1383c74b317fdd938f609b61304327c09f5c7a"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "GRAIN",
+      "expected": 35,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 35,
+      "enumerated_gaps": 35,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "usda",
+        "cropwatch"
+      ],
+      "task": "audit_GRAIN",
+      "files": {
+        "gaps.csv": "202e905231c81ff8b49c60e483dbd4e5fcb3a759e306beea168fc4ae8dbada4d"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "GRP_REAL",
+      "expected": 35,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 35,
+      "enumerated_gaps": 35,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_GRP_REAL",
+      "files": {
+        "gaps.csv": "61984c3dea4ff59c62365fa8d69bb5b5cd7347b834e650f2ee1ba8fda9ea7158"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "IMPORT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "portwatch"
+      ],
+      "task": "audit_IMPORT",
+      "files": {
+        "gaps.csv": "d39e7e760b193dda66abebff5d21647a9cbb9af0ec381fe2e9d053ebd48b4914"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "IND_OUTPUT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "portwatch"
+      ],
+      "task": "audit_IND_OUTPUT",
+      "files": {
+        "gaps.csv": "28ddab4966808ff999db18f8a6125185178482c4dd6c2502e9d40ff05275e5fe"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "M2_RUB",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bofit"
+      ],
+      "task": "audit_M2_RUB",
+      "files": {
+        "gaps.csv": "ece3f8fd6fbb4a48b555645199a54ae0b37b6ad06cf2f9d9d1206dc2da75e330"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "NPL_90",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "bis"
+      ],
+      "task": "audit_NPL_90",
+      "files": {
+        "gaps.csv": "cbe6a5e91ad006d9ee6e4dc20f40b266489535a20052808a9902f7e4e26ed4ca"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "OIL_OUTPUT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "jodi",
+        "crea"
+      ],
+      "task": "audit_OIL_OUTPUT",
+      "files": {
+        "gaps.csv": "a1cf56a677ecb3413565d35a3c1121040d6a1fc35f2082f30268e553313b60ce"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "PETROL_PRICE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_PETROL_PRICE",
+      "files": {
+        "gaps.csv": "00f520a280ee6743468efeb85cf3d23b39dcac4fe1ae52cbe23a5bf5ee4c1d04"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "REAL_INCOME",
+      "expected": 143,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 143,
+      "enumerated_gaps": 143,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "levada"
+      ],
+      "task": "audit_REAL_INCOME",
+      "files": {
+        "gaps.csv": "e6aa4b3d8b81e01aafaca5ca5e904df8f42e321f53febeaa0de1d9eedfa2ab8e"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "REEXPORT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_REEXPORT",
+      "files": {
+        "gaps.csv": "e5012fb4de7336aabeb92b21e61a83b2abfed46a612d40097a9072678511526b"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "REFINING",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "jodi"
+      ],
+      "task": "audit_REFINING",
+      "files": {
+        "gaps.csv": "1f5566d5eeca8cda3ecfc956e7a2805a472782a89f223dfab30b15e4a75349df"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "REG_BALANCE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_REG_BALANCE",
+      "files": {
+        "gaps.csv": "1d90db2f5971195c3f197e20ca0c536c4d26653e2f1adf24c24e46813ec3e8e5"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "REG_RENT",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_REG_RENT",
+      "files": {
+        "gaps.csv": "f9d6ae1c5f5d898b16009efe6b1331f33cf6418269b007bc23d92fd22bfbcefe"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "RETAIL_REAL",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [
+        "prices",
+        "prices_old"
+      ],
+      "task": "audit_RETAIL_REAL",
+      "files": {
+        "gaps.csv": "387b8cb0f52a1d0c5b63c54820988764a2e73b23a02690b235e767669596803c"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "SANCTION_ACTIVE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_SANCTION_ACTIVE",
+      "files": {
+        "gaps.csv": "a579e1dea0747c0f6662aee9d2bb29e51b784ec93e0e2140127c09453c699945"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "SANCTION_ADD",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_SANCTION_ADD",
+      "files": {
+        "gaps.csv": "0c3617d01c3bfd4a66d08ec551e1307926ed48d85c249d2e8912140e9c435833"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "STEEL",
+      "expected": 183,
+      "filled": 149,
+      "confirmed": 0,
+      "missing": 34,
+      "enumerated_gaps": 34,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_STEEL",
+      "files": {
+        "gaps.csv": "af088f5f9cd3f43a233beb5ece9e07975d026bf618886487d054a722452c36b7"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "VIOLATION",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_VIOLATION",
+      "files": {
+        "gaps.csv": "6c6dec74e5fd02504dc69effad96ed5e7d1229a3f5c9b6929a95def5853f05c6"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "WAGE_DUE",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_WAGE_DUE",
+      "files": {
+        "gaps.csv": "7706c09190e3546580b224d6a985637db849430889c26453d5fc898ced9e440e"
+      }
+    },
+    {
+      "status": "audited",
+      "code": "WAGE_MEDIAN",
+      "expected": 183,
+      "filled": 0,
+      "confirmed": 0,
+      "missing": 183,
+      "enumerated_gaps": 183,
+      "grid_rule_matches": true,
+      "candidate_sources": [],
+      "task": "audit_WAGE_MEDIAN",
+      "files": {
+        "gaps.csv": "9b41637314b473a91b814213d848c68ce1be388f4131bc7f54a1f34f6c22d025"
+      }
+    },
+    {
+      "status": "computed",
+      "rows": 1811,
+      "signals": 69,
+      "series": 93,
+      "limitations": "latest-vintage trailing diagnostics; not causal or calibrated crisis probabilities",
+      "task": "aux_diagnostics",
+      "files": {
+        "structural_diagnostics.csv": "2d2863efb6e1278c0ce8ad3b445b8d026d436014f0f634e98a109e6458d9cf0b",
+        "monthly_coverage.csv": "6b351fa39fe62e9ac42b78362bd83340d967e2314b9ed3f1fde57522a810e0a4"
+      }
+    },
+    {
+      "status": "inventoried",
+      "rows": 59,
+      "limitations": "inventory not source approval",
+      "task": "registry_audit",
+      "files": {
+        "source_inventory.csv": "80f515e2dc8639c2812801402305a79940e3980befe8e379ecc24e3ed13ddd2c"
+      }
+    },
+    {
+      "url": "https://data.bis.org/",
+      "final_host": "data.bis.org",
+      "bytes": 210919,
+      "sha256": "1396d579a8d30df904e8f3cefbfd2def620b541a7c4abb322185ab2893849448",
+      "content_type": "text/html; charset=utf-8",
+      "etag": "W/\"eqduw9kfyk4iqr\"",
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:59.896560+00:00",
+      "targets": [
+        "BANK_LOANS",
+        "NPL_90",
+        "BANK_LCR",
+        "CORP_DEBT"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "BIS Data Portal | Bank for International Settlements",
+      "task": "source_bis",
+      "files": {}
+    },
+    {
+      "url": "https://www.bofit.fi/en/",
+      "final_host": "www.bofit.fi",
+      "bytes": 129422,
+      "sha256": "c07006d71ea8ec19e676fd4a168ea8241a72fd125b5bab0ddb24a425de20dd04",
+      "content_type": "text/html; charset=utf-8",
+      "etag": null,
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:56.045639+00:00",
+      "targets": [
+        "GDP_REAL",
+        "FED_SPEND",
+        "FED_REVENUE",
+        "M2_RUB"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "BOFIT&#x27;s web service",
+      "task": "source_bofit",
+      "files": {}
+    },
+    {
+      "url": "https://energyandcleanair.org/",
+      "final_host": "energyandcleanair.org",
+      "bytes": 494981,
+      "sha256": "84b92744ff229fb9c6a649fea628eedc2e5d3c920eb86ad16cb9ca36175d76c8",
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:57.621197+00:00",
+      "targets": [
+        "OIL_OUTPUT",
+        "EXPORT",
+        "FED_REVENUE"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "Centre for Research on Energy and Clean Air",
+      "task": "source_crea",
+      "files": {}
+    },
+    {
+      "status": "failed",
+      "error": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.cropwatch.com.cn'. (_ssl.c:1081)\"))",
+      "task": "source_cropwatch",
+      "files": {}
+    },
+    {
+      "url": "https://www.jodidata.org/",
+      "final_host": "www.jodidata.org",
+      "bytes": 39603,
+      "sha256": "04f738b61f53eb440623de166d726aa18d261b245e1ae80b6609134b106ff6cf",
+      "content_type": "text/html; charset=utf-8",
+      "etag": null,
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:56.224572+00:00",
+      "targets": [
+        "OIL_OUTPUT",
+        "GAS_OUTPUT",
+        "REFINING"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "Joint Organizations Data Initiative | Oil and Gas Data Transparency",
+      "task": "source_jodi",
+      "files": {}
+    },
+    {
+      "status": "failed",
+      "error": "<HTTPError 403: 'Forbidden'>",
+      "task": "source_kontur",
+      "files": {}
+    },
+    {
+      "url": "https://www.levada.ru/indikatory/sotsialno-ekonomicheskie-indikatory/",
+      "final_host": "www.levada.ru",
+      "bytes": 169921,
+      "sha256": "e535d385ff078d5f7b345c82677d9a68698c960d952341ef1d6facf1a0e5fc04",
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:56.960690+00:00",
+      "targets": [
+        "REAL_INCOME",
+        "EMP_RATE",
+        "BUY_POWER"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "Левада-Центр : Социально-экономические индикаторы",
+      "task": "source_levada",
+      "files": {}
+    },
+    {
+      "url": "https://www.novatek.ru/common/upload/doc/Novatek_FS_12m2025_ENG.pdf",
+      "final_host": "www.novatek.ru",
+      "bytes": 1785499,
+      "sha256": "f1e32777cd9a3dcfcd383119afb7604a2a33482c9767d21ab7c0fc2f959d2520",
+      "content_type": "application/pdf",
+      "etag": "\"698c2901-1b3e9b\"",
+      "last_modified": "Wed, 11 Feb 2026 07:00:17 GMT",
+      "retrieved": "2026-12-14T12:57:57.608661+00:00",
+      "targets": [
+        "CORP_DEBT",
+        "GAS_OUTPUT"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "task": "source_novatek",
+      "files": {}
+    },
+    {
+      "url": "https://portwatch.imf.org/",
+      "final_host": "portwatch.imf.org",
+      "bytes": 219825,
+      "sha256": "22367c0fd5c7951692970eaa2003a692a9afb82ef2a79ff428afbd20035e8fb7",
+      "content_type": "text/html; charset=utf-8",
+      "etag": "W/\"35ab1-+elJZzQrxXYkJ3O8xZ5DYUxZPy8\"",
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:56.489517+00:00",
+      "targets": [
+        "EXPORT",
+        "IMPORT",
+        "IND_OUTPUT"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "PortWatch",
+      "task": "source_portwatch",
+      "files": {}
+    },
+    {
+      "url": "https://data.mendeley.com/datasets/n3zjsfdbvr/2",
+      "final_host": "data.mendeley.com",
+      "bytes": 124382,
+      "sha256": "16e5797893bb071e219a42d45eddd043b47df8607742e3ccd09007a6b5221558",
+      "content_type": "text/html; charset=utf-8",
+      "etag": "W/\"1e5de-mxRikxqDCHVeK8K2HITfJoCmRYU\"",
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:57:57.531876+00:00",
+      "targets": [
+        "CPI_YOY",
+        "FOOD_COST",
+        "RETAIL_REAL",
+        "BUY_POWER"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "Sanctions and Russian Online Prices - Replication Data - Mendeley Data",
+      "task": "source_prices",
+      "files": {}
+    },
+    {
+      "url": "https://data.mendeley.com/datasets/wt93jy5f2x/1",
+      "final_host": "data.mendeley.com",
+      "bytes": 123214,
+      "sha256": "ad0afb805d58ffb5bf98d9d62c178f01df1286ed35946b78f1c5490f8fa49a6c",
+      "content_type": "text/html; charset=utf-8",
+      "etag": "W/\"1e14e-tTvLK7jwJ5oXwbAhKAJtGqBp3Sw\"",
+      "last_modified": null,
+      "retrieved": "2026-12-14T12:58:01.312119+00:00",
+      "targets": [
+        "CPI_YOY",
+        "RETAIL_REAL"
+      ],
+      "status": "catalog_retrieved",
+      "core_admissions": 0,
+      "scope": "candidate source; primary provenance and definitions require audit",
+      "rows": 0,
+      "title": "Household applicances prices from a Russian online marketplace - Mendeley Data",
+      "task": "source_prices_old",
+      "files": {}
+    },
+    {
+      "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip",
+      "final_host": "apps.fas.usda.gov",
+      "bytes": 10461527,
+      "sha256": "fd93e6fd244ce0e212957d6c377dc1b57c09a75875b48587e2d83bdcb0cf5f4d",
+      "content_type": "application/x-zip-compressed",
+      "etag": "\"66e4ac4c588dd1:0\"",
+      "last_modified": "Thu, 10 Dec 2026 16:44:47 GMT",
+      "retrieved": "2026-12-14T12:58:15.050098+00:00",
+      "targets": [
+        "GRAIN",
+        "CROP_AREA"
+      ],
+      "status": "research_extract",
+      "core_admissions": 0,
+      "scope": "USDA marketing-year commodity estimates; not automatically calendar-year or independently measured",
+      "rows": 18764,
+      "columns": [
+        "Commodity_Code",
+        "Commodity_Description",
+        "Country_Code",
+        "Country_Name",
+        "Market_Year",
+        "Calendar_Year",
+        "Month",
+        "Attribute_ID",
+        "Attribute_Description",
+        "Unit_ID",
+        "Unit_Description",
+        "Value"
+      ],
+      "task": "source_usda",
+      "files": {
+        "usda_russia.csv": "cae2ab7e9f644cfde393a7a790dc355179e73a9672972f722ed1db1f4d09eb85"
+      }
+    },
+    {
+      "status": "candidate_extract",
+      "rows": 356,
+      "source_sha256": "df8c6bd8f3df0a6686ede2ed4090ab9181143b65104ef3b4413633f8895cc97c",
+      "core_admissions": 0,
+      "task": "trade_candidates",
+      "files": {
+        "core_trade_candidates.csv": "9d5c7e5bfcada7f6021b7f76c5008fe16c65662f82d4302382035151d995ec84"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "CPI_YOY",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "prices",
+    "prices_old"
+  ],
+  "task": "audit_CPI_YOY",
+  "files": {
+    "gaps.csv": "6d4f31ebb5b7df775ea00892fbf7c9f819eae4d7188781b08d68c304ac9d7bb5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "STEEL",
+  "expected": 183,
+  "filled": 149,
+  "confirmed": 0,
+  "missing": 34,
+  "enumerated_gaps": 34,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_STEEL",
+  "files": {
+    "gaps.csv": "af088f5f9cd3f43a233beb5ece9e07975d026bf618886487d054a722452c36b7"
+  }
+}
