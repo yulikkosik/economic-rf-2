@@ -1,0 +1,47 @@
+{
+  "positive": 2,
+  "negative": [
+    {
+      "name": "wrong title",
+      "rejected": true,
+      "error": "Error: wrong Census page"
+    },
+    {
+      "name": "wrong balance",
+      "rejected": true,
+      "error": "Error: balance mismatch"
+    },
+    {
+      "name": "wrong annual sum",
+      "rejected": true,
+      "error": "Error: annual reconciliation 2026"
+    },
+    {
+      "name": "missing total",
+      "rejected": true,
+      "error": "Error: missing annual total 2026"
+    },
+    {
+      "name": "duplicate period",
+      "rejected": true,
+      "error": "Error: duplicate period 2026-01"
+    },
+    {
+      "name": "missing middle month",
+      "rejected": true,
+      "error": "Error: noncontiguous periods"
+    },
+    {
+      "name": "invalid value",
+      "rejected": true,
+      "error": "Error: non-numeric cell"
+    },
+    {
+      "name": "negative price",
+      "rejected": true,
+      "error": "Error: invalid Brent price"
+    }
+  ],
+  "execution": "Parser functions run on constructed fixtures using values from current web tables; no live HTML fetched by this program in this environment.",
+  "live_download_tested": false
+}
