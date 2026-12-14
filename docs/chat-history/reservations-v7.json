@@ -18,22 +18,22 @@
         "Автоматизоване отримання міжнародних першоджерел, контроль версій і походження",
         "Інтеграційний контроль якості, готовності та відмов економічної моделі"
       ],
-      "scope": "reports/block0051/ та власний генератор у цій папці; без змін main; розширення таблиць на наявних джерелах; reports/block0051/checkpoint0070/; scripts/bulk_ingest/ і .github/workflows/economic-bulk-pilot.yml (лише engie-chat-sync); scripts/bulk_v3/, .github/workflows/economic-bulk-expansion.yml, data/bulk_expansion/ (sync only); scripts/bulk_v4/, scripts/automation/, data/bulk_v4/, data/automation/, sync workflows; scheduler-only PR33 in main; scripts/dispatcher/, data/dispatcher/, scripts/research_products/, scripts/external_research/, data/research_products/, data/external_research/, PR34 scheduler",
+      "scope": "reports/block0051/ та власний генератор у цій папці; без змін main; розширення таблиць на наявних джерелах; reports/block0051/checkpoint0070/; scripts/bulk_ingest/ і .github/workflows/economic-bulk-pilot.yml (лише engie-chat-sync); scripts/bulk_v3/, .github/workflows/economic-bulk-expansion.yml, data/bulk_expansion/ (sync only); scripts/bulk_v4/, scripts/automation/, data/bulk_v4/, data/automation/, sync workflows; scheduler-only PR33 in main; scripts/dispatcher/, data/dispatcher/, scripts/research_products/, scripts/external_research/, data/research_products/, data/external_research/, PR34 scheduler; scripts/price_research/, data/price_research/ та sync workflow",
       "resumes": "CHROME-0051",
-      "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/external_research/runs/49293793470-1/summary.json",
+      "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/price_research/runs/49320166440-1/summary.json",
       "progress": [
         "ЧАСТКОВО: основні 149/6230 дослідницьких, 0 незалежних; 93 допоміжних ряди/9837 клітинок (+5930)",
-        "ЧАСТКОВО: 13290 Eurostat рядків, 18764 USDA записи, 506 аграрних кандидатів у 16 рядах, 3360 NASA POWER кліматичних значень 1991–2025",
+        "ЧАСТКОВО: 9 400 351 валідних первинних цінових записів двох архівів, 2780 допоміжних агрегатів, 53 паливних рівні; попередні USDA, Eurostat, NASA збережені.",
         "ЧАСТКОВО: контроль хешів, одиниць і географічних кодів, 114 перекриттів EU збігаються; 89 історичних іменованих одиниць NASA, не built-up",
         "ЧАСТКОВО: 354 автоматизовані ретроспективні порівняння, не справжні історичні прогнози через відсутність версій",
         "ВИКОНАНО ДЛЯ ЗРІЗУ: 38/38 аудит прогалин, 6081 незаповнена клітинка, 356 торговельних кандидатів, 506 аграрних кандидатів; основні 149/6230 без змін",
         "ЧАСТКОВО: корпоративний моніторинг 19 галузевих рядків, розрахунок боргу й ліквідності 1 компанії за 2024–2025; системна банківська ліквідність не отримана",
         "ЧАСТКОВО: 1811 структурних оцінок та 69 сигналів на допоміжній панелі; не валідовані кризові імовірності",
         "ЧАСТКОВО: 108 умовних сценаріїв інфляції, доходів і видатків в індексах; не фактичні або калібровані прогнози РФ",
-        "ЧАСТКОВО: 51/53 підзавдань диспетчера у двох запусках; PR34 злито; зовнішній пакет 7/8, GDELT HTTP429, NASA 4/4, DataCite 2/2, аграрний модуль успішний; розклад/команди не перевірено",
+        "ЧАСТКОВО: Tavily і Firecrawl авторизовано в ChatGPT; GitHub Actions 49320166440, 11/13 цінових завдань, два відхилені; результат записаний.",
         "ВИКОНАНО ДЛЯ ЗРІЗУ: перевірки хешів, аудит, інтеграція та автоматичний статус; звіти 49293793470"
       ],
-      "remaining": "37 порожніх основних рядів, 0 незалежних клітинок; 356 торговельних та 506 аграрних кандидатів потребують методологічного допуску. GDELT HTTP429, Контур HTTP403, CropWatch TLS; не обходити. Firecrawl/Tavily/GitLab потребують підключення користувачем. Десять комплексних напрямів не завершені.",
+      "remaining": "37 порожніх основних рядів, 0 незалежних клітинок; цінові, торговельні й аграрні кандидати потребують методологічного допуску. Firecrawl/Tavily доступні в ChatGPT, GitLab виключено. Десять напрямів не завершені.",
       "execution": "Команда РОБИ: негайно максимально делегувати GitHub та доступним зовнішнім сервісам, 80% ресурсів на фактичні дані; без платних сервісів без згоди; не підміняти факти кандидатами."
     },
     "astra": null
