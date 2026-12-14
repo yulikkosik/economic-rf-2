@@ -1,0 +1,85 @@
+{
+  "us": {
+    "rows": 418,
+    "old_periods": 418,
+    "exact_match_rows": 418
+  },
+  "brent": {
+    "rows": 431,
+    "old_periods": 431,
+    "exact_match_rows": 431
+  },
+  "eu": {
+    "rows": 114,
+    "periods": 57,
+    "annual_control": [
+      [
+        2022,
+        24,
+        55049.829402,
+        202528.974412,
+        55050,
+        202529,
+        -0.17059799999697134,
+        -0.025587999989511445
+      ],
+      [
+        2023,
+        24,
+        38293.902087,
+        50791.396092,
+        38318,
+        50791,
+        -24.09791299999779,
+        0.39609200000268174
+      ],
+      [
+        2024,
+        24,
+        31993.838475,
+        36263.31489,
+        31986,
+        36263,
+        7.8384750000004715,
+        0.31489000000146916
+      ],
+      [
+        2025,
+        24,
+        30297.889184,
+        28069.679432,
+        30177,
+        27929,
+        120.88918399999966,
+        140.67943200000082
+      ]
+    ]
+  },
+  "comtrade": {
+    "rows": 70,
+    "reporter_counts": {
+      "51": 10,
+      "392": 12,
+      "398": 12,
+      "417": 12,
+      "699": 12,
+      "792": 12
+    },
+    "unique_keys": 70,
+    "reported_false": 70
+  },
+  "core_admission": 0,
+  "input_blobs": {
+    "data/bulk_ingest/runs/49280563583-1/census/data.csv": "a20c8dac7133a481b88cc1b19456ffd33fe21eed",
+    "data/bulk_ingest/runs/49280563583-1/brent/data.csv": "deda381cbd6bcf1ea190d8a528765f848c3a132d",
+    "data/raw/android0060/us_census_trade_monthly_1992_2018.csv": "d93585253075916d14f6f64a9d779a66ff7712e8",
+    "data/raw/android0060/us_census_trade_monthly.csv": "1515b0a4acf689c86c06cefbbe5a4ed4a8435ed6",
+    "data/raw/android0060/eia_brent_monthly.csv": "3df1e388f3f9e349e6792afe391c0269190aad4d",
+    "data/bulk_ingest/runs/49280563583-1/comext/data.csv": "6d25a343eb67d7076bcb41e71735bfd6cb692b9c",
+    "data/bulk_ingest/runs/49280563583-1/comtrade_india/data.csv": "6b5aa358dde89e8864bf967345e8a8a1a213fd4e",
+    "data/bulk_ingest/runs/49280563583-1/comtrade_other/data.csv": "10ca9d7161ade831aa11074958e84c02109c5173",
+    "reports/block0051/checkpoint0069/table1_auxiliary.csv": "5e0c8146c4af4175dbcfe4f4953e86aabab0e421",
+    "data/raw/android0060/eu_comext_trade_annual.csv": "48a44eb1e917f787beef26f295149d38181b1138"
+  },
+  "note": "Exact comparisons with prior transcriptions, not independent cross-source validation. Eurostat annual revisions/rounding retained; Comtrade aggregate status isReported=false needs further provenance review."
+}
