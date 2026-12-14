@@ -58,6 +58,11 @@ const pins={
     "path": "reports/audited.csv",
     "blob": "8263ec693cff373d7061267cf768290922451558"
   },
+  "steel1992_1995": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/steel_1992_1995.csv",
+    "blob": "cdd952958955215d78dda783b5a0eaf8e353f866"
+  },
   "steel1999_2010": {
     "ref": "engie-chat-sync",
     "path": "reports/block0051/steel_1999_2010.csv",
@@ -87,7 +92,7 @@ function build(inputs){
  for(const c of catalog)newSeries(c.code,c.indicator,c.geography,c.unit,c.frequency,"catalog","sum","no_admitted_observation",c.sources);
  const steel=series.get("STEEL");steel.status="research_estimate_not_independently_confirmed";steel.source="worldsteel, archived publications; upstream independence not established";
  function add(s,p,v,source,status=s.status){assert(isMonth(p)&&p>="1991-01"&&p<="2026-11"&&finite(v)&&v>=0&&!s.monthly.has(p),"invalid/duplicate "+s.code+" "+p);s.monthly.set(p,v);lineage.push([s.code,p,v,s.unit,source,status,"2026-12-14","original release date not verified; retrospective only"])}
- for(const k of ["steel1999_2010","steelEarly","steel2014","steelMain"])for(const r of parse(inputs[k]))add(steel,r.period,Math.round(Number(r.Russia_Mt)*1000),r.url);
+ for(const k of ["steel1992_1995","steel1999_2010","steelEarly","steel2014","steelMain"])for(const r of parse(inputs[k]))add(steel,r.period,Math.round(Number(r.Russia_Mt)*1000),r.url);
  const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
  const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
  for(const k of ["usEarly","usLate"])for(const r of parse(inputs[k])){add(ux,r.period,Number(r.us_imports_from_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html");add(ui,r.period,Number(r.us_exports_to_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html")}
@@ -105,7 +110,7 @@ function build(inputs){
  for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
  function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
  for(const s of series.values())for(const p of grid){if(!expected(s,p))continue;if(p.includes("Q")){const y=Number(p.slice(0,4)),q=Number(p.at(-1)),ms=[1,2,3].map(i=>s.monthly.get(month(y,3*(q-1)+i)));if(ms.every(finite))s.cells.set(p,s.agg==="mean"?mean(ms):sum(ms))}else if(s.monthly.has(p))s.cells.set(p,s.monthly.get(p))}
- assert(steel.monthly.size===331,"steel monthly count");assert(steel.cells.size===149,"steel coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
+ assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
  const factHead=["code","indicator","geography","unit","frequency","status","expected","filled","filled_pct","confirmed",...grid];
  function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,0,...grid.map(p=>s.cells.get(p)??"")]}
  const primary=[],aux=[];for(const s of series.values())(s.layer==="catalog"?primary:aux).push(factRow(s));
