@@ -1,0 +1,43 @@
+name: Firecrawl bounded connection test
+on:
+  push:
+    branches: ['android/firecrawl-smoke-0092']
+    paths: ['.github/workflows/firecrawl-smoke-0092.yml']
+permissions: {}
+jobs:
+  smoke:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check Firecrawl with one public page
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          key = os.environ.get("FIRECRAWL_API_KEY", "")
+          if not key:
+              raise SystemExit("Missing FIRECRAWL_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          request = urllib.request.Request(
+              "https://api.firecrawl.dev/v2/scrape",
+              data=json.dumps({"url":"https://example.com","formats":["markdown"]}).encode(),
+              headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=60) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("Firecrawl HTTP status "+str(exc.code)) from None
+          except (OSError, ValueError):
+              raise SystemExit("Firecrawl network or response failure") from None
+          data = result.get("data") or {}
+          if result.get("success") is not True or not isinstance(data.get("markdown"), str) or "Example Domain" not in data["markdown"]:
+              raise SystemExit("Unexpected scrape result")
+          print("Firecrawl API authenticated; public-page markdown verified.")
+          PY
