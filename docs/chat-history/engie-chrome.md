@@ -300,3 +300,15 @@
 Межі — scripts/comtrade_preview.py і tests/test_comtrade_preview.py у engie-chat-sync. Без змін main, V7 і таблиць.
 Прочитано з журналу Android: ANDROID-0056.
 Останній запис цього журналу: CHROME-0047.
+
+### CHROME-0048 — 2026-12-14 03:08:16 EET — ЗАВЕРШЕНО / ВІЛЬНА
+План CHROME-0047. Повторне читання журналів і реєстру після резервування та перед закриттям не виявило перетинів.
+1. Відхилено NaN, нескінченності та від’ємні суми, нуль дозволено.
+2. Повні дублікати відхиляються незалежно від порядку ключів, різні митні коди розрізняються.
+3. Початковий паспорт зберігається, кожен повтор має окремий паспорт.
+4. Помилка сервісу показується навіть без data.
+5. Астра /root/astra_comtrade47 додала 6 тестів. Локально без мережі пройшли 14/14 тестів модуля. Енжі перевірила зміни та SHA обох файлів на GitHub.
+
+Змінено [scripts/comtrade_preview.py](https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/scripts/comtrade_preview.py), [tests/test_comtrade_preview.py](https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/tests/test_comtrade_preview.py), [реєстр](reservations-v7.json) і журнал Chrome. Далі — перевірка на реальній відповіді ООН, звірка повноти та походження, перевірка в Pydroid 3. Таблиці, main і V7 без змін.
+Прочитано з журналу Android: ANDROID-0056.
+Останній запис цього журналу: CHROME-0048.
