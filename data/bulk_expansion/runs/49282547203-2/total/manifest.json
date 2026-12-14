@@ -1,0 +1,15 @@
+{
+  "source": "total",
+  "started": "2026-12-14T12:07:49.288869+00:00",
+  "status": "parsed",
+  "rows": 666,
+  "admission": "research only",
+  "source_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=EN&freq=M&reporter=EU27_2020&partner=RU&product=TOTAL&flow=1&flow=2&indicators=VALUE_IN_EUROS&sinceTimePeriod=1992-01",
+  "sha256": "ce83be9ceeb71332ba6860a9857b5e94c3f5310779fcc57ac100b54e3e2ab41c",
+  "bytes": 27776,
+  "retrieved": "2026-12-14T12:07:51.450468+00:00",
+  "first_period": "1999-01",
+  "last_period": "2026-09",
+  "scope": "EU27 reporting aggregate; partner RU; CIF/FOB on EU side; no Russian valuation conversion",
+  "finished": "2026-12-14T12:07:51.454197+00:00"
+}
