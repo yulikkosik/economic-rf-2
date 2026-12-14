@@ -1,0 +1,11 @@
+{
+  "url": "https://www.census.gov/foreign-trade/balance/c4621.html",
+  "retrieved_utc": "2026-12-14T21:05:35.423853+00:00",
+  "requests": 0,
+  "status": "parsed",
+  "sha256": "72f4500083418fa7633f8f2ed483fa92843e482b5e02334f08543c9f88b58961",
+  "bytes": 190044,
+  "monthly_rows": 418,
+  "replayed_from": "49392614908-1",
+  "replayed_utc": "2026-12-14T21:08:48.662974+00:00"
+}
