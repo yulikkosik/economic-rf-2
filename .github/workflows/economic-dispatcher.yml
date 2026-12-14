@@ -1,0 +1,82 @@
+name: Economic RF gap-driven dispatcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/economic-dispatcher.yml'
+      - 'scripts/dispatcher/**'
+permissions:
+  contents: read
+concurrency:
+  group: economic-dispatcher
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          matrix="$(python scripts/dispatcher/pipeline.py plan)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  work:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute delegated task
+        env:
+          TASK: ${{ matrix.id }}
+        run: python scripts/dispatcher/pipeline.py "$TASK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dispatch-${{ matrix.id }}
+          path: dispatch-output/${{ matrix.id }}/
+          retention-days: 3
+          if-no-files-found: warn
+  publish:
+    needs: [plan, work]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dispatch-*
+          path: collected
+      - run: python scripts/dispatcher/pipeline.py collect
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dispatcher-summary
+          path: data/dispatcher/runs/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 7
+      - name: Persist validated task outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "data/dispatcher/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git commit -m "Dispatcher research checkpoint ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for i in 1 2 3 4 5; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
