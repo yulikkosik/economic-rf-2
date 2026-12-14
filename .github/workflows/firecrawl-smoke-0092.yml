@@ -31,13 +31,31 @@ jobs:
           )
           try:
               with urllib.request.build_opener(NoRedirect()).open(request, timeout=60) as response:
+                  print("API HTTP status:", response.status)
                   result = json.load(response)
           except urllib.error.HTTPError as exc:
               raise SystemExit("Firecrawl HTTP status "+str(exc.code)) from None
           except (OSError, ValueError):
               raise SystemExit("Firecrawl network or response failure") from None
-          data = result.get("data") or {}
-          if result.get("success") is not True or not isinstance(data.get("markdown"), str) or "Example Domain" not in data["markdown"]:
-              raise SystemExit("Unexpected scrape result")
+          obj = result if isinstance(result, dict) else {}
+          data = obj.get("data") if isinstance(obj.get("data"), dict) else {}
+          meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+          md = data.get("markdown")
+          status = meta.get("statusCode")
+          diagnostic_flags = {
+              "object": isinstance(result, dict),
+              "success_true": obj.get("success") is True,
+              "data_object": isinstance(obj.get("data"), dict),
+              "markdown_string": isinstance(md, str),
+              "markdown_length": len(md) if isinstance(md, str) else 0,
+              "expected_text": isinstance(md, str) and "example domain" in md.casefold(),
+              "source_status": status if type(status) is int and 100 <= status <= 599 else None,
+              "source_error": bool(meta.get("error")),
+              "api_error": bool(obj.get("error")),
+              "warning": bool(data.get("warning") or obj.get("warning")),
+          }
+          print("diagnostic_flags:", json.dumps(diagnostic_flags))
+          if not (diagnostic_flags["success_true"] and diagnostic_flags["expected_text"] and not diagnostic_flags["source_error"] and status in (None, 200)):
+              raise SystemExit("Scrape verification failed; inspect diagnostic_flags")
           print("Firecrawl API authenticated; public-page markdown verified.")
           PY
