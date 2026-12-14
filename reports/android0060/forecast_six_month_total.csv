@@ -1,0 +1,3 @@
+flow,model,forecast_m_usd,empirical_low,empirical_high,holdout_error_2025_H1,holdout_error_2025_H2,holdout_error_2026_H1
+RU_export_to_US_mirror,last,2159.4,1004.5,3904.3,1744.9,-1154.9,790.9
+RU_import_from_US_mirror,mean6,316.8,288.3,350.7,-18.4,33.9,-28.5
