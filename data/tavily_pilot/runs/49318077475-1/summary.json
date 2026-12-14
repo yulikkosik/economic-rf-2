@@ -1,0 +1,40 @@
+{
+  "source": "https://tavily.com/agent-setup/SKILL.md",
+  "endpoint": "https://api.tavily.com/search",
+  "mode": "keyless",
+  "query": "Russia regional food retail price weekly observations independent retailer scanner data academic research",
+  "retrieved": "2026-12-14T15:10:08.214612+00:00",
+  "core_admissions": 0,
+  "authenticated_account_verified": false,
+  "status": "success",
+  "http_status": 200,
+  "sha256": "2f3db99ddbe66b895b2d4405eba2c18e64ef7abac20bbf58af73d50911ff8a78",
+  "results": [
+    {
+      "url": "https://www.researchgate.net/publication/283475569_Groceries_Retail_Prices_Monitoring_as_a_Tool_of_Socially_Oriented_Marketing_in_Russia",
+      "title": "Groceries Retail Prices Monitoring as a Tool of Socially Oriented Marketing in Russia",
+      "status": "source_candidate_not_audited"
+    },
+    {
+      "url": "https://infoline.spb.ru/shop/issledovaniya-rynkov/page.php?ID=305667",
+      "title": "Quarterly review \"Food Retail and the Russian Consumer Market: Results of 2025-2026\" // INFOLine",
+      "status": "source_candidate_not_audited"
+    },
+    {
+      "url": "https://wp.hse.ru/data/2022/11/14/1726375105/258EC2022_merged.pdf",
+      "title": "COMPETITION AMONG RUSSIAN GROCERY STORES",
+      "status": "source_candidate_not_audited"
+    },
+    {
+      "url": "https://r-economy.com/article/view/8704",
+      "title": "Spatial dependence of prices for seasonally demanded products across price segments in Russian regions | Prudnikov | R-Economy",
+      "status": "source_candidate_not_audited"
+    },
+    {
+      "url": "https://www.6wresearch.com/industry-report/russia-food-grocery-retail-market-outlook",
+      "title": "Russia Food & Grocery Retail Market | Size & Share 2026",
+      "status": "source_candidate_not_audited"
+    }
+  ],
+  "result_count": 5
+}
