@@ -54,6 +54,16 @@ def months(period):
         q=int(period[-1]);return [f"{y}-{m:02d}" for m in range(3*q-2,3*q+1)]
     return [period]
 def retrieve(out):
+    if os.environ.get("CENSUS_REPLAY_0122")=="1":
+        archive=Path("data/admission_wave_0122/runs/49392614908-1")
+        original=json.loads((archive/"source.json").read_text())
+        raw=(archive/"census.html").read_bytes()
+        need(original["status"]=="parsed" and original["sha256"]==sha(raw)=="72f4500083418fa7633f8f2ed483fa92843e482b5e02334f08543c9f88b58961","archive checksum")
+        live=parse(raw)
+        need(len(live)==418,"archived month count")
+        meta={**original,"requests":0,"replayed_from":"49392614908-1","replayed_utc":datetime.now(timezone.utc).isoformat()}
+        dump(out/"source.json",meta)
+        return live,meta
     meta={"url":URL,"retrieved_utc":datetime.now(timezone.utc).isoformat(),"requests":1,"status":"blocked"}
     try:
         req=urllib.request.Request(URL,headers={"User-Agent":"EconomicRFResearch/1.0","Accept":"text/html"})
