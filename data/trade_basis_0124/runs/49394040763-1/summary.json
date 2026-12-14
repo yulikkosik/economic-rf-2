@@ -1,0 +1,14 @@
+{
+  "planned_requests": 6,
+  "actual_requests": 2,
+  "task_statuses": {
+    "no_data": 1,
+    "blocked": 1,
+    "not_attempted": 4
+  },
+  "candidate_rows": 0,
+  "explicit_valuation_rows": 0,
+  "candidate_statuses": {},
+  "core_admissions": 0,
+  "limitations": "Preview test only; explicit FOB/CIF values are not automatically known to be reporter-supplied rather than estimated; country-of-origin/destination and valuation audit remain required. No use of primaryValue as substitute. No retry after failure."
+}
