@@ -1,0 +1,155 @@
+code,layer,geography,unit,horizon_months,model_family,model,last_observed_period,forecast_period,forecast,horizon_aggregate,empirical_range_aggregate,status,limitation
+GDP_REAL,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+GDP_REAL,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,3,,,,,,,,blocked,no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,6,,,,,,,,blocked,no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-10,2026-11,5660.972154,17270.538569,15529.738693..17636.642579,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-10,2026-12,5778.375245,17270.538569,15529.738693..17636.642579,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-10,2027-01,5831.19117,17270.538569,15529.738693..17636.642579,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-10,2026-11,5422.222222,16167.111111,14808.177778..17786.311111,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-10,2026-12,5386.666667,16167.111111,14808.177778..17786.311111,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-10,2027-01,5358.222222,16167.111111,14808.177778..17786.311111,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2026-11,5660.972154,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2026-12,5778.375245,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2027-01,5831.19117,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2027-02,5854.951378,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2027-03,5865.640342,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2026-10,2027-04,5870.448968,34861.579257,31619.923888..34677.308188,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2026-11,5848.333333,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2026-12,5799,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2027-01,5762.333333,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2027-02,6069.333333,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2027-03,5867.666667,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2026-10,2027-04,6158,35504.666667,32316.666667..36014.666667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+GRAIN,catalog,РФ,тис. т,3,,,,,,,,blocked,no admitted observations at matching definition
+GRAIN,catalog,РФ,тис. т,6,,,,,,,,blocked,no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,3,,,,,,,,blocked,no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,6,,,,,,,,blocked,no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,3,,,,,,,,blocked,no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,6,,,,,,,,blocked,no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+NPL_90,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+NPL_90,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,3,,,,,,,,blocked,no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,6,,,,,,,,blocked,no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,3,,,,,,,,blocked,no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,6,,,,,,,,blocked,no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,3,,,,,,,,blocked,no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,6,,,,,,,,blocked,no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,,blocked,no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,,blocked,no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,,blocked,no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,3,,,,,,,,blocked,no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,6,,,,,,,,blocked,no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,3,,,,,,,,blocked,no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,6,,,,,,,,blocked,no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,3,,,,,,,,blocked,no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,6,,,,,,,,blocked,no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,3,,,,,,,,blocked,no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,6,,,,,,,,blocked,no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,3,,,,,,,,blocked,no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,6,,,,,,,,blocked,no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,3,,,,,,,,blocked,no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,6,,,,,,,,blocked,no admitted observations at matching definition
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-10,2026-11,359.9,1079.7,563.2..1765.5,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-10,2026-12,359.9,1079.7,563.2..1765.5,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-10,2027-01,359.9,1079.7,563.2..1765.5,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-10,2026-11,285.335556,886.251644,0..1358.2112,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-10,2026-12,296.137333,886.251644,0..1358.2112,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-10,2027-01,304.778756,886.251644,0..1358.2112,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2026-11,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2026-12,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2027-01,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2027-02,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2027-03,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2026-10,2027-04,359.9,2159.4,1004.5..3904.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2026-11,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2026-12,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-01,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-02,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-03,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-04,231.8,1390.8,0..2974.6,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-10,2026-11,52.8,158.4,138.55..178.45,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-10,2026-12,52.8,158.4,138.55..178.45,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-10,2027-01,52.8,158.4,138.55..178.45,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-10,2026-11,50.7,152.1,126.5..170.25,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-10,2026-12,50.7,152.1,126.5..170.25,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-10,2027-01,50.7,152.1,126.5..170.25,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2026-11,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2026-12,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2027-01,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2027-02,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2027-03,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2026-10,2027-04,52.8,316.8,288.3..350.7,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2026-11,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2026-12,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-01,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-02,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-03,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2026-10,2027-04,50.7,304.2,272.2..334.3,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-11,2026-12,95.017497,94.392041,90.177355..112.206242,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-11,2027-01,94.387844,94.392041,90.177355..112.206242,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-11,2027-02,93.770783,94.392041,90.177355..112.206242,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-11,2026-12,117.784222,122.663108,114.297508..141.730361,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-11,2027-01,123.0116,122.663108,114.297508..141.730361,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-11,2027-02,127.193502,122.663108,114.297508..141.730361,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2026-12,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2027-01,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2027-02,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2027-03,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2027-04,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2026-11,2027-05,98.998333,98.998333,93.385..124.443333,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2026-12,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2027-01,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2027-02,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2027-03,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2027-04,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2026-11,2027-05,93.37,93.37,87.581667..118.906667,retrospective_model_demo,"historical vintages unavailable; range is historical errors, not probability interval"
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
