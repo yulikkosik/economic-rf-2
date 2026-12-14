@@ -1,0 +1,8 @@
+{
+  "passed": 931,
+  "files": 8,
+  "forecast_validation": "2024",
+  "forecast_holdout": "2025 H1/H2 and 2026 H1",
+  "all_passed": true,
+  "environment": "Code Mode JavaScript; the function body embedded in verify_analysis.mjs was executed against files read back from GitHub. Node CLI was not separately run."
+}
