@@ -1,0 +1,41 @@
+name: Shared Engie status
+on:
+  workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - 'reports/block0051/table[1-4].csv'
+      - 'reports/block0051/summary.json'
+      - 'scripts/engie_shared/render_status.py'
+      - '.github/workflows/engie-shared-status.yml'
+permissions:
+  contents: write
+concurrency:
+  group: engie-shared-status
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - name: Verify and publish canonical status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git reset --hard origin/engie-chat-sync
+            python scripts/engie_shared/render_status.py
+            cp docs/chat-history/ENGIE-STATUS.md /tmp/engie-status
+            python scripts/engie_shared/render_status.py
+            cmp /tmp/engie-status docs/chat-history/ENGIE-STATUS.md
+            git add docs/chat-history/ENGIE-STATUS.md
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh shared Engie status from canonical tables"
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+          done
+          exit 1
