@@ -1,0 +1,12 @@
+{
+  "code": "PETROL_PRICE",
+  "source_url": "https://datacatalogfiles.worldbank.org/ddh-published/0066829/DR0095291/Global_Fuel_Prices_Database_-_Data_Collection_Methodology_%26_Sources.pdf",
+  "catalog_url": "https://datacatalog.worldbank.org/search/dataset/0066829/global-fuel-prices-database",
+  "retrieved_utc": "2026-12-14T20:41:03.002517+00:00",
+  "core_admissions": 0,
+  "status": "not_admitted",
+  "reason": "Country evidence needs human review; no independent source or exact AI-95 series presumed",
+  "sha256": "a828300dddd964721b967a38910a83e0001138fd265f1a867994aec61c665737",
+  "country_matches": 0,
+  "country_context_has_official_source": false
+}
