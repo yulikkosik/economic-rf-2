@@ -63,8 +63,8 @@ EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,
 EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
 IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition
 IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked,no admitted observations at matching definition
-SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked,insufficient contiguous history / source audit pending
+SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,blocked,insufficient contiguous history / source audit pending
 SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,,blocked,no admitted observations at matching definition
 SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,,blocked,no admitted observations at matching definition
 REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,,blocked,no admitted observations at matching definition

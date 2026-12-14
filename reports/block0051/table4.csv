@@ -49,8 +49,8 @@ EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,
 EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
-SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
-SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
+SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,,,blocked,insufficient contiguous history / source audit pending,no causal attribution
+SANCTION_ADD,catalog,РФ,од.,6,,,,,,,,,,blocked,insufficient contiguous history / source audit pending,no causal attribution
 SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
