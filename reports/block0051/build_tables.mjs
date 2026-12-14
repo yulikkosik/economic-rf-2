@@ -58,6 +58,16 @@ const pins={
     "path": "reports/audited.csv",
     "blob": "8263ec693cff373d7061267cf768290922451558"
   },
+  "euFirstListings": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/core_admission_0118/eu_first_listings_2014_h1.csv",
+    "blob": "bf00cd28a60d4c2f75119bc02877faeeca51b49d"
+  },
+  "euAdmissionPassport": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/core_admission_0118/eu_admission_passport.json",
+    "blob": "973b964be5aafa6f5d244c90e09717fa07dd7b35"
+  },
   "steel1992_1995": {
     "ref": "engie-chat-sync",
     "path": "reports/block0051/steel_1992_1995.csv",
@@ -88,11 +98,29 @@ function build(inputs){
  const grid=[...Array.from({length:31},(_,j)=>Array.from({length:4},(_,i)=>`${1991+j}-Q${i+1}`)).flat(),...Array.from({length:59},(_,j)=>fromOrd(2022*12+j))];assert(grid.length===183,"grid");
  const catalog=parse(inputs.catalog,"|");assert(catalog.length===38&&new Set(catalog.map(x=>x.code)).size===38,"catalog");
  const series=new Map(),lineage=[],gaps=[],quarantine=[];
- const newSeries=(code,label,geo,unit,freq,layer,agg,status,source)=>{assert(!series.has(code),"duplicate series");const s={code,label,geo,unit,freq,layer,agg,status,source,monthly:new Map(),annual:new Map(),cells:new Map()};series.set(code,s);return s};
+ const newSeries=(code,label,geo,unit,freq,layer,agg,status,source)=>{assert(!series.has(code),"duplicate series");const s={code,label,geo,unit,freq,layer,agg,status,source,monthly:new Map(),annual:new Map(),cells:new Map(),confirmedMonths:new Set()};series.set(code,s);return s};
  for(const c of catalog)newSeries(c.code,c.indicator,c.geography,c.unit,c.frequency,"catalog","sum","no_admitted_observation",c.sources);
  const steel=series.get("STEEL");steel.status="research_estimate_not_independently_confirmed";steel.source="worldsteel, archived publications; upstream independence not established";
  function add(s,p,v,source,status=s.status){assert(isMonth(p)&&p>="1991-01"&&p<="2026-11"&&finite(v)&&v>=0&&!s.monthly.has(p),"invalid/duplicate "+s.code+" "+p);s.monthly.set(p,v);lineage.push([s.code,p,v,s.unit,source,status,"2026-12-14","original release date not verified; retrospective only"])}
  for(const k of ["steel1992_1995","steel1999_2010","steelEarly","steel2014","steelMain"])for(const r of parse(inputs[k]))add(steel,r.period,Math.round(Number(r.Russia_Mt)*1000),r.url);
+ const legal=series.get("SANCTION_ADD"), legalPassport=JSON.parse(inputs.euAdmissionPassport), legalRows=parse(inputs.euFirstListings);
+ const legalStatus="verified_eu_legal_first_listings";
+ assert(legalRows.length===63&&new Set(legalRows.map(r=>r.name.toLowerCase().trim())).size===63,"unique EU subjects");
+ assert(legalPassport.code==="SANCTION_ADD"&&legalPassport.core_confirmed===2,"admission scope");
+ assert(legalRows.every((r,i)=>+r.ordinal===i+1&&r.type===(i<61?"person":"entity")&&r.legal_source.startsWith("https://eur-lex.europa.eu/")),"EU annex structure");
+ const legalDates=new Map();
+ for(const r of legalRows)legalDates.set(r.listing_date,(legalDates.get(r.listing_date)||0)+1);
+ assert(JSON.stringify(Object.fromEntries(legalDates))===JSON.stringify(legalPassport.first_listing_dates),"legal date control");
+ const legalMonths=new Map();
+ for(const r of legalRows){const m=r.listing_date.slice(0,7);legalMonths.set(m,(legalMonths.get(m)||0)+1)}
+ assert(Object.keys(legalPassport.monthly).join(",")==="2014-01,2014-02,2014-03,2014-04,2014-05,2014-06","complete reviewed interval");
+ legal.status=legalStatus;legal.source="EU Regulation 269/2014 first targeted list; H1 2014 only; name-level deduplication and full interval checked";
+ for(const [m,v] of Object.entries(legalPassport.monthly)){
+   assert(Number.isSafeInteger(v)&&v>=0&&v===(legalMonths.get(m)||0),"EU month count");
+   const source=v?legalPassport.sources[4]:legalPassport.sources[5];
+   add(legal,m,v,source,legalStatus);legal.confirmedMonths.add(m);
+   lineage.at(-1)[7]="EU legal issuer; initial list; dates from original annex; zero only in documented no-addition months; see core_admission_0118/eu_admission_passport.json";
+ }
  const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
  const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
  for(const k of ["usEarly","usLate"])for(const r of parse(inputs[k])){add(ux,r.period,Number(r.us_imports_from_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html");add(ui,r.period,Number(r.us_exports_to_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html")}
@@ -110,9 +138,9 @@ function build(inputs){
  for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
  function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
  for(const s of series.values())for(const p of grid){if(!expected(s,p))continue;if(p.includes("Q")){const y=Number(p.slice(0,4)),q=Number(p.at(-1)),ms=[1,2,3].map(i=>s.monthly.get(month(y,3*(q-1)+i)));if(ms.every(finite))s.cells.set(p,s.agg==="mean"?mean(ms):sum(ms))}else if(s.monthly.has(p))s.cells.set(p,s.monthly.get(p))}
- assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
+ assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(legal.cells.size===2&&legal.cells.get("2014-Q1")===33&&legal.cells.get("2014-Q2")===30,"EU quarter coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
  const factHead=["code","indicator","geography","unit","frequency","status","expected","filled","filled_pct","confirmed",...grid];
- function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,0,...grid.map(p=>s.cells.get(p)??"")]}
+ function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);const confirmed=[...s.cells.keys()].filter(p=>{if(!p.includes("Q"))return s.confirmedMonths.has(p);const y=Number(p.slice(0,4)),q=Number(p.at(-1));return [1,2,3].every(i=>s.confirmedMonths.has(month(y,3*(q-1)+i)))}).length;return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,confirmed,...grid.map(p=>s.cells.get(p)??"")]}
  const primary=[],aux=[];for(const s of series.values())(s.layer==="catalog"?primary:aux).push(factRow(s));
  // Model definitions. All candidates trained only on data strictly before target; no vintage claim.
  const defs=[["academic","last"],["academic","mean3"],["academic","mean6"],["academic","seasonal12"],["academic","ar1"],["experimental","median6"],["experimental","damped_trend"],["experimental","analog6"]];
@@ -141,7 +169,7 @@ function build(inputs){
  "gaps.csv":csv(["code","layer","geography","frequency","expected","filled","missing","status","missing_periods","source_or_candidate"],gaps),
  "quarantine.csv":csv(["code","period","value","unit","source","status","reason"],quarantine),
  "lineage.csv":csv(["code","period","value","unit","source","status","snapshot_date","vintage_warning"],lineage),
- "summary.json":JSON.stringify({catalog_indicators:38,calendar_periods:183,catalog_nonempty:primary.filter(r=>r[7]>0).length,catalog_cells:sum(primary.map(r=>r[7])),catalog_expected:sum(primary.map(r=>r[6])),confirmed_cells:0,auxiliary_series:aux.length,auxiliary_cells:sum(aux.map(r=>r[7])),steel_months:steel.monthly.size,steel_periods:steel.cells.size,forecast_series:4,core_forecast_series:1,forecast_model_horizon_pairs:forecasts,blocked_series_horizons:blocked,holdout_prediction_rows:288,model_candidate_rows:modelStats.length,lineage_rows:lineage.length,quarantined_rows:quarantine.length,executed_assertion_counter:checks,strict_real_time_forecast:false,source_independence_not_reconfirmed:true},null,2)+"\n"
+ "summary.json":JSON.stringify({catalog_indicators:38,calendar_periods:183,catalog_nonempty:primary.filter(r=>r[7]>0).length,catalog_cells:sum(primary.map(r=>r[7])),catalog_expected:sum(primary.map(r=>r[6])),confirmed_cells:sum(primary.map(r=>r[9])),auxiliary_series:aux.length,auxiliary_cells:sum(aux.map(r=>r[7])),steel_months:steel.monthly.size,steel_periods:steel.cells.size,forecast_series:4,core_forecast_series:1,forecast_model_horizon_pairs:forecasts,blocked_series_horizons:blocked,holdout_prediction_rows:288,model_candidate_rows:modelStats.length,lineage_rows:lineage.length,quarantined_rows:quarantine.length,executed_assertion_counter:checks,strict_real_time_forecast:false,source_independence_not_reconfirmed:true},null,2)+"\n"
  };
  return result;
 }
