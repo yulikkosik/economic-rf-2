@@ -1,0 +1,15 @@
+snapshot_date,active_persons,active_entities,active_total,source,timing
+2014-12-01,132,28,160,https://www.consilium.europa.eu/media/21991/145571.pdf,dated_stock_not_period_end
+2015-01-29,132,28,160,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2015-03-13,150,37,187,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2015-09-14,149,37,186,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2016-03-10,146,37,183,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2017-09-14,149,38,187,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2017-11-21,150,38,188,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2019-09-12,170,44,214,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2020-03-13,175,44,219,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2021-03-12,177,48,225,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2021-09-10,177,48,225,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2021-10-11,185,48,233,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2022-03-10,862,53,915,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
+2023-03-13,1473,205,1678,https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/,dated_stock_not_period_end
