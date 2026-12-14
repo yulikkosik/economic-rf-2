@@ -1,0 +1,57 @@
+name: Engie Gemini
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Dry run or one live consultation
+        type: choice
+        options: [dry-run, live]
+        default: dry-run
+      task:
+        description: Non-sensitive task explicitly approved for sending to Google
+        type: string
+        required: false
+        default: "Представся як Енжі Gemini та запропонуй три способи незалежної перевірки економічних даних."
+      approved:
+        description: I approve sending this task and the public agent profile to Google
+        type: boolean
+        default: false
+  push:
+    branches: [engie/gemini-bootstrap]
+    paths:
+      - scripts/engie_gemini.py
+      - docs/engie-gemini/**
+      - .github/workflows/engie-gemini.yml
+permissions:
+  contents: read
+concurrency:
+  group: engie-gemini
+  cancel-in-progress: false
+jobs:
+  consultation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: python3 scripts/engie_gemini.py
+      - name: One explicitly approved consultation
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'live' && inputs.approved == true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ENGIE_TASK: ${{ inputs.task }}
+          ENGIE_APPROVED: 'true'
+        run: python3 scripts/engie_gemini.py --live
+      - name: Reject unapproved live mode
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'live' && inputs.approved != true
+        run: exit 1
+      - name: Save unverified candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'live' && inputs.approved == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: engie-gemini-report
+          path: engie-gemini-output/report.json
+          if-no-files-found: error
+          retention-days: 7
