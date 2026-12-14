@@ -1,0 +1,17 @@
+code,horizon_months,family,model,production_status,retrospective_wape_pct,reason
+STEEL,3,academic,ar1,BLOCKED_MIXED_OR_UNKNOWN_UPSTREAM,4.968305,retrospective demonstration only
+STEEL,3,experimental,damped_trend,BLOCKED_MIXED_OR_UNKNOWN_UPSTREAM,5.741867,retrospective demonstration only
+STEEL,6,academic,ar1,BLOCKED_MIXED_OR_UNKNOWN_UPSTREAM,5.444343,retrospective demonstration only
+STEEL,6,experimental,damped_trend,BLOCKED_MIXED_OR_UNKNOWN_UPSTREAM,5.476713,retrospective demonstration only
+US_RU_EXPORT_MIRROR,3,academic,last,BLOCKED_AUXILIARY_NOT_CORE,39.573498,retrospective demonstration only
+US_RU_EXPORT_MIRROR,3,experimental,damped_trend,BLOCKED_AUXILIARY_NOT_CORE,46.19181,retrospective demonstration only
+US_RU_EXPORT_MIRROR,6,academic,last,BLOCKED_AUXILIARY_NOT_CORE,66.76253,retrospective demonstration only
+US_RU_EXPORT_MIRROR,6,experimental,median6,BLOCKED_AUXILIARY_NOT_CORE,65.963065,retrospective demonstration only
+US_RU_IMPORT_MIRROR,3,academic,mean6,BLOCKED_AUXILIARY_NOT_CORE,11.377871,retrospective demonstration only
+US_RU_IMPORT_MIRROR,3,experimental,median6,BLOCKED_AUXILIARY_NOT_CORE,11.563442,retrospective demonstration only
+US_RU_IMPORT_MIRROR,6,academic,mean6,BLOCKED_AUXILIARY_NOT_CORE,11.845666,retrospective demonstration only
+US_RU_IMPORT_MIRROR,6,experimental,median6,BLOCKED_AUXILIARY_NOT_CORE,12.560891,retrospective demonstration only
+BRENT,3,academic,ar1,BLOCKED_AUXILIARY_NOT_CORE,9.296195,retrospective demonstration only
+BRENT,3,experimental,damped_trend,BLOCKED_AUXILIARY_NOT_CORE,13.161523,retrospective demonstration only
+BRENT,6,academic,mean6,BLOCKED_AUXILIARY_NOT_CORE,16.115456,retrospective demonstration only
+BRENT,6,experimental,median6,BLOCKED_AUXILIARY_NOT_CORE,15.647718,retrospective demonstration only
