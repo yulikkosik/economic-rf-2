@@ -1,0 +1,16 @@
+{
+  "input_snapshot": "49288681484-1",
+  "base_sha256": "fb91237734a326fb2d1b8e3623e740d3c883c4f76b00e6a01065dd8ff522b41c",
+  "v4_sha256": "6a5fc508cedb5857b3c5a91d43b2eb0431da4cff8a6eb8a7b9bfdf32a52d71cb",
+  "base_series": 53,
+  "base_cells": 3907,
+  "new_series": 40,
+  "new_cells": 5930,
+  "outside_grid": 0,
+  "combined_series": 93,
+  "combined_cells": 9837,
+  "baseline_comparisons": 354,
+  "new_core_admissions": 0,
+  "panel_sha256": "2cd50ed94702805ff054be510658622c3a7504bbbd1c6db5e85abedc120597eb",
+  "limitations": "Research auxiliaries; distinct series not additive, latest vintage backtest not real-time; no admission to core."
+}
