@@ -1,0 +1,122 @@
+// Reproduce ANDROID-0063: node reports/block0051/build_tables.mjs
+// Run from repository root after fetching main and engie-chat-sync (pinned blobs).
+import {execFileSync} from 'node:child_process';
+import {writeFileSync,mkdirSync} from 'node:fs';
+const pins={
+  "catalog": {
+    "ref": "main",
+    "path": "data/catalog.csv",
+    "blob": "f46731030755cb65187a884bbb219642b08c0c89"
+  },
+  "steelMain": {
+    "ref": "main",
+    "path": "data/history_steel.csv",
+    "blob": "9e9186480fe28be7805fbf87893f3700dc222b97"
+  },
+  "steel2014": {
+    "ref": "engie-chat-sync",
+    "path": "reports/steel_2014_0049.csv",
+    "blob": "c7dc6f1f994b3690b4bb6e8244628614259f4b12"
+  },
+  "steelEarly": {
+    "ref": "engie-chat-sync",
+    "path": "reports/block0051/steel_2011_2013.csv",
+    "blob": "17a098290493d490bd1cd31770bc1e5336f83b6b"
+  },
+  "usEarly": {
+    "ref": "engie-chat-sync",
+    "path": "data/raw/android0060/us_census_trade_monthly_1992_2018.csv",
+    "blob": "d93585253075916d14f6f64a9d779a66ff7712e8"
+  },
+  "usLate": {
+    "ref": "engie-chat-sync",
+    "path": "data/raw/android0060/us_census_trade_monthly.csv",
+    "blob": "1515b0a4acf689c86c06cefbbe5a4ed4a8435ed6"
+  },
+  "brent": {
+    "ref": "engie-chat-sync",
+    "path": "data/raw/android0060/eia_brent_monthly.csv",
+    "blob": "3df1e388f3f9e349e6792afe391c0269190aad4d"
+  },
+  "mirror": {
+    "ref": "main",
+    "path": "reports/mirror_months.csv",
+    "blob": "007319dc499fdf20a27bb1c9484b05d54e4bf6e0"
+  },
+  "routes": {
+    "ref": "main",
+    "path": "reports/route_months.csv",
+    "blob": "7933a2aeb9e2bb15cdc8b140c6b7c15c694453d9"
+  },
+  "grain": {
+    "ref": "main",
+    "path": "data/history_grain.csv",
+    "blob": "c757800e8b2dd09b2a34be0ad2a7bc98bad12ddd"
+  },
+  "audited": {
+    "ref": "main",
+    "path": "reports/audited.csv",
+    "blob": "8263ec693cff373d7061267cf768290922451558"
+  }
+};
+const inputs=Object.fromEntries(Object.entries(pins).map(([k,v])=>[k,execFileSync('git',['cat-file','blob',v.blob],{encoding:'utf8',maxBuffer:20*1024*1024})]));
+function build(inputs){
+ const assert=(c,m)=>{if(!c)throw Error(m)},sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length,round=(v,d=6)=>Number(v.toFixed(d)),finite=v=>typeof v==="number"&&Number.isFinite(v),fmt=v=>v===null||v===undefined?"":typeof v==="number"?round(v):v;
+ function parse(s,sep=","){s=s.replace(/^\uFEFF/,"");let rows=[],row=[],f="",quoted=false;for(let i=0;i<s.length;i++){let c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){f+='"';i++}else if(c==='"')quoted=false;else f+=c}else if(c==='"'&&f==="")quoted=true;else if(c===sep){row.push(f);f=""}else if(c==="\n"){row.push(f.replace(/\r$/,""));rows.push(row);row=[];f=""}else f+=c}assert(!quoted,"unclosed CSV quote");if(f!==""||row.length){row.push(f.replace(/\r$/,""));rows.push(row)}const header=rows.shift();return rows.filter(r=>r.some(Boolean)).map(r=>{assert(r.length===header.length,"CSV width");return Object.fromEntries(header.map((k,i)=>[k,r[i]]))})}
+ const csv=(head,rows)=>[head,...rows].map(r=>r.map(v=>{v=String(fmt(v));return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\n")+"\n";
+ const month=(y,m)=>`${y}-${String(m).padStart(2,"0")}`,ord=p=>Number(p.slice(0,4))*12+Number(p.slice(5))-1,fromOrd=n=>month(Math.floor(n/12),n%12+1),next=(p,n)=>fromOrd(ord(p)+n),isMonth=p=>/^\d{4}-(0[1-9]|1[0-2])$/.test(p);
+ const grid=[...Array.from({length:31},(_,j)=>Array.from({length:4},(_,i)=>`${1991+j}-Q${i+1}`)).flat(),...Array.from({length:59},(_,j)=>fromOrd(2022*12+j))];assert(grid.length===183,"grid");
+ const catalog=parse(inputs.catalog,"|");assert(catalog.length===38&&new Set(catalog.map(x=>x.code)).size===38,"catalog");
+ const series=new Map(),lineage=[],gaps=[],quarantine=[];
+ const newSeries=(code,label,geo,unit,freq,layer,agg,status,source)=>{assert(!series.has(code),"duplicate series");const s={code,label,geo,unit,freq,layer,agg,status,source,monthly:new Map(),annual:new Map(),cells:new Map()};series.set(code,s);return s};
+ for(const c of catalog)newSeries(c.code,c.indicator,c.geography,c.unit,c.frequency,"catalog","sum","no_admitted_observation",c.sources);
+ const steel=series.get("STEEL");steel.status="research_estimate_not_independently_confirmed";steel.source="worldsteel, archived publications; upstream independence not established";
+ function add(s,p,v,source,status=s.status){assert(isMonth(p)&&p>="1991-01"&&p<="2026-11"&&finite(v)&&v>=0&&!s.monthly.has(p),"invalid/duplicate "+s.code+" "+p);s.monthly.set(p,v);lineage.push([s.code,p,v,s.unit,source,status,"2026-12-14","original release date not verified; retrospective only"])}
+ for(const k of ["steelEarly","steel2014","steelMain"])for(const r of parse(inputs[k]))add(steel,r.period,Math.round(Number(r.Russia_Mt)*1000),r.url);
+ const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
+ const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
+ for(const k of ["usEarly","usLate"])for(const r of parse(inputs[k])){add(ux,r.period,Number(r.us_imports_from_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html");add(ui,r.period,Number(r.us_exports_to_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html")}
+ const b=newSeries("BRENT","Ціна Brent, зовнішній чинник","Світ","дол. США/барель","M","auxiliary","mean","market_benchmark_snapshot","EIA Brent spot; not realized Russian price");
+ for(const r of parse(inputs.brent))add(b,r.period,Number(r.brent_usd_per_barrel),"https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE");
+ for(const [direction,code,label] of [["FROM_RU","IN_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до Індії"],["TO_RU","IN_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ з Індії"]]){const s=newSeries(code,label,"Індія","млн дол. США","M","auxiliary","sum","pending_source_audit","DGCI&S through Know More India; base of valuation needs review");for(const r of parse(inputs.mirror).filter(r=>r.reporter==="IN"&&r.series===direction))add(s,r.period,Number(r.value)/1e6,r.url)}
+ for(const [kind,code,label] of [["lng","EU_RU_LNG","ЗПГ РФ до ЄС-27"],["pipe","EU_RU_PIPE","Трубопровідний газ РФ до ЄС-27"]]){const s=newSeries(code,label,"ЄС-27","млн м³","M","auxiliary","sum","pending_source_audit","Bruegel route series; not total gas production");for(const r of parse(inputs.routes).filter(r=>r.series===kind))add(s,r.period,Number(r.value),r.url)}
+ for(const r of parse(inputs.grain))quarantine.push(["GRAIN",r.year,r.IKAR_Mt,"млн т",r.url,"not_admitted",`status=${r.status}; weight=${r.weight}; territory=${r.territory}; crops=${r.crops}`]);
+ for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
+ function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
+ for(const s of series.values())for(const p of grid){if(!expected(s,p))continue;if(p.includes("Q")){const y=Number(p.slice(0,4)),q=Number(p.at(-1)),ms=[1,2,3].map(i=>s.monthly.get(month(y,3*(q-1)+i)));if(ms.every(finite))s.cells.set(p,s.agg==="mean"?mean(ms):sum(ms))}else if(s.monthly.has(p))s.cells.set(p,s.monthly.get(p))}
+ assert(steel.monthly.size===190,"steel monthly count");assert(steel.cells.size===102,"steel coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
+ const factHead=["code","indicator","geography","unit","frequency","status","expected","filled","filled_pct","confirmed",...grid];
+ function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,0,...grid.map(p=>s.cells.get(p)??"")]}
+ const primary=[],aux=[];for(const s of series.values())(s.layer==="catalog"?primary:aux).push(factRow(s));
+ // Model definitions. All candidates trained only on data strictly before target; no vintage claim.
+ const defs=[["academic","last"],["academic","mean3"],["academic","mean6"],["academic","seasonal12"],["academic","ar1"],["experimental","median6"],["experimental","damped_trend"],["experimental","analog6"]];
+ function pred(x,h,m){assert(x.length>=24,"short training");let a=[];if(m==="last")a=Array(h).fill(x.at(-1));else if(m==="mean3"||m==="mean6")a=Array(h).fill(mean(x.slice(-Number(m.slice(4)))));else if(m==="seasonal12")a=Array.from({length:h},(_,i)=>x[x.length-12+i]);else if(m==="median6"){const t=x.slice(-6).sort((a,b)=>a-b);a=Array(h).fill((t[2]+t[3])/2)}else if(m==="damped_trend"){const level=mean(x.slice(-3)),trend=(level-mean(x.slice(-6,-3)))/3;let s=0;for(let i=1;i<=h;i++){s+=.8**i;a.push(level+s*trend)}}else if(m==="ar1"){const u=x.slice(0,-1),v=x.slice(1),um=mean(u),vm=mean(v),den=sum(u.map(z=>(z-um)**2)),phi=den?Math.max(-.98,Math.min(.98,sum(u.map((z,i)=>(z-um)*(v[i]-vm)))/den)):0,intercept=vm-phi*um;let y=x.at(-1);for(let i=0;i<h;i++){y=intercept+phi*y;a.push(y)}}else if(m==="analog6"){const target=x.slice(-6),scale=Math.max(mean(target.map(Math.abs)),1e-9),c=[];for(let k=6;k+h<=x.length-6;k++){const window=x.slice(k-6,k),distance=mean(window.map((z,i)=>((z-target[i])/scale)**2));c.push([distance,k])}c.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const top=c.slice(0,3);assert(top.length===3,"not enough analogs");a=Array.from({length:h},(_,i)=>mean(top.map(t=>x[t[1]+i])))}else throw Error(m);assert(a.length===h&&a.every(finite),"bad model "+m);return a.map(v=>Math.max(0,v))}
+ function evalModel(s,starts,h,m){const rows=[];for(const start of starts){const x=[];for(let p=next(start,-1);s.monthly.has(p)&&p>="1991-01";p=next(p,-1))x.unshift(s.monthly.get(p));if(x.length<24)return null;const future=Array.from({length:h},(_,j)=>next(start,j));if(!future.every(p=>s.monthly.has(p)))return null;const f=pred(x,h,m);for(let j=0;j<h;j++)rows.push({start,p:future[j],actual:s.monthly.get(future[j]),pred:f[j]})}return rows}
+ const metrics=rows=>{const e=rows.map(r=>r.actual-r.pred),den=sum(rows.map(r=>Math.abs(r.actual)));return {n:rows.length,mae:mean(e.map(Math.abs)),rmse:Math.sqrt(mean(e.map(v=>v*v))),wape:den?100*sum(e.map(Math.abs))/den:null,bias:mean(e)}};
+ const futureRows=[],compare=[],analysis=[],modelStats=[];let forecasts=0,blocked=0,checks=0;
+ for(const s of series.values())for(const h of [3,6]){const isEligible=["STEEL","US_RU_EXPORT_MIRROR","US_RU_IMPORT_MIRROR","BRENT"].includes(s.code);if(!isEligible){let reason=s.monthly.size?"insufficient contiguous history / source audit pending":"no admitted observations at matching definition";futureRows.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","blocked",reason]);compare.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","blocked",reason]);analysis.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","","","blocked",reason,"no causal attribution"]);blocked++;continue}
+ const validation=Array.from({length:12/h},(_,j)=>month(2024,1+j*h)),test=Array.from({length:18/h},(_,j)=>next("2025-01",j*h));
+ const candidates=defs.map(([family,m])=>{const v=evalModel(s,validation,h,m),t=evalModel(s,test,h,m);assert(v&&t,"missing evaluation "+s.code);return {family,m,v,t,vm:metrics(v),tm:metrics(t)}});
+ for(const family of ["academic","experimental"]){const group=candidates.filter(c=>c.family===family).sort((a,b)=>a.vm.mae-b.vm.mae||a.m.localeCompare(b.m));const winner=group[0];for(const c of group){modelStats.push([s.code,h,family,c.m,c.m===winner.m,c.vm.n,c.vm.mae,c.tm.n,c.tm.mae,c.tm.rmse,c.tm.wape,c.tm.bias]);assert(c.vm.n===12&&c.tm.n===18,"split size");checks++}
+ const last=[...s.monthly.keys()].sort().at(-1),x=[];for(let p=last;s.monthly.has(p)&&p>="1991-01";p=next(p,-1))x.unshift(s.monthly.get(p));const f=pred(x,h,winner.m),central=s.agg==="mean"?mean(f):sum(f);const residuals=test.map(start=>{const e=winner.t.filter(r=>r.start===start).map(r=>r.actual-r.pred);return s.agg==="mean"?mean(e):sum(e)});const low=Math.max(0,central+Math.min(...residuals)),high=Math.max(0,central+Math.max(...residuals));
+ for(let k=0;k<h;k++){futureRows.push([s.code,s.layer,s.geo,s.unit,h,family,winner.m,last,next(last,k+1),f[k],central,`${round(low)}..${round(high)}`,"retrospective_model_demo","historical vintages unavailable; range is historical errors, not probability interval"])}
+ for(const r of winner.t){assert(ord(r.p)>=ord(r.start)&&ord(r.p)<ord(r.start)+h,"target alignment");compare.push([s.code,s.layer,s.geo,s.unit,h,family,winner.m,next(r.start,-1),r.p,r.actual,r.pred,r.actual-r.pred,"retrospective_holdout"]);checks++}
+ const base=candidates.find(c=>c.m==="last").tm.mae,skill=base?100*(1-winner.tm.mae/base):null,diagnosis=[winner.tm.wape===null?"undefined relative error":winner.tm.wape>30?"large relative error":"relative error below 30% (not acceptance threshold)",winner.tm.bias>0?"underforecast on average":winner.tm.bias<0?"overforecast on average":"no mean signed error",skill!==null&&skill<0?"worse than last observation":"not worse than last observation"].join("; ");
+ analysis.push([s.code,s.layer,s.geo,s.unit,h,family,winner.m,winner.vm.mae,winner.tm.n,winner.tm.mae,winner.tm.rmse,winner.tm.wape,winner.tm.bias,skill,"retrospective_only",diagnosis,"causal factors not established; source revisions and shocks may matter"]);forecasts++;
+ }}
+ assert(primary.length===38&&aux.length===7,"series count");assert(forecasts===16&&blocked===82,"forecast coverage");assert(compare.filter(r=>r.at(-1)==="retrospective_holdout").length===288,"holdout count");
+ const result={
+ "table1.csv":csv(factHead,primary),
+ "table1_auxiliary.csv":csv(factHead,aux),
+ "table2.csv":csv(["code","layer","geography","unit","horizon_months","model_family","model","last_observed_period","forecast_period","forecast","horizon_aggregate","empirical_range_aggregate","status","limitation"],futureRows),
+ "table3.csv":csv(["code","layer","geography","unit","horizon_months","model_family","model","last_training_period","target_period","actual","prediction","error_actual_minus_prediction","status_or_reason"],compare),
+ "table4.csv":csv(["code","layer","geography","unit","horizon_months","model_family","model","validation_mae","holdout_n","holdout_mae","holdout_rmse","holdout_wape_pct","holdout_bias","skill_vs_last_pct","status","error_diagnostic","causal_attribution"],analysis),
+ "model_candidates.csv":csv(["code","horizon_months","family","model","selected_on_validation","validation_n","validation_mae","holdout_n","holdout_mae","holdout_rmse","holdout_wape_pct","holdout_bias"],modelStats),
+ "gaps.csv":csv(["code","layer","geography","frequency","expected","filled","missing","status","missing_periods","source_or_candidate"],gaps),
+ "quarantine.csv":csv(["code","period","value","unit","source","status","reason"],quarantine),
+ "lineage.csv":csv(["code","period","value","unit","source","status","snapshot_date","vintage_warning"],lineage),
+ "summary.json":JSON.stringify({catalog_indicators:38,calendar_periods:183,catalog_nonempty:primary.filter(r=>r[7]>0).length,catalog_cells:sum(primary.map(r=>r[7])),catalog_expected:sum(primary.map(r=>r[6])),confirmed_cells:0,auxiliary_series:aux.length,auxiliary_cells:sum(aux.map(r=>r[7])),steel_months:steel.monthly.size,steel_periods:steel.cells.size,forecast_series:4,core_forecast_series:1,forecast_model_horizon_pairs:forecasts,blocked_series_horizons:blocked,holdout_prediction_rows:288,model_candidate_rows:modelStats.length,lineage_rows:lineage.length,quarantined_rows:quarantine.length,executed_assertion_counter:checks,strict_real_time_forecast:false,source_independence_not_reconfirmed:true},null,2)+"\n"
+ };
+ return result;
+}
+const result=build(inputs);mkdirSync('reports/block0051',{recursive:true});for(const [name,data] of Object.entries(result))writeFileSync('reports/block0051/'+name,data);console.log(result['summary.json']);
