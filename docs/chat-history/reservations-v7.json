@@ -4,7 +4,7 @@
     "android": {
       "id": "ANDROID-0063",
       "owner": "android",
-      "status": "ПРИЗУПИНЕНО / ЧАСТКОВО",
+      "status": "ПРАЦЮЄ",
       "started_at": "2026-12-14",
       "tasks": [
         "Заповнити разом таблиці №1–4 за доступними даними для всіх 38 показників з історією від 1991 року",
@@ -18,7 +18,7 @@
         "Автоматизоване отримання міжнародних першоджерел, контроль версій і походження",
         "Інтеграційний контроль якості, готовності та відмов економічної моделі"
       ],
-      "scope": "reports/block0051/ та власний генератор у цій папці; без змін main; розширення таблиць на наявних джерелах; reports/block0051/checkpoint0070/; scripts/bulk_ingest/ і .github/workflows/economic-bulk-pilot.yml (лише engie-chat-sync)",
+      "scope": "reports/block0051/ та власний генератор у цій папці; без змін main; розширення таблиць на наявних джерелах; reports/block0051/checkpoint0070/; scripts/bulk_ingest/ і .github/workflows/economic-bulk-pilot.yml (лише engie-chat-sync); scripts/bulk_v3/, .github/workflows/economic-bulk-expansion.yml, data/bulk_expansion/ (sync only)",
       "resumes": "CHROME-0051",
       "report": "https://github.com/yulikkosik/economic-rf-2/blob/aff7b139689691195cc98293368eb8e4f30c7127/data/bulk_ingest/runs/49280563583-1/README.md",
       "progress": [
