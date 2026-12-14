@@ -1,0 +1,94 @@
+name: Economic RF scheduled research refresh
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: economic-bulk-v4
+  cancel-in-progress: false
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    outputs:
+      source_sha: ${{ steps.pin.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - id: pin
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  acquire:
+    needs: pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        source: [fertilizer, cereals, iron_steel, articles_steel, aluminium, electrical, vehicles, pharmaceuticals, plastics, wood]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.pin.outputs.source_sha }}
+      - run: python scripts/bulk_v4/pipeline.py test
+      - name: Acquire source
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: python scripts/bulk_v4/pipeline.py "$SOURCE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-${{ matrix.source }}
+          path: expansion-output/${{ matrix.source }}/
+          retention-days: 3
+          if-no-files-found: warn
+  publish:
+    needs: [pin, acquire]
+    if: ${{ always() && needs.pin.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.pin.outputs.source_sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v4-*
+          path: collected
+      - run: python scripts/bulk_v4/pipeline.py collect
+      - name: Build research report if all sources passed
+        if: needs.acquire.result == 'success'
+        run: python scripts/automation/integrate_research.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scheduled-research-report
+          path: |
+            data/bulk_v4/runs/${{ github.run_id }}-${{ github.run_attempt }}/
+            data/automation/runs/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 7
+      - name: Publish on research branch only
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot="data/bulk_v4/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test -f "$snapshot/summary.json"
+          git add -- "$snapshot"
+          report="data/automation/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if test -f "$report/summary.json"; then git add -- "$report"; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Scheduled research refresh ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for i in 1 2 3 4 5; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
