@@ -1,0 +1,18 @@
+{
+  "checks": 41087,
+  "raw_trade_rows": 6176,
+  "raw_satellite_region_month_rows": 3240,
+  "trade_plus_satellite_rows": 9416,
+  "regional_months": 36,
+  "fixed_named_units": 89,
+  "ntl_valid_months": 27,
+  "previous_source_series": 28,
+  "previous_source_cells": 1378,
+  "updated_source_series": 53,
+  "updated_source_cells": 3907,
+  "net_new_source_cells": 2529,
+  "eu_overlapping_month_values": 114,
+  "eu_revisions_changed": 0,
+  "core_research_cells": 149,
+  "core_independent_cells": 0
+}
