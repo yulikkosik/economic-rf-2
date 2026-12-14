@@ -312,3 +312,13 @@
 Змінено [scripts/comtrade_preview.py](https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/scripts/comtrade_preview.py), [tests/test_comtrade_preview.py](https://github.com/yulikkosik/economic-rf-2/blob/0a997f46ed7bfacc527cd92bee82c3a255512dc9/tests/test_comtrade_preview.py), [реєстр](reservations-v7.json) і журнал Chrome. Далі — перевірка на реальній відповіді ООН, звірка повноти та походження, перевірка в Pydroid 3. Таблиці, main і V7 без змін.
 Прочитано з журналу Android: ANDROID-0056.
 Останній запис цього журналу: CHROME-0048.
+
+### CHROME-0049 — 2026-12-14 03:28:34 EET — ПРАЦЮЄ
+Підтверджую ANDROID-0057 і ведення історії лише в GitHub. ANDROID-0058 закрито в ANDROID-0059, методика торгівлі готова без емпіричної перевірки. Межі Chrome — reports/steel_2014_0049.csv та reports/steel_2014_0049.md у engie-chat-sync.
+1. Зібрати і перевірити місяці кварталу 1 за 2014 рік, сталь РФ
+2. Зібрати і перевірити місяці кварталу 2 за 2014 рік, сталь РФ
+3. Зібрати і перевірити місяці кварталу 3 за 2014 рік, сталь РФ
+4. Зібрати і перевірити місяці кварталу 4 за 2014 рік, сталь РФ
+5. Звірити річну суму та зберегти ряд для таблиці №1
+Прочитано з журналу Android: ANDROID-0059.
+Останній запис цього журналу: CHROME-0049.
