@@ -1,0 +1,128 @@
+{
+  "method": "Manual reading of original page screenshots, monthly values summed in thousand metric tonnes; Russia row only, no CIS totals; upstream provenance of IISI data not independently confirmed",
+  "years": [
+    {
+      "year": 1992,
+      "vals": [
+        5443,
+        5648,
+        6260,
+        6242,
+        6103,
+        5617,
+        5441,
+        5283,
+        4919,
+        5201,
+        5438,
+        5408
+      ],
+      "total": 67003,
+      "sourceYear": 1993,
+      "page": 15,
+      "printed": 7,
+      "monthly_sum": 67003,
+      "quarterly": [
+        17351,
+        17962,
+        15643,
+        16047
+      ]
+    },
+    {
+      "year": 1993,
+      "vals": [
+        5144,
+        4907,
+        5422,
+        5155,
+        5367,
+        5123,
+        5109,
+        4843,
+        4562,
+        4409,
+        4137,
+        4058
+      ],
+      "total": 58236,
+      "sourceYear": 1993,
+      "page": 17,
+      "printed": 9,
+      "monthly_sum": 58236,
+      "quarterly": [
+        15473,
+        15645,
+        14514,
+        12604
+      ]
+    },
+    {
+      "year": 1994,
+      "vals": [
+        3950,
+        3489,
+        4005,
+        4137,
+        4114,
+        4227,
+        4254,
+        4224,
+        4091,
+        4181,
+        4001,
+        4089
+      ],
+      "total": 48762,
+      "sourceYear": 1995,
+      "page": 66,
+      "printed": 60,
+      "monthly_sum": 48762,
+      "quarterly": [
+        11444,
+        12478,
+        12569,
+        12271
+      ]
+    },
+    {
+      "year": 1995,
+      "vals": [
+        4235,
+        3889,
+        4546,
+        4434,
+        4618,
+        4272,
+        4122,
+        4314,
+        4079,
+        4295,
+        4261,
+        4275
+      ],
+      "total": 51340,
+      "sourceYear": 1995,
+      "page": 68,
+      "printed": 62,
+      "monthly_sum": 51340,
+      "quarterly": [
+        12670,
+        13324,
+        12515,
+        12831
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "year": 1997,
+      "reason": "Web extraction sum 47206 versus printed 46906, screenshot inaccessible; no admission"
+    },
+    {
+      "year": 1998,
+      "reason": "Web extraction Jan-Sep sum 31340 versus reported 31840; screenshot inaccessible; no admission"
+    }
+  ],
+  "strict_independent_admissions": 0
+}
