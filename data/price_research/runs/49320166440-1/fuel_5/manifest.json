@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error": "ValueError('source attribution absent')",
+  "task": "fuel_5",
+  "core_admissions": 0,
+  "files": {}
+}

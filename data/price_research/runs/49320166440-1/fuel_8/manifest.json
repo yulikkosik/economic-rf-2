@@ -1,0 +1,14 @@
+{
+  "url": "https://www.omt-consult.ru/news/post/povyshenie-cen-roznichnye-ceny-azs-rossii-16-sentyabrya",
+  "bytes": 72591,
+  "sha256": "231797c5a74c69eaaee1e3423bfc0a748e10014381ce0e0a92e99c313b80a24f",
+  "retrieved": "2026-12-14T15:20:06.933621+00:00",
+  "observations": 6,
+  "scope": "BenzUp/OMT estimates; national end-of-period quote, not complete monthly mean; no official Russian figures used",
+  "status": "success",
+  "task": "fuel_8",
+  "core_admissions": 0,
+  "files": {
+    "fuel.csv": "31f5513d7e452b35a18af85a1f7f46df08572cd9b9ae6c088df563e55799a37e"
+  }
+}

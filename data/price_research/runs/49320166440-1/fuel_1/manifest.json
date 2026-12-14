@@ -1,0 +1,14 @@
+{
+  "url": "https://www.omt-consult.ru/news/post/bystryj-rost-roznichnye-ceny-azs-rossii-17-avgusta-2026",
+  "bytes": 76236,
+  "sha256": "09441a8066b225bd019d4fab450f8da20507b39ada9b5ad2a6354f7b30fce348",
+  "retrieved": "2026-12-14T15:19:46.670387+00:00",
+  "observations": 6,
+  "scope": "BenzUp/OMT estimates; national end-of-period quote, not complete monthly mean; no official Russian figures used",
+  "status": "success",
+  "task": "fuel_1",
+  "core_admissions": 0,
+  "files": {
+    "fuel.csv": "596e9df3627711458cb415de983d1e6862905bb11c898740b4e8a6863371b4d1"
+  }
+}

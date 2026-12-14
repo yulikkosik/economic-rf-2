@@ -1,0 +1,14 @@
+{
+  "url": "https://www.omt-consult.ru/news/post/nebolshoj-rost-roznichnye-ceny-azs-rossii-9-dekabrya",
+  "bytes": 72566,
+  "sha256": "5dea18f939d1759d0b3a128b69d3ea2f97959fec33e2eb4a4859e9b07746fcc2",
+  "retrieved": "2026-12-14T15:20:11.311954+00:00",
+  "observations": 6,
+  "scope": "BenzUp/OMT estimates; national end-of-period quote, not complete monthly mean; no official Russian figures used",
+  "status": "success",
+  "task": "fuel_9",
+  "core_admissions": 0,
+  "files": {
+    "fuel.csv": "2a3ee43821674e39d4d861b99d53445be36091d8b0ed091ebd4771acda331e98"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "url": "https://data.mendeley.com/public-api/zip/wt93jy5f2x/download/2",
+  "bytes": 579008,
+  "sha256": "7b744e9f30c598ce8d9f1ccd9dc2876c4bf0063d65322614d83f8326d03253ad",
+  "retrieved": "2026-12-14T15:19:45.721944+00:00",
+  "observations": 463502,
+  "derived_rows": 120,
+  "products": 30,
+  "scope": "posted listings, not transactions, 30 selected appliances; CC BY 4.0; Bazenkov, Sandomirskaia, Kuznetsova (2019), DOI 10.17632/wt93jy5f2x.2",
+  "status": "success",
+  "task": "appliances",
+  "core_admissions": 0,
+  "files": {
+    "appliance_monthly.csv": "24aff85a325d10dd49210730ae9cfd4ca6c51b36edf8eada30014c48cd4fb3a9"
+  }
+}
