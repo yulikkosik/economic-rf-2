@@ -1,0 +1,371 @@
+code,layer,geography,unit,horizon_months,model_family,model,last_training_period,target_period,actual,prediction,error_actual_minus_prediction,status_or_reason
+GDP_REAL,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+GDP_REAL,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,3,,,,,,,blocked,no admitted observations at matching definition
+ACTIVITY_LIGHT,catalog,РФ,нВт/см²/ср,6,,,,,,,blocked,no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+CPI_YOY,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,3,,,,,,,blocked,no admitted observations at matching definition
+FOOD_COST,catalog,РФ,руб.,6,,,,,,,blocked,no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+FED_SPEND,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+REG_BALANCE,catalog,Регіон РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+IND_OUTPUT,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-01,6000,5837.560736,162.439264,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-02,5800,5888.672237,-88.672237,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2024-12,2025-03,6200,5907.663016,292.336984,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-03,2025-04,5800,6024.025815,-224.025815,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-03,2025-05,5800,5959.46041,-159.46041,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-03,2025-06,5600,5935.771189,-335.771189,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-06,2025-07,5700,5800.887534,-100.887534,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-06,2025-08,5500,5874.375331,-374.375331,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-06,2025-09,5200,5901.258315,-701.258315,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-09,2025-10,5300,5636.180092,-336.180092,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-09,2025-11,5200,5803.487139,-603.487139,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-09,2025-12,5800,5867.661659,-67.661659,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-12,2026-01,5500,5860.656124,-360.656124,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-12,2026-02,5000,5885.133169,-885.133169,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2025-12,2026-03,5400,5895.010583,-495.010583,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-03,2026-04,5000,5682.015984,-682.015984,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-03,2026-05,5600,5801.756332,-201.756332,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,academic,ar1,2026-03,2026-06,5600,5852.596539,-252.596539,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2024-12,2025-01,6000,5520,480,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2024-12,2025-02,5800,5456,344,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2024-12,2025-03,6200,5404.8,795.2,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-03,2025-04,5800,6106.666667,-306.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-03,2025-05,5800,6192,-392,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-03,2025-06,5600,6260.266667,-660.266667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-06,2025-07,5700,5662.222222,37.777778,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-06,2025-08,5500,5605.333333,-105.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-06,2025-09,5200,5559.822222,-359.822222,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-09,2025-10,5300,5395.555556,-95.555556,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-09,2025-11,5200,5338.666667,-138.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-09,2025-12,5800,5293.155556,506.844444,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-12,2026-01,5500,5424.444444,75.555556,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-12,2026-02,5000,5417.333333,-417.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2025-12,2026-03,5400,5411.644444,-11.644444,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-03,2026-04,5000,5264.444444,-264.444444,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-03,2026-05,5600,5236,364,retrospective_holdout
+STEEL,catalog,РФ,тис. т,3,experimental,damped_trend,2026-03,2026-06,5600,5213.244444,386.755556,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-01,6000,5837.560736,162.439264,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-02,5800,5888.672237,-88.672237,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-03,6200,5907.663016,292.336984,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-04,5800,5914.719152,-114.719152,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-05,5800,5917.340901,-117.340901,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2024-12,2025-06,5600,5918.315027,-318.315027,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-07,5700,5800.887534,-100.887534,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-08,5500,5874.375331,-374.375331,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-09,5200,5901.258315,-701.258315,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-10,5300,5911.09253,-611.09253,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-11,5200,5914.690039,-714.690039,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-06,2025-12,5800,5916.006065,-116.006065,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-01,5500,5860.656124,-360.656124,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-02,5000,5885.133169,-885.133169,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-03,5400,5895.010583,-495.010583,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-04,5000,5898.996494,-898.996494,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-05,5600,5900.604961,-300.604961,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,academic,ar1,2025-12,2026-06,5600,5901.254038,-301.254038,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-01,6000,5633,367,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-02,5800,5774,26,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-03,6200,5792.666667,407.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-04,5800,5704.666667,95.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-05,5800,5921.666667,-121.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2024-12,2025-06,5600,5864,-264,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-07,5700,5844.333333,-144.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-08,5500,5898.666667,-398.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-09,5200,5778.333333,-578.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-10,5300,5791.666667,-491.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-11,5200,5673.333333,-473.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-06,2025-12,5800,5604.666667,195.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-01,5500,5796,-296,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-02,5000,5960.666667,-960.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-03,5400,5971.333333,-571.333333,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-04,5000,5813,-813,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-05,5600,6028.666667,-428.666667,retrospective_holdout
+STEEL,catalog,РФ,тис. т,6,experimental,analog6,2025-12,2026-06,5600,5718.333333,-118.333333,retrospective_holdout
+GRAIN,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
+GRAIN,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,3,,,,,,,blocked,no admitted observations at matching definition
+CROP_AREA,catalog,РФ,тис. га,6,,,,,,,blocked,no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+REAL_INCOME,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+RETAIL_REAL,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,3,,,,,,,blocked,no admitted observations at matching definition
+BUY_POWER,catalog,РФ,кошиків,6,,,,,,,blocked,no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+EMP_RATE,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,3,,,,,,,blocked,no admitted observations at matching definition
+WAGE_MEDIAN,catalog,РФ,руб.,6,,,,,,,blocked,no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+WAGE_DUE,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+BANK_LOANS,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+NPL_90,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+NPL_90,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
+OIL_OUTPUT,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,3,,,,,,,blocked,no admitted observations at matching definition
+GAS_OUTPUT,catalog,РФ,млн м³,6,,,,,,,blocked,no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,3,,,,,,,blocked,no admitted observations at matching definition
+REFINING,catalog,РФ,тис. т,6,,,,,,,blocked,no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,blocked,no admitted observations at matching definition
+PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,blocked,no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
+EXPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
+IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,3,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ADD,catalog,РФ,од.,6,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,3,,,,,,,blocked,no admitted observations at matching definition
+SANCTION_ACTIVE,catalog,РФ,од.,6,,,,,,,blocked,no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
+REEXPORT,catalog,Посередник,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,3,,,,,,,blocked,no admitted observations at matching definition
+ANOMALY,catalog,Посередник,тис. дол. США,6,,,,,,,blocked,no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,3,,,,,,,blocked,no admitted observations at matching definition
+VIOLATION,catalog,Посередник,справ,6,,,,,,,blocked,no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+GRP_REAL,catalog,Регіон РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,3,,,,,,,blocked,no admitted observations at matching definition
+REG_RENT,catalog,Регіон РФ,руб./м²,6,,,,,,,blocked,no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+FED_REVENUE,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+M2_RUB,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,3,,,,,,,blocked,no admitted observations at matching definition
+CORP_FAILURES,catalog,РФ,підприємств,6,,,,,,,blocked,no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+CORP_DEBT,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,3,,,,,,,blocked,no admitted observations at matching definition
+BANK_LCR,catalog,РФ,%,6,,,,,,,blocked,no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,3,,,,,,,blocked,no admitted observations at matching definition
+CASH_WITHDRAWALS,catalog,РФ,млн руб.,6,,,,,,,blocked,no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,3,,,,,,,blocked,no admitted observations at matching definition
+ENERGY_OUTAGE,catalog,Регіон РФ,споживач·год,6,,,,,,,blocked,no admitted observations at matching definition
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-01,196,125.9,70.1,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-02,344.3,125.9,218.4,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2024-12,2025-03,523.2,125.9,397.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-03,2025-04,492.1,523.2,-31.1,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-03,2025-05,539.5,523.2,16.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-03,2025-06,405.2,523.2,-118,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-06,2025-07,338.7,405.2,-66.5,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-06,2025-08,201.9,405.2,-203.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-06,2025-09,158.5,405.2,-246.7,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-09,2025-10,226.6,158.5,68.1,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-09,2025-11,190.4,158.5,31.9,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-09,2025-12,160.2,158.5,1.7,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-12,2026-01,212.9,160.2,52.7,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-12,2026-02,299.6,160.2,139.4,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2025-12,2026-03,366.2,160.2,206,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-03,2026-04,413.8,366.2,47.6,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-03,2026-05,299.6,366.2,-66.6,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,last,2026-03,2026-06,160,366.2,-206.2,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2024-12,2025-01,196,195.222222,0.777778,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2024-12,2025-02,344.3,197.32,146.98,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2024-12,2025-03,523.2,198.998222,324.201778,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-03,2025-04,492.1,397.673333,94.426667,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-03,2025-05,539.5,432.212,107.288,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-03,2025-06,405.2,459.842933,-54.642933,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-06,2025-07,338.7,512.115556,-173.415556,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-06,2025-08,201.9,538.661333,-336.761333,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-06,2025-09,158.5,559.897956,-401.397956,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-09,2025-10,226.6,167.46,59.14,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-09,2025-11,190.4,115.001333,75.398667,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-09,2025-12,160.2,73.0344,87.1656,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-12,2026-01,212.9,181.564444,31.335556,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-12,2026-02,299.6,172.896,126.704,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2025-12,2026-03,366.2,165.961244,200.238756,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-03,2026-04,413.8,319.7,94.1,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-03,2026-05,299.6,341.14,-41.54,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,damped_trend,2026-03,2026-06,160,358.292,-198.292,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-01,196,125.9,70.1,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-02,344.3,125.9,218.4,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-03,523.2,125.9,397.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-04,492.1,125.9,366.2,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-05,539.5,125.9,413.6,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2024-12,2025-06,405.2,125.9,279.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-07,338.7,405.2,-66.5,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-08,201.9,405.2,-203.3,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-09,158.5,405.2,-246.7,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-10,226.6,405.2,-178.6,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-11,190.4,405.2,-214.8,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-06,2025-12,160.2,405.2,-245,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-01,212.9,160.2,52.7,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-02,299.6,160.2,139.4,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-03,366.2,160.2,206,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-04,413.8,160.2,253.6,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-05,299.6,160.2,139.4,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,last,2025-12,2026-06,160,160.2,-0.2,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-01,196,152.75,43.25,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-02,344.3,152.75,191.55,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-03,523.2,152.75,370.45,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-04,492.1,152.75,339.35,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-05,539.5,152.75,386.75,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-06,405.2,152.75,252.45,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-07,338.7,448.65,-109.95,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-08,201.9,448.65,-246.75,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-09,158.5,448.65,-290.15,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-10,226.6,448.65,-222.05,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-11,190.4,448.65,-258.25,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-12,160.2,448.65,-288.45,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-01,212.9,196.15,16.75,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-02,299.6,196.15,103.45,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-03,366.2,196.15,170.05,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-04,413.8,196.15,217.65,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-05,299.6,196.15,103.45,retrospective_holdout
+US_RU_EXPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-06,160,196.15,-36.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2024-12,2025-01,35.2,48.783333,-13.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2024-12,2025-02,45.1,48.783333,-3.683333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2024-12,2025-03,46.2,48.783333,-2.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-03,2025-04,46.5,44.3,2.2,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-03,2025-05,48.8,44.3,4.5,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-03,2025-06,52.5,44.3,8.2,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-06,2025-07,52.5,45.716667,6.783333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-06,2025-08,49.3,45.716667,3.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-06,2025-09,55.4,45.716667,9.683333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-09,2025-10,52.3,50.833333,1.466667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-09,2025-11,51.6,50.833333,0.766667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-09,2025-12,47.1,50.833333,-3.733333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-12,2026-01,41.3,51.366667,-10.066667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-12,2026-02,37.8,51.366667,-13.566667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2025-12,2026-03,58.3,51.366667,6.933333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-03,2026-04,50.5,48.066667,2.433333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-03,2026-05,46.8,48.066667,-1.266667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,academic,mean6,2026-03,2026-06,45,48.066667,-3.066667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2024-12,2025-01,35.2,50.7,-15.5,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2024-12,2025-02,45.1,50.7,-5.6,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2024-12,2025-03,46.2,50.7,-4.5,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-03,2025-04,46.5,45.65,0.85,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-03,2025-05,48.8,45.65,3.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-03,2025-06,52.5,45.65,6.85,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-06,2025-07,52.5,46.35,6.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-06,2025-08,49.3,46.35,2.95,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-06,2025-09,55.4,46.35,9.05,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-09,2025-10,52.3,50.9,1.4,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-09,2025-11,51.6,50.9,0.7,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-09,2025-12,47.1,50.9,-3.8,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-12,2026-01,41.3,51.95,-10.65,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-12,2026-02,37.8,51.95,-14.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2025-12,2026-03,58.3,51.95,6.35,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-03,2026-04,50.5,49.35,1.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-03,2026-05,46.8,49.35,-2.55,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,3,experimental,median6,2026-03,2026-06,45,49.35,-4.35,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-01,35.2,48.783333,-13.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-02,45.1,48.783333,-3.683333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-03,46.2,48.783333,-2.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-04,46.5,48.783333,-2.283333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-05,48.8,48.783333,0.016667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2024-12,2025-06,52.5,48.783333,3.716667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-07,52.5,45.716667,6.783333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-08,49.3,45.716667,3.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-09,55.4,45.716667,9.683333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-10,52.3,45.716667,6.583333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-11,51.6,45.716667,5.883333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-06,2025-12,47.1,45.716667,1.383333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-01,41.3,51.366667,-10.066667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-02,37.8,51.366667,-13.566667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-03,58.3,51.366667,6.933333,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-04,50.5,51.366667,-0.866667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-05,46.8,51.366667,-4.566667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,academic,mean6,2025-12,2026-06,45,51.366667,-6.366667,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-01,35.2,50.7,-15.5,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-02,45.1,50.7,-5.6,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-03,46.2,50.7,-4.5,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-04,46.5,50.7,-4.2,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-05,48.8,50.7,-1.9,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2024-12,2025-06,52.5,50.7,1.8,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-07,52.5,46.35,6.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-08,49.3,46.35,2.95,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-09,55.4,46.35,9.05,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-10,52.3,46.35,5.95,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-11,51.6,46.35,5.25,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-06,2025-12,47.1,46.35,0.75,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-01,41.3,51.95,-10.65,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-02,37.8,51.95,-14.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-03,58.3,51.95,6.35,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-04,50.5,51.95,-1.45,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-05,46.8,51.95,-5.15,retrospective_holdout
+US_RU_IMPORT_MIRROR,auxiliary,США,млн дол. США,6,experimental,median6,2025-12,2026-06,45,51.95,-6.95,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2024-12,2025-01,79.27,73.580024,5.689976,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2024-12,2025-02,75.44,73.305647,2.134353,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2024-12,2025-03,72.73,73.036757,-0.306757,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-03,2025-04,68.13,72.472257,-4.342257,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-03,2025-05,64.45,72.219669,-7.769669,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-03,2025-06,71.44,71.972133,-0.532133,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-06,2025-07,71.04,71.206182,-0.166182,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-06,2025-08,67.87,70.977041,-3.107041,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-06,2025-09,67.99,70.752482,-2.762482,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-09,2025-10,64.54,67.818384,-3.278384,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-09,2025-11,63.8,67.650201,-3.850201,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-09,2025-12,62.54,67.485381,-4.945381,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-12,2026-01,66.6,62.465241,4.134759,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-12,2026-02,70.89,62.391977,8.498023,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2025-12,2026-03,103.13,62.320179,40.809821,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-03,2026-04,117.29,102.340745,14.949255,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-03,2026-05,107.14,101.567276,5.572724,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,academic,ar1,2026-03,2026-06,85.4,100.809276,-15.409276,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2024-12,2025-01,79.27,73.218667,6.051333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2024-12,2025-02,75.44,72.102933,3.337067,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2024-12,2025-03,72.73,71.210347,1.519653,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-03,2025-04,68.13,76.133333,-8.003333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-03,2025-05,64.45,76.389333,-11.939333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-03,2025-06,71.44,76.594133,-5.154133,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-06,2025-07,71.04,65.924889,5.115111,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-06,2025-08,67.87,64.259467,3.610533,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-06,2025-09,67.99,62.927129,5.062871,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-09,2025-10,64.54,69.222667,-4.682667,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-09,2025-11,63.8,69.427467,-5.627467,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-09,2025-12,62.54,69.591307,-7.051307,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-12,2026-01,66.6,62.202667,4.397333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-12,2026-02,70.89,61.063467,9.826533,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2025-12,2026-03,103.13,60.152107,42.977893,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-03,2026-04,117.29,84.628,32.662,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-03,2026-05,107.14,88.165067,18.974933,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,3,experimental,damped_trend,2026-03,2026-06,85.4,90.99472,-5.59472,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-01,79.27,77.228333,2.041667,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-02,75.44,77.228333,-1.788333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-03,72.73,77.228333,-4.498333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-04,68.13,77.228333,-9.098333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-05,64.45,77.228333,-12.778333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2024-12,2025-06,71.44,77.228333,-5.788333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-07,71.04,71.91,-0.87,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-08,67.87,71.91,-4.04,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-09,67.99,71.91,-3.92,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-10,64.54,71.91,-7.37,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-11,63.8,71.91,-8.11,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-06,2025-12,62.54,71.91,-9.37,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-01,66.6,66.296667,0.303333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-02,70.89,66.296667,4.593333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-03,103.13,66.296667,36.833333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-04,117.29,66.296667,50.993333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-05,107.14,66.296667,40.843333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,academic,mean6,2025-12,2026-06,85.4,66.296667,19.103333,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-01,79.27,74.99,4.28,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-02,75.44,74.99,0.45,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-03,72.73,74.99,-2.26,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-04,68.13,74.99,-6.86,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-05,64.45,74.99,-10.54,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2024-12,2025-06,71.44,74.99,-3.55,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-07,71.04,72.085,-1.045,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-08,67.87,72.085,-4.215,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-09,67.99,72.085,-4.095,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-10,64.54,72.085,-7.545,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-11,63.8,72.085,-8.285,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-06,2025-12,62.54,72.085,-9.545,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-01,66.6,66.205,0.395,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-02,70.89,66.205,4.685,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-03,103.13,66.205,36.925,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-04,117.29,66.205,51.085,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-05,107.14,66.205,40.935,retrospective_holdout
+BRENT,auxiliary,Світ,дол. США/барель,6,experimental,median6,2025-12,2026-06,85.4,66.205,19.195,retrospective_holdout
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_EXPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,3,,,,,,,blocked,insufficient contiguous history / source audit pending
+IN_RU_IMPORT_MIRROR,auxiliary,Індія,млн дол. США,6,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,3,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_LNG,auxiliary,ЄС-27,млн м³,6,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,3,,,,,,,blocked,insufficient contiguous history / source audit pending
+EU_RU_PIPE,auxiliary,ЄС-27,млн м³,6,,,,,,,blocked,insufficient contiguous history / source audit pending
