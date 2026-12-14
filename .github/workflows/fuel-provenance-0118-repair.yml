@@ -1,0 +1,30 @@
+name: Fuel provenance 0118 repair
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/fuel-provenance-0118-repair.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free PDF text reader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          command -v pdftotext
+      - run: python3 scripts/core_admission_0118/fuel_audit.py
+      - name: Save separate repair report without overwriting original evidence
+        run: |
+          set -euo pipefail
+          cp fuel-audit-output/fuel_provenance.json reports/block0051/core_admission_0118/fuel_provenance_repair.json
+          git add -- reports/block0051/core_admission_0118/fuel_provenance_repair.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record repaired country fuel provenance audit'
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
