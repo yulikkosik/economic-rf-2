@@ -1,0 +1,72 @@
+name: Economic Firecrawl bounded acquisition
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/economic-firecrawl-pilot.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: economic-firecrawl-pilot
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/engie-chat-sync' && github.run_attempt == 1
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline regression checks
+        run: python3 scripts/firecrawl_economic/worker.py --self-test
+      - name: Acquire at most five approved pages
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: python3 scripts/firecrawl_economic/worker.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firecrawl-economic
+          path: firecrawl-output/
+          retention-days: 3
+          if-no-files-found: error
+  publish:
+    needs: acquire
+    if: github.ref == 'refs/heads/engie-chat-sync'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - uses: actions/download-artifact@v4
+        with:
+          name: firecrawl-economic
+          path: collected
+      - name: Validate and save candidate snapshot only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, json, os, pathlib, shutil
+          base=pathlib.Path("collected")
+          report=json.loads((base/"summary.json").read_text())
+          src=base/"candidates.csv"
+          assert hashlib.sha256(src.read_bytes()).hexdigest()==report["candidate_sha256"]
+          with src.open(newline="") as f: rows=list(csv.DictReader(f))
+          assert len(rows)==report["candidate_rows"] and len(rows)<=13
+          assert all(r["core_admitted"]=="false" and r["classification"]=="published_estimate_candidate" for r in rows)
+          assert report["planned"]==5 and 0<=report["attempted"]<=5 and report["core_admissions"]==0
+          dest=pathlib.Path("data/firecrawl_economic/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"])
+          dest.mkdir(parents=True,exist_ok=False)
+          for name in ("summary.json","candidates.csv"): shutil.copyfile(base/name,dest/name)
+          print("Saved validated candidate rows:",len(rows))
+          PY
+          git add -- "data/firecrawl_economic/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Firecrawl candidate snapshot ${GITHUB_RUN_ID}"
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
