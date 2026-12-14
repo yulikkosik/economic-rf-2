@@ -1,20 +1,20 @@
 {
-  "checks": 7595,
+  "checks": 7731,
   "all_passed": true,
   "files_verified": 10,
   "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability.",
   "blob_sha": {
     "table1.csv": "a4bab2528016020423e1aff10dd434ddd8acf1f1",
-    "table1_auxiliary.csv": "3325364d59b9703fad0a007a8592679f568139ea",
-    "table2.csv": "0777db33c04a7932321e798868da1809949872f9",
-    "table3.csv": "c88575645861bd962a21a8f38fa6adc59150a12e",
-    "table4.csv": "06c5d0550c252fc6bad1da298f78e992ed9a101a",
+    "table1_auxiliary.csv": "8fa18b7e1b1cb49ae340930b667ae92cd5cff384",
+    "table2.csv": "432f7c1f67c73f6fca25f10e168380604c37a5ca",
+    "table3.csv": "e5739a15e1e8bb9aa31349d30fdece2ac2092b24",
+    "table4.csv": "c4093d76d707f71ccf51f4bc0658b75f667b7ff9",
     "model_candidates.csv": "330b219f471b15f1a12a3c45c25f32d6bb37f316",
-    "gaps.csv": "a0af3e67f23047f04623b451bd98638c231e62c5",
+    "gaps.csv": "189b4c6650787f50e6cc43f4bfa844130ea7eb86",
     "quarantine.csv": "b064cf8e833487701189913f5797a6af062e29be",
-    "lineage.csv": "8683105226b8983bfa5b79805f1a326aa4359d28",
-    "summary.json": "239d58c97dc095e3600e630462643a390e4e04fc"
+    "lineage.csv": "831b5f30d24515280e64810295a863495145fb8c",
+    "summary.json": "abd3c29ee66bd3e5c276877a405647e4f46dd13e"
   },
   "environment": "Code Mode JavaScript: executed verification function on files read back from GitHub; Node CLI not separately run",
-  "checkpoint": "ANDROID-0063 historical extension 1999–2010"
+  "checkpoint": "ANDROID-0063 oil and price auxiliary extension"
 }
