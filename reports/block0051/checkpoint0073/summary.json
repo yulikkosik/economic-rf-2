@@ -1,0 +1,12 @@
+{
+  "old_auxiliary_series": 14,
+  "added_source_series": 14,
+  "old_auxiliary_cells": 1194,
+  "new_source_cells": 184,
+  "all_auxiliary_source_cells": 1378,
+  "all_auxiliary_source_series": 28,
+  "core_research_cells": 149,
+  "core_independent_cells": 0,
+  "checks": 555,
+  "warning": "Source-series cells; Comtrade India overlaps earlier source; not count as unique national facts. All Comtrade rows isReported=false. EU valuation is on EU side."
+}
