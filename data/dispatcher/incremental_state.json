@@ -3,8 +3,8 @@
   "tasks": {
     "source_jodi": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://www.jodidata.org/",
         "final_host": "www.jodidata.org",
@@ -13,7 +13,7 @@
         "content_type": "text/html; charset=utf-8",
         "etag": null,
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:13.363684+00:00",
+        "retrieved": "2026-12-15T19:30:47.319473+00:00",
         "targets": [
           "OIL_OUTPUT",
           "GAS_OUTPUT",
@@ -31,8 +31,8 @@
     },
     "source_bis": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://data.bis.org/",
         "final_host": "data.bis.org",
@@ -41,7 +41,7 @@
         "content_type": "text/html; charset=utf-8",
         "etag": "W/\"eqduw9kfyk4iqr\"",
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:14.888117+00:00",
+        "retrieved": "2026-12-15T19:30:49.980750+00:00",
         "targets": [
           "BANK_LOANS",
           "NPL_90",
@@ -60,17 +60,17 @@
     },
     "source_crea": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://energyandcleanair.org/",
         "final_host": "energyandcleanair.org",
-        "bytes": 12154,
-        "sha256": "5813a5541d527643a9058fee59aa2f755f1ae31f6e66561432fdc5370deed624",
-        "content_type": "text/html",
+        "bytes": 484837,
+        "sha256": "20027c9a90f2fe9934c8830784ceb7d33a48917c1d4fdc89bee8e54dc4923c4f",
+        "content_type": "text/html; charset=UTF-8",
         "etag": null,
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:13.774954+00:00",
+        "retrieved": "2026-12-15T19:30:48.418776+00:00",
         "targets": [
           "OIL_OUTPUT",
           "EXPORT",
@@ -80,7 +80,7 @@
         "core_admissions": 0,
         "scope": "candidate source; primary provenance and definitions require audit",
         "rows": 0,
-        "title": "One moment, please...",
+        "title": "Centre for Research on Energy and Clean Air",
         "task": "source_crea",
         "files": {}
       },
@@ -88,8 +88,8 @@
     },
     "source_novatek": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://www.novatek.ru/common/upload/doc/Novatek_FS_12m2025_ENG.pdf",
         "final_host": "www.novatek.ru",
@@ -98,7 +98,7 @@
         "content_type": "application/pdf",
         "etag": "\"698c2901-1b3e9b\"",
         "last_modified": "Wed, 11 Feb 2026 07:00:17 GMT",
-        "retrieved": "2026-12-15T13:20:14.959406+00:00",
+        "retrieved": "2026-12-15T19:30:53.756475+00:00",
         "targets": [
           "CORP_DEBT",
           "GAS_OUTPUT"
@@ -462,17 +462,17 @@
     },
     "source_prices": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://data.mendeley.com/datasets/n3zjsfdbvr/2",
         "final_host": "data.mendeley.com",
         "bytes": 124384,
-        "sha256": "462ff491d35ac3aeab9c13515b371a62d7c553d635e28f4e5cc46c2d95c83df0",
+        "sha256": "f619a65ba968873ee52bc7136ca4bed248dc9c999c41969592525341a6c5f8d7",
         "content_type": "text/html; charset=utf-8",
-        "etag": "W/\"1e5e0-qMWqIjmux3lK3GmwuyEyX2Mo0eU\"",
+        "etag": "W/\"1e5e0-CilEwRTg9dXBPiEh+MGJ9uR+dfc\"",
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:13.419769+00:00",
+        "retrieved": "2026-12-15T19:30:46.401518+00:00",
         "targets": [
           "CPI_YOY",
           "FOOD_COST",
@@ -491,17 +491,17 @@
     },
     "source_portwatch": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://portwatch.imf.org/",
         "final_host": "portwatch.imf.org",
         "bytes": 219825,
-        "sha256": "990b8efed37664d88340eab8917e5d7549f3da593386a63cf615bffe22f7bfa0",
+        "sha256": "8e0e67db081b17c4229af39951be0c9638524afcbf38319aebba47b3fab96615",
         "content_type": "text/html; charset=utf-8",
-        "etag": "W/\"35ab1-FPn9wNAZ3yiQJPtrup1lere1CMk\"",
+        "etag": "W/\"35ab1-FYS+MkLHnTvYjILOpg+/MJqz0HY\"",
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:17.692322+00:00",
+        "retrieved": "2026-12-15T19:30:50.771061+00:00",
         "targets": [
           "EXPORT",
           "IMPORT",
@@ -519,17 +519,17 @@
     },
     "source_prices_old": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://data.mendeley.com/datasets/wt93jy5f2x/1",
         "final_host": "data.mendeley.com",
         "bytes": 123212,
-        "sha256": "2eb2e83327235af6e2eadb0a196e652bdd8decd0d4176e56804dfd0c23796ee2",
+        "sha256": "47c5bb3ee33d631f41e870b7b6897fd71cc3674917eca493337bed3843af8ff1",
         "content_type": "text/html; charset=utf-8",
-        "etag": "W/\"1e14c-rvrNP22KKBhRJInnuoheu5GjT5k\"",
+        "etag": "W/\"1e14c-y66u/84uFNTle8tP3IKiB+LH9fE\"",
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:15.241829+00:00",
+        "retrieved": "2026-12-15T19:30:51.654204+00:00",
         "targets": [
           "CPI_YOY",
           "RETAIL_REAL"
@@ -864,17 +864,17 @@
     },
     "source_bofit": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://www.bofit.fi/en/",
         "final_host": "www.bofit.fi",
         "bytes": 129422,
-        "sha256": "b6d7b22a322287d6b11a251ddca459b70cfff5c69044548bd6a9a8a3b7096af4",
+        "sha256": "6b17614d44d12c173dde60d70741a240537bc855f746cdbf1c02ad19b86942be",
         "content_type": "text/html; charset=utf-8",
         "etag": null,
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:14.854103+00:00",
+        "retrieved": "2026-12-15T19:30:47.525089+00:00",
         "targets": [
           "GDP_REAL",
           "FED_SPEND",
@@ -1196,17 +1196,17 @@
     },
     "source_levada": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49628052089-1",
+      "checked_at": 1797363070,
       "manifest": {
         "url": "https://www.levada.ru/indikatory/sotsialno-ekonomicheskie-indikatory/",
         "final_host": "www.levada.ru",
-        "bytes": 169923,
-        "sha256": "40a559dfd1985551ae80cfb8a17f304435fb5dc03b8d376349b35ab1f5f0cf79",
+        "bytes": 169921,
+        "sha256": "35c9ff1e3100775c885bc1aca934286c220ec9e144ef640693ab13b4644a1929",
         "content_type": "text/html; charset=UTF-8",
         "etag": null,
         "last_modified": null,
-        "retrieved": "2026-12-15T13:20:15.119193+00:00",
+        "retrieved": "2026-12-15T19:30:49.352361+00:00",
         "targets": [
           "REAL_INCOME",
           "EMP_RATE",
