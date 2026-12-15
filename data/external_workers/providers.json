@@ -1,13 +1,15 @@
 {
-  "version": 1,
+  "version": 2,
   "canonical_repository": "yulikkosik/economic-rf-2",
   "canonical_branch": "engie-chat-sync",
   "policy": {
     "paid": false,
     "automatic_external_dispatch": false,
-    "source_requests_in_pilot": 0,
-    "write_back": false,
-    "pilot_parallel_jobs_per_provider": 1
+    "source_requests_in_pilot": "bounded by source-specific limits; stop on 401/403/429",
+    "write_back": "validated candidate archive via GitHub only",
+    "pilot_parallel_jobs_per_provider": 8,
+    "quota_gate": "recurring dispatch disabled until current actual quota is verified",
+    "archive_reuse_first": true
   },
   "providers": {
     "github": {
@@ -15,16 +17,25 @@
       "role": "canonical coordinator"
     },
     "gitlab": {
-      "status": "configuration_prepared_account_connection_pending",
+      "status": "deferred_no_payment_card",
       "config": ".gitlab-ci.yml",
       "pilot": "manual web pipeline with ENGIE_EXTERNAL_CHECK=true",
       "free_minutes_reference": "https://docs.gitlab.com/ci/pipelines/compute_minutes/"
     },
     "circleci": {
-      "status": "configuration_prepared_account_connection_pending",
+      "status": "authenticated_bidirectional_source_research_verified",
       "config": ".circleci/config.yml",
       "pilot": "manual pipeline engie_external_check=true",
-      "free_plan_reference": "https://circleci.com/open-source/"
+      "free_plan_reference": "https://circleci.com/open-source/",
+      "role": "bounded independent source extraction and parallel offline research",
+      "verified_runs": [
+        49611655871,
+        49617478523
+      ],
+      "verified_parallel_workers": 8,
+      "observed_plan_parallel_ceiling": 30,
+      "bridge": ".github/workflows/circleci-bridge.yml",
+      "shared_queue": ".github/workflows/external-shared-queue.yml"
     },
     "huggingface": {
       "status": "candidate_only",
@@ -32,5 +43,5 @@
       "reference": "https://huggingface.co/docs/hub/storage-limits"
     }
   },
-  "acceptance": "Provider must produce verified result.json with exact source commit and 10 file hashes, no write credentials. Validate free quota before enabling any automatic scheduling; use distinct work assignments only after acceptance."
+  "acceptance": "Exact source commit, validated output, provider-side no write credentials, GitHub candidate-only archive. No recurring external dispatch until actual quota is checked. Never retry source restrictions across providers."
 }
