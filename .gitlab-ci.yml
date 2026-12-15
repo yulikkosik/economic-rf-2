@@ -1,7 +1,7 @@
 # Manual free-tier pilot. Never enable automatic external spending.
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $ENGIE_EXTERNAL_CHECK == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
     - when: never
 stages: [verify]
 variables:
@@ -10,6 +10,8 @@ verify_snapshot:
   stage: verify
   image: node:22-bookworm
   timeout: 5m
+  when: manual
+  allow_failure: false
   script:
     - git clone --depth 1 --branch engie-chat-sync --single-branch https://github.com/yulikkosik/economic-rf-2.git source
     - cd source
