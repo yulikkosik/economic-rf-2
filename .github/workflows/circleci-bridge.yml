@@ -37,26 +37,12 @@ jobs:
           def opaque(s):
               need(isinstance(s,str) and re.fullmatch(r"[A-Za-z0-9_-]{1,80}",s),"Invalid identifier")
               return s
-          orgs=[o for o in api("me/collaborations") if o.get("name","").lower()=="yulikkosik"]
-          matches={}
-          for org in orgs:
-              oslug="circleci/"+opaque(org["id"])
-              page=api("pipeline?"+urllib.parse.urlencode({"org-slug":oslug}))
-              for slug in sorted({p.get("project_slug","") for p in page["items"]}):
-                  parts=slug.split("/")
-                  if len(parts)!=3 or parts[0]!="circleci": continue
-                  for x in parts: opaque(x)
-                  defs=api("projects/"+parts[2]+"/pipeline-definitions")["items"]
-                  for d in defs:
-                      cfg=d.get("config_source",{})
-                      co=d.get("checkout_source",{})
-                      if cfg.get("repo",{}).get("full_name","").lower()=="yulikkosik/economic-rf-2" and co.get("repo",{}).get("full_name","").lower()=="yulikkosik/economic-rf-2" and cfg.get("file_path")==".circleci/config.yml":
-                          matches[(slug,opaque(d["id"]))]=True
-          need(len(matches)==1,"Project discovery did not yield one matching pipeline definition; supply IDs from CircleCI Project Settings")
-          slug,definition=next(iter(matches))
-          print("Project and pipeline definition identified")
+          slug="gh/yulikkosik/economic-rf-2"
+          project=api("project/"+slug)
+          need(project.get("id")=="ce8da27b-9fa6-4c26-9593-67a22a610c31","Project ID mismatch")
+          print("Verified expected GitHub OAuth project")
           branch="engie-chat-sync"
-          triggered=api("project/"+slug+"/pipeline/run",{"definition_id":definition,"config":{"branch":branch},"checkout":{"branch":branch},"parameters":{"engie_external_check":False,"engie_parallel_wave":True}})
+          triggered=api("project/"+slug+"/pipeline",{"branch":branch,"parameters":{"engie_external_check":False,"engie_parallel_wave":True}})
           pid=opaque(triggered["id"])
           print("Triggered pipeline",pid)
           workflow=None
