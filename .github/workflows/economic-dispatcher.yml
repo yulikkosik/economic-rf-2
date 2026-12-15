@@ -30,7 +30,7 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
-          python scripts/dispatcher/incremental.py plan > "$RUNNER_TEMP/plan.json"
+          python scripts/dispatcher/source_policy.py > "$RUNNER_TEMP/plan.json"
           python - <<'PY'
           import json,os,pathlib
           p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"plan.json").read_text())
@@ -40,6 +40,7 @@ jobs:
               f.write("count="+str(len(p["pending"]))+"\n")
           msg="Fresh tasks: %d; cached: %d; retry deferred: %d; workers: %d"%(len(p["pending"]),len(p["cached"]),len(p["deferred"]),len(p["matrix"]["include"]))
           print(msg)
+          print("Source circuit breakers:",json.dumps(p.get("source_circuit_breakers",[])))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write(msg+"\n")
           PY
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

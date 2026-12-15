@@ -16,7 +16,7 @@ PATTERNS=[
  "data/price_research/runs/*/fuel_consolidated.csv",
  "data/price_research/runs/*/retail/*.csv",
  "data/price_match_0139/runs/*/matched/*.csv",
- "data/bulk_expansion/runs/*/data.csv",
+ "data/bulk_expansion/runs/*/*/data.csv",
  "data/bulk_v4/runs/*/*/data.csv",
  "data/bulk_ingest/runs/*/*/data.csv",
  "data/brazil_fob_0124/runs/*/monthly.csv",
