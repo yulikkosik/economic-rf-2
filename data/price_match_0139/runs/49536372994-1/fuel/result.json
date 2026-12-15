@@ -1,0 +1,19 @@
+{
+  "url": "https://wherefuel.ru/fuel-index",
+  "final_url": "https://wherefuel.ru/fuel-index",
+  "bytes": 42121,
+  "sha256": "228b623a116a26365e6cb1bb5838042efeefdcb4613f79b597a8a75536dede86",
+  "retrieved_utc": "2026-12-15T12:08:11.238131+00:00",
+  "checks": {
+    "АИ-95": true,
+    "Petrol Plus": true,
+    "7 дней": true,
+    "АЗС": true,
+    "Месяц назад": true
+  },
+  "public_data_links": [],
+  "decision": "seven-day sample; not a complete monthly price",
+  "core_admissions": 0,
+  "status": "parsed",
+  "task": "fuel"
+}

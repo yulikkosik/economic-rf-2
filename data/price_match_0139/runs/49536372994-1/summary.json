@@ -1,0 +1,253 @@
+{
+  "planned": 3,
+  "received": 3,
+  "parsed": 3,
+  "core_admissions": 0,
+  "results": [
+    {
+      "url": "https://data.mendeley.com/public-api/zip/n3zjsfdbvr/download/2",
+      "final_url": "https://prod-dcd-datasets-cache-zipfiles.s3.eu-west-1.amazonaws.com/n3zjsfdbvr-2.zip?X-Amz-Security-Token=IQoJb3JpZ2luX2VjELz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMSJHMEUCIHZs24fYs5BmyodXX0x5D9bBus96%2FITfxsiHH2q%2Bqs2WAiEA9TZ%2FFh%2FUJCdGeRreKa15gVukHO%2BBy7rmJcFawNA023sqlQUIhP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAEGgwzNjcxNDczODM4MjUiDJEV8seZ00G%2F9r0RFyrpBL7JfLcCMxFyLaV2t%2FP8eb674piNkUqfDxGh%2BYObkajz8Uz73%2B7LH4ZrskxzXfmU%2BjnYLetMzS0sJ2P7C%2FoWFkGX2dXlMx5v1rChagwGtWmH3JEnOXWWzM1M1gzu7ieaq%2FQVEgQa4Cx1wyg674wQo5AkDwmQUKoRV0z8ejOARlCOug%2FXK97COhLz7mvB35PehuGRJykhn3BEbsZ9dDYE7FR5iwLOaxxYl%2BbABMcRul%2FkpIBoXAH9IqOdbMRwySApVF8bQPUJLIT%2BmnIEHbPkL2PWQ1JM9YmGbc4NeXwUxpSfyNojmP3zVu%2FzfK4ABsjUHvEj8aoRL0q6VhbC71Frd9t0p3UISBBAIZ%2Bz7DMcWAzdzTgHq8Wq76mneC5jJcc5w4K6sTmsmNloG7ySON%2FSh3f55dnF1qzg0leM5HiJVewEkmHJ%2F6l8kEWQGEvfeMjOi7mopuIXAGcc8%2FCh2nFXEfQoHg7YFhRbAQ8TNV5K9noNf67W%2FoxErVPG7IAOKsCyvxX%2FjUG7OxhuYJO0gyI1R88Q4z0OMtLrwpuQYSEgX3uOYLbQKoqIxc6LL7avQmVwGpYZ0GHeVt4hP%2FliG06lxJTDTHZ%2Bji0R1DIDRDvZXgpnMYE6UYGqaxdc%2BkLHmUwQ9PKMXi%2FkE6kTfHu4ziML2Ckr9dl9GclKxKqfW7tavC%2Bs1u%2BflIGOvu71XG7OktQ7oEKHRXQPGQOtIJOWJ2YabpeOf8c%2FvUc2oYirdXbraM3N4u51DoBQBuv2VVPDEaT5AA7D9Qd82nOjzhveQD%2BktE1%2BFJpEW8hTc536kdVcdsEENiPqiAmc6V5nMObShNkGOpkBWpIidzkTM6VhmcAlDorG0GQoPIzJB79oOtSz2Kxn9AlULYsCLtgIRp0hBwZOtlNYuqBOd9%2B6T3GuUJpkVbTRsbg3bFEl3LAC6yI1m3J9WproDbowveLRuHhWRtwgqd64KjFNbIpC%2BLQxddEyUC1WIF9ys21is9yeIWYRIonDRu4KCmmnYPvs4rbJi8RzxL1jYRjG9xf%2FndRN&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261215T120801Z&X-Amz-SignedHeaders=host&X-Amz-Credential=ASIAVK65QPQIRMSJIILM%2F20261215%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Expires=300&X-Amz-Signature=e442881a5b309cebf6c6c7cf998243309f711fadfc11b2c85679d14baef4e54e",
+      "bytes": 188799442,
+      "sha256": "2263761e8f90740e3e3998fe2d1ddd7273f4b788a737ab0f342ac5d9ef3a364a",
+      "retrieved_utc": "2026-12-15T12:08:09.839270+00:00",
+      "raw_rows": 8936849,
+      "conflicting_name_dates_excluded": 1450,
+      "category_months": 178,
+      "distinct_months": 5,
+      "categories": [
+        {
+          "category": "1-1-2_meat",
+          "unique_name_dates": 47539,
+          "eligible_months": 5
+        },
+        {
+          "category": "3-1-3_othergarnments",
+          "unique_name_dates": 30813,
+          "eligible_months": 5
+        },
+        {
+          "category": "3-1-2_garnments",
+          "unique_name_dates": 139729,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-1-4_milk",
+          "unique_name_dates": 131372,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-1-3_fish",
+          "unique_name_dates": 36077,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-1-9_otherfood",
+          "unique_name_dates": 149007,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-1-8_confectionery",
+          "unique_name_dates": 146031,
+          "eligible_months": 5
+        },
+        {
+          "category": "2-1_alcohol",
+          "unique_name_dates": 177807,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-1-2_carpets",
+          "unique_name_dates": 72846,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-3-1_majorappliances",
+          "unique_name_dates": 99174,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-5-1_majortools",
+          "unique_name_dates": 111338,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-1_food",
+          "unique_name_dates": 330494,
+          "eligible_months": 5
+        },
+        {
+          "category": "6-1-2_othermedical",
+          "unique_name_dates": 3902,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-2-1_coffee",
+          "unique_name_dates": 368796,
+          "eligible_months": 5
+        },
+        {
+          "category": "1-2-2_drinks",
+          "unique_name_dates": 87168,
+          "eligible_months": 5
+        },
+        {
+          "category": "8-2-0_phones",
+          "unique_name_dates": 19908,
+          "eligible_months": 4
+        },
+        {
+          "category": "9-1-2_recording",
+          "unique_name_dates": 551,
+          "eligible_months": 0
+        },
+        {
+          "category": "9-1-1_audiovideo",
+          "unique_name_dates": 23353,
+          "eligible_months": 4
+        },
+        {
+          "category": "7-2-1_transportaccessories",
+          "unique_name_dates": 46043,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-2-1_majorrecreation",
+          "unique_name_dates": 15744,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-3-2_sport",
+          "unique_name_dates": 33667,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-1-3_it",
+          "unique_name_dates": 58002,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-5-2_smalltools",
+          "unique_name_dates": 216667,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-4-5_books",
+          "unique_name_dates": 124300,
+          "eligible_months": 5
+        },
+        {
+          "category": "12-1-2_electriccare",
+          "unique_name_dates": 17503,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-6-1_nondurables",
+          "unique_name_dates": 338090,
+          "eligible_months": 5
+        },
+        {
+          "category": "12-3-1_watches",
+          "unique_name_dates": 12634,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-3-1_games",
+          "unique_name_dates": 355340,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-3-3_garden",
+          "unique_name_dates": 475719,
+          "eligible_months": 5
+        },
+        {
+          "category": "12-3-2_personaleffects",
+          "unique_name_dates": 256695,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-1-1_furniture",
+          "unique_name_dates": 867210,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-3-2_smallappliances",
+          "unique_name_dates": 1074330,
+          "eligible_months": 5
+        },
+        {
+          "category": "12-1-3_othercare",
+          "unique_name_dates": 491276,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-4-0_glassware",
+          "unique_name_dates": 1350187,
+          "eligible_months": 5
+        },
+        {
+          "category": "9-3-4_pets",
+          "unique_name_dates": 176134,
+          "eligible_months": 5
+        },
+        {
+          "category": "5-2-0_textiles",
+          "unique_name_dates": 485902,
+          "eligible_months": 5
+        },
+        {
+          "category": "4-3-1_materials",
+          "unique_name_dates": 562614,
+          "eligible_months": 5
+        }
+      ],
+      "scope": "Benchimol and Palumbo (2024), DOI 10.17632/n3zjsfdbvr.2; exact product name within category, no guaranteed SKU; equal-weight matched monthly geometric price relatives, at least 3 dates in both periods and 10 matches per category. No official Russian weights, no official_data, no claim of national CPI, not a fixed national basket. CC BY-NC-SA 4.0; no raw prices redistributed.",
+      "status": "parsed",
+      "task": "matched",
+      "core_admissions": 0
+    },
+    {
+      "url": "https://shopoclick.ru/dannye",
+      "final_url": "https://shopoclick.ru/dannye",
+      "bytes": 75069,
+      "sha256": "2734427acdd2982e45cdd0cac9e9bff53b5ccd620ddd9a4722c697e2d009ad8b",
+      "retrieved_utc": "2026-12-15T12:08:02.713948+00:00",
+      "checks": {
+        "JSON": true,
+        "product_id": true,
+        "price": true,
+        "date": true,
+        "истори": false,
+        "18 город": true,
+        "лиценз": false,
+        "выгруз": true
+      },
+      "public_data_links": [
+        "https://shopoclick.ru/content/dannye/primer.json"
+      ],
+      "decision": "review public terms and historical coverage before any download",
+      "core_admissions": 0,
+      "status": "parsed",
+      "task": "food"
+    },
+    {
+      "url": "https://wherefuel.ru/fuel-index",
+      "final_url": "https://wherefuel.ru/fuel-index",
+      "bytes": 42121,
+      "sha256": "228b623a116a26365e6cb1bb5838042efeefdcb4613f79b597a8a75536dede86",
+      "retrieved_utc": "2026-12-15T12:08:11.238131+00:00",
+      "checks": {
+        "АИ-95": true,
+        "Petrol Plus": true,
+        "7 дней": true,
+        "АЗС": true,
+        "Месяц назад": true
+      },
+      "public_data_links": [],
+      "decision": "seven-day sample; not a complete monthly price",
+      "core_admissions": 0,
+      "status": "parsed",
+      "task": "fuel"
+    }
+  ]
+}
