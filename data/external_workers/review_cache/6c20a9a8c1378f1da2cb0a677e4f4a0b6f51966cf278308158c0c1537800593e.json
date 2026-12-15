@@ -1,0 +1,17 @@
+{
+  "job": {
+    "archive": "data/external_workers/circleci/runs/756b3587-dda4-4068-a411-708bc1d5febf/summary.json",
+    "frequency": "M",
+    "id": "6c20a9a8c1378f1da2cb0a677e4f4a0b6f51966cf278308158c0c1537800593e",
+    "source_key": "9676a62af598786aaf27d4ec6e221673bd77babdb015d48a0a55b5e2b31cc0ae",
+    "task": "swiss_export"
+  },
+  "status": "reviewed_candidate",
+  "records": 382,
+  "observation_sha256": "23248c552754c5b2e34728e17328986f5f63b595ec08895d1ae1facc7cba7ca4",
+  "warnings": [
+    "Partner-only Swiss trade, not national Russian trade",
+    "Currency and statistical coverage require source methodology review"
+  ],
+  "core_admissions": 0
+}
