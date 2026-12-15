@@ -12,6 +12,9 @@ parameters:
   engie_scheduler_probe:
     type: boolean
     default: false
+  engie_scheduler_tick:
+    type: boolean
+    default: false
 commands:
   exact_snapshot:
     steps:
@@ -123,6 +126,19 @@ jobs:
             timeout 90 python3 scripts/dispatcher_watchdog/circleci_probe.py ../scheduler-probe.json
       - store_artifacts:
           path: scheduler-probe.json
+  scheduler_tick:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - run:
+          name: Check dispatcher and send at most one authorized trigger
+          command: |
+            cd source
+            timeout 90 python3 scripts/dispatcher_watchdog/circleci_tick.py ../scheduler-tick.json
+      - store_artifacts:
+          path: scheduler-tick.json
 workflows:
   manual_verify:
     when: << pipeline.parameters.engie_external_check >>
@@ -155,3 +171,8 @@ workflows:
     when: << pipeline.parameters.engie_scheduler_probe >>
     jobs:
       - scheduler_probe
+
+  independent_scheduler:
+    when: << pipeline.parameters.engie_scheduler_tick >>
+    jobs:
+      - scheduler_tick
