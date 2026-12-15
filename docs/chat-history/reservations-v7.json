@@ -236,6 +236,18 @@
         "closed_by": "ANDROID-0144",
         "result": "4/4 завершені; 3 доступні джерела, mirror HTTP404; HKU 66 файлів, 33 річні архіви місячних даних, 33 річні TIFF; 89,922 GB. Потенційно 155 клітинок, не допущено; 333→333, підтверджені 2→2.",
         "report": "data/nightlight_0143/runs/49544410557-1/admission_review.json"
+      },
+      "active_work": {
+        "id": "ANDROID-0145",
+        "status": "ПРАЦЮЄ",
+        "scope": "scripts/nightlight_range_0145/, data/nightlight_range_0145/, .github/workflows/nightlight-range-0145.yml",
+        "tasks": [
+          "Read last 65557 bytes of original 2022 ZIP; verify range and central directory",
+          "Same bounded test for earliest 1992 ZIP; check calendar and filenames",
+          "GHSL r2023a mask directory inventory",
+          "Read flare data dictionary; determine coordinates and period"
+        ],
+        "limit": "4 standard runners, 5 minutes, four source requests plus redirects; no full archives, stop on 403/429, no paid services"
       }
     },
     "astra": null,
