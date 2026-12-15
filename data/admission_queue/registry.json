@@ -50,6 +50,20 @@
       "decision": "blocked_until_new_definition_or_provenance_evidence",
       "path": "reports/block0051/quarantine.csv",
       "git_blob": "b064cf8e833487701189913f5797a6af062e29be"
+    },
+    {
+      "id": "steel_visual_1997q4_1998",
+      "code": "STEEL",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/steel_visual_admission.json",
+      "git_blob": "9fb7564e0f1b1f5fc583c5539d61ef818e8d469c"
+    },
+    {
+      "id": "brazil_historical_1993_1996",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_historical_admission/admission.json",
+      "git_blob": "9ef65ee1ea75752a92caf5dd59fb87e3434ac105"
     }
   ]
 }
