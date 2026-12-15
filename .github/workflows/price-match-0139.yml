@@ -1,0 +1,65 @@
+name: Independent matched prices
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/price-match-0139.yml']
+permissions:
+  contents: read
+concurrency:
+  group: price-match-0139
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        task: [matched, food, fuel]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/price_match_0139/run.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: price-${{ matrix.task }}
+          path: price-output/${{ matrix.task }}
+          retention-days: 3
+  collect:
+    needs: research
+    if: always() && !cancelled() && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: price-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,pathlib,shutil
+          out=pathlib.Path("data/price_match_0139/runs")/(os.environ["GITHUB_RUN_ID"]+"-1")
+          out.mkdir(parents=True,exist_ok=False)
+          results=[]
+          for task in ("matched","food","fuel"):
+              p=pathlib.Path("collected")/("price-"+task)
+              if not (p/"result.json").is_file():continue
+              r=json.loads((p/"result.json").read_text())
+              assert r["task"]==task and r["core_admissions"]==0
+              results.append(r);shutil.copytree(p,out/task)
+          (out/"summary.json").write_text(json.dumps({"planned":3,"received":len(results),"parsed":sum(r["status"]=="parsed" for r in results),"core_admissions":0,"results":results},ensure_ascii=False,indent=2)+"\n")
+          PY
+          git add -- "data/price_match_0139/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish matched price research and source decisions ${GITHUB_RUN_ID}"
+          git push origin HEAD:engie-chat-sync
