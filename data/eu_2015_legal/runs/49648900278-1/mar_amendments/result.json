@@ -1,0 +1,55 @@
+{
+  "task": "mar_amendments",
+  "url": "https://www.legislation.gov.uk/eur/2015/427/pdfs/eur_20150427_adopted_en.pdf",
+  "retrieved_utc": "2026-12-15T21:14:07.663147+00:00",
+  "status": "retrieved_review_required",
+  "core_admissions": 0,
+  "scope": "Official archived EU law; name-level review needed; no zero inferred",
+  "final_url": "https://www.legislation.gov.uk/eur/2015/427/pdfs/eur_20150427_adopted_en.pdf",
+  "sha256": "560ae1276e9d22593c8c60b69f87b69699d5cf16b157ae2757a1d57634f0dc6c",
+  "bytes": 393677,
+  "pages": 11,
+  "text_sha256": "82c23aa901fcf6fdcbff6a7082dd763ef0fccb40dcb9564b285884cb8d874cf9",
+  "legal_operation_excerpts": [
+    {
+      "page": 1,
+      "line": 26,
+      "context": "(1)     On 17 March 2014, the Council adopted Regulation (EU) No 269/2014.      (2)     On the basis of a review by the Council, the entries in the Annex for fifty persons should be amended, and the              entry for one deceased person should be deleted.      (3)     Annex I to Regulation (EU) No 269/2014 should be amended accordingly,"
+    },
+    {
+      "page": 1,
+      "line": 28,
+      "context": "entry for one deceased person should be deleted.      (3)     Annex I to Regulation (EU) No 269/2014 should be amended accordingly,"
+    },
+    {
+      "page": 1,
+      "line": 34,
+      "context": "Article 1      Annex I to Regulation (EU) No 269/2014 is amended as set out in the Annex to this Regulation.                                                                  Article 2"
+    },
+    {
+      "page": 2,
+      "line": 4,
+      "context": "ANNEX           1. The entry set out in Annex I to Regulation (EU) No 269/2014 concerning the person listed below is deleted:"
+    },
+    {
+      "page": 2,
+      "line": 6,
+      "context": "1. The entry set out in Annex I to Regulation (EU) No 269/2014 concerning the person listed below is deleted:"
+    },
+    {
+      "page": 2,
+      "line": 12,
+      "context": "2. The entries set out in Annex I to Regulation (EU) No 269/2014 concerning the persons listed below are replaced by             the following entries:"
+    },
+    {
+      "page": 6,
+      "line": 66,
+      "context": "contract for the construction of a bridge                                                                   from Russia to the illegally annexed Autono­                                                                   mous Republic of Crimea, therefore consoli­                                                                   dating its integration into the Russian Fed­"
+    },
+    {
+      "page": 8,
+      "line": 68,
+      "context": "Russian institutional control over Crimea                                                                 since the illegal annexation. He has therefore                                                                 supported actions and policies which under­                                                                 mine the territorial integrity, sovereignty"
+    }
+  ]
+}

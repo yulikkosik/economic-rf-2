@@ -1,0 +1,35 @@
+{
+  "task": "feb_additions",
+  "url": "https://www.legislation.gov.uk/eur/2015/240/pdfs/eur_20150240_adopted_en.pdf",
+  "retrieved_utc": "2026-12-15T21:14:11.368653+00:00",
+  "status": "retrieved_review_required",
+  "core_admissions": 0,
+  "scope": "Official archived EU law; name-level review needed; no zero inferred",
+  "final_url": "https://www.legislation.gov.uk/eur/2015/240/pdfs/eur_20150240_adopted_en.pdf",
+  "sha256": "3cef5edfe655912ce83cd8e305bd9a2cb105a73ecf071fd8b79c2549727a3516",
+  "bytes": 355903,
+  "pages": 7,
+  "text_sha256": "34c8efe751f36cca03a9c2e494781c01a0b79f498f30d009e2bebdc5719e91f6",
+  "legal_operation_excerpts": [
+    {
+      "page": 1,
+      "line": 22,
+      "context": "persons and entities should be added to the list of natural and legal persons, entities and bodies subject to              restrictive measures as set out in Annex I to Regulation (EU) No 269/2014.      (3)     Annex I to Regulation (EU) No 269/2014 should therefore be amended accordingly,"
+    },
+    {
+      "page": 1,
+      "line": 23,
+      "context": "restrictive measures as set out in Annex I to Regulation (EU) No 269/2014.      (3)     Annex I to Regulation (EU) No 269/2014 should therefore be amended accordingly,"
+    },
+    {
+      "page": 1,
+      "line": 29,
+      "context": "Article 1      The persons and entities listed in the Annex to this Regulation shall be added to the list set out in Annex I to Regulation      (EU) No 269/2014."
+    },
+    {
+      "page": 2,
+      "line": 4,
+      "context": "ANNEX                                           List of persons and entities referred to in Article 1"
+    }
+  ]
+}
