@@ -1,0 +1,58 @@
+{
+  "code": "SANCTION_ADD",
+  "scope": "Existing targeted-list series, Regulation 269/2014. No change to 2014 Q3 hold or broader definition.",
+  "sources": [
+    {
+      "key": "feb_additions",
+      "path": "data/eu_2015_legal/runs/49648900278-1/feb_additions/source.txt",
+      "blob": "f1e999bf7d0394779bc8a1500d74273055c3e048"
+    },
+    {
+      "key": "mar_amendments",
+      "path": "data/eu_2015_legal/runs/49648900278-1/mar_amendments/source.txt",
+      "blob": "5df0953bf0705c16eb75f540d02e7bb71ec82db4"
+    },
+    {
+      "key": "sep_amendments",
+      "path": "data/eu_2015_legal/runs/49648900278-1/sep_amendments/source.txt",
+      "blob": "90394d48d92f35280f09741f240586872b7c1d16"
+    },
+    {
+      "key": "consolidated_snapshot",
+      "path": "data/eu_2015_legal/runs/49648900278-1/consolidated_snapshot/source.txt",
+      "blob": "70dfd28fc3c8ee5a87251672dfedce52ec15d450"
+    }
+  ],
+  "monthly": {
+    "2015-01": 0,
+    "2015-02": 28,
+    "2015-03": 0,
+    "2015-04": 0,
+    "2015-05": 0,
+    "2015-06": 0,
+    "2015-07": 0,
+    "2015-08": 0,
+    "2015-09": 0,
+    "2015-10": 0,
+    "2015-11": 0,
+    "2015-12": 0
+  },
+  "quarters": {
+    "2015-Q1": 28,
+    "2015-Q2": 0,
+    "2015-Q3": 0,
+    "2015-Q4": 0
+  },
+  "persons": 19,
+  "entities": 9,
+  "confirmed_new_cells": 4,
+  "source_urls": {
+    "addition": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015R0240",
+    "march": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015R0427",
+    "september": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015R1514",
+    "chronology": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+    "snapshot": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2016-03-13_en.pdf",
+    "sector": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015R1797"
+  },
+  "review": "Original February act explicitly adds 19 persons (133–151) and 9 entities (29–37), effective 16 February. March and September acts amend and each delete one existing person. Stock reconciliation: 132+19-1-1=149 persons; 28+9=37 entities, independently matched to Council September stock. Consolidated 13 March 2016 edition lists only these three 2015 amendments, with five corrigenda (existing entry corrections). Council chronology confirms February additions and subsequent renewals. October 833/2014 amendment 2015/1797 changes Article 4 to permit specified space operations, not named annex lists. 2015 zero counts are only within this documented targeted-list scope, not absence of all sanctions. Source texts reviewed; web PDF screenshot unsuccessful. Name prefixes checked against prior archive, full names for multiline rows read; public movement Novorossiya is a separately designated organization, not the prior so-called federal state. No forecasts changed."
+}
