@@ -1,0 +1,325 @@
+{
+  "input_table_sha256": "3403f465c3971b853a8f23f0d2d43fcffa3379546e6df3932cbfcb5fc1957f9d",
+  "registry_sha256": "15c357a11971855a2a456900c6384aaa916cbfe533fb552e9b0219d0fc14a9a0",
+  "filled": 355,
+  "expected": 6230,
+  "remaining": 5875,
+  "approved_packages": 0,
+  "reviewed_monthly_rows": 0,
+  "ready_cells": [],
+  "already_present": [],
+  "archived_decisions": [
+    {
+      "id": "steel_1992_1995",
+      "code": "STEEL",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/admission_0108.json",
+      "git_blob": "41fdb4513b498f9e74f5c89acd700f58ee08280c",
+      "cache_verified": true
+    },
+    {
+      "id": "eu_first_listings_2014_h1",
+      "code": "SANCTION_ADD",
+      "decision": "already_integrated_scoped_confirmed",
+      "path": "reports/block0051/core_admission_0118/admission.json",
+      "git_blob": "c67f15502cafe3ff4d6f252275fdef4afcc0b849",
+      "cache_verified": true
+    },
+    {
+      "id": "brazil_fob_initial",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_fob_admission_0124/admission.json",
+      "git_blob": "945dc4208e7f985a4c9e7fd35750e5ca3b7ecf8b",
+      "cache_verified": true
+    },
+    {
+      "id": "brazil_december",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_december_admission_0126/admission.json",
+      "git_blob": "8a44c88292264e28b4073a9b8f9c90452fabe018",
+      "cache_verified": true
+    },
+    {
+      "id": "us_census_0122",
+      "code": "EXPORT/IMPORT",
+      "decision": "blocked_valuation_mismatch",
+      "path": "data/admission_wave_0122/runs/49392614908-1/correction.json",
+      "git_blob": "4945da4b18c777ec8951456443c01ae35ae4dce9",
+      "cache_verified": true
+    },
+    {
+      "id": "comtrade_preview_0124",
+      "code": "EXPORT/IMPORT",
+      "decision": "blocked_HTTP429_do_not_retry_without_new_basis",
+      "path": "data/trade_basis_0124/runs/49394040763-1/summary.json",
+      "git_blob": "e0e67b8a207f5f2d5cd0db51dce4e58f197f485e",
+      "cache_verified": true
+    },
+    {
+      "id": "quarantine_12",
+      "code": "multiple",
+      "decision": "blocked_until_new_definition_or_provenance_evidence",
+      "path": "reports/block0051/quarantine.csv",
+      "git_blob": "b064cf8e833487701189913f5797a6af062e29be",
+      "cache_verified": true
+    },
+    {
+      "id": "steel_visual_1997q4_1998",
+      "code": "STEEL",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/steel_visual_admission.json",
+      "git_blob": "9fb7564e0f1b1f5fc583c5539d61ef818e8d469c",
+      "cache_verified": true
+    },
+    {
+      "id": "brazil_historical_1993_1996",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_historical_admission/admission.json",
+      "git_blob": "9ef65ee1ea75752a92caf5dd59fb87e3434ac105",
+      "cache_verified": true
+    },
+    {
+      "id": "eu_first_listings_2014_q4",
+      "code": "SANCTION_ADD",
+      "decision": "already_integrated_scoped_confirmed",
+      "path": "reports/block0051/eu_q4_2014_admission.json",
+      "git_blob": "e96b854356be757f0454f775e797b038de154e0d",
+      "cache_verified": true
+    }
+  ],
+  "gap_priority": [
+    {
+      "code": "ACTIVITY_LIGHT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "ANOMALY",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "BUY_POWER",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "CASH_WITHDRAWALS",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "CORP_FAILURES",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "CPI_YOY",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "ENERGY_OUTAGE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "FED_REVENUE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "FED_SPEND",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "FOOD_COST",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "GAS_OUTPUT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "IMPORT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "IND_OUTPUT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "M2_RUB",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "OIL_OUTPUT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "PETROL_PRICE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "REEXPORT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "REFINING",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": false
+    },
+    {
+      "code": "REG_BALANCE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "REG_RENT",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "RETAIL_REAL",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "SANCTION_ACTIVE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "VIOLATION",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "WAGE_DUE",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "WAGE_MEDIAN",
+      "missing": 183,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "missing": 180,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "BANK_LCR",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "BANK_LOANS",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "CORP_DEBT",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "EMP_RATE",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "GDP_REAL",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "NPL_90",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "REAL_INCOME",
+      "missing": 143,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "CROP_AREA",
+      "missing": 35,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "GRAIN",
+      "missing": 35,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "GRP_REAL",
+      "missing": 35,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "EXPORT",
+      "missing": 8,
+      "ready_cells": 0,
+      "requires_method_review": true
+    },
+    {
+      "code": "STEEL",
+      "missing": 6,
+      "ready_cells": 0,
+      "requires_method_review": true
+    }
+  ],
+  "status": "waiting_for_new_reviewed_evidence",
+  "network_requests": 0
+}
