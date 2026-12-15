@@ -1,0 +1,28 @@
+name: Brazil December gaps 0126
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/brazil-december-0126.yml']
+permissions: {}
+concurrency:
+  group: brazil-december-0126
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/brazil_december_0126/run.py
+      - name: Publish bounded source snapshot
+        run: |
+          set -euo pipefail
+          git add -- "data/brazil_december_0126/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish missing December FOB source snapshot'
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
