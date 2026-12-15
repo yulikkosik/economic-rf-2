@@ -1,0 +1,69 @@
+name: Parallel evidence triage wave
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/evidence-triage-wave.yml','scripts/evidence_triage/wave.py']
+permissions:
+  contents: read
+concurrency:
+  group: evidence-triage-wave
+  cancel-in-progress: false
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        task: [wages, fuel, retail, matched_prices, appliances, grain, energy, crea, lights, sanctions_eu, sanctions_us, brazil, japan, usa, eu_trade, energy_trade, industrial_trade, other_trade, climate, auxiliary]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/evidence_triage/wave.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triage-${{ matrix.task }}
+          path: triage-output/
+          retention-days: 7
+  collect:
+    needs: triage
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: triage-*
+          path: collected
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib,os
+          out=pathlib.Path("data/evidence_triage/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"])
+          out.mkdir(parents=True)
+          rows=[json.loads(p.read_text()) for p in sorted(pathlib.Path("collected").glob("*/result.json"))]
+          assert len({r["task"] for r in rows})==len(rows)
+          assert all(r["core_admissions"]==0 for r in rows)
+          (out/"review.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          summary={"planned":20,"received":len(rows),"files_checked":sum(r["files_checked"] for r in rows),"csv_rows_scanned":sum(r["csv_rows_scanned"] for r in rows),"core_admissions":0,"scope":"Existing archive scan, not new observations"}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary))
+          PY
+          git add -- "data/evidence_triage/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Evidence triage checkpoint'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
