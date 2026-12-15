@@ -113,9 +113,9 @@
       "failures": 0
     },
     "audit_SANCTION_ADD": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "SANCTION_ADD",
@@ -134,9 +134,9 @@
       "failures": 0
     },
     "audit_REFINING": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "REFINING",
@@ -157,9 +157,9 @@
       "failures": 0
     },
     "audit_VIOLATION": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "VIOLATION",
@@ -178,9 +178,9 @@
       "failures": 0
     },
     "audit_M2_RUB": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "M2_RUB",
@@ -201,9 +201,9 @@
       "failures": 0
     },
     "audit_REG_BALANCE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "REG_BALANCE",
@@ -222,9 +222,9 @@
       "failures": 0
     },
     "audit_OIL_OUTPUT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "OIL_OUTPUT",
@@ -246,9 +246,9 @@
       "failures": 0
     },
     "audit_PETROL_PRICE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "PETROL_PRICE",
@@ -267,9 +267,9 @@
       "failures": 0
     },
     "audit_RETAIL_REAL": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "RETAIL_REAL",
@@ -291,9 +291,9 @@
       "failures": 0
     },
     "audit_IND_OUTPUT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "IND_OUTPUT",
@@ -314,9 +314,9 @@
       "failures": 0
     },
     "audit_REG_RENT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "REG_RENT",
@@ -335,9 +335,9 @@
       "failures": 0
     },
     "audit_SANCTION_ACTIVE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "SANCTION_ACTIVE",
@@ -356,9 +356,9 @@
       "failures": 0
     },
     "audit_REEXPORT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "REEXPORT",
@@ -377,9 +377,9 @@
       "failures": 0
     },
     "audit_WAGE_MEDIAN": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "WAGE_MEDIAN",
@@ -398,9 +398,9 @@
       "failures": 0
     },
     "audit_WAGE_DUE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "WAGE_DUE",
@@ -545,9 +545,9 @@
       "failures": 0
     },
     "audit_BUY_POWER": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "BUY_POWER",
@@ -569,9 +569,9 @@
       "failures": 0
     },
     "audit_CASH_WITHDRAWALS": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "CASH_WITHDRAWALS",
@@ -608,9 +608,9 @@
       "failures": 0
     },
     "audit_ANOMALY": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "ANOMALY",
@@ -629,9 +629,9 @@
       "failures": 0
     },
     "trade_candidates": {
-      "key": "abc9c3f0ef2f066c9641468b5d30319f727c7e634e3d4fa59ce61cf7c070d4f8",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "53b74f86b1f85d422aa3a360b743c1a273ea7997cf1843475de9ff7dfd2b0baf",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "candidate_extract",
         "rows": 356,
@@ -645,9 +645,9 @@
       "failures": 0
     },
     "audit_GAS_OUTPUT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "GAS_OUTPUT",
@@ -669,9 +669,9 @@
       "failures": 0
     },
     "audit_ENERGY_OUTAGE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "ENERGY_OUTAGE",
@@ -690,9 +690,9 @@
       "failures": 0
     },
     "audit_FED_REVENUE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "FED_REVENUE",
@@ -714,9 +714,9 @@
       "failures": 0
     },
     "audit_IMPORT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "IMPORT",
@@ -737,9 +737,9 @@
       "failures": 0
     },
     "audit_FOOD_COST": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "FOOD_COST",
@@ -760,9 +760,9 @@
       "failures": 0
     },
     "audit_ACTIVITY_LIGHT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "ACTIVITY_LIGHT",
@@ -781,9 +781,9 @@
       "failures": 0
     },
     "audit_FED_SPEND": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "FED_SPEND",
@@ -804,9 +804,9 @@
       "failures": 0
     },
     "audit_CORP_FAILURES": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "CORP_FAILURES",
@@ -827,9 +827,9 @@
       "failures": 0
     },
     "audit_CPI_YOY": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "CPI_YOY",
@@ -892,9 +892,9 @@
       "failures": 0
     },
     "audit_CORP_DEBT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "CORP_DEBT",
@@ -916,9 +916,9 @@
       "failures": 0
     },
     "audit_CROP_AREA": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "CROP_AREA",
@@ -940,9 +940,9 @@
       "failures": 0
     },
     "audit_BANK_LCR": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "BANK_LCR",
@@ -963,17 +963,17 @@
       "failures": 0
     },
     "audit_EXPORT": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "EXPORT",
         "expected": 183,
-        "filled": 159,
+        "filled": 175,
         "confirmed": 0,
-        "missing": 24,
-        "enumerated_gaps": 24,
+        "missing": 8,
+        "enumerated_gaps": 8,
         "grid_rule_matches": true,
         "candidate_sources": [
           "portwatch",
@@ -981,15 +981,15 @@
         ],
         "task": "audit_EXPORT",
         "files": {
-          "gaps.csv": "97f65d1cb73a1fd935cb7ee676cb641e8e6cfed04743b095b7f0feb5dfbc7619"
+          "gaps.csv": "c15342a2b01cf127519a7c4cd7e6a69c87a7e0814c06ad9e5a51d6c0d337eb45"
         }
       },
       "failures": 0
     },
     "audit_NPL_90": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "NPL_90",
@@ -1010,9 +1010,9 @@
       "failures": 0
     },
     "audit_REAL_INCOME": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "REAL_INCOME",
@@ -1033,9 +1033,9 @@
       "failures": 0
     },
     "audit_EMP_RATE": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "EMP_RATE",
@@ -1056,9 +1056,9 @@
       "failures": 0
     },
     "audit_BANK_LOANS": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "BANK_LOANS",
@@ -1079,9 +1079,9 @@
       "failures": 0
     },
     "audit_GRP_REAL": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "GRP_REAL",
@@ -1115,30 +1115,30 @@
       "failures": 0
     },
     "audit_STEEL": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "STEEL",
         "expected": 183,
-        "filled": 172,
+        "filled": 177,
         "confirmed": 0,
-        "missing": 11,
-        "enumerated_gaps": 11,
+        "missing": 6,
+        "enumerated_gaps": 6,
         "grid_rule_matches": true,
         "candidate_sources": [],
         "task": "audit_STEEL",
         "files": {
-          "gaps.csv": "8539b6b51150b82ff79693cb8a5731d88ba36ad070bd14b42b397f25e47548a0"
+          "gaps.csv": "ae8ca5acc353d72033d222ea4805337c8d4efbfccf60b9f317d6c41581dfd073"
         }
       },
       "failures": 0
     },
     "audit_GRAIN": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "GRAIN",
@@ -1160,9 +1160,9 @@
       "failures": 0
     },
     "audit_GDP_REAL": {
-      "key": "beab8dae6d0c14f55e6901f9edaa8db957988d12c568eee87dddde64dda53668",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "key": "183610c9f83b6dbe323cc1e1bb5b1af9e43a81995887dc01c09b7edf930f5b5a",
+      "run": "49638068157-1",
+      "checked_at": 1797366015,
       "manifest": {
         "status": "audited",
         "code": "GDP_REAL",
