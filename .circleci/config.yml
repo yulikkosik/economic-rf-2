@@ -3,21 +3,87 @@ parameters:
   engie_external_check:
     type: boolean
     default: false
+  engie_parallel_wave:
+    type: boolean
+    default: false
+commands:
+  exact_snapshot:
+    steps:
+      - run:
+          name: Fetch exact public research commit
+          command: |
+            set -euo pipefail
+            git init source
+            git -C source remote add origin https://github.com/yulikkosik/economic-rf-2.git
+            timeout 120 git -C source fetch --depth 1 origin "$CIRCLE_SHA1"
+            git -C source checkout --detach FETCH_HEAD
+            test "$(git -C source rev-parse HEAD)" = "$CIRCLE_SHA1"
 jobs:
   verify_snapshot:
     docker:
       - image: cimg/node:22.14
     resource_class: small
     steps:
+      - exact_snapshot
       - run:
           name: Read public research snapshot
           no_output_timeout: 4m
           command: |
-            timeout 240 bash -euc 'git clone --depth 1 --branch engie-chat-sync --single-branch https://github.com/yulikkosik/economic-rf-2.git source; cd source; bash scripts/external_workers/verify.sh circleci ../external-result'
+            cd source
+            timeout 240 bash scripts/external_workers/verify.sh circleci ../external-result
       - store_artifacts:
           path: external-result
+  research_shard:
+    parameters:
+      shard:
+        type: integer
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - run:
+          name: Run read-only research batch
+          no_output_timeout: 3m
+          command: |
+            cd source
+            timeout 120 python scripts/external_workers/circleci_wave.py worker << parameters.shard >> ../wave/shard-<< parameters.shard >>
+      - persist_to_workspace:
+          root: wave
+          paths:
+            - shard-<< parameters.shard >>
+  collect_research:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - attach_workspace:
+          at: wave
+      - run:
+          name: Validate every batch and publish summary
+          no_output_timeout: 3m
+          command: |
+            cd source
+            timeout 120 python scripts/external_workers/circleci_wave.py collect ../wave ../research-result
+      - store_artifacts:
+          path: research-result
+      - store_artifacts:
+          path: wave
+          destination: batches
 workflows:
   manual_verify:
     when: << pipeline.parameters.engie_external_check >>
     jobs:
       - verify_snapshot
+  parallel_research:
+    when: << pipeline.parameters.engie_parallel_wave >>
+    jobs:
+      - research_shard:
+          matrix:
+            alias: research_batches
+            parameters:
+              shard: [0, 1, 2, 3, 4, 5, 6, 7]
+      - collect_research:
+          requires:
+            - research_batches
