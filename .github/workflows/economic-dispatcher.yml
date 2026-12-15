@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/economic-dispatcher.yml'
       - 'scripts/dispatcher/**'
+      - 'scripts/evidence_index/**'
 permissions:
   contents: read
 concurrency:
@@ -106,3 +107,75 @@ jobs:
             sleep "$((i*3))"
           done
           exit 1
+
+  evidence_index:
+    needs: [plan, work, publish]
+    if: ${{ always() && needs.plan.result == 'success' && (needs.publish.result == 'success' || needs.plan.outputs.count == '0') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - id: index
+        name: Check evidence fingerprint
+        run: |
+          python3 scripts/evidence_index/build.py plan > "$RUNNER_TEMP/evidence-plan.json"
+          python3 - <<'PY'
+          import os,json,pathlib
+          p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"evidence-plan.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("build="+str(p["build"]).lower()+"\n")
+          print("Evidence index:",p["reason"],"files:",len(p["files"]))
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.index.outputs.build == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install pinned DuckDB and create Parquet evidence archive
+        if: steps.index.outputs.build == 'true'
+        run: |
+          python -m pip install --disable-pip-version-check 'duckdb==1.4.5'
+          python scripts/evidence_index/build.py build evidence-output
+      - uses: actions/upload-artifact@v4
+        if: steps.index.outputs.build == 'true'
+        with:
+          name: evidence-index
+          path: evidence-output/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish index checkpoint only after artifact upload
+        if: steps.index.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p data/evidence_index
+          cp evidence-output/summary.json data/evidence_index/latest.json
+          git add -- data/evidence_index/latest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Evidence index checkpoint'
+          git push origin HEAD:engie-chat-sync
+      - id: gate
+        name: Check reviewed admission queue on latest research branch
+        run: |
+          set -euo pipefail
+          git fetch origin engie-chat-sync
+          git reset --hard origin/engie-chat-sync
+          python3 scripts/admission_queue/queue.py plan > "$RUNNER_TEMP/reviewed-plan.json"
+          python3 - <<'PY'
+          import os,json,pathlib
+          p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"reviewed-plan.json").read_text())
+          ready=len(p["ready_cells"])
+          print("Approved new cells:",ready,"Current core:",p["filled"],"/",p["expected"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("ready="+str(ready>0).lower()+"\n")
+          PY
+  reviewed_admission:
+    needs: evidence_index
+    if: needs.evidence_index.outputs.ready == 'true'
+    permissions:
+      contents: write
+    uses: yulikkosik/economic-rf-2/.github/workflows/admission-queue.yml@engie-chat-sync
