@@ -187,6 +187,17 @@
         "closed_by": "ANDROID-0138",
         "result": "79 кандидатних додавань до 12.09.2014 (55 липень, 24 вересень), серпень не допущено. GitHub отримав JavaScript WAF challenge, зупинено після 1 запиту; 333→333, підтверджені 2→2. Не повторювати без зміни умов.",
         "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/eu_q3_0137/candidate_ranges.json"
+      },
+      "active_work": {
+        "id": "ANDROID-0139",
+        "status": "ПРАЦЮЄ",
+        "scope": "scripts/price_match_0139/, data/price_match_0139/, .github/workflows/price-match-0139.yml; власний журнал/слот",
+        "tasks": [
+          "Використати нову методику зіставлення однакових товарів у первинному наборі Mendeley 2021–2024, один повторний запит лише тому що сирий архів не збережено; попередні геометричні середні не повторювати",
+          "Перевірити відкритий опис JSON Шопоклік та можливість отримання історичних цін",
+          "Перевірити незалежний індекс ГдеТопливо, доступність історичної серії й межі вибірки"
+        ],
+        "limit": "3 паралельні runner, до 5 хв кожен, 3 запити, без платних API, без обходу відмов; no canonical promotion without reviewed definition"
       }
     },
     "astra": null,
