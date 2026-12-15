@@ -1,0 +1,48 @@
+name: Eurostat sector consistency review
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/eurostat-sector-review.yml'
+      - 'scripts/external_workers/eurostat_sector_review.py'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: eurostat-sector-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - run: python3 scripts/external_workers/eurostat_sector_review.py sector-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eurostat-sector-review
+          path: sector-review/
+          retention-days: 7
+      - name: Archive review results
+        run: |
+          set -euo pipefail
+          mkdir -p data/external_workers/eurostat_sector_review
+          cp -r sector-review/* data/external_workers/eurostat_sector_review/
+          git add -- data/external_workers/eurostat_sector_review
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve Eurostat sector consistency review'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep 3
+          done
+          exit 1
