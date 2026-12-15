@@ -1,0 +1,22 @@
+{
+  "url": "https://portwatch.imf.org/",
+  "final_host": "portwatch.imf.org",
+  "bytes": 219825,
+  "sha256": "ab4fd705b91d27a1cc51849730eb4765a048b4dfe428087baf8e17c3fc21daf7",
+  "content_type": "text/html; charset=utf-8",
+  "etag": "W/\"35ab1-RIb/Jmj7Heu7YGmOUC30KF1xTiA\"",
+  "last_modified": null,
+  "retrieved": "2026-12-15T06:20:25.080745+00:00",
+  "targets": [
+    "EXPORT",
+    "IMPORT",
+    "IND_OUTPUT"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "PortWatch",
+  "task": "source_portwatch",
+  "files": {}
+}

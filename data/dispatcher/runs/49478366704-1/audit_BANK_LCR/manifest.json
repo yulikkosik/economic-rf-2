@@ -1,0 +1,17 @@
+{
+  "status": "audited",
+  "code": "BANK_LCR",
+  "expected": 143,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 143,
+  "enumerated_gaps": 143,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "bis"
+  ],
+  "task": "audit_BANK_LCR",
+  "files": {
+    "gaps.csv": "fa93441cbcf08e93b329f7095610cd554567a2511c797d226c5f49d267b128ff"
+  }
+}

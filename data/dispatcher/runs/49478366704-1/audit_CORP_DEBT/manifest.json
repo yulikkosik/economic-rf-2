@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "CORP_DEBT",
+  "expected": 143,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 143,
+  "enumerated_gaps": 143,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "novatek",
+    "bis"
+  ],
+  "task": "audit_CORP_DEBT",
+  "files": {
+    "gaps.csv": "faa72f5f5314a359b1b76ce3680801b6227c83c2ebed3a9d2fdf4a8893122bee"
+  }
+}

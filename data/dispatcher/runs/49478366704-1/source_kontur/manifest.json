@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "error": "<HTTPError 403: 'Forbidden'>",
+  "task": "source_kontur",
+  "files": {}
+}

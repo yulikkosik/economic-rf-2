@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "error": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.cropwatch.com.cn'. (_ssl.c:1081)\"))",
+  "task": "source_cropwatch",
+  "files": {}
+}
