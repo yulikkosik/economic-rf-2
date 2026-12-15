@@ -10,6 +10,15 @@ class Gate(unittest.TestCase):
         self.root=Path(self.tmp.name)
         for rel in ["data/catalog.csv","reports/block0051/table1.csv","reports/block0051/summary.json","data/admission_queue/registry.json"]:
             p=self.root/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(q.ROOT/rel,p)
+        # Isolate the test series from future real admissions.
+        fact=self.root/"reports/block0051/table1.csv"
+        h,rs=q.read(fact)
+        for r in rs:
+            if r["code"]=="FED_SPEND":
+                for period in h[10:]:r[period]=""
+                r["filled"]="0";r["filled_pct"]="0";r["confirmed"]="0";r["status"]="no_admitted_observation"
+        with fact.open("w",encoding="utf-8",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=h);w.writeheader();w.writerows(rs)
         self.cat=q.catalog(self.root)
         self.dir=self.root/"fixtures";self.dir.mkdir()
         self.e=self.dir/"evidence.txt";self.e.write_text("Synthetic unit-test fixture only; not economic evidence.\n",encoding="utf-8")
