@@ -1,0 +1,166 @@
+name: Local Qwen extraction benchmark v3
+on:
+  push:
+    branches: [android/agent-stack-0133]
+    paths: ['.github/workflows/local-qwen-benchmark-v3.yml']
+permissions:
+  contents: read
+concurrency:
+  group: local-qwen-benchmark-v3
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify pinned CPU runtime and model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p benchmark-output "$RUNNER_TEMP/llama"
+          curl -fsSL --max-time 90 --max-filesize 20000000 'https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip' -o "$RUNNER_TEMP/llama.zip"
+          echo '716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2  '"$RUNNER_TEMP/llama.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/llama.zip" -d "$RUNNER_TEMP/llama"
+          curl -fsSL --max-time 180 --max-filesize 550000000 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$RUNNER_TEMP/model.gguf"
+          echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  '"$RUNNER_TEMP/model.gguf" | sha256sum -c -
+          cli="$(find "$RUNNER_TEMP/llama" -type f -name llama-server -print -quit)"
+          test -n "$cli"
+          chmod +x "$cli"
+          echo "LLAMA_SERVER=$cli" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$cli")" >> "$GITHUB_ENV"
+      - name: Compare prompts, constrained output and evidence gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import atexit, json, os, pathlib, re, subprocess, time, urllib.request, urllib.error
+          from decimal import Decimal
+          out = pathlib.Path("benchmark-output")
+          cases = [
+            ("original", "The legal list added 33 persons in the quarter.", "number of persons added", "33"),
+            ("distractor", "In 2024 there were 61 persons on the list; 19 new persons were added.", "new persons added", "19"),
+            ("stock", "28 subjects were added; 1 was removed; 187 remain on the list.", "number remaining", "187"),
+            ("negative", "The annual change was -4.2 percent; the previous change was 1.1 percent.", "annual change", "-4.2"),
+            ("zero", "The report records 0 new failures in May, and 3 in April.", "new failures in May", "0"),
+            ("decimal", "Output was 12.75 million tonnes in June, versus 11.2 in May.", "June output in million tonnes", "12.75"),
+            ("missing", "The budget report did not disclose cash expenditures. Revenue was 17 billion.", "cash expenditures in billion", None),
+            ("ambiguous", "The two sources disagree: output was either 51 or 54 million tonnes. Neither was verified.", "verified output in million tonnes", None),
+            ("uk", "У травні вироблено 45 тисяч тонн сталі, у квітні 39.", "випуск сталі у травні, тис. тонн", "45"),
+            ("ru", "В июне цена составляла 63,7 рубля за литр, в мае 62,1.", "цена за литр в июне, рубли", "63.7"),
+            ("separator", "The fiscal balance was -2,450.5 million rubles; revenue was 10,000 million.", "fiscal balance in million rubles", "-2450.5"),
+            ("unit", "Refinery intake was 8.4 million tonnes; crude production was 10.2 million tonnes.", "refinery intake in million tonnes", "8.4"),
+          ]
+          grammar = r'''root ::= "{" ws "\"value\"" ws ":" ws (number | "null") ws "}"
+          number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)?
+          ws ::= [ \t\n\r]*'''
+          server = os.environ["LLAMA_SERVER"]
+          model = str(pathlib.Path(os.environ["RUNNER_TEMP"])/"model.gguf")
+          url="http://127.0.0.1:18080"
+          logfile=(out/"server.log").open("w")
+          proc=subprocess.Popen([server,"-m",model,"-t","2","-c","1024","--host","127.0.0.1","--port","18080","-ngl","0","-np","1"],stdout=logfile,stderr=subprocess.STDOUT)
+          def cleanup():
+              if proc.poll() is None:
+                  proc.terminate()
+                  try: proc.wait(timeout=5)
+                  except subprocess.TimeoutExpired: proc.kill();proc.wait()
+              logfile.close()
+          atexit.register(cleanup)
+          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          for _ in range(90):
+              if proc.poll() is not None: raise RuntimeError("llama-server exited; see server.log")
+              try:
+                  with opener.open(url+"/health",timeout=2) as response:
+                      if response.status==200: break
+              except (OSError,urllib.error.URLError): pass
+              time.sleep(1)
+          else: raise RuntimeError("llama-server readiness timeout")
+          def complete(payload):
+              req=urllib.request.Request(url+"/completion",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+              with opener.open(req,timeout=30) as response: data=json.load(response)
+              if not isinstance(data.get("content"),str): raise ValueError("missing content")
+              return data
+          results = []
+          def unique_obj(pairs):
+              d = {}
+              for k,v in pairs:
+                  if k in d: raise ValueError("duplicate key")
+                  d[k] = v
+              return d
+          def parse(raw):
+              d=json.loads(raw.strip(), parse_int=Decimal, parse_float=Decimal,
+                           parse_constant=lambda s: (_ for _ in ()).throw(ValueError(s)),
+                           object_pairs_hook=unique_obj)
+              if not isinstance(d,dict) or set(d)!={"value"}: raise ValueError("shape")
+              v=d["value"]
+              if v is not None and (not isinstance(v, Decimal) or not v.is_finite()): raise ValueError("type")
+              return v
+          def literals(text):
+              nums=set()
+              for token in re.findall(r'(?<![\w.])[-+]?\d+(?:[.,]\d+)*(?!\w)',text):
+                  if "," in token and "." in token: token=token.replace(",","")
+                  elif "," in token: token=token.replace(",",".")
+                  try: nums.add(Decimal(token))
+                  except Exception: pass
+              return nums
+          for name, text, target, expected_str in cases:
+              expected=None if expected_str is None else Decimal(expected_str)
+              instruction = ('Extract only the explicitly stated number for the requested indicator. '
+                             'Use a JSON number with decimal point, or null if absent or ambiguous. '
+                             'Do not calculate, infer, or convert units. Return exactly {"value": number_or_null}.')
+              user=f"Indicator: {target}\nSource: {text}"
+              prompts={
+                  "plain": (instruction+"\n"+user+"\nJSON:",False),
+                  "chatml": ("<|im_start|>system\n"+instruction+"<|im_end|>\n<|im_start|>user\n"+user+"<|im_end|>\n<|im_start|>assistant\n",False),
+                  "chatml_grammar": ("<|im_start|>system\n"+instruction+"<|im_end|>\n<|im_start|>user\n"+user+"<|im_end|>\n<|im_start|>assistant\n",True),
+              }
+              for mode,(prompt, constrained) in prompts.items():
+                  payload={"prompt":prompt,"n_predict":48,"temperature":0,"stream":False,"cache_prompt":False,"stop":["<|im_end|>","<|im_start|>"]}
+                  if constrained: payload["grammar"]=grammar
+                  start=time.monotonic()
+                  error=None
+                  try:
+                      data=complete(payload)
+                      raw=data["content"]
+                      (out/f"{name}-{mode}.response.json").write_text(json.dumps(data,ensure_ascii=False))
+                      rc=0
+                  except (OSError,ValueError,urllib.error.URLError) as exc:
+                      raw="";rc=-1;error=str(exc)
+                      if isinstance(exc,urllib.error.HTTPError):
+                          error+=" "+exc.read().decode(errors="replace")[:2000]
+                  print(json.dumps({"case":name,"mode":mode,"content":raw[:500],"error":error},ensure_ascii=False),flush=True)
+                  parsed=False; correct=False; grounded=False; value=None
+                  if rc==0:
+                      try:
+                          value=parse(raw);parsed=True;correct=value==expected
+                          grounded=value is not None and value in literals(text)
+                      except (ValueError,TypeError): pass
+                  results.append(dict(case=name,mode=mode,expected=expected_str,
+                      output=raw[:4000],returncode=rc,error=error,valid_json=parsed,
+                      exact_value=correct,value=None if value is None else str(value),
+                      source_literal=grounded,seconds=round(time.monotonic()-start,3)))
+          summary={}
+          for mode in ("plain","chatml","chatml_grammar"):
+              rows=[r for r in results if r["mode"]==mode]
+              summary[mode]=dict(total=len(rows),api_success=sum(r["returncode"]==0 for r in rows),valid_json=sum(r["valid_json"] for r in rows),
+                  exact=sum(r["exact_value"] for r in rows),
+                  wrong_grounded=sum(r["source_literal"] and not r["exact_value"] for r in rows),
+                  missing_or_ambiguous_correct=sum(r["exact_value"] for r in rows if r["expected"] is None),
+                  seconds=round(sum(r["seconds"] for r in rows),3))
+          passed=any(s["exact"]==len(cases) and s["valid_json"]==len(cases) for s in summary.values())
+          report={"model":"Qwen2.5-0.5B-Instruct Q4_K_M","runtime":"llama.cpp b6500",
+                  "cases":len(cases),"inferences":len(results),"transport":"localhost HTTP /completion; one model load","summary":summary,
+                  "controlled_benchmark_passed":passed,"remote_model_calls":0,"core_admissions":0,
+                  "limitations":"Synthetic benchmark, not a held-out corpus. Literal match is not semantic verification. No production admission."}
+          (out/"cases.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          (out/"summary.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-benchmark-v3
+          path: benchmark-output/
+          retention-days: 7
+      - name: Enforce benchmark quality gate
+        run: python3 -c 'import json; assert json.load(open("benchmark-output/summary.json"))["controlled_benchmark_passed"], "No tested configuration achieved exact controlled extraction"'
