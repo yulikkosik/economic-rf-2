@@ -1,0 +1,202 @@
+[
+  {
+    "id": "2016-11-09-addition",
+    "event_date": "2016-11-09",
+    "source_publication_date": "2016-11-09",
+    "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+    "phrase": "six members",
+    "kind": "addition",
+    "persons": 6,
+    "entities": 0
+  },
+  {
+    "id": "2017-08-04-addition",
+    "event_date": "2017-08-04",
+    "source_publication_date": "2017-08-04",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2017/08/04/sanctions-ukraine/",
+    "phrase": "3 Russian nationals and 3 companies",
+    "kind": "addition",
+    "persons": 3,
+    "entities": 3
+  },
+  {
+    "id": "2017-11-21-addition",
+    "event_date": "2017-11-21",
+    "source_publication_date": "2017-11-21",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2017/11/21/eu-adds-the-governor-of-sevastopol-to-its-sanctions-list-over-actions-against-ukraine-s-territorial-integrity/",
+    "phrase": "added Dmitry Vladimirovich Ovsyannikov",
+    "kind": "addition",
+    "persons": 1,
+    "entities": 0
+  },
+  {
+    "id": "2018-05-14-addition",
+    "event_date": "2018-05-14",
+    "source_publication_date": "2018-05-14",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2018/05/14/ukraine-eu-adds-five-persons-involved-in-the-organisation-of-russian-presidential-elections-in-illegally-annexed-crimea-and-sevastopol-to-sanctions-list/",
+    "phrase": "added five persons",
+    "kind": "addition",
+    "persons": 5,
+    "entities": 0
+  },
+  {
+    "id": "2018-07-31-addition",
+    "event_date": "2018-07-31",
+    "source_publication_date": "2018-07-31",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2018/07/31/ukraine-eu-adds-six-entities-involved-in-the-construction-of-the-kerch-bridge-connecting-the-illegally-annexed-crimea-to-russia-to-sanctions-list/",
+    "phrase": "added six entities",
+    "kind": "addition",
+    "persons": 0,
+    "entities": 6
+  },
+  {
+    "id": "2018-12-10-addition",
+    "event_date": "2018-12-10",
+    "source_publication_date": "2018-12-10",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2018/12/10/ukraine-eu-adds-nine-persons-involved-in-elections-in-donetsk-people-s-republic-and-luhansk-people-s-republic-to-sanctions-list/",
+    "phrase": "added nine persons",
+    "kind": "addition",
+    "persons": 9,
+    "entities": 0
+  },
+  {
+    "id": "2019-03-15-addition",
+    "event_date": "2019-03-15",
+    "source_publication_date": "2019-03-15",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2019/03/15/ukraine-eu-responds-to-escalation-at-the-kerch-straits-and-the-azov-sea-and-renews-sanctions-over-actions-against-ukraine-s-territorial-integrity/",
+    "phrase": "added eight Russian officials",
+    "kind": "addition",
+    "persons": 8,
+    "entities": 0
+  },
+  {
+    "id": "2020-01-28-addition",
+    "event_date": "2020-01-28",
+    "source_publication_date": "2020-03-11",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2020/03/11/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-third-countries-concerning-restrictive-measures-in-respect-of-actions-undermining-or-threatening-the-territorial-integrity-sovereignty-and-independence-o/",
+    "phrase": "adding seven person",
+    "kind": "addition",
+    "persons": 7,
+    "entities": 0
+  },
+  {
+    "id": "2020-10-01-addition",
+    "event_date": "2020-10-01",
+    "source_publication_date": "2020-10-01",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2020/10/01/ukraine-two-persons-and-four-entities-involved-in-the-construction-of-the-kerch-railway-bridge-added-to-eu-sanctions-list/",
+    "phrase": "two individuals and four entities",
+    "kind": "addition",
+    "persons": 2,
+    "entities": 4
+  },
+  {
+    "id": "2021-10-11-addition",
+    "event_date": "2021-10-11",
+    "source_publication_date": "2021-10-11",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2021/10/11/ukraine-eu-sanctions-eight-more-people-over-territorial-integrity/",
+    "phrase": "additional 8 individuals",
+    "kind": "addition",
+    "persons": 8,
+    "entities": 0
+  },
+  {
+    "id": "2015-09-14-stock",
+    "event_date": "2015-09-14",
+    "source_publication_date": "2015-09-14",
+    "url": "https://www.consilium.europa.eu/en/meetings/gac/2015/09/14/",
+    "phrase": "149 persons and 37 entities",
+    "kind": "stock",
+    "persons": 149,
+    "entities": 37
+  },
+  {
+    "id": "2016-03-10-stock",
+    "event_date": "2016-03-10",
+    "source_publication_date": "2016-03-10",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2016/03/10/ukraine-territorial-integrity/",
+    "phrase": "146 people and 37 companies",
+    "kind": "stock",
+    "persons": 146,
+    "entities": 37
+  },
+  {
+    "id": "2017-03-13-stock",
+    "event_date": "2017-03-13",
+    "source_publication_date": "2017-03-13",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2017/03/13/eu-sanctions-ukraine-integrity/",
+    "phrase": "150 persons and 37 entities",
+    "kind": "stock",
+    "persons": 150,
+    "entities": 37
+  },
+  {
+    "id": "2017-09-14-stock",
+    "event_date": "2017-09-14",
+    "source_publication_date": "2017-09-14",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2017/09/14/ukraine-sanctions/",
+    "phrase": "149 persons and 38 entities",
+    "kind": "stock",
+    "persons": 149,
+    "entities": 38
+  },
+  {
+    "id": "2018-03-12-stock",
+    "event_date": "2018-03-12",
+    "source_publication_date": "2018-03-12",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2018/03/12/eu-prolongs-sanctions-over-actions-against-ukraine-s-territorial-integrity-until-15-september-2018/",
+    "phrase": "150 persons and 38 entities",
+    "kind": "stock",
+    "persons": 150,
+    "entities": 38
+  },
+  {
+    "id": "2018-09-13-stock",
+    "event_date": "2018-09-13",
+    "source_publication_date": "2018-09-13",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2018/09/13/eu-prolongs-sanctions-over-actions-against-ukraine-s-territorial-integrity-until-15-march-2019/",
+    "phrase": "155 persons and 44 entities",
+    "kind": "stock",
+    "persons": 155,
+    "entities": 44
+  },
+  {
+    "id": "2019-09-12-stock",
+    "event_date": "2019-09-12",
+    "source_publication_date": "2019-09-12",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2019/09/12/eu-extends-sanctions-over-actions-against-ukraine-s-territorial-integrity-until-15-march-2020/",
+    "phrase": "170 persons and 44 entities",
+    "kind": "stock",
+    "persons": 170,
+    "entities": 44
+  },
+  {
+    "id": "2020-03-13-stock",
+    "event_date": "2020-03-13",
+    "source_publication_date": "2020-03-13",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2020/03/13/ukraine-territorial-integrity-eu-renews-sanctions-for-a-further-6-months/",
+    "phrase": "175 persons and 44 entities",
+    "kind": "stock",
+    "persons": 175,
+    "entities": 44
+  },
+  {
+    "id": "2021-03-12-stock",
+    "event_date": "2021-03-12",
+    "source_publication_date": "2021-03-12",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2021/03/12/ukraine-eu-extends-sanctions-over-territorial-integrity-for-a-further-six-months/",
+    "phrase": "177 individuals and 48 entities",
+    "kind": "stock",
+    "persons": 177,
+    "entities": 48
+  },
+  {
+    "id": "2021-09-10-stock",
+    "event_date": "2021-09-10",
+    "source_publication_date": "2021-09-10",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2021/09/10/ukraine-eu-sanctions-over-territorial-integrity-prolonged-for-a-further-six-months/",
+    "phrase": "177 individuals and 48 entities",
+    "kind": "stock",
+    "persons": 177,
+    "entities": 48
+  }
+]
