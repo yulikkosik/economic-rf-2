@@ -230,7 +230,9 @@
           "GHSL: інвентар відкритих файлів маски забудови",
           "Zenodo: метадані файлу факелів 2012–2025; перевірка ліцензії та розмірів"
         ],
-        "limit": "4 parallel standard Linux runners, 5 minutes each, up to 5 logical public source requests plus normal redirects; stop on 403/429; no paid endpoints or canonical admission from metadata"
+        "limit": "4 parallel standard Linux runners, 5 minutes each, up to 5 logical public source requests plus normal redirects; stop on 403/429; no paid endpoints or canonical admission from metadata",
+        "run_id": 49544410557,
+        "execution_status": "in_progress"
       }
     },
     "astra": null,
