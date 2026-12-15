@@ -1,8 +1,5 @@
 name: CircleCI bridge - source research
 on:
-  push:
-    branches: [engie-chat-sync]
-    paths: ['.github/workflows/circleci-bridge.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -150,3 +147,9 @@ jobs:
             sleep 3
           done
           exit 1
+  shared_queue:
+    needs: preserve
+    if: needs.preserve.result == 'success' && github.ref == 'refs/heads/engie-chat-sync'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/external-shared-queue.yml
