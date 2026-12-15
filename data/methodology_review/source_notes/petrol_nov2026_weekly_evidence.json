@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-15",
+  "code": "PETROL_PRICE",
+  "unit": "руб./л",
+  "grade": "АИ-95",
+  "period": "2026-11",
+  "publisher": "ОМТ-Консалт / BenzUp",
+  "publisher_methodology": "https://benzup.ru/national",
+  "observations": [
+    {
+      "date": "2026-11-09",
+      "value": "75.69",
+      "reported_change": "-0.34",
+      "source": "https://www.kommersant.ru/doc/9093072",
+      "type": "reported_end_of_week_quote"
+    },
+    {
+      "date": "2026-11-16",
+      "value": "75.69",
+      "reported_change": "0.00",
+      "source": "https://telemetr.io/uz/channels/1239488464-okolo_azs",
+      "type": "reported_end_of_week_quote"
+    },
+    {
+      "date": "2026-11-23",
+      "value": "76.14",
+      "reported_change": "0.45",
+      "source": "https://telemetr.io/uk/channels/1239488464-okolo_azs",
+      "type": "reported_end_of_week_quote"
+    },
+    {
+      "date": "2026-11-30",
+      "value": "76.84",
+      "reported_change": "0.70",
+      "source": "https://telemetr.io/ru/channels/1239488464-okolo_azs",
+      "type": "reported_end_of_week_quote"
+    }
+  ],
+  "diagnostic": {
+    "direct_sample_mean": "76.09",
+    "arithmetic_implied_2026_11_02": "76.03",
+    "implied_point_not_observed": true,
+    "days_with_direct_observation": 4,
+    "days_in_month": 30,
+    "calendar_month_mean": null
+  },
+  "review": {
+    "decision": "hold",
+    "reason": "Weekly end-point sample is not full-calendar monthly mean; source redistribution via indexed media/Telegram mirror, not direct primary historic export. Geography/weights need review, including DFO exclusions in margin reports not necessarily prices. Publisher national methodology describes station-count weighting; commercial API requires authentication.",
+    "next": "Seek public dated full daily/monthly export or explicitly documented monthly statistic. Do not use Rosstat or treat implied prior point as observed."
+  },
+  "steel_2002": {
+    "decision": "hold",
+    "run": 49635229450,
+    "reason": "Three contemporary IISI press summaries report relative growth and world/CIS totals, not absolute Russian monthly tonnage. No inferential fill."
+  },
+  "core_admissions": 0
+}
