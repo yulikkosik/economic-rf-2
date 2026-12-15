@@ -1,0 +1,347 @@
+{
+  "task": "fuel",
+  "code": "PETROL_PRICE",
+  "sources": [
+    {
+      "source_id": "fuel_index",
+      "url": "https://benzinanet.com/dinamika/",
+      "status": "parsed",
+      "final_url": "https://benzinanet.com/dinamika/",
+      "sha256": "0dd0ad61d7b40b54f2180639ad97929e7d28c3d5a092e712ebabb5b9633398bf",
+      "bytes": 66633,
+      "retrieved": "2026-12-15T05:55:33.086443+00:00",
+      "http_status": 200,
+      "analysis": {
+        "numeric_candidates": [
+          {
+            "published_period_label": "25.06",
+            "rub_per_litre": "71.89"
+          },
+          {
+            "published_period_label": "26.06",
+            "rub_per_litre": "73.88"
+          },
+          {
+            "published_period_label": "27.06",
+            "rub_per_litre": "74.14"
+          },
+          {
+            "published_period_label": "28.06",
+            "rub_per_litre": "74.50"
+          },
+          {
+            "published_period_label": "29.06",
+            "rub_per_litre": "74.52"
+          },
+          {
+            "published_period_label": "30.06",
+            "rub_per_litre": "74.65"
+          },
+          {
+            "published_period_label": "01.07",
+            "rub_per_litre": "74.92"
+          },
+          {
+            "published_period_label": "02.07",
+            "rub_per_litre": "75.19"
+          },
+          {
+            "published_period_label": "03.07",
+            "rub_per_litre": "75.56"
+          },
+          {
+            "published_period_label": "04.07",
+            "rub_per_litre": "75.73"
+          },
+          {
+            "published_period_label": "05.07",
+            "rub_per_litre": "75.54"
+          },
+          {
+            "published_period_label": "06.07",
+            "rub_per_litre": "76.06"
+          },
+          {
+            "published_period_label": "07.07",
+            "rub_per_litre": "76.43"
+          },
+          {
+            "published_period_label": "08.07",
+            "rub_per_litre": "76.71"
+          },
+          {
+            "published_period_label": "09.07",
+            "rub_per_litre": "77.02"
+          },
+          {
+            "published_period_label": "10.07",
+            "rub_per_litre": "77.26"
+          },
+          {
+            "published_period_label": "11.07",
+            "rub_per_litre": "77.27"
+          },
+          {
+            "published_period_label": "12.07",
+            "rub_per_litre": "76.68"
+          },
+          {
+            "published_period_label": "13.07",
+            "rub_per_litre": "77.71"
+          },
+          {
+            "published_period_label": "08.08",
+            "rub_per_litre": "79.17"
+          },
+          {
+            "published_period_label": "09.08",
+            "rub_per_litre": "78.85"
+          },
+          {
+            "published_period_label": "10.08",
+            "rub_per_litre": "78.81"
+          },
+          {
+            "published_period_label": "11.08",
+            "rub_per_litre": "79.03"
+          },
+          {
+            "published_period_label": "12.08",
+            "rub_per_litre": "78.41"
+          },
+          {
+            "published_period_label": "13.08",
+            "rub_per_litre": "78.80"
+          },
+          {
+            "published_period_label": "14.08",
+            "rub_per_litre": "78.34"
+          },
+          {
+            "published_period_label": "15.08",
+            "rub_per_litre": "78.79"
+          },
+          {
+            "published_period_label": "16.08",
+            "rub_per_litre": "78.20"
+          },
+          {
+            "published_period_label": "17.08",
+            "rub_per_litre": "78.85"
+          },
+          {
+            "published_period_label": "18.08",
+            "rub_per_litre": "78.45"
+          },
+          {
+            "published_period_label": "19.08",
+            "rub_per_litre": "79.31"
+          },
+          {
+            "published_period_label": "20.08",
+            "rub_per_litre": "78.88"
+          },
+          {
+            "published_period_label": "21.08",
+            "rub_per_litre": "80.21"
+          },
+          {
+            "published_period_label": "22.08",
+            "rub_per_litre": "79.59"
+          },
+          {
+            "published_period_label": "23.08",
+            "rub_per_litre": "81.10"
+          },
+          {
+            "published_period_label": "24.08",
+            "rub_per_litre": "80.02"
+          },
+          {
+            "published_period_label": "25.08",
+            "rub_per_litre": "81.78"
+          },
+          {
+            "published_period_label": "26.08",
+            "rub_per_litre": "80.41"
+          },
+          {
+            "published_period_label": "27.08",
+            "rub_per_litre": "82.41"
+          },
+          {
+            "published_period_label": "28.08",
+            "rub_per_litre": "80.92"
+          },
+          {
+            "published_period_label": "29.08",
+            "rub_per_litre": "83.10"
+          },
+          {
+            "published_period_label": "30.08",
+            "rub_per_litre": "81.06"
+          },
+          {
+            "published_period_label": "31.08",
+            "rub_per_litre": "83.49"
+          },
+          {
+            "published_period_label": "01.09",
+            "rub_per_litre": "81.75"
+          },
+          {
+            "published_period_label": "02.09",
+            "rub_per_litre": "83.97"
+          },
+          {
+            "published_period_label": "03.09",
+            "rub_per_litre": "82.35"
+          },
+          {
+            "published_period_label": "04.09",
+            "rub_per_litre": "84.59"
+          },
+          {
+            "published_period_label": "05.09",
+            "rub_per_litre": "81.24"
+          },
+          {
+            "published_period_label": "06.09",
+            "rub_per_litre": "83.80"
+          },
+          {
+            "published_period_label": "07.09",
+            "rub_per_litre": "81.99"
+          },
+          {
+            "published_period_label": "08.09",
+            "rub_per_litre": "84.40"
+          },
+          {
+            "published_period_label": "09.09",
+            "rub_per_litre": "82.69"
+          },
+          {
+            "published_period_label": "10.09",
+            "rub_per_litre": "84.76"
+          },
+          {
+            "published_period_label": "11.09",
+            "rub_per_litre": "82.90"
+          },
+          {
+            "published_period_label": "12.09",
+            "rub_per_litre": "85.27"
+          },
+          {
+            "published_period_label": "13.09",
+            "rub_per_litre": "83.34"
+          },
+          {
+            "published_period_label": "14.09",
+            "rub_per_litre": "84.72"
+          },
+          {
+            "published_period_label": "15.09",
+            "rub_per_litre": "83.14"
+          },
+          {
+            "published_period_label": "16.09",
+            "rub_per_litre": "85.02"
+          },
+          {
+            "published_period_label": "17.09",
+            "rub_per_litre": "83.16"
+          },
+          {
+            "published_period_label": "18.09",
+            "rub_per_litre": "84.51"
+          },
+          {
+            "published_period_label": "19.09",
+            "rub_per_litre": "83.15"
+          },
+          {
+            "published_period_label": "20.09",
+            "rub_per_litre": "84.40"
+          },
+          {
+            "published_period_label": "21.09",
+            "rub_per_litre": "80.90"
+          },
+          {
+            "published_period_label": "22.09",
+            "rub_per_litre": "81.03"
+          },
+          {
+            "published_period_label": "23.09",
+            "rub_per_litre": "79.58"
+          },
+          {
+            "published_period_label": "24.09",
+            "rub_per_litre": "80.78"
+          },
+          {
+            "published_period_label": "25.09",
+            "rub_per_litre": "79.60"
+          },
+          {
+            "published_period_label": "26.09",
+            "rub_per_litre": "81.26"
+          },
+          {
+            "published_period_label": "27.09",
+            "rub_per_litre": "79.61"
+          },
+          {
+            "published_period_label": "28.09",
+            "rub_per_litre": "81.21"
+          },
+          {
+            "published_period_label": "29.09",
+            "rub_per_litre": "79.69"
+          },
+          {
+            "published_period_label": "30.09",
+            "rub_per_litre": "81.47"
+          },
+          {
+            "published_period_label": "01.10",
+            "rub_per_litre": "79.68"
+          },
+          {
+            "published_period_label": "02.10",
+            "rub_per_litre": "81.52"
+          },
+          {
+            "published_period_label": "03.10",
+            "rub_per_litre": "79.68"
+          },
+          {
+            "published_period_label": "04.10",
+            "rub_per_litre": "81.95"
+          },
+          {
+            "published_period_label": "05.10",
+            "rub_per_litre": "79.60"
+          },
+          {
+            "published_period_label": "06.10",
+            "rub_per_litre": "81.86"
+          },
+          {
+            "published_period_label": "07.10",
+            "rub_per_litre": "79.63"
+          },
+          {
+            "published_period_label": "08.10",
+            "rub_per_litre": "81.77"
+          }
+        ],
+        "decision": "needs_explicit_year_complete_period_and_sample_provenance",
+        "limitation": "Daily labels or latest station snapshots cannot automatically be treated as monthly averages; no imputation or assignment of absent year."
+      }
+    }
+  ],
+  "core_admissions": 0
+}

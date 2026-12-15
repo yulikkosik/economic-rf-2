@@ -1,0 +1,13 @@
+{
+  "task": "bankruptcy",
+  "code": "CORP_FAILURES",
+  "sources": [
+    {
+      "source_id": "court_corpus",
+      "url": "https://sudfact.ru/stat/god/bankruptcy-legal/2026",
+      "status": "blocked",
+      "reason": "URLError:<urlopen error timed out>"
+    }
+  ],
+  "core_admissions": 0
+}
