@@ -1,0 +1,112 @@
+{
+  "methodology": {
+    "owner": "methodology",
+    "priority": "primary",
+    "scope": [
+      "scripts/methodology_review/",
+      "data/methodology_review/"
+    ],
+    "tasks": [
+      "activity",
+      "prices",
+      "budget",
+      "industry",
+      "agriculture",
+      "households",
+      "labour",
+      "banking",
+      "energy",
+      "fuel",
+      "trade",
+      "sanctions",
+      "transit",
+      "regions"
+    ],
+    "codes": {
+      "activity": [
+        "GDP_REAL",
+        "ACTIVITY_LIGHT"
+      ],
+      "prices": [
+        "CPI_YOY",
+        "FOOD_COST"
+      ],
+      "budget": [
+        "FED_SPEND",
+        "REG_BALANCE",
+        "FED_REVENUE"
+      ],
+      "industry": [
+        "IND_OUTPUT",
+        "STEEL",
+        "CORP_FAILURES"
+      ],
+      "agriculture": [
+        "GRAIN",
+        "CROP_AREA"
+      ],
+      "households": [
+        "REAL_INCOME",
+        "RETAIL_REAL",
+        "BUY_POWER"
+      ],
+      "labour": [
+        "EMP_RATE",
+        "WAGE_MEDIAN",
+        "WAGE_DUE"
+      ],
+      "banking": [
+        "BANK_LOANS",
+        "NPL_90",
+        "M2_RUB",
+        "CORP_DEBT",
+        "BANK_LCR",
+        "CASH_WITHDRAWALS"
+      ],
+      "energy": [
+        "OIL_OUTPUT",
+        "GAS_OUTPUT",
+        "ENERGY_OUTAGE"
+      ],
+      "fuel": [
+        "REFINING",
+        "PETROL_PRICE"
+      ],
+      "trade": [
+        "EXPORT",
+        "IMPORT"
+      ],
+      "sanctions": [
+        "SANCTION_ADD",
+        "SANCTION_ACTIVE"
+      ],
+      "transit": [
+        "REEXPORT",
+        "ANOMALY",
+        "VIOLATION"
+      ],
+      "regions": [
+        "GRP_REAL",
+        "REG_RENT"
+      ]
+    }
+  },
+  "automation": {
+    "owner": "automation",
+    "priority": "infrastructure",
+    "scope": [
+      "scripts/orchestration_review/",
+      "data/orchestration_review/"
+    ],
+    "tasks": [
+      "queue",
+      "source_health",
+      "cache",
+      "scheduling",
+      "artifact_integrity",
+      "parallelism",
+      "handoff",
+      "recovery"
+    ]
+  }
+}
