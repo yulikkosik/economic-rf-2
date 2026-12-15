@@ -1,0 +1,37 @@
+name: Dispatcher checkpoint reuse verification
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/dispatcher-checkpoint-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - name: Verify saved checkpoints and retry timings offline
+        run: |
+          python3 - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts/dispatcher")
+          import incremental as d
+          state=d.load()
+          assert state
+          for t,e in state.items():d.verify(e,t)
+          now=max(e["checked_at"] for e in state.values())
+          fresh=d.make_plan(now)
+          assert len(fresh["cached"])>0
+          failed=[t for t,e in state.items() if e["manifest"]["status"]=="failed"]
+          for t in failed:
+              e=state[t]
+              if t in fresh["inventory"] and fresh["inventory"][t]["key"]==e["key"]:
+                  delay=min(14400,1800*2**min(3,max(0,e.get("failures",1)-1)))
+                  assert t in d.make_plan(e["checked_at"]+delay)["pending"]
+          print(json.dumps({"checkpoint_count":len(state),"verified_cached":len(fresh["cached"]),"pending_at_checkpoint_time":len(fresh["pending"]),"retry_deferred":len(fresh["deferred"]),"network_requests":0,"core_admissions":0}))
+          PY
