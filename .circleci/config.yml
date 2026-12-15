@@ -6,6 +6,9 @@ parameters:
   engie_parallel_wave:
     type: boolean
     default: false
+  engie_source_wave:
+    type: boolean
+    default: false
 commands:
   exact_snapshot:
     steps:
@@ -71,6 +74,39 @@ jobs:
       - store_artifacts:
           path: wave
           destination: batches
+  source_worker:
+    parameters:
+      task:
+        type: string
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - run:
+          name: Acquire bounded partner data
+          command: |
+            cd source
+            timeout 120 python scripts/external_workers/source_wave.py worker << parameters.task >> ../source-wave/<< parameters.task >>
+      - persist_to_workspace:
+          root: source-wave
+          paths:
+            - << parameters.task >>
+  collect_sources:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - attach_workspace:
+          at: source-wave
+      - run:
+          name: Validate and aggregate source observations
+          command: |
+            cd source
+            timeout 120 python scripts/external_workers/source_wave.py collect ../source-wave ../source-result
+      - store_artifacts:
+          path: source-result
 workflows:
   manual_verify:
     when: << pipeline.parameters.engie_external_check >>
@@ -87,3 +123,14 @@ workflows:
       - collect_research:
           requires:
             - research_batches
+  source_research:
+    when: << pipeline.parameters.engie_source_wave >>
+    jobs:
+      - source_worker:
+          matrix:
+            alias: source_batches
+            parameters:
+              task: [eurostat, comtrade]
+      - collect_sources:
+          requires:
+            - source_batches
