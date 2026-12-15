@@ -1,0 +1,83 @@
+name: Recover archived EU annex evidence
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/eu-archive-recovery.yml','scripts/historical_gap_evidence/recover_legal.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [eu269, eu833]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-gap-${{ matrix.task }}
+          run-id: 49635557188
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python3 scripts/historical_gap_evidence/recover_legal.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legal-recovered-${{ matrix.task }}
+          path: legal-output/
+          retention-days: 14
+  collect:
+    needs: extract
+    if: needs.extract.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: legal-recovered-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,shutil,os
+          out=pathlib.Path("data/eu_archive_recovery/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);out.mkdir(parents=True)
+          rows=[]
+          for p in sorted(pathlib.Path("collected").glob("*/result.json")):
+              r=json.loads(p.read_text());assert r["core_admissions"]==0
+              assert p.parent.name=="legal-recovered-"+r["task"]
+              dest=out/r["task"];dest.mkdir()
+              for n in ["result.json","source.txt","annex_rows.csv"]:
+                  if (p.parent/n).is_file():shutil.copy2(p.parent/n,dest/n)
+              rows.append(r)
+          assert len(rows)==2
+          s={"planned":2,"received":len(rows),"core_admissions":0,"results":rows}
+          (out/"summary.json").write_text(json.dumps(s,ensure_ascii=False,indent=2)+"\n");print(json.dumps(s,ensure_ascii=False))
+          PY
+          git add -- "data/eu_archive_recovery/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Recover saved EU legal annex evidence'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1

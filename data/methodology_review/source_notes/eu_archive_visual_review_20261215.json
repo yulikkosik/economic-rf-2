@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-15",
+  "source_run": 49635557188,
+  "source_269": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2014-11-29_en.pdf",
+  "source_833": "https://www.legislation.gov.uk/eur/2014/833/pdfs/eur_20140833_2014-12-06_en.pdf",
+  "visual_review": {
+    "eu269_pages": [
+      11,
+      40
+    ],
+    "eu833_pages": [
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "findings": {
+    "eu269": "Annex I starts ordinal 1, ends ordinal 160; consolidated stock, not all first listings.",
+    "eu833": "5+9+3+3=20 listed sectoral positions; original first listing dates and aliases still require review."
+  },
+  "core_admissions": 0
+}
