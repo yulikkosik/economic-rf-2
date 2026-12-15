@@ -110,7 +110,7 @@ def worker(task,out):
     except (ValueError,OSError,KeyError,TypeError,csv.Error) as e:r={"status":"unresolved","reason":str(e)[:180],"rows":[]}
     r.update(task=task,source_sha=rev(),core_admissions=0)
     dump(out/"result.json",r)
-    print(json.dumps({"task":task,"status":r["status"],"numeric_rows":len(r["rows"])}))
+    print(json.dumps({"task":task,"status":r["status"],"candidate_rows":len(r["rows"])}))
 def collect(workspace,out):
     out.mkdir(parents=True,exist_ok=False)
     results=[]
@@ -118,8 +118,8 @@ def collect(workspace,out):
         p=workspace/task/"result.json";raw=p.read_bytes();r=json.loads(raw)
         need(r["task"]==task and r["source_sha"]==rev() and r["core_admissions"]==0,"provenance mismatch")
         need(isinstance(r["rows"],list),"invalid rows")
-        results.append({"task":task,"status":r["status"],"numeric_rows":len(r["rows"]),"sha256":hashlib.sha256(raw).hexdigest(),"result":r})
-    summary={"provider":"circleci","source_sha":rev(),"tasks_planned":len(TASKS),"tasks_received":len(results),"numeric_rows":sum(x["numeric_rows"] for x in results),"core_admissions":0,"results":results}
+        results.append({"task":task,"status":r["status"],"candidate_rows":len(r["rows"]),"sha256":hashlib.sha256(raw).hexdigest(),"result":r})
+    summary={"provider":"circleci","source_sha":rev(),"tasks_planned":len(TASKS),"tasks_received":len(results),"candidate_rows":sum(x["candidate_rows"] for x in results),"core_admissions":0,"results":results}
     dump(out/"summary.json",summary)
     print(json.dumps({k:v for k,v in summary.items() if k!="results"}))
 if __name__=="__main__":
