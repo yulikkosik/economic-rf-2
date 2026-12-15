@@ -1,0 +1,11 @@
+{
+  "task": {
+    "id": "law_32014R0959",
+    "kind": "law",
+    "celex": "32014R0959",
+    "url": "https://publications.europa.eu/resource/celex/32014R0959"
+  },
+  "status": "blocked",
+  "core_admissions": 0,
+  "error": "redirect outside approved official publisher"
+}

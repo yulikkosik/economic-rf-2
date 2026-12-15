@@ -1,0 +1,400 @@
+{
+  "planned": 20,
+  "received": 20,
+  "legal_texts": 0,
+  "trade_series": 8,
+  "published_observations_overlapping_frequencies": 1504,
+  "numbered_legal_rows": 0,
+  "blocked": 12,
+  "core_admissions": 0,
+  "results": [
+    {
+      "task": {
+        "id": "law_32014R0284",
+        "kind": "law",
+        "celex": "32014R0284",
+        "url": "https://publications.europa.eu/resource/celex/32014R0284"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0433",
+        "kind": "law",
+        "celex": "32014R0433",
+        "url": "https://publications.europa.eu/resource/celex/32014R0433"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0476",
+        "kind": "law",
+        "celex": "32014R0476",
+        "url": "https://publications.europa.eu/resource/celex/32014R0476"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0477",
+        "kind": "law",
+        "celex": "32014R0477",
+        "url": "https://publications.europa.eu/resource/celex/32014R0477"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0577",
+        "kind": "law",
+        "celex": "32014R0577",
+        "url": "https://publications.europa.eu/resource/celex/32014R0577"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0753",
+        "kind": "law",
+        "celex": "32014R0753",
+        "url": "https://publications.europa.eu/resource/celex/32014R0753"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0783",
+        "kind": "law",
+        "celex": "32014R0783",
+        "url": "https://publications.europa.eu/resource/celex/32014R0783"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0810",
+        "kind": "law",
+        "celex": "32014R0810",
+        "url": "https://publications.europa.eu/resource/celex/32014R0810"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0811",
+        "kind": "law",
+        "celex": "32014R0811",
+        "url": "https://publications.europa.eu/resource/celex/32014R0811"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0826",
+        "kind": "law",
+        "celex": "32014R0826",
+        "url": "https://publications.europa.eu/resource/celex/32014R0826"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0959",
+        "kind": "law",
+        "celex": "32014R0959",
+        "url": "https://publications.europa.eu/resource/celex/32014R0959"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "law_32014R0961",
+        "kind": "law",
+        "celex": "32014R0961",
+        "url": "https://publications.europa.eu/resource/celex/32014R0961"
+      },
+      "status": "blocked",
+      "core_admissions": 0,
+      "error": "redirect outside approved official publisher"
+    },
+    {
+      "task": {
+        "id": "ons_erdq",
+        "kind": "ons",
+        "series": "erdq",
+        "dataset": "mret",
+        "metric": "goods_exports_sa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferdq%2Fmret"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "42c83edc6b5913216a2158c38bc45d5e35e61bb222522ab9f998a64ce106046b",
+      "retrieved_utc": "2026-12-15T14:32:14.989672+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferdq%2Fmret",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 8494,
+      "metadata": {
+        "Title": "Trade in Goods: Russia: Total: Exports: BOP: CP: SA",
+        "CDID": "ERDQ",
+        "Source dataset ID": "MRET",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": "15 January 2027"
+      },
+      "observations": 506,
+      "frequency_counts": {
+        "monthly": 358,
+        "quarterly": 119,
+        "annual": 29
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_erec",
+        "kind": "ons",
+        "series": "erec",
+        "dataset": "mret",
+        "metric": "goods_imports_sa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferec%2Fmret"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "54004ca3a93e11804c0a8ea632b9f3b1748322059be8a83fffc0f9a1f019f6bc",
+      "retrieved_utc": "2026-12-15T14:32:15.978552+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferec%2Fmret",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 8576,
+      "metadata": {
+        "Title": "Trade in Goods: Russia: Total: Imports: BOP: CP: SA",
+        "CDID": "EREC",
+        "Source dataset ID": "MRET",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": "15 January 2027"
+      },
+      "observations": 506,
+      "frequency_counts": {
+        "monthly": 358,
+        "quarterly": 119,
+        "annual": 29
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_ereo",
+        "kind": "ons",
+        "series": "ereo",
+        "dataset": "ukea",
+        "metric": "goods_balance_sa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fereo%2Fukea"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "a0f13fe6fc540fe11dab5b74ede2ab0346507bd8eb850a26113be320ed470b26",
+      "retrieved_utc": "2026-12-15T14:32:14.938095+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fereo%2Fukea",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 2476,
+      "metadata": {
+        "Title": "Trade in Goods: Russia: Total: Balance: BOP: CP: SA",
+        "CDID": "EREO",
+        "Source dataset ID": "UKEA",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": "22 December 2026"
+      },
+      "observations": 137,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 110,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_lgip",
+        "kind": "ons",
+        "series": "lgip",
+        "dataset": "pb",
+        "metric": "goods_services_exports",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgip%2Fpb"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "0964f93cb0b23af96b900ed0df7e3b00beaa23f7d27350955603dc9e06e53fa6",
+      "retrieved_utc": "2026-12-15T14:32:28.396830+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgip%2Fpb",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 571,
+      "metadata": {
+        "Title": "BoP: Current Account: Goods & Services: Exports: Russia",
+        "CDID": "LGIP",
+        "Source dataset ID": "PB",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": ""
+      },
+      "observations": 27,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 0,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_lgku",
+        "kind": "ons",
+        "series": "lgku",
+        "dataset": "pb",
+        "metric": "goods_services_imports",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgku%2Fpb"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "7caaeea8e678bff6bd5f7fa9f837e24f8222ff3eead623804c9e1562043d82fb",
+      "retrieved_utc": "2026-12-15T14:32:26.751922+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgku%2Fpb",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 569,
+      "metadata": {
+        "Title": "BoP: Current Account: Goods & Services: Imports: Russia",
+        "CDID": "LGKU",
+        "Source dataset ID": "PB",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": ""
+      },
+      "observations": 27,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 0,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_qdlo",
+        "kind": "ons",
+        "series": "qdlo",
+        "dataset": "ukea",
+        "metric": "goods_exports_nsa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlo%2Fukea"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "1fe3aa820eecfa6065723e446a4333d8643c50cadaef03e1e621bb3efa38f6af",
+      "retrieved_utc": "2026-12-15T14:32:23.331746+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlo%2Fukea",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 2344,
+      "metadata": {
+        "Title": "BOP: Exports: NSA: Russia: Trade in goods",
+        "CDID": "QDLO",
+        "Source dataset ID": "UKEA",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": "22 December 2026"
+      },
+      "observations": 137,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 110,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_qdlp",
+        "kind": "ons",
+        "series": "qdlp",
+        "dataset": "ukea",
+        "metric": "goods_imports_nsa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlp%2Fukea"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "a0d90d3eae746ae7484beda910602fc5beedefdcf1c6d68c10dc3646dcdc61d8",
+      "retrieved_utc": "2026-12-15T14:32:15.672556+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlp%2Fukea",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 2379,
+      "metadata": {
+        "Title": "BOP: Im: NSA: Russia: Trade in goods",
+        "CDID": "QDLP",
+        "Source dataset ID": "UKEA",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": "22 December 2026"
+      },
+      "observations": 137,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 110,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    },
+    {
+      "task": {
+        "id": "ons_qdlq",
+        "kind": "ons",
+        "series": "qdlq",
+        "dataset": "pb",
+        "metric": "goods_balance_nsa",
+        "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlq%2Fpb"
+      },
+      "status": "partner_series_extracted",
+      "core_admissions": 0,
+      "source_sha256": "63f1395730410c9f67d8f547f663e9ff5ef2025a99274b7819da5dfb6ebbc5dd",
+      "retrieved_utc": "2026-12-15T14:32:22.575924+00:00",
+      "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlq%2Fpb",
+      "content_type": "application/octet-stream;charset=utf-8",
+      "bytes": 577,
+      "metadata": {
+        "Title": "BOP: Balance: NSA: Russia: Trade in goods",
+        "CDID": "QDLQ",
+        "Source dataset ID": "PB",
+        "PreUnit": "",
+        "Unit": "",
+        "Next release": ""
+      },
+      "observations": 27,
+      "frequency_counts": {
+        "monthly": 0,
+        "quarterly": 0,
+        "annual": 27
+      },
+      "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+    }
+  ]
+}

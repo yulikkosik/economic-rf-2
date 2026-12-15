@@ -1,0 +1,32 @@
+{
+  "task": {
+    "id": "ons_lgip",
+    "kind": "ons",
+    "series": "lgip",
+    "dataset": "pb",
+    "metric": "goods_services_exports",
+    "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgip%2Fpb"
+  },
+  "status": "partner_series_extracted",
+  "core_admissions": 0,
+  "source_sha256": "0964f93cb0b23af96b900ed0df7e3b00beaa23f7d27350955603dc9e06e53fa6",
+  "retrieved_utc": "2026-12-15T14:32:28.396830+00:00",
+  "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgip%2Fpb",
+  "content_type": "application/octet-stream;charset=utf-8",
+  "bytes": 571,
+  "metadata": {
+    "Title": "BoP: Current Account: Goods & Services: Exports: Russia",
+    "CDID": "LGIP",
+    "Source dataset ID": "PB",
+    "PreUnit": "",
+    "Unit": "",
+    "Next release": ""
+  },
+  "observations": 27,
+  "frequency_counts": {
+    "monthly": 0,
+    "quarterly": 0,
+    "annual": 27
+  },
+  "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+}

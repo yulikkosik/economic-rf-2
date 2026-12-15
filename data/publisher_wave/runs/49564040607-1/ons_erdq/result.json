@@ -1,0 +1,32 @@
+{
+  "task": {
+    "id": "ons_erdq",
+    "kind": "ons",
+    "series": "erdq",
+    "dataset": "mret",
+    "metric": "goods_exports_sa",
+    "url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferdq%2Fmret"
+  },
+  "status": "partner_series_extracted",
+  "core_admissions": 0,
+  "source_sha256": "42c83edc6b5913216a2158c38bc45d5e35e61bb222522ab9f998a64ce106046b",
+  "retrieved_utc": "2026-12-15T14:32:14.989672+00:00",
+  "final_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Ferdq%2Fmret",
+  "content_type": "application/octet-stream;charset=utf-8",
+  "bytes": 8494,
+  "metadata": {
+    "Title": "Trade in Goods: Russia: Total: Exports: BOP: CP: SA",
+    "CDID": "ERDQ",
+    "Source dataset ID": "MRET",
+    "PreUnit": "",
+    "Unit": "",
+    "Next release": "15 January 2027"
+  },
+  "observations": 506,
+  "frequency_counts": {
+    "monthly": 358,
+    "quarterly": 119,
+    "annual": 29
+  },
+  "scope": "UK balance-of-payments partner data, not Russian national totals; frequencies overlap; retain published units and vintage."
+}
