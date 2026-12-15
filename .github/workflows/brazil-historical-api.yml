@@ -1,0 +1,61 @@
+name: Brazil historical API targeted gaps
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['scripts/brazil_historical/api.py','.github/workflows/brazil-historical-api.yml']
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        year: [1991, 1992, 1993, 1994, 1995, 1996]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/brazil_historical/api.py "${{ matrix.year }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-api-${{ matrix.year }}
+          path: api-output/
+          retention-days: 7
+  collect:
+    needs: extract
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: historical-api-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,json,os,shutil,hashlib
+          out=pathlib.Path("data/brazil_historical_api/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);out.mkdir(parents=True)
+          rows=[]
+          for p in sorted(pathlib.Path("collected").glob("*/summary.json")):
+              r=json.loads(p.read_text());assert r["core_admissions"]==0 and p.parent.name=="historical-api-"+str(r["year"])
+              if "raw_sha256" in r:assert hashlib.sha256((p.parent/"raw.json").read_bytes()).hexdigest()==r["raw_sha256"]
+              shutil.copytree(p.parent,out/str(r["year"]));rows.append(r)
+          assert len({r["year"] for r in rows})==len(rows)
+          s={"planned":6,"received":len(rows),"monthly_rows":sum(r.get("monthly_rows",0) for r in rows),"candidate_quarters":sum(r.get("candidate_cells",0) for r in rows),"results":rows,"core_admissions":0}
+          (out/"summary.json").write_text(json.dumps(s,ensure_ascii=False,indent=2)+"\n");print(json.dumps(s))
+          PY
+          git add -- "data/brazil_historical_api/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Historical API evidence checkpoint'
+          git push origin HEAD:engie-chat-sync
