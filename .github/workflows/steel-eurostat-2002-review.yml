@@ -1,8 +1,11 @@
 name: Review Eurostat historical steel bulletin
 on:
-  push:
-    branches: [engie-chat-sync]
-    paths: ['.github/workflows/steel-eurostat-2002-review.yml']
+  workflow_dispatch:
+    inputs:
+      retrieve_source:
+        description: 'Explicitly retrieve the public bulletin; false tests dependencies only'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,16 +13,22 @@ concurrency:
   cancel-in-progress: false
 jobs:
   review:
-    if: github.run_attempt == 1
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/engie-chat-sync'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Ensure PDF extraction dependency
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          pdftotext -v
       - name: Inspect one archived publication
+        if: inputs.retrieve_source == true
         run: |
           set -euo pipefail
           export OUT="data/methodology_review/steel_eurostat/runs/$GITHUB_RUN_ID"
@@ -59,6 +68,7 @@ jobs:
           PY
           fi
       - name: Archive source receipt and page locations
+        if: inputs.retrieve_source == true
         run: |
           set -euo pipefail
           git add -- "data/methodology_review/steel_eurostat/runs/$GITHUB_RUN_ID"
