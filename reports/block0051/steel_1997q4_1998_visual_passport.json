@@ -1,0 +1,87 @@
+{
+  "code": "STEEL",
+  "status": "research_estimate_not_independently_confirmed",
+  "strictly_confirmed": 0,
+  "source_blob": "8b4223b66c2263408047c9ac07f260e0c9b688d0",
+  "source_path": "reports/block0051/steel_1997q4_1998_visual.csv",
+  "method": "Visually inspected rendered original IISI Worldsteel Statistical Yearbook pages retrieved by GitHub Actions run 49633327124; transcribed the Russia row, thousand metric tonnes. Reconciled all 12 months of each year with the printed annual total. No inference or imputation.",
+  "sources": [
+    {
+      "year": 1997,
+      "edition": 1998,
+      "url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1998.pdf#page=74",
+      "pdf_page": 74,
+      "printed_page": 68,
+      "pdf_sha256": "4c82f105f44297ae545def039679a85390af83a59182feef23baa8436237650c",
+      "image_sha256": "84bfaf0f0fcc9cdd76125436476d372725cce10eaced49a40faf43800b34d37a",
+      "artifact_id": 16924631650,
+      "values": [
+        3777,
+        3700,
+        4200,
+        3981,
+        4147,
+        4112,
+        3898,
+        3920,
+        3920,
+        3787,
+        3776,
+        3688
+      ],
+      "annual_total": 46906,
+      "admit_months": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "year": 1998,
+      "edition": 1999,
+      "url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1999.pdf#page=76",
+      "pdf_page": 76,
+      "printed_page": 70,
+      "pdf_sha256": "bba47de41a3d99fcb9f922e0319c341e7fb28b1031c5416388418f8607f3a5cf",
+      "image_sha256": "3e64721c84d42fa48ad5a163c010f6e2920cdf05caaf1b10068569f4faa6bced",
+      "artifact_id": 16924516049,
+      "values": [
+        3692,
+        3350,
+        3680,
+        3609,
+        3680,
+        3409,
+        3460,
+        3330,
+        3130,
+        3460,
+        3216,
+        3770
+      ],
+      "annual_total": 41786,
+      "admit_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "expected_cells": {
+    "1997-Q4": 11251,
+    "1998-Q1": 10722,
+    "1998-Q2": 10698,
+    "1998-Q3": 9920,
+    "1998-Q4": 10446
+  },
+  "limitations": "International industry association archives, upstream independence not established, retrospective research estimates only; do not increase independent confirmation count."
+}
