@@ -9,6 +9,9 @@ parameters:
   engie_source_wave:
     type: boolean
     default: false
+  engie_scheduler_probe:
+    type: boolean
+    default: false
 commands:
   exact_snapshot:
     steps:
@@ -107,6 +110,19 @@ jobs:
             timeout 120 python scripts/external_workers/source_wave.py collect ../source-wave ../source-result
       - store_artifacts:
           path: source-result
+  scheduler_probe:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - exact_snapshot
+      - run:
+          name: Check GitHub dispatch readiness without writes
+          command: |
+            cd source
+            timeout 90 python3 scripts/dispatcher_watchdog/circleci_probe.py ../scheduler-probe.json
+      - store_artifacts:
+          path: scheduler-probe.json
 workflows:
   manual_verify:
     when: << pipeline.parameters.engie_external_check >>
@@ -134,3 +150,8 @@ workflows:
       - collect_sources:
           requires:
             - source_batches
+
+  scheduler_readiness:
+    when: << pipeline.parameters.engie_scheduler_probe >>
+    jobs:
+      - scheduler_probe
