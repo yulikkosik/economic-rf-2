@@ -1,0 +1,44 @@
+{
+  "status": "parsed",
+  "source": "https://api.figshare.com/v2/file/download/61858450",
+  "month": "2022-01",
+  "compressed_bytes": 171881398,
+  "decoded_bytes": 188825629,
+  "crc32": "1340b41e",
+  "sha256": "a58c4b37be16353b749a1604cce0973cc929e6e075929ecd0cd4a00be1d8dfc2",
+  "driver": "GTiff",
+  "width": 86401,
+  "height": 33601,
+  "crs": "EPSG:4326",
+  "transform": [
+    0.0041666667,
+    0.0,
+    -180.00208333335,
+    0.0,
+    -0.0041666667,
+    75.00208333335,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "bounds": [
+    -180.00208333335,
+    -65.00208445335001,
+    180.00208621335,
+    75.00208333335
+  ],
+  "dtype": "float32",
+  "nodata": "None",
+  "units": [
+    null
+  ],
+  "tags": {
+    "AREA_OR_POINT": "Area"
+  },
+  "band_tags": {},
+  "sample_window_valid": 4096,
+  "source_type": "VIIRS-era",
+  "scope": "raster integrity only; no national statistic",
+  "task": "2022-01",
+  "core_admissions": 0
+}

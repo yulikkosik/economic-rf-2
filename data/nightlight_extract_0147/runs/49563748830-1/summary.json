@@ -1,0 +1,124 @@
+{
+  "planned": 4,
+  "received": 4,
+  "parsed": 4,
+  "core_admissions": 0,
+  "results": [
+    {
+      "status": "parsed",
+      "source": "https://api.figshare.com/v2/file/download/61878016",
+      "month": "1992-04",
+      "compressed_bytes": 181953856,
+      "decoded_bytes": 213998627,
+      "crc32": "d94db604",
+      "sha256": "be71a8a6ed5a25c0a95a3fcca2e9f5475d8253a814e0ade2ac8900668f3883f6",
+      "driver": "GTiff",
+      "width": 86401,
+      "height": 33601,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0041666667,
+        0.0,
+        -180.00208333335,
+        0.0,
+        -0.0041666667,
+        75.00208333335,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.00208333335,
+        -65.00208445335001,
+        180.00208621335,
+        75.00208333335
+      ],
+      "dtype": "float32",
+      "nodata": "None",
+      "units": [
+        null
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "band_tags": {},
+      "sample_window_valid": 4096,
+      "source_type": "reconstructed",
+      "scope": "raster integrity only; no national statistic",
+      "task": "1992-04",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": "https://api.figshare.com/v2/file/download/61858450",
+      "month": "2022-01",
+      "compressed_bytes": 171881398,
+      "decoded_bytes": 188825629,
+      "crc32": "1340b41e",
+      "sha256": "a58c4b37be16353b749a1604cce0973cc929e6e075929ecd0cd4a00be1d8dfc2",
+      "driver": "GTiff",
+      "width": 86401,
+      "height": 33601,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0041666667,
+        0.0,
+        -180.00208333335,
+        0.0,
+        -0.0041666667,
+        75.00208333335,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.00208333335,
+        -65.00208445335001,
+        180.00208621335,
+        75.00208333335
+      ],
+      "dtype": "float32",
+      "nodata": "None",
+      "units": [
+        null
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "band_tags": {},
+      "sample_window_valid": 4096,
+      "source_type": "VIIRS-era",
+      "scope": "raster integrity only; no national statistic",
+      "task": "2022-01",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": "https://jrc-ghsl.s3.amazonaws.com/?list-type=2&prefix=ghs-built-s/r2023a/4326/&delimiter=%2F&max-keys=100",
+      "sha256": "0ce5e3995fd88ea903727289fb34932c715f2a31987193bf026fe2f3763f72e5",
+      "prefixes": [
+        "ghs-built-s/r2023a/4326/30asec/",
+        "ghs-built-s/r2023a/4326/3asec/"
+      ],
+      "keys": [],
+      "truncated": "false",
+      "task": "mask",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "fixture_tests": 5,
+      "criteria": [
+        "Fixed reference built-up area fractions; not total land area",
+        "Area-weighted mean on geographic grid; pixel area from latitude bounds",
+        "Internationally recognized RF geography; explicit boundary and mask versions",
+        "Exclude documented flares, fires and invalid observations; quantify valid coverage",
+        "Distinguish simulated and observed vintages; no assumed equivalence",
+        "Complete three months for quarter mean; no interpolation"
+      ],
+      "scope": "synthetic kernel tests, no actual economic data",
+      "task": "criteria",
+      "core_admissions": 0
+    }
+  ]
+}
