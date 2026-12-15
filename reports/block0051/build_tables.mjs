@@ -141,6 +141,20 @@ function build(inputs){
    add(brazil,r.period,Number(r.value_usd)/1000,brPassport.source_url);
    lineage.at(-1)[6]="2026-12-15";lineage.at(-1)[7]="Complementary December snapshot; mirror FOB research estimate; see brazil_december_admission_0126/passport.json";
  }
+ // Approved additive packages are replayed from pinned evidence on every canonical rebuild.
+ const reviewed=JSON.parse(execFileSync("python3",["scripts/admission_queue/queue.py","export"],{encoding:"utf8",maxBuffer:8*1024*1024}));
+ const reviewedCodes=new Set();
+ for(const r of reviewed){
+   const t=series.get(r.code);
+   assert(t&&t.layer==="catalog"&&t.freq==="M"&&t.geo===r.geography&&t.unit===r.unit&&r.status==="research_estimate_reviewed_additive","reviewed queue scope");
+   if(!reviewedCodes.has(r.code)){
+     assert(t.monthly.size===0&&t.status==="no_admitted_observation","queue cannot override specialized series");
+     reviewedCodes.add(r.code);t.status=r.status;t.source="Reviewed additive source package; see lineage for pinned passport; not strict confirmation";
+   }
+   add(t,r.period,Number(r.value),r.source_url,r.status);
+   lineage.at(-1)[6]=r.snapshot_date;
+   lineage.at(-1)[7]="Reviewed package "+r.id+"; passport "+r.passport+" sha256="+r.passport_sha256+"; historical vintages not established";
+ }
  const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
  const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
  for(const k of ["usEarly","usLate"])for(const r of parse(inputs[k])){add(ux,r.period,Number(r.us_imports_from_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html");add(ui,r.period,Number(r.us_exports_to_ru_million_usd),"https://www.census.gov/foreign-trade/balance/c4621.html")}
