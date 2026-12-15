@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "GAS_OUTPUT",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "novatek",
+    "jodi"
+  ],
+  "task": "audit_GAS_OUTPUT",
+  "files": {
+    "gaps.csv": "cdb8dfb54fc53b6292608b19471856747db297a583bc55f681684e5b572488b5"
+  }
+}

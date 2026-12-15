@@ -1,0 +1,17 @@
+{
+  "status": "audited",
+  "code": "CORP_FAILURES",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "kontur"
+  ],
+  "task": "audit_CORP_FAILURES",
+  "files": {
+    "gaps.csv": "9a4f43e1ae9396e88a97b2393a054e2e66b44afce5a400c39976870d3367425d"
+  }
+}

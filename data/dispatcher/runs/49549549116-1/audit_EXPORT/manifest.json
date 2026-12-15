@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "EXPORT",
+  "expected": 183,
+  "filled": 159,
+  "confirmed": 0,
+  "missing": 24,
+  "enumerated_gaps": 24,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "portwatch",
+    "crea"
+  ],
+  "task": "audit_EXPORT",
+  "files": {
+    "gaps.csv": "97f65d1cb73a1fd935cb7ee676cb641e8e6cfed04743b095b7f0feb5dfbc7619"
+  }
+}

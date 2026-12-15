@@ -1,0 +1,23 @@
+{
+  "url": "https://www.bofit.fi/en/",
+  "final_host": "www.bofit.fi",
+  "bytes": 129422,
+  "sha256": "b6d7b22a322287d6b11a251ddca459b70cfff5c69044548bd6a9a8a3b7096af4",
+  "content_type": "text/html; charset=utf-8",
+  "etag": null,
+  "last_modified": null,
+  "retrieved": "2026-12-15T13:20:14.854103+00:00",
+  "targets": [
+    "GDP_REAL",
+    "FED_SPEND",
+    "FED_REVENUE",
+    "M2_RUB"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "BOFIT&#x27;s web service",
+  "task": "source_bofit",
+  "files": {}
+}
