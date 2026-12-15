@@ -1,4 +1,4 @@
-name: CircleCI bridge - bounded test
+name: CircleCI bridge - source research
 on:
   push:
     branches: [engie-chat-sync]
@@ -13,9 +13,9 @@ jobs:
   bridge:
     if: github.ref == 'refs/heads/engie-chat-sync' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
-      - name: Trigger one research wave and retrieve validated summary
+      - name: Trigger one bounded source wave and retrieve validated summary
         env:
           CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
         run: |
@@ -47,20 +47,16 @@ jobs:
           need(project.get("id")=="ce8da27b-9fa6-4c26-9593-67a22a610c31","Project ID mismatch")
           print("Verified expected GitHub OAuth project")
           branch="engie-chat-sync"
-          if os.environ.get("GITHUB_EVENT_NAME")=="push":
-              pid=opaque("d7d7a5d5-9836-424e-8e54-e812707de623")
-              print("Recovering previously triggered pipeline without resubmitting")
-          else:
-              triggered=api("project/"+slug+"/pipeline",{"branch":branch,"parameters":{"engie_external_check":False,"engie_parallel_wave":True}})
-              pid=opaque(triggered["id"])
-              print("Triggered pipeline",pid)
+          triggered=api("project/"+slug+"/pipeline",{"branch":branch,"parameters":{"engie_external_check":False,"engie_parallel_wave":False,"engie_source_wave":True}})
+          pid=opaque(triggered["id"])
+          print("Triggered source research pipeline",pid)
           p=api("pipeline/"+pid)
           need(p.get("project_slug") in (slug,"github/yulikkosik/economic-rf-2"),"Unexpected pipeline project")
           need(p.get("vcs",{}).get("branch")==branch,"Unexpected pipeline branch")
           workflow=None
           for _ in range(25):
               items=api("pipeline/"+pid+"/workflow")["items"]
-              ws=[w for w in items if w["name"]=="parallel_research"]
+              ws=[w for w in items if w["name"]=="source_research"]
               if ws:
                   workflow=ws[0]
                   if workflow["status"]=="success": break
@@ -68,11 +64,11 @@ jobs:
               time.sleep(8)
           need(workflow and workflow["status"]=="success","CircleCI workflow not confirmed within time limit")
           jobs=api("workflow/"+opaque(workflow["id"])+"/job")["items"]
-          need(len(jobs)==9 and all(j["status"]=="success" for j in jobs),"Expected nine successful jobs")
-          collectors=[j for j in jobs if j["name"]=="collect_research"]
+          need(len(jobs)==3 and all(j["status"]=="success" for j in jobs),"Expected three successful jobs")
+          collectors=[j for j in jobs if j["name"]=="collect_sources"]
           need(len(collectors)==1,"Missing collector")
           artifacts=api("project/"+slug+"/"+str(int(collectors[0]["job_number"]))+"/artifacts")["items"]
-          results=[a for a in artifacts if a["path"].endswith("research-result/summary.json")]
+          results=[a for a in artifacts if a["path"].endswith("source-result/summary.json")]
           need(len(results)==1,"Missing unique summary artifact")
           url=results[0]["url"]
           for _ in range(5):
@@ -94,13 +90,13 @@ jobs:
                   raise SystemExit("Artifact download HTTP "+str(e.code))
           else: raise SystemExit("Artifact redirect limit")
           s=json.loads(raw)
-          need(s["provider"]=="circleci" and s["shards"]==8 and s["tasks_planned"]==41 and s["tasks_received"]==41 and not s["failed_tasks"] and s["core_admissions"]==0 and s["core_expected"]==6230,"Invalid research summary")
+          need(s["provider"]=="circleci" and s["tasks_planned"]==2 and s["tasks_received"]==2 and s["core_admissions"]==0 and s["numeric_rows"]==sum(len(x["result"]["rows"]) for x in s["results"]) and {x["task"] for x in s["results"]}=={"eurostat","comtrade"} and all(x["result"]["source_sha"]==s["source_sha"] and x["result"]["core_admissions"]==0 for x in s["results"]),"Invalid research summary")
           rev=api("pipeline/"+pid).get("vcs",{}).get("revision")
           need(rev and rev==s["source_sha"],"Source commit mismatch")
           out=pathlib.Path("circleci-bridge-result");out.mkdir()
           (out/"summary.json").write_text(json.dumps(s,indent=2)+"\n")
-          (out/"receipt.json").write_text(json.dumps({"pipeline_id":pid,"workflow_id":workflow["id"],"source_sha":rev,"tasks_received":41,"core_admissions":0},indent=2)+"\n")
-          print("Verified 41 tasks; saved summary and receipt")
+          (out/"receipt.json").write_text(json.dumps({"pipeline_id":pid,"workflow_id":workflow["id"],"source_sha":rev,"tasks_received":2,"numeric_rows":s["numeric_rows"],"core_admissions":0},indent=2)+"\n")
+          print("Verified source research; numeric rows:",s["numeric_rows"],"statuses:",[(x["task"],x["status"]) for x in s["results"]])
           PY
       - uses: actions/upload-artifact@v4
         with:
