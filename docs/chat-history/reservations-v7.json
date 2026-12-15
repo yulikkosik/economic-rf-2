@@ -156,6 +156,19 @@
         "execution_status": "4/4 jobs, 5 запитів, 4 прочитані, 1 тайм-аут, 81 ціновий кандидат, 33 архівні роки, 0 допусків",
         "closed_by": "ANDROID-0132",
         "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/parallel_sources_0131/runs/49474919677-1/summary.json"
+      },
+      "active_work": {
+        "id": "ANDROID-0133",
+        "status": "ПРАЦЮЄ",
+        "scope": "isolated branch android/agent-stack-0133; scripts/agent_stack_0133/, workflow agent-stack-0133.yml, agent compile source, own journal and slot on engie-chat-sync; no canonical tables",
+        "tasks": [
+          "DuckDB/Parquet на збереженій матриці",
+          "dlt інкрементальне завантаження без дублів",
+          "llama.cpp + Qwen CPU контрольний тест",
+          "gh-aw компіляція без платного виклику",
+          "обмежений диспетчер з перевіркою готової черги"
+        ],
+        "limit": "до 4 паралельних стандартних runner, один тестовий запуск, 8 хв на job, без секретів моделей, без main, без автоматичного допуску або повторних економічних запитів"
       }
     },
     "astra": null,
