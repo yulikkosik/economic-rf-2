@@ -1,0 +1,31 @@
+name: External worker adapter smoke test
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/external-worker-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: external-worker-smoke
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test portable read-only verifier
+        run: |
+          bash -n scripts/external_workers/verify.sh
+          bash scripts/external_workers/verify.sh github "$RUNNER_TEMP/external-result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-worker-smoke
+          path: ${{ runner.temp }}/external-result
+          retention-days: 3
