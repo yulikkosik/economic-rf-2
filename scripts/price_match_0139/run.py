@@ -14,7 +14,7 @@ def fetch(url,path,cap):
     req=urllib.request.Request(url,headers={"User-Agent":"EconomicRFResearch/1.0"})
     with urllib.request.urlopen(req,timeout=60) as r,path.open("wb") as f:
         need(urllib.parse.urlsplit(r.url).scheme=="https","HTTPS required")
-        final=r.url
+        final=urllib.parse.urlunsplit(urllib.parse.urlsplit(r.url)._replace(query="",fragment=""))
         while b:=r.read(1024*1024):
             n+=len(b);need(n<=cap,"size cap");h.update(b);f.write(b)
     return {"url":url,"final_url":final,"bytes":n,"sha256":h.hexdigest(),"retrieved_utc":dt.datetime.now(dt.timezone.utc).isoformat()}
