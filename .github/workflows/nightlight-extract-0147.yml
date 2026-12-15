@@ -1,0 +1,72 @@
+name: Monthly satellite raster integrity
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/nightlight-extract-0147.yml']
+permissions:
+  contents: read
+concurrency:
+  group: nightlight-extract-0147
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: ['1992-04', '2022-01', mask, criteria]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: matrix.task == '1992-04' || matrix.task == '2022-01'
+        with:
+          python-version: '3.12'
+      - name: Raster decoder
+        if: matrix.task == '1992-04' || matrix.task == '2022-01'
+        run: python -m pip install --disable-pip-version-check 'rasterio==1.4.3'
+      - run: python3 scripts/nightlight_extract_0147/run.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extract-${{ matrix.task }}
+          path: extract-output/${{ matrix.task }}
+          retention-days: 3
+  collect:
+    needs: pilot
+    if: always() && !cancelled() && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: extract-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,pathlib,shutil
+          out=pathlib.Path("data/nightlight_extract_0147/runs")/(os.environ["GITHUB_RUN_ID"]+"-1")
+          out.mkdir(parents=True,exist_ok=False)
+          results=[]
+          for task in ("1992-04","2022-01","mask","criteria"):
+              p=pathlib.Path("collected")/("extract-"+task)
+              if not (p/"result.json").is_file():continue
+              r=json.loads((p/"result.json").read_text())
+              assert r["task"]==task and r["core_admissions"]==0
+              results.append(r);shutil.copytree(p,out/task)
+          (out/"summary.json").write_text(json.dumps({"planned":4,"received":len(results),"parsed":sum(r["status"]=="parsed" for r in results),"core_admissions":0,"results":results},ensure_ascii=False,indent=2)+"\n")
+          PY
+          git add -- "data/nightlight_extract_0147/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish raster integrity and methodology test outcomes"
+          git push origin HEAD:engie-chat-sync
