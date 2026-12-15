@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "scope": "source access blockers, not numerical admissions",
+  "kontur": {
+    "status": "held",
+    "reason": "HTTP 403 on dispatcher; publisher's documentation describes upstream bankruptcy records from the Russian federal bankruptcy register and other state registries. No retry through another provider, and do not treat private publisher as independent primary provenance.",
+    "publisher_study": "https://kontur.ru/press/news/82966-dinamika_registracii_likvidacii_i_bankrotstv",
+    "provenance_reference": "https://support.kontur.ru/extern/48299-proverka_kontragenta"
+  },
+  "cropwatch": {
+    "status": "replacement_candidate_not_numeric_admission",
+    "old_url": "https://www.cropwatch.com.cn/",
+    "old_error": "TLS hostname mismatch",
+    "publisher_home": "https://cloud.cropwatch.com.cn/",
+    "publisher_method": "https://cloud.cropwatch.com.cn/web/method",
+    "finding": "Current public publisher hostname and methods page verified. Prior health checkpoint already retrieved metadata from cloud hostname. Need direct data endpoint and upstream/definition review before adding new source identity; preserve old blocked checkpoint; never disable TLS."
+  },
+  "circuit_breaker_commit": "94724f6d529d62d676cdf4e636c43e1dc64c39ad",
+  "core_admissions": 0
+}
