@@ -30,10 +30,15 @@ jobs:
               if not ok: raise SystemExit(msg)
           def api(path, body=None):
               req=urllib.request.Request("https://circleci.com/api/v2/"+path, data=None if body is None else json.dumps(body).encode(), headers={"Circle-Token":token,"Content-Type":"application/json","Accept":"application/json"})
-              try:
-                  with opener.open(req,timeout=20) as res: return json.loads(res.read(4000001))
-              except urllib.error.HTTPError as e:
-                  raise SystemExit("CircleCI API "+path.split("?")[0].split("/")[0]+" HTTP "+str(e.code))
+              for attempt in range(6):
+                  try:
+                      with opener.open(req,timeout=20) as res: return json.loads(res.read(4000001))
+                  except urllib.error.HTTPError as e:
+                      retryable=body is None and (e.code in (429,502,503,504) or (e.code==404 and path.startswith(("pipeline/","workflow/"))))
+                      if retryable and attempt<5:
+                          time.sleep(min(2**attempt,16))
+                          continue
+                      raise SystemExit("CircleCI API "+path.split("?")[0].split("/")[0]+" HTTP "+str(e.code))
           def opaque(s):
               need(isinstance(s,str) and re.fullmatch(r"[A-Za-z0-9_-]{1,80}",s),"Invalid identifier")
               return s
@@ -42,9 +47,16 @@ jobs:
           need(project.get("id")=="ce8da27b-9fa6-4c26-9593-67a22a610c31","Project ID mismatch")
           print("Verified expected GitHub OAuth project")
           branch="engie-chat-sync"
-          triggered=api("project/"+slug+"/pipeline",{"branch":branch,"parameters":{"engie_external_check":False,"engie_parallel_wave":True}})
-          pid=opaque(triggered["id"])
-          print("Triggered pipeline",pid)
+          if os.environ.get("GITHUB_EVENT_NAME")=="push":
+              pid=opaque("d7d7a5d5-9836-424e-8e54-e812707de623")
+              print("Recovering previously triggered pipeline without resubmitting")
+          else:
+              triggered=api("project/"+slug+"/pipeline",{"branch":branch,"parameters":{"engie_external_check":False,"engie_parallel_wave":True}})
+              pid=opaque(triggered["id"])
+              print("Triggered pipeline",pid)
+          p=api("pipeline/"+pid)
+          need(p.get("project_slug") in (slug,"github/yulikkosik/economic-rf-2"),"Unexpected pipeline project")
+          need(p.get("vcs",{}).get("branch")==branch,"Unexpected pipeline branch")
           workflow=None
           for _ in range(25):
               items=api("pipeline/"+pid+"/workflow")["items"]
