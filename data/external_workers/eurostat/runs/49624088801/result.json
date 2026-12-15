@@ -1,0 +1,13 @@
+{
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?lang=EN&freq=M&geo=EU27_2020&partner=RU&indic_et=TRD_VAL&sitc06=TOTAL&stk_flow=IMP&stk_flow=EXP&sinceTimePeriod=2002-01",
+  "scope": "EU27 goods trade with Russia; million EUR, nominal, no seasonal adjustment; reporting bloc only",
+  "core_admissions": 0,
+  "retrieved_utc": "2026-12-15T19:11:23.187389+00:00",
+  "methodology": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_agg_esms.htm",
+  "status": "parsed",
+  "rows": 594,
+  "source_sha256": "aa57c20c2bf6e2fc6065bd537b5b94185b9a161a7989e5a814d92e3deca52ec1",
+  "publisher_updated": "2026-11-13T11:00:00+0100",
+  "first": "2002-01",
+  "last": "2026-09"
+}
