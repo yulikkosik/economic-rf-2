@@ -1,0 +1,12 @@
+{
+  "source_sha256": "d3ae4480aaefbd48cd62453dd8660bf8b0f980b189ef6d3ea3c94e5c4f8459d9",
+  "total_source_sha256": "aa57c20c2bf6e2fc6065bd537b5b94185b9a161a7989e5a814d92e3deca52ec1",
+  "source_rows": 1710,
+  "groups": 15,
+  "exact_total_query_matches": 114,
+  "section_checks": 114,
+  "max_section_difference_million_EUR": "0.3",
+  "rounding_tolerance_million_EUR": "0.55",
+  "core_admissions": 0,
+  "scope": "Publisher-internal consistency only; sections 0-9 summed, overlapping groups never added; partner trade not national Russia totals"
+}
