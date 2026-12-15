@@ -1,0 +1,85 @@
+name: Economic evidence packet wave
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/evidence-packet-wave.yml','scripts/evidence_packets/**']
+permissions:
+  contents: read
+concurrency:
+  group: evidence-packet-wave
+  cancel-in-progress: false
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        task: [crop_wheat, crop_barley, crop_corn, crop_oats, crop_rye, crop_sorghum, crop_millet, crop_rice, ons_erdq, ons_erec, ons_ereo, ons_qdlo, ons_qdlp, ons_qdlq, ons_lgip, ons_lgku]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/evidence_packets/build.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packet-${{ matrix.task }}
+          path: packet-output/
+          retention-days: 7
+  collect:
+    needs: packet
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packet-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,os,hashlib,shutil,csv
+          from decimal import Decimal
+          out=pathlib.Path("data/evidence_packets/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);out.mkdir(parents=True)
+          packets=[]
+          for p in sorted(pathlib.Path("collected").glob("*/passport.json")):
+              r=json.loads(p.read_text())
+              assert r["core_admissions"]==0 and p.parent.name=="packet-"+r["task"]
+              assert hashlib.sha256((p.parent/"observations.csv").read_bytes()).hexdigest()==r["observations_sha256"]
+              for e in r["evidence"]:
+                  assert hashlib.sha256(pathlib.Path(e["path"]).read_bytes()).hexdigest()==e["sha256"]
+              shutil.copytree(p.parent,out/r["task"]);packets.append(r)
+          assert len({r["task"] for r in packets})==len(packets)
+          def get(id):
+              p=out/("ons_"+id)/"observations.csv"
+              if not p.is_file():return {}
+              with p.open(newline="") as f:return {(r["frequency"],r["period"]):Decimal(r["value"]) for r in csv.DictReader(f)}
+          cross=[]
+          for exports,imports,balance in [("erdq","erec","ereo"),("qdlo","qdlp","qdlq")]:
+              e,i,b=map(get,(exports,imports,balance))
+              for key in sorted(set(e)&set(i)&set(b)):
+                  d=e[key]-i[key]-b[key]
+                  cross.append({"series":exports+"/"+imports+"/"+balance,"frequency":key[0],"period":key[1],"difference":str(d),"status":"exact" if d==0 else "difference_review_required"})
+          (out/"balance_checks.json").write_text(json.dumps(cross,indent=2))
+          s={"planned":16,"received":len(packets),"agriculture_packet_rows":sum(r["records"] for r in packets if r["type"]=="agriculture"),"partner_trade_rows_overlapping_frequencies":sum(r["records"] for r in packets if r["type"]=="partner_trade"),"within_series_checks":sum(r.get("reconciliations",0) for r in packets),"nonexact_checks":sum(r.get("nonexact_reconciliations",0) for r in packets),"balance_checks":len(cross),"balance_nonexact":sum(r["status"]!="exact" for r in cross),"core_admissions":0,"scope":"Review packets, not approvals; no automatic unit inference or equivalence with canonical definitions"}
+          (out/"summary.json").write_text(json.dumps(s,indent=2)+"\n");print(json.dumps(s))
+          PY
+          git add -- "data/evidence_packets/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish reviewable evidence packets'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
