@@ -141,9 +141,9 @@
         "result": "12 регресійних тестів та ізольований наскрізний тест; реальна регенерація 4 таблиць, 9417 перевірок; 7 кешованих рішень, 0 запитів, 326→326, підтверджені 2→2. Технічний допуск 7 адитивних місячних рядів після рецензії, повторний запуск без дублювання. Нових готових пакетів немає; інші адаптери та незалежний постійний розклад не реалізовано.",
         "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/admission_queue/runs/49474224292-1/result.json"
       },
-      "active_work": {
+      "last_parallel_sources_0131": {
         "id": "ANDROID-0131",
-        "status": "ПРАЦЮЄ",
+        "status": "ЗАВЕРШЕНО / ЧАСТКОВО",
         "scope": "scripts/parallel_sources_0131/, data/parallel_sources_0131/, .github/workflows/parallel-sources-0131.yml; власний журнал/слот; без основних таблиць до доказу",
         "tasks": [
           "PETROL_PRICE — індекс АІ-95 приватного агрегатора, повнота дат/місяців",
@@ -153,7 +153,9 @@
         ],
         "limit": "4 паралельні стандартні runner, 5 запитів, до 5 хвилин на runner, без платних API і повторів заблокованих джерел",
         "run_id": 49474919677,
-        "execution_status": "Підтверджено запуск 4 паралельних завдань; 3 завершені success, четверте ще in_progress на останній перевірці. Після завершення перевірити summary.json, не дублювати."
+        "execution_status": "4/4 jobs, 5 запитів, 4 прочитані, 1 тайм-аут, 81 ціновий кандидат, 33 архівні роки, 0 допусків",
+        "closed_by": "ANDROID-0132",
+        "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/data/parallel_sources_0131/runs/49474919677-1/summary.json"
       }
     },
     "astra": null,
