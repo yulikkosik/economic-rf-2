@@ -1,0 +1,19 @@
+{
+  "input_sha256": "0a38a84a39d905388c6425037b18ea8678295f9e9904555aab2256b7a80215f5",
+  "input_rows": 1018,
+  "reconciled_rows": 952,
+  "excluded_rows": 64,
+  "unpaired_rows": 2,
+  "quarters_checked": 254,
+  "quarter_results": {
+    "exact": 254
+  },
+  "outside_documented_coverage": 64,
+  "scope": "Swiss business cycle total (Total 1); excludes specified valuables. CHF unit candidate pending field-level schema check; no national Russian trade claim.",
+  "references": [
+    "https://opendata.swiss/en/dataset/waren-aussenhandel-saisonbereinigte-daten-nach-landern",
+    "https://www.bazg.admin.ch/en/swiss-foreign-trade-statistics-methods-calculations",
+    "https://www.bazg.admin.ch/en/swiss-foreign-trade-statistics-faq"
+  ],
+  "core_admissions": 0
+}

@@ -1,0 +1,2034 @@
+[
+  {
+    "metric": "swiss_export",
+    "quarter": "1995-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1995-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1995-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1995-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1996-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1996-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1996-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1996-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1997-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1997-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1997-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1997-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1998-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1998-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1998-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1998-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1999-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1999-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1999-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "1999-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2000-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2000-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2000-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2000-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2001-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2001-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2001-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2001-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2002-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2002-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2002-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2002-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2003-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2003-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2003-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2003-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2004-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2004-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2004-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2004-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2005-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2005-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2005-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2005-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2006-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2006-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2006-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2006-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2007-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2007-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2007-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2007-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2008-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2008-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2008-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2008-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2009-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2009-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2009-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2009-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2010-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2010-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2010-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2010-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2011-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2011-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2011-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2011-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2012-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2012-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2012-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2012-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2013-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2013-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2013-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2013-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2014-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2014-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2014-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2014-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2015-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2015-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2015-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2015-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2016-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2016-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2016-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2016-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2017-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2017-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2017-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2017-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2018-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2018-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2018-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2018-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2019-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2019-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2019-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2019-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2020-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2020-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2020-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2020-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2021-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2021-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2021-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2021-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2022-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2022-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2022-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2022-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2023-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2023-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2023-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2023-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2024-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2024-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2024-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2024-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2025-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2025-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2025-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2025-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2026-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2026-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_export",
+    "quarter": "2026-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1995-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1995-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1995-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1995-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1996-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1996-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1996-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1996-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1997-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1997-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1997-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1997-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1998-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1998-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1998-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1998-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1999-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1999-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1999-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "1999-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2000-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2000-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2000-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2000-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2001-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2001-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2001-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2001-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2002-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2002-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2002-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2002-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2003-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2003-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2003-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2003-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2004-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2004-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2004-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2004-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2005-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2005-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2005-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2005-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2006-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2006-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2006-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2006-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2007-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2007-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2007-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2007-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2008-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2008-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2008-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2008-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2009-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2009-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2009-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2009-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2010-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2010-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2010-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2010-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2011-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2011-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2011-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2011-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2012-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2012-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2012-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2012-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2013-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2013-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2013-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2013-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2014-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2014-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2014-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2014-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2015-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2015-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2015-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2015-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2016-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2016-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2016-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2016-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2017-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2017-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2017-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2017-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2018-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2018-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2018-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2018-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2019-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2019-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2019-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2019-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2020-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2020-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2020-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2020-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2021-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2021-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2021-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2021-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2022-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2022-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2022-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2022-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2023-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2023-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2023-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2023-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2024-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2024-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2024-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2024-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2025-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2025-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2025-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2025-Q4",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2026-Q1",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2026-Q2",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  },
+  {
+    "metric": "swiss_import",
+    "quarter": "2026-Q3",
+    "vintage": "2026-11-11T00:00:00.000+01:00",
+    "monthly_count": 3,
+    "difference": "0",
+    "status": "exact"
+  }
+]
