@@ -1,0 +1,124 @@
+{
+  "monthly_rows": 48,
+  "candidate_quarters": 16,
+  "coverage": [
+    {
+      "year": 1991,
+      "months": [],
+      "missing": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "status": "empty_not_zero"
+    },
+    {
+      "year": 1992,
+      "months": [],
+      "missing": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "status": "empty_not_zero"
+    },
+    {
+      "year": 1993,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "missing": [],
+      "status": "publisher_rows"
+    },
+    {
+      "year": 1994,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "missing": [],
+      "status": "publisher_rows"
+    },
+    {
+      "year": 1995,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "missing": [],
+      "status": "publisher_rows"
+    },
+    {
+      "year": 1996,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "missing": [],
+      "status": "publisher_rows"
+    }
+  ],
+  "source_run": 49632174022,
+  "network_requests": 0,
+  "core_admissions": 0,
+  "limitation": "FOB Brazil mirror only. Historical territorial and methodology comparability review required before canonical admission."
+}
