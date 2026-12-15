@@ -1,7 +1,7 @@
 {
   "methodology": {
     "owner": "methodology",
-    "priority": "primary",
+    "priority": "table1_actual_data_and_methodological_admission",
     "scope": [
       "scripts/methodology_review/",
       "data/methodology_review/"
@@ -93,7 +93,7 @@
   },
   "automation": {
     "owner": "automation",
-    "priority": "infrastructure",
+    "priority": "finish_existing_integrations_then_support_table1_only",
     "scope": [
       "scripts/orchestration_review/",
       "data/orchestration_review/"
@@ -107,6 +107,24 @@
       "parallelism",
       "handoff",
       "recovery"
+    ],
+    "deferred": [
+      "new_neural_network_models",
+      "forecasting_ensembles",
+      "infrastructure_expansion_not_needed_for_table1"
     ]
+  },
+  "current_priority": {
+    "effective_date": "2026-12-15",
+    "phase": "finish_existing_integration_then_fill_table1",
+    "supersedes": "previous infrastructure expansion priority",
+    "existing_tools_only": true,
+    "new_neural_network_integration": "deferred_until_user_confirmed_near_complete_table1",
+    "forecast_model_development": "deferred_until_user_confirmed_sufficient_actual_series",
+    "table1": "primary",
+    "resource_policy": "All available research resources go to existing integration, then actual numeric observations and evidence-based admission; infrastructure work limited to direct blockers and essential maintenance.",
+    "independence_rules": "unchanged",
+    "new_paid_resources": "not_authorized",
+    "main_branch_changes": "not_authorized"
   }
 }
