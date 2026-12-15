@@ -1,0 +1,90 @@
+{
+  "task": "add_2020_119",
+  "url": "https://www.legislation.gov.uk/eur/2020/119/pdfs/eur_20200119_adopted_en.pdf",
+  "retrieved_utc": "2026-12-15T21:25:16.729769+00:00",
+  "status": "retrieved_review_required",
+  "core_admissions": 0,
+  "scope": "Official archived EU law; name-level review needed; no zero inferred",
+  "final_url": "https://www.legislation.gov.uk/eur/2020/119/pdfs/eur_20200119_adopted_en.pdf",
+  "sha256": "a24c0983691544ee346c16fb1695d52cad4de0dfb2a5bce0a7f1a7938615211d",
+  "bytes": 519039,
+  "pages": 4,
+  "text_sha256": "8444bac0025bead52106539a75d9bfed876e39164658ded78785986e1ea26ff8",
+  "legal_operation_excerpts": [
+    {
+      "page": 1,
+      "line": 42,
+      "context": "(2)    Following the organisation by the Russian Federation of so‐called ‘local elections’ on 8 September 2019 in the             illegally annexed Autonomous Republic of Crimea and the City of Sevastopol in Ukraine, the Council considers that             seven persons should be added to the list of natural and legal persons, entities and bodies subject to restrictive             measures as set out in Annex I to Regulation (EU) No 269/2014."
+    },
+    {
+      "page": 1,
+      "line": 44,
+      "context": "seven persons should be added to the list of natural and legal persons, entities and bodies subject to restrictive             measures as set out in Annex I to Regulation (EU) No 269/2014."
+    },
+    {
+      "page": 1,
+      "line": 47,
+      "context": "(3)    Annex I to Regulation (EU) No 269/2014 should therefore be amended accordingly,"
+    },
+    {
+      "page": 1,
+      "line": 60,
+      "context": "The persons listed in the Annex to this Regulation shall be added to the list set out in Annex I to Regulation (EU)      No 269/2014."
+    },
+    {
+      "page": 3,
+      "line": 1,
+      "context": "ANNEX                                                                                                                                                                                                    28.1.2020"
+    },
+    {
+      "page": 3,
+      "line": 7,
+      "context": "The following persons are added to the list of persons set out in Annex I to Regulation (EU) No 269/2014:                                                                                                                                                                                                    EN                           Name                            Identifying information                                             Reasons                                           Date of listing"
+    },
+    {
+      "page": 3,
+      "line": 14,
+      "context": "‘184.   Sergei Andreevich DANILENKO (Сергей        Gender: male                         Head of the Sevastopol Electoral Commission. In this capacity, he participated in     28.1.2020         Андреевич ДАНИЛЕНКО)                                                            the organisation of the local elections in the illegally annexed City of Sevastopol                                                    DOB: 14.3.1960                                                                                         on 8 September 2019 and thereby actively supported actions and implemented"
+    },
+    {
+      "page": 3,
+      "line": 25,
+      "context": "185.    Lidia Aleksandrovna BASOVA (Лидия Gender: female                                Deputy Head of the Sevastopol Electoral Commission. In this capacity, she                28.1.2020         Александровна БАСОВА) /                                                         participated in the organisation of the local elections in the illegally annexed City of                                            DOB: 1972                                                                                         Sevastopol on 8 September 2019 and thereby actively supported actions and"
+    },
+    {
+      "page": 3,
+      "line": 35,
+      "context": "186.    Ekaterina Eduardovna PYRKOVA (Екатер­ Gender: female                            Secretary of the Sevastopol Electoral Commission. In this capacity, she participated 28.1.2020         ина Эдуардовна ПЫРКОВА) /                                                       in the organisation of the local elections in the illegally annexed City of Sevastopol                                               DOB: 22.8.1967                                                                                         on 8 September 2019 and thereby actively supported actions and implemented"
+    },
+    {
+      "page": 3,
+      "line": 45,
+      "context": "187.    Ekaterina Borisovna ALTABAEVA (Екатер­ Gender: female                           Member of the Federation Council of the Russian Federation for the illegally         28.1.2020         ина Борисовна АЛТАБАЕВА) /                                                      annexed City of Sevastopol. In taking on and acting in this capacity, she has worked                                                DOB: 27.5.1956                                                                                         for further integration of the illegally annexed City of Sevastopol into the Russian"
+    },
+    {
+      "page": 3,
+      "line": 47,
+      "context": "DOB: 27.5.1956                                                                                         for further integration of the illegally annexed City of Sevastopol into the Russian         Kateryna Borysivna ALTABAEVA (Катери­                                                POB: Uglich (former USSR)                Federation and thereby actively supported actions and implemented policies which"
+    },
+    {
+      "page": 4,
+      "line": 4,
+      "context": "189.   Vladimir Vladimirovich NEMTSEV (Влади­ Gender: male                     Chairman of the so‐called “Legislative Assembly” of the illegally annexed City of   28.1.2020        мир Владимирович НЕМЦЕВ) /                                              Sevastopol. In taking on and acting in this capacity, he has worked for further                                               DOB: 15.11.1971"
+    },
+    {
+      "page": 4,
+      "line": 7,
+      "context": "DOB: 15.11.1971                                                                                integration of the illegally annexed City of Sevastopol into the Russian Federation        Volodymyr Volodymyrovych NEMTSEV                                               POB: Sevastopol (former USSR)    and thereby actively supported actions and implemented policies which undermine"
+    },
+    {
+      "page": 4,
+      "line": 13,
+      "context": "EN 190.   Mikhail Vladimirovich RAZVOZHAEV Gender: male                           So‐called “acting Governor” of the illegally annexed City of Sevastopol. In taking on 28.1.2020’        (Михаил Владимирович РАЗВОЖАЕВ) /                                       and acting in this capacity, he has worked for further integration of the illegally                                          DOB: 30.12.1980"
+    },
+    {
+      "page": 4,
+      "line": 16,
+      "context": "DOB: 30.12.1980                                                                                annexed City of Sevastopol into the Russian Federation and thereby actively        Mykhailo Volodymyrovich RAZVOZ­                                          POB: Krasnoyarsk (former USSR)        supported actions and implemented policies which undermine or threaten the"
+    }
+  ]
+}
