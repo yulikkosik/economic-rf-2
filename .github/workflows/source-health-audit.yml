@@ -1,0 +1,21 @@
+name: Source health standalone audit
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/source-health-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/evidence_index/source_health.py health-output/source_health.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-health-standalone
+          path: health-output/
+          retention-days: 7

@@ -63,7 +63,18 @@ def records(p):
         for i,r in enumerate(reader,1):
             if None in r or any(v is None for v in r.values()):raise ValueError("malformed CSV "+str(p))
             yield i,r
+def source_url(row,metadata):
+    task=metadata.get("task")
+    task_url=task.get("url","") if isinstance(task,dict) else ""
+    return str(row.get("source_url") or row.get("url") or metadata.get("url") or task_url or "")
+def selftest():
+    assert source_url({},{"task":"source_usda","url":"https://example.org/usda"})=="https://example.org/usda"
+    assert source_url({},{"task":{"url":"https://example.org/ons"}})=="https://example.org/ons"
+    assert source_url({"source_url":"https://example.org/row"},{"task":"source_usda","url":"https://example.org/usda"})=="https://example.org/row"
+    assert source_url({},{"task":"source_usda"})==""
+    assert source_url({},{"task":None})==""
 def build(out):
+    selftest()
     import duckdb
     out.mkdir(parents=True,exist_ok=False)
     files=inputs();key=fingerprint(files)
@@ -92,7 +103,7 @@ def build(out):
             unit=str(r.get("unit") or "")
             # ONS archive currently omits explicit units. Never infer GBP millions.
             if metadata and p.parent.name.startswith("ons_") and p.suffix==".csv":metric=metadata.get("metadata",{}).get("Title",metric);unit=metadata.get("metadata",{}).get("Unit","")
-            url=str(r.get("source_url") or r.get("url") or metadata.get("task",{}).get("url") or "")
+            url=source_url(r,metadata)
             value=next((str(r[k]) for k in ("value","value_raw","rub_per_litre","value_usd","median_posted_price","yoy_pct") if r.get(k) is not None),"")
             if p.name=="usda_russia.csv":
                 period=r["Market_Year"]+" marketing year"
@@ -133,6 +144,7 @@ def build(out):
     (out/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
     print(canonical(summary))
 if __name__=="__main__":
-    if sys.argv[1]=="plan":print(canonical(plan()))
+    if sys.argv[1]=="selftest":selftest();print("metadata schema tests passed")
+    elif sys.argv[1]=="plan":print(canonical(plan()))
     elif sys.argv[1]=="build":build(pathlib.Path(sys.argv[2]))
     else:raise ValueError("command")

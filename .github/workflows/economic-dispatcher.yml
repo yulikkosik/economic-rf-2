@@ -126,6 +126,7 @@ jobs:
       - id: index
         name: Check evidence fingerprint
         run: |
+          python3 scripts/evidence_index/build.py selftest
           python3 scripts/evidence_index/build.py plan > "$RUNNER_TEMP/evidence-plan.json"
           python3 - <<'PY'
           import os,json,pathlib
@@ -159,7 +160,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Evidence index checkpoint'
-          git push origin HEAD:engie-chat-sync
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
       - name: Build deterministic source health report from observed checkpoints
         run: |
           set -euo pipefail
