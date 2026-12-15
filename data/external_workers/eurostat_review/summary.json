@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "archive": "data/external_workers/eurostat/runs/49624088801",
+      "source_sha256": "aa57c20c2bf6e2fc6065bd537b5b94185b9a161a7989e5a814d92e3deca52ec1",
+      "source_rows": 594,
+      "quarterly_rows": 160,
+      "monthly_rows": 114,
+      "missing_quarters": [],
+      "publisher_update": "2026-11-13T11:00:00+0100",
+      "core_admissions": 0
+    }
+  ],
+  "core_admissions": 0,
+  "scope": "EU27 fixed composition reporting-side bilateral trade, not global Russia import/export; EUR, not USD"
+}
