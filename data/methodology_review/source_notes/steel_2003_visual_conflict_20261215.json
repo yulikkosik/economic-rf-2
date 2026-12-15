@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-15",
+  "source": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2003.pdf",
+  "visual_checked": [
+    51,
+    52,
+    53,
+    114
+  ],
+  "findings": [
+    {
+      "pages": [
+        51,
+        53
+      ],
+      "issue": "Table of contents describes 2002 and Jan–Sep 2003, actual Table 13 images label both full-year and partial rows 2003; full-year Russia row 61450, partial 45970. No 2002 Q4 extraction from this table."
+    },
+    {
+      "page": 114,
+      "issue": "Annex II lists Committee for Metallurgy of the Russian Federation and International Metallurgists Union for Russia. Edition-level mixed provenance; no cell-level independence established."
+    }
+  ],
+  "decision": "No new steel admission from this edition; existing estimates remain separately marked. Seek explicit original monthly observations. Do not infer Q4 from a different annual vintage.",
+  "core_admissions": 0
+}
