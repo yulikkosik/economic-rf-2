@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "ANOMALY",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_ANOMALY",
+  "files": {
+    "gaps.csv": "87c258eb9c7e22c0d0104ef5a868aa8aa4442669b6b8fa6539ab8d80211abe28"
+  }
+}

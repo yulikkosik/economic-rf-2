@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "PETROL_PRICE",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_PETROL_PRICE",
+  "files": {
+    "gaps.csv": "00f520a280ee6743468efeb85cf3d23b39dcac4fe1ae52cbe23a5bf5ee4c1d04"
+  }
+}

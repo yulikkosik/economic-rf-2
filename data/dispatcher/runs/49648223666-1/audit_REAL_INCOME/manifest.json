@@ -1,0 +1,17 @@
+{
+  "status": "audited",
+  "code": "REAL_INCOME",
+  "expected": 143,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 143,
+  "enumerated_gaps": 143,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "levada"
+  ],
+  "task": "audit_REAL_INCOME",
+  "files": {
+    "gaps.csv": "e6aa4b3d8b81e01aafaca5ca5e904df8f42e321f53febeaa0de1d9eedfa2ab8e"
+  }
+}
