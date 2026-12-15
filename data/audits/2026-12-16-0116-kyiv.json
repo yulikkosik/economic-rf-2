@@ -1,0 +1,84 @@
+{
+  "checked_at_utc": "2026-12-15T23:16:22Z",
+  "head": "92f3b8d97cf1786e14057ed5b57dadb10b952e4a",
+  "table1": {
+    "filled": 371,
+    "expected": 6230,
+    "percent": 5.9551,
+    "strict_confirmed": 19,
+    "delta_since_prior": 12
+  },
+  "tests": {
+    "table_verification_checks": 9873,
+    "all_passed": true,
+    "files_verified": 10,
+    "admission_run": 49653308580,
+    "admission_result": "success",
+    "admission_delta": 12
+  },
+  "dispatcher": {
+    "recent_real_run": 49669523950,
+    "created_utc": "2026-12-15T23:02:11Z",
+    "plan": "success",
+    "evidence_index": "success",
+    "work": "skipped (0 pending)",
+    "cached": 51,
+    "deferred": 2,
+    "approved_new_cells": 0,
+    "reserve_triggered": false,
+    "reserve_reason": "successful real dispatcher <20 minutes ago; no backup necessary"
+  },
+  "circleci": {
+    "schedule_receipt": "data/external_workers/circleci/scheduler_activation_20261215.json",
+    "pilot_success": true,
+    "recurring_trigger_observed_from_github_runs": [
+      "2026-12-15T22:17:10Z",
+      "2026-12-15T22:32:39Z",
+      "2026-12-15T22:47:11Z",
+      "2026-12-15T23:02:11Z"
+    ],
+    "live_credit_balance": "unavailable",
+    "last_documented_credits_used": 29,
+    "last_documented_credits_total": 30000
+  },
+  "evidence_index": {
+    "source_files": 73,
+    "archive_records": 55506,
+    "duplicate_payload_groups": 839,
+    "core_admissions": 0,
+    "artifact_hashes_recorded": true,
+    "artifact_bytes_rehashed_this_run": false
+  },
+  "source_blockers": [
+    {
+      "task": "source_kontur",
+      "cause": "HTTP 403",
+      "action": "manual review; no retry"
+    },
+    {
+      "task": "source_cropwatch",
+      "cause": "TLS certificate hostname mismatch",
+      "action": "manual review; do not bypass TLS"
+    }
+  ],
+  "admission": {
+    "approved_queue_empty": true,
+    "strict_source_independence_not_reconfirmed": true
+  },
+  "resources": {
+    "previous_plan": "60/25/10/5",
+    "new_plan": "unchanged",
+    "reason": "no ready cells, no new verified throughput evidence; avoid speculative reallocation and redundant work"
+  },
+  "changes": {
+    "code_fixes": 0,
+    "reason": "no new deterministic technical defect verified",
+    "canonical_tables_modified": false
+  },
+  "limitations": [
+    "No live CircleCI credits API through this connector",
+    "Archived evidence artifact hashes not recomputed from binary bytes",
+    "No new core admission eligible; 2019–2020 EU evidence still pending reviewed integration"
+  ],
+  "scope": "Read-only audit; no new source collection or dispatch."
+}
