@@ -3,8 +3,7 @@
   "hosts": 18,
   "classification_counts": {
     "access_denied": 21,
-    "challenge_page": 1,
-    "document_or_metadata": 11,
+    "document_or_metadata": 12,
     "numeric_extract": 9,
     "redirect_policy_block": 12,
     "tls_error": 1,
@@ -89,7 +88,7 @@
       "host": "energyandcleanair.org",
       "recorded_checks": 1,
       "classification_counts": {
-        "challenge_page": 1
+        "document_or_metadata": 1
       },
       "numeric_extract_checks": 0,
       "numeric_rows_reported_not_deduplicated": 0,
@@ -98,7 +97,7 @@
         "FED_REVENUE",
         "OIL_OUTPUT"
       ],
-      "recommendation": "review_specific_url_and_permissions"
+      "recommendation": "identify_direct_dataset_not_homepage"
     },
     {
       "host": "essd.copernicus.org",
@@ -302,14 +301,14 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "b6d7b22a322287d6b11a251ddca459b70cfff5c69044548bd6a9a8a3b7096af4"
+      "source_sha256": "6b17614d44d12c173dde60d70741a240537bc855f746cdbf1c02ad19b86942be"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
       "task": "source_crea",
       "url": "https://energyandcleanair.org/",
       "host": "energyandcleanair.org",
-      "classification": "challenge_page",
+      "classification": "document_or_metadata",
       "targets": [
         "OIL_OUTPUT",
         "EXPORT",
@@ -318,7 +317,7 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "5813a5541d527643a9058fee59aa2f755f1ae31f6e66561432fdc5370deed624"
+      "source_sha256": "20027c9a90f2fe9934c8830784ceb7d33a48917c1d4fdc89bee8e54dc4923c4f"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
@@ -379,7 +378,7 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "40a559dfd1985551ae80cfb8a17f304435fb5dc03b8d376349b35ab1f5f0cf79"
+      "source_sha256": "35c9ff1e3100775c885bc1aca934286c220ec9e144ef640693ab13b4644a1929"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
@@ -410,7 +409,7 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "990b8efed37664d88340eab8917e5d7549f3da593386a63cf615bffe22f7bfa0"
+      "source_sha256": "8e0e67db081b17c4229af39951be0c9638524afcbf38319aebba47b3fab96615"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
@@ -427,7 +426,7 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "462ff491d35ac3aeab9c13515b371a62d7c553d635e28f4e5cc46c2d95c83df0"
+      "source_sha256": "f619a65ba968873ee52bc7136ca4bed248dc9c999c41969592525341a6c5f8d7"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
@@ -442,7 +441,7 @@
       "scope": "latest_dispatcher_checkpoint",
       "numeric_rows_reported": 0,
       "error": null,
-      "source_sha256": "2eb2e83327235af6e2eadb0a196e652bdd8decd0d4176e56804dfd0c23796ee2"
+      "source_sha256": "47c5bb3ee33d631f41e870b7b6897fd71cc3674917eca493337bed3843af8ff1"
     },
     {
       "checkpoint": "data/dispatcher/incremental_state.json",
