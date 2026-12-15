@@ -1,0 +1,71 @@
+{
+  "planned": 4,
+  "received": 4,
+  "parsed": 3,
+  "core_admissions": 0,
+  "results": [
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://api.figshare.com/v2/articles/31321315/versions/2",
+        "status": 200,
+        "content_range": null,
+        "bytes_read": 26988,
+        "sha256": "170fceb87670206898b35f988ae8fce5b5068b24904db9c888292ed62acce63a",
+        "retrieved_utc": "2026-12-15T12:52:55.222175+00:00"
+      },
+      "doi": "10.25442/hku.31321315.v2",
+      "license": {
+        "value": 1,
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "total_bytes": 89922367316,
+      "count": 66,
+      "task": "hku",
+      "core_admissions": 0
+    },
+    {
+      "status": "blocked",
+      "reason": "HTTP_404",
+      "task": "mirror",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://jrc-ghsl.s3.amazonaws.com/?list-type=2&prefix=ghs-built-s/&delimiter=%2F&max-keys=100",
+        "status": 200,
+        "content_range": null,
+        "bytes_read": 343,
+        "sha256": "ffed5eda912d5701c2ba2aa4f5751d70993616e734de89fbbe2bf4a4de1a1604",
+        "retrieved_utc": "2026-12-15T12:52:49.944895+00:00"
+      },
+      "prefixes": [
+        "ghs-built-s/r2023a/"
+      ],
+      "keys": [],
+      "truncated": "false",
+      "task": "built",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://zenodo.org/api/records/23091822",
+        "status": 200,
+        "content_range": null,
+        "bytes_read": 9612,
+        "sha256": "e6d1c800e2fa5d398fd641216b23c4836fc4487d98ca961336ed1401f4c36fda",
+        "retrieved_utc": "2026-12-15T12:52:50.359804+00:00"
+      },
+      "title": "VIIRS Nightfire upstream gas-flaring volumes, 2012–2025: annual site, country and global records and monthly series (MYC25Q4)",
+      "doi": "10.5281/zenodo.23091822",
+      "license": {
+        "id": "cc-by-nc-4.0"
+      },
+      "task": "flares",
+      "core_admissions": 0
+    }
+  ]
+}
