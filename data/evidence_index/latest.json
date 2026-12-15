@@ -1,14 +1,15 @@
 {
-  "input_sha256": "6e6d65244debb0f2c598e69a515ad82af09793e9e295efe2b806b2a0dae2bfcd",
-  "built_epoch": 1797347617,
-  "source_files": 66,
-  "archive_records": 33420,
+  "input_sha256": "2296c9afb61bc8eaa28269e465c8fca5edd6fb071b5332f91d6dbdd063061adc",
+  "built_epoch": 1797348633,
+  "source_files": 68,
+  "archive_records": 52184,
   "family_counts": {
     "brazil_december_0126": 29,
     "brazil_fob_0124": 330,
     "bulk_expansion": 9416,
     "bulk_ingest": 1033,
     "bulk_v4": 13290,
+    "dispatcher": 18764,
     "external_research": 3360,
     "firecrawl_economic": 12,
     "gemini": 12,
@@ -20,11 +21,14 @@
     "research_products": 534
   },
   "exact_payload_duplicate_groups": 839,
-  "review_inbox_records": 25163,
+  "review_inbox_records": 43927,
+  "review_records_with_explicit_unit_and_url": 18815,
   "core_admissions": 0,
   "scope": "Raw archive record index; overlapping frequencies, units, geographic scopes and editions remain distinct. Exact payload match is not semantic deduplication.",
   "artifact_hashes": {
-    "evidence.duckdb": "9a6c65f70b6ae3f178ec6582691991237824f23eadc70a6917cf07f478e8598c",
-    "evidence.parquet": "1cfcde16a0b23baa1da4b23fd81c3886ebca8661c1a315dccd3b9312307e8497"
+    "evidence.duckdb": "a09ba023c5a220e27de6afbe8e016ed03faa828d1fd848db6546358f88a842fe",
+    "evidence.parquet": "59a46ba22d0e684107204d122190180ffa0cd19a6504191b1663c4c082a6b2f3",
+    "review_queue.parquet": "7ec43d20f12ba00b232905ce48b8505bd4d2d1e6f62d313f4ae8d0830d6b0802",
+    "review_gaps.csv": "2fc570a39e33ad3da49ae9127573bf66b758a2446a4fdb71d0ef24a27d5b49e6"
   }
 }
