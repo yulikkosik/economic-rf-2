@@ -113,8 +113,78 @@ REFINING,catalog,РФ,тис. т,3,,,,,,,,blocked: no admitted observations at m
 REFINING,catalog,РФ,тис. т,6,,,,,,,,blocked: no admitted observations at matching definition
 PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,,blocked: no admitted observations at matching definition
 PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,,blocked: no admitted observations at matching definition
-EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,,,,,,,,blocked: insufficient contiguous history / source audit pending
-EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,,,,,,,,blocked: insufficient contiguous history / source audit pending
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2024-12,2025-01,826418.006,940210.349667,-113792.343667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2024-12,2025-02,607063.253,940210.349667,-333147.096667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2024-12,2025-03,918825.822,940210.349667,-21384.527667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-03,2025-04,979742.153,807401.018833,172341.134167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-03,2025-05,923549.132,807401.018833,116148.113167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-03,2025-06,834990.783,807401.018833,27589.764167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-06,2025-07,1049105.652,848431.524833,200674.127167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-06,2025-08,894537.813,848431.524833,46106.288167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-06,2025-09,650021.998,848431.524833,-198409.526833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-09,2025-10,604306.261,888657.921833,-284351.660833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-09,2025-11,412493.863,888657.921833,-476164.058833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-09,2025-12,707974.415,888657.921833,-180683.506833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-12,2026-01,545706.547,719740.000333,-174033.453333,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-12,2026-02,684721.652,719740.000333,-35018.348333,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2025-12,2026-03,1034513.32,719740.000333,314773.319667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2026-03,2026-04,1385457.675,664952.676333,720504.998667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2026-03,2026-05,1354680.736,664952.676333,689728.059667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,2026-03,2026-06,838072.58,664952.676333,173119.903667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2024-12,2025-01,826418.006,990960.4905,-164542.4845,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2024-12,2025-02,607063.253,990960.4905,-383897.2375,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2024-12,2025-03,918825.822,990960.4905,-72134.6685,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-03,2025-04,979742.153,784958.902,194783.251,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-03,2025-05,923549.132,784958.902,138590.23,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-03,2025-06,834990.783,784958.902,50031.881,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-06,2025-07,1049105.652,876908.3025,172197.3495,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-06,2025-08,894537.813,876908.3025,17629.5105,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-06,2025-09,650021.998,876908.3025,-226886.3045,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-09,2025-10,604306.261,909043.4725,-304737.2115,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-09,2025-11,412493.863,909043.4725,-496549.6095,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-09,2025-12,707974.415,909043.4725,-201069.0575,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-12,2026-01,545706.547,678998.2065,-133291.6595,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-12,2026-02,684721.652,678998.2065,5723.4455,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2025-12,2026-03,1034513.32,678998.2065,355515.1135,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2026-03,2026-04,1385457.675,644513.9565,740943.7185,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2026-03,2026-05,1354680.736,644513.9565,710166.7795,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,2026-03,2026-06,838072.58,644513.9565,193558.6235,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-01,826418.006,940210.349667,-113792.343667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-02,607063.253,940210.349667,-333147.096667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-03,918825.822,940210.349667,-21384.527667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-04,979742.153,940210.349667,39531.803333,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-05,923549.132,940210.349667,-16661.217667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2024-12,2025-06,834990.783,940210.349667,-105219.566667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-07,1049105.652,848431.524833,200674.127167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-08,894537.813,848431.524833,46106.288167,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-09,650021.998,848431.524833,-198409.526833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-10,604306.261,848431.524833,-244125.263833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-11,412493.863,848431.524833,-435937.661833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-06,2025-12,707974.415,848431.524833,-140457.109833,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-01,545706.547,719740.000333,-174033.453333,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-02,684721.652,719740.000333,-35018.348333,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-03,1034513.32,719740.000333,314773.319667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-04,1385457.675,719740.000333,665717.674667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-05,1354680.736,719740.000333,634940.735667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,2025-12,2026-06,838072.58,719740.000333,118332.579667,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-01,826418.006,990960.4905,-164542.4845,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-02,607063.253,990960.4905,-383897.2375,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-03,918825.822,990960.4905,-72134.6685,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-04,979742.153,990960.4905,-11218.3375,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-05,923549.132,990960.4905,-67411.3585,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2024-12,2025-06,834990.783,990960.4905,-155969.7075,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-07,1049105.652,876908.3025,172197.3495,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-08,894537.813,876908.3025,17629.5105,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-09,650021.998,876908.3025,-226886.3045,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-10,604306.261,876908.3025,-272602.0415,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-11,412493.863,876908.3025,-464414.4395,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-06,2025-12,707974.415,876908.3025,-168933.8875,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-01,545706.547,678998.2065,-133291.6595,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-02,684721.652,678998.2065,5723.4455,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-03,1034513.32,678998.2065,355515.1135,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-04,1385457.675,678998.2065,706459.4685,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-05,1354680.736,678998.2065,675682.5295,retrospective_holdout
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,2025-12,2026-06,838072.58,678998.2065,159074.3735,retrospective_holdout
 IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,blocked: no admitted observations at matching definition
 IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,blocked: no admitted observations at matching definition
 SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,blocked: insufficient contiguous history / source audit pending

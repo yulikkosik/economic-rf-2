@@ -45,8 +45,10 @@ REFINING,catalog,РФ,тис. т,3,,,,,,,,,,blocked,no admitted observations at 
 REFINING,catalog,РФ,тис. т,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 PETROL_PRICE,catalog,РФ,руб./л,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 PETROL_PRICE,catalog,РФ,руб./л,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
-EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,,,,,,,,,,blocked,insufficient contiguous history / source audit pending,no causal attribution
-EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,,,,,,,,,,blocked,insufficient contiguous history / source audit pending,no causal attribution
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,academic,mean6,194566.815389,18,237665.012861,311426.983879,28.048251,35777.843639,-54.351706,retrospective_only,relative error below 30% (not acceptance threshold); underforecast on average; worse than last observation,causal factors not established; source revisions and shocks may matter
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,3,experimental,median6,217070.684083,18,253458.22975,327921.964354,29.912102,33112.870528,-64.608621,retrospective_only,relative error below 30% (not acceptance threshold); underforecast on average; worse than last observation,causal factors not established; source revisions and shocks may matter
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,academic,mean6,174087.976,18,213236.813593,286682.388614,25.165335,11216.134,10.728806,retrospective_only,relative error below 30% (not acceptance threshold); underforecast on average; not worse than last observation,causal factors not established; source revisions and shocks may matter
+EXPORT,catalog,Бразилія (дзеркальні дані),тис. дол. США,6,experimental,median6,173543.567167,18,234087.995389,310353.72144,27.626106,-1612.240889,1.999498,retrospective_only,relative error below 30% (not acceptance threshold); overforecast on average; not worse than last observation,causal factors not established; source revisions and shocks may matter
 IMPORT,catalog,Партнер або група,тис. дол. США,3,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 IMPORT,catalog,Партнер або група,тис. дол. США,6,,,,,,,,,,blocked,no admitted observations at matching definition,no causal attribution
 SANCTION_ADD,catalog,РФ,од.,3,,,,,,,,,,blocked,insufficient contiguous history / source audit pending,no causal attribution
