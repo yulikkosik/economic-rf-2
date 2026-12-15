@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "code": "STEEL",
+  "status": "provenance_warning_not_admission",
+  "source": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2003.pdf#page=114",
+  "printed_page": 110,
+  "publisher_sources_for_russia": [
+    "Committee for Metallurgy of the Russian Federation",
+    "International Metallurgists Union"
+  ],
+  "finding": "Annex II explicitly identifies both a Russian government committee and an industry union; individual observations are not attributed separately. The 2003 edition cannot be assumed independent. This does not establish the upstream source of every earlier edition or every existing steel cell.",
+  "table13_issue": "The contents describes 2002 and Jan–Sep 2003, but accessible table headings label 2003. Do not silently reinterpret rows as 2002.",
+  "visual_status": "Indexed text inspected; direct page screenshot failed. Further visual review needed.",
+  "existing_rows": "Retain prior research-only status; no new strict confirmation or change to historical values. Audit each edition's sources before promoting any observation.",
+  "alternative_source": "https://ec.europa.eu/eurostat/web/products-statistical-books/-/ks-ba-02-012-3a",
+  "alternative_pdf": "https://ec.europa.eu/eurostat/documents/3217494/5639417/KS-BA-02-012-3A-EN.PDF.pdf/bf21e3ce-2ac6-494e-82ab-935616182901?t=1414770776000",
+  "core_admissions": 0
+}
