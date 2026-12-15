@@ -1,0 +1,73 @@
+name: Reviewed admission queue
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/admission-queue.yml'
+      - 'data/admission_queue/registry.json'
+      - 'scripts/admission_queue/**'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: core-admission
+  cancel-in-progress: false
+jobs:
+  admit:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - name: Test gates and compute current queue
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          python3 scripts/admission_queue/selftest.py
+          python3 scripts/admission_queue/queue.py plan > "$RUNNER_TEMP/admission-plan.json"
+          testdir="$RUNNER_TEMP/admission-test"
+          git worktree add --detach "$testdir" HEAD
+          trap 'git worktree remove --force "$testdir"' EXIT
+          (cd "$testdir" && ENGIE_ISOLATED_TEST=1 python3 scripts/admission_queue/integration_test.py)
+      - name: Rebuild and verify canonical tables
+        run: |
+          set -euo pipefail
+          cp reports/block0051/table1.csv "$RUNNER_TEMP/table1-before.csv"
+          cp reports/block0051/summary.json "$RUNNER_TEMP/summary-before.json"
+          node reports/block0051/build_tables.mjs
+          node reports/block0051/verify_tables.mjs > reports/block0051/verification.json
+          python3 scripts/engie_shared/render_status.py
+          python3 scripts/admission_queue/queue.py guard "$RUNNER_TEMP/admission-plan.json" "$RUNNER_TEMP/table1-before.csv" "$RUNNER_TEMP/summary-before.json" > "$RUNNER_TEMP/admission-delta.json"
+          python3 - <<'PY'
+          import os,json,pathlib,shutil
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          plan=json.loads((p/"admission-plan.json").read_text())
+          delta=json.loads((p/"admission-delta.json").read_text())
+          out=pathlib.Path("data/admission_queue/runs")/(os.environ["GITHUB_RUN_ID"]+"-1")
+          out.mkdir(parents=True,exist_ok=False)
+          shutil.copyfile(p/"admission-plan.json",out/"plan.json")
+          post=json.loads(pathlib.Path("reports/block0051/summary.json").read_text())
+          result={"run_id":os.environ["GITHUB_RUN_ID"],"status":"admitted" if delta["admitted_cells"] else plan["status"],"before":plan["filled"],"after":post["catalog_cells"],"expected":post["catalog_expected"],"strictly_confirmed":post["confirmed_cells"],"delta":delta,"cache_decisions_verified":len(plan["archived_decisions"]),"network_requests_to_sources":0,"verification":json.loads(pathlib.Path("reports/block0051/verification.json").read_text()),"scope":"Reviewed additive monthly packages only; no automatic methodological approval or strict independence promotion; no synthetic data published."}
+          (out/"result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - name: Publish real delta only and checkpoint
+        run: |
+          set -euo pipefail
+          n="$(python3 -c 'import json,os;print(json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"admission-delta.json")))["admitted_cells"])')"
+          if [ "$n" -gt 0 ]; then
+            git add -- reports/block0051/{table1.csv,table1_auxiliary.csv,table2.csv,table3.csv,table4.csv,model_candidates.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json,verification.json} docs/chat-history/ENGIE-STATUS.md
+          else
+            git diff --exit-code -- reports/block0051/{table1.csv,table1_auxiliary.csv,table2.csv,table3.csv,table4.csv,model_candidates.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json} docs/chat-history/ENGIE-STATUS.md
+          fi
+          git add -- "data/admission_queue/runs/${GITHUB_RUN_ID}-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Reviewed admission checkpoint ${GITHUB_RUN_ID}"
+          git push origin HEAD:engie-chat-sync
