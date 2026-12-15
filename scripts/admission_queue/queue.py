@@ -109,12 +109,17 @@ def plan(root=ROOT,registry=None):
             need(Decimal(r[p])==v,"attempt to overwrite admitted observation")
             old.append({"code":c,"period":p})
         else:new.append({"code":c,"period":p,"value":str(v)})
+    for code,r in f.items():
+        if r["status"]==STATUS:
+            for period in grid:
+                if r[period]:need((code,period) in cc and cc[(code,period)]==Decimal(r[period]),"reviewed history removed or changed")
     total=sum(int(x["filled"]) for x in f.values())
     priority=[{"code":c,"missing":int(r["expected"])-int(r["filled"]),"ready_cells":sum(x["code"]==c for x in new),"requires_method_review":c not in ALLOWED} for c,r in f.items() if int(r["filled"])<int(r["expected"])]
     priority.sort(key=lambda r:(-r["ready_cells"],-r["missing"],r["code"]))
     return {"input_table_sha256":sha(root/"reports/block0051/table1.csv"),"registry_sha256":sha(root/"data/admission_queue/registry.json"),"filled":total,"expected":6230,"remaining":6230-total,"approved_packages":len(registry["approved"]),"reviewed_monthly_rows":len(items),"ready_cells":new,"already_present":old,"archived_decisions":archived(root,registry),"gap_priority":priority,"status":"ready" if new else "full" if total==6230 else "waiting_for_new_reviewed_evidence","network_requests":0}
 def guard(before,after,expected,prior_summary,post_summary):
-    _,old=read(before);_,new=read(after)
+    oh,old=read(before);nh,new=read(after)
+    need(oh==nh,"canonical header changed")
     need(len(old)==len(new)==38,"canonical rows")
     e={(r["code"],r["period"]):Decimal(r["value"]) for r in expected}
     seen=set()
