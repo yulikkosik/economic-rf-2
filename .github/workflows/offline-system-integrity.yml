@@ -1,0 +1,98 @@
+name: Offline system integrity audit
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/offline-system-integrity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: offline-system-integrity
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/engie-chat-sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test PDF dependency without source retrieval
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          pdftotext -v
+          python3 - <<'PY'
+          import pathlib
+          objects=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+          stream=b'BT /F1 12 Tf 50 700 Td (Audit fixture) Tj ET'
+          objects.append(b'<< /Length '+str(len(stream)).encode()+b' >>\nstream\n'+stream+b'\nendstream')
+          raw=b'%PDF-1.4\n';offsets=[]
+          for i,o in enumerate(objects,1):
+              offsets.append(len(raw));raw+=f'{i} 0 obj\n'.encode()+o+b'\nendobj\n'
+          x=len(raw);raw+=b'xref\n0 6\n0000000000 65535 f \n'+b''.join(f'{v:010d} 00000 n \n'.encode() for v in offsets)+f'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{x}\n%%EOF\n'.encode()
+          pathlib.Path('/tmp/audit-fixture.pdf').write_bytes(raw)
+          PY
+          pdftotext /tmp/audit-fixture.pdf /tmp/audit-fixture.txt
+          grep -F 'Audit fixture' /tmp/audit-fixture.txt
+      - name: Verify canonical tables without rebuilding or publishing them
+        run: |
+          set -euo pipefail
+          node reports/block0051/verify_tables.mjs > /tmp/table-verification.json
+          cat /tmp/table-verification.json
+          git diff --exit-code -- reports/block0051
+      - name: Verify archived manifests, review cache and admission queue
+        run: |
+          set -euo pipefail
+          python3 scripts/evidence_index/build.py selftest
+          python3 - <<'PY'
+          import contextlib,io,json,os,pathlib,sys,tempfile,subprocess,time
+          sys.path.insert(0,'scripts/dispatcher')
+          import incremental as d
+          import source_policy as sp
+          s=d.load();n=0;failed={}
+          for task,e in s.items():
+              m=d.verify(e,task);n+=len(m["files"])
+              if m["status"]=="failed":failed[task]=m.get("error")
+          p=sp.plan(int(time.time()))
+          assert len(set(p["pending"]) & set(p["deferred"]))==0
+          sys.path.insert(0,'scripts/external_workers')
+          import router
+          jobs=router.inventory()
+          with tempfile.TemporaryDirectory() as tmp:
+              for j in jobs:
+                  with contextlib.redirect_stdout(io.StringIO()):router.work(j,pathlib.Path(tmp))
+                  original=router.CACHE/(j["id"]+".json")
+                  assert original.is_file() and json.loads(original.read_text())==json.loads((pathlib.Path(tmp)/original.name).read_text())
+          a=json.loads(subprocess.check_output([sys.executable,'scripts/admission_queue/queue.py','plan'],text=True))
+          v=json.loads(pathlib.Path('/tmp/table-verification.json').read_text())
+          assert v["all_passed"] and a["expected"]==6230
+          ep=json.loads(subprocess.check_output([sys.executable,'scripts/evidence_index/build.py','plan'],text=True))
+          out=pathlib.Path("reports/system_audit/runs")/os.environ["GITHUB_RUN_ID"]
+          out.mkdir(parents=True,exist_ok=False)
+          report={"snapshot_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"table_verification":v,"core_filled":a["filled"],"core_expected":a["expected"],"approved_packages":a["approved_packages"],"ready_cells":len(a["ready_cells"]),"archived_decisions":len(a["archived_decisions"]),"dispatcher_checkpoints":len(s),"dispatcher_file_hashes_verified":n,"failed_source_checkpoints":failed,"dispatcher_plan_counts":{k:len(p[k]) for k in ("pending","cached","deferred")},"external_cache_reproduced":len(jobs),"external_dispatch":False,"evidence_input_files":len(ep["files"]),"evidence_rebuild_needed":ep["build"],"evidence_reason":ep["reason"],"pdf_fixture_test":"passed","publisher_requests":0,"canonical_changes":0,"quota_remaining":"unverified"}
+          (out/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-integrity-audit
+          path: reports/system_audit/runs/
+          retention-days: 14
+      - name: Preserve audit report only
+        run: |
+          set -euo pipefail
+          git add -- "reports/system_audit/runs/$GITHUB_RUN_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Offline integrity audit $GITHUB_RUN_ID"
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep 3
+          done
+          exit 1
