@@ -1,0 +1,63 @@
+{
+  "status": "candidate_not_admitted",
+  "code": "SANCTION_ADD",
+  "scope": "Annex I Regulation 269/2014; not all EU sanction regimes",
+  "source": "https://eur-lex.europa.eu/eli/reg/2014/269/2014-09-12/eng",
+  "previous_ordinals": [
+    1,
+    63
+  ],
+  "new_ranges": [
+    {
+      "date": "2014-07-12",
+      "first": 64,
+      "last": 74,
+      "count": 11,
+      "act": "https://eur-lex.europa.eu/eli/reg_impl/2014/753"
+    },
+    {
+      "date": "2014-07-25",
+      "first": 75,
+      "last": 89,
+      "count": 15,
+      "act": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0810"
+    },
+    {
+      "date": "2014-07-30",
+      "first": 90,
+      "last": 97,
+      "count": 8,
+      "act": "https://eur-lex.europa.eu/eli/reg_impl/2014/826/oj/eng"
+    },
+    {
+      "date": "2014-07-25",
+      "first": 98,
+      "last": 115,
+      "count": 18,
+      "act": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0810"
+    },
+    {
+      "date": "2014-07-30",
+      "first": 116,
+      "last": 118,
+      "count": 3,
+      "act": "https://eur-lex.europa.eu/eli/reg_impl/2014/826/oj/eng"
+    },
+    {
+      "date": "2014-09-12",
+      "first": 119,
+      "last": 142,
+      "count": 24,
+      "act": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0961"
+    }
+  ],
+  "candidate_monthly": {
+    "2014-07": 55,
+    "2014-08": null,
+    "2014-09": 24
+  },
+  "candidate_additions_through_september12": 79,
+  "quarter_total_admitted": null,
+  "limitation": "Browser-indexed consolidated text provides numbered ranges; not a completed name-level comparison of all four original acts and subsequent quarter-end legal history. August zero not established by full audit. GitHub request returned a JavaScript bot challenge, not the annex; stop without bypassing.",
+  "run": 49533894464
+}
