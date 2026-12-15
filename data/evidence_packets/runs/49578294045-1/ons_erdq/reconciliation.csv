@@ -1,0 +1,178 @@
+period,parent_frequency,child_frequency,published,sum_children,difference,status
+1997,annual,quarterly,1244,1244,0,exact
+1997,annual,monthly,1244,1244,0,exact
+1997 Q1,quarterly,monthly,240,240,0,exact
+1997 Q2,quarterly,monthly,300,300,0,exact
+1997 Q3,quarterly,monthly,352,352,0,exact
+1997 Q4,quarterly,monthly,352,352,0,exact
+1998,annual,quarterly,969,969,0,exact
+1998,annual,monthly,969,969,0,exact
+1998 Q1,quarterly,monthly,337,337,0,exact
+1998 Q2,quarterly,monthly,321,321,0,exact
+1998 Q3,quarterly,monthly,217,217,0,exact
+1998 Q4,quarterly,monthly,94,94,0,exact
+1999,annual,quarterly,561,561,0,exact
+1999,annual,monthly,561,561,0,exact
+1999 Q1,quarterly,monthly,127,127,0,exact
+1999 Q2,quarterly,monthly,143,143,0,exact
+1999 Q3,quarterly,monthly,143,143,0,exact
+1999 Q4,quarterly,monthly,148,148,0,exact
+2000,annual,quarterly,701,701,0,exact
+2000,annual,monthly,701,701,0,exact
+2000 Q1,quarterly,monthly,153,153,0,exact
+2000 Q2,quarterly,monthly,147,147,0,exact
+2000 Q3,quarterly,monthly,194,194,0,exact
+2000 Q4,quarterly,monthly,207,207,0,exact
+2001,annual,quarterly,917,917,0,exact
+2001,annual,monthly,917,917,0,exact
+2001 Q1,quarterly,monthly,198,198,0,exact
+2001 Q2,quarterly,monthly,204,204,0,exact
+2001 Q3,quarterly,monthly,229,229,0,exact
+2001 Q4,quarterly,monthly,286,286,0,exact
+2002,annual,quarterly,1004,1004,0,exact
+2002,annual,monthly,1004,1004,0,exact
+2002 Q1,quarterly,monthly,238,238,0,exact
+2002 Q2,quarterly,monthly,269,269,0,exact
+2002 Q3,quarterly,monthly,283,283,0,exact
+2002 Q4,quarterly,monthly,214,214,0,exact
+2003,annual,quarterly,1396,1396,0,exact
+2003,annual,monthly,1396,1396,0,exact
+2003 Q1,quarterly,monthly,360,360,0,exact
+2003 Q2,quarterly,monthly,334,334,0,exact
+2003 Q3,quarterly,monthly,349,349,0,exact
+2003 Q4,quarterly,monthly,353,353,0,exact
+2004,annual,quarterly,1476,1476,0,exact
+2004,annual,monthly,1476,1476,0,exact
+2004 Q1,quarterly,monthly,328,328,0,exact
+2004 Q2,quarterly,monthly,369,369,0,exact
+2004 Q3,quarterly,monthly,424,424,0,exact
+2004 Q4,quarterly,monthly,355,355,0,exact
+2005,annual,quarterly,1862,1862,0,exact
+2005,annual,monthly,1862,1862,0,exact
+2005 Q1,quarterly,monthly,386,386,0,exact
+2005 Q2,quarterly,monthly,529,529,0,exact
+2005 Q3,quarterly,monthly,456,456,0,exact
+2005 Q4,quarterly,monthly,491,491,0,exact
+2006,annual,quarterly,2059,2059,0,exact
+2006,annual,monthly,2059,2059,0,exact
+2006 Q1,quarterly,monthly,509,509,0,exact
+2006 Q2,quarterly,monthly,444,444,0,exact
+2006 Q3,quarterly,monthly,524,524,0,exact
+2006 Q4,quarterly,monthly,582,582,0,exact
+2007,annual,quarterly,2882,2882,0,exact
+2007,annual,monthly,2882,2882,0,exact
+2007 Q1,quarterly,monthly,627,627,0,exact
+2007 Q2,quarterly,monthly,743,743,0,exact
+2007 Q3,quarterly,monthly,652,652,0,exact
+2007 Q4,quarterly,monthly,860,860,0,exact
+2008,annual,quarterly,4095,4095,0,exact
+2008,annual,monthly,4095,4095,0,exact
+2008 Q1,quarterly,monthly,915,915,0,exact
+2008 Q2,quarterly,monthly,1030,1030,0,exact
+2008 Q3,quarterly,monthly,1173,1173,0,exact
+2008 Q4,quarterly,monthly,977,977,0,exact
+2009,annual,quarterly,2332,2332,0,exact
+2009,annual,monthly,2332,2332,0,exact
+2009 Q1,quarterly,monthly,618,618,0,exact
+2009 Q2,quarterly,monthly,574,574,0,exact
+2009 Q3,quarterly,monthly,482,482,0,exact
+2009 Q4,quarterly,monthly,658,658,0,exact
+2010,annual,quarterly,3286,3286,0,exact
+2010,annual,monthly,3286,3286,0,exact
+2010 Q1,quarterly,monthly,573,573,0,exact
+2010 Q2,quarterly,monthly,779,779,0,exact
+2010 Q3,quarterly,monthly,936,936,0,exact
+2010 Q4,quarterly,monthly,998,998,0,exact
+2011,annual,quarterly,4532,4532,0,exact
+2011,annual,monthly,4532,4532,0,exact
+2011 Q1,quarterly,monthly,1060,1060,0,exact
+2011 Q2,quarterly,monthly,1070,1070,0,exact
+2011 Q3,quarterly,monthly,1124,1124,0,exact
+2011 Q4,quarterly,monthly,1278,1278,0,exact
+2012,annual,quarterly,4797,4797,0,exact
+2012,annual,monthly,4797,4797,0,exact
+2012 Q1,quarterly,monthly,1279,1279,0,exact
+2012 Q2,quarterly,monthly,1389,1389,0,exact
+2012 Q3,quarterly,monthly,1165,1165,0,exact
+2012 Q4,quarterly,monthly,964,964,0,exact
+2013,annual,quarterly,4299,4299,0,exact
+2013,annual,monthly,4299,4299,0,exact
+2013 Q1,quarterly,monthly,1128,1128,0,exact
+2013 Q2,quarterly,monthly,1054,1054,0,exact
+2013 Q3,quarterly,monthly,1025,1025,0,exact
+2013 Q4,quarterly,monthly,1092,1092,0,exact
+2014,annual,quarterly,3688,3688,0,exact
+2014,annual,monthly,3688,3688,0,exact
+2014 Q1,quarterly,monthly,1029,1029,0,exact
+2014 Q2,quarterly,monthly,929,929,0,exact
+2014 Q3,quarterly,monthly,895,895,0,exact
+2014 Q4,quarterly,monthly,835,835,0,exact
+2015,annual,quarterly,2572,2572,0,exact
+2015,annual,monthly,2572,2572,0,exact
+2015 Q1,quarterly,monthly,613,613,0,exact
+2015 Q2,quarterly,monthly,709,709,0,exact
+2015 Q3,quarterly,monthly,659,659,0,exact
+2015 Q4,quarterly,monthly,591,591,0,exact
+2016,annual,quarterly,2695,2695,0,exact
+2016,annual,monthly,2695,2695,0,exact
+2016 Q1,quarterly,monthly,566,566,0,exact
+2016 Q2,quarterly,monthly,831,831,0,exact
+2016 Q3,quarterly,monthly,594,594,0,exact
+2016 Q4,quarterly,monthly,704,704,0,exact
+2017,annual,quarterly,3029,3029,0,exact
+2017,annual,monthly,3029,3029,0,exact
+2017 Q1,quarterly,monthly,711,711,0,exact
+2017 Q2,quarterly,monthly,746,746,0,exact
+2017 Q3,quarterly,monthly,796,796,0,exact
+2017 Q4,quarterly,monthly,776,776,0,exact
+2018,annual,quarterly,2715,2715,0,exact
+2018,annual,monthly,2715,2715,0,exact
+2018 Q1,quarterly,monthly,737,737,0,exact
+2018 Q2,quarterly,monthly,729,729,0,exact
+2018 Q3,quarterly,monthly,609,609,0,exact
+2018 Q4,quarterly,monthly,640,640,0,exact
+2019,annual,quarterly,2781,2781,0,exact
+2019,annual,monthly,2781,2781,0,exact
+2019 Q1,quarterly,monthly,670,670,0,exact
+2019 Q2,quarterly,monthly,753,753,0,exact
+2019 Q3,quarterly,monthly,705,705,0,exact
+2019 Q4,quarterly,monthly,653,653,0,exact
+2020,annual,quarterly,2496,2496,0,exact
+2020,annual,monthly,2496,2496,0,exact
+2020 Q1,quarterly,monthly,680,680,0,exact
+2020 Q2,quarterly,monthly,565,565,0,exact
+2020 Q3,quarterly,monthly,636,636,0,exact
+2020 Q4,quarterly,monthly,615,615,0,exact
+2021,annual,quarterly,3177,3177,0,exact
+2021,annual,monthly,3177,3177,0,exact
+2021 Q1,quarterly,monthly,687,687,0,exact
+2021 Q2,quarterly,monthly,814,814,0,exact
+2021 Q3,quarterly,monthly,777,777,0,exact
+2021 Q4,quarterly,monthly,899,899,0,exact
+2022,annual,quarterly,1260,1260,0,exact
+2022,annual,monthly,1260,1260,0,exact
+2022 Q1,quarterly,monthly,599,599,0,exact
+2022 Q2,quarterly,monthly,234,234,0,exact
+2022 Q3,quarterly,monthly,223,223,0,exact
+2022 Q4,quarterly,monthly,204,204,0,exact
+2023,annual,quarterly,729,729,0,exact
+2023,annual,monthly,729,729,0,exact
+2023 Q1,quarterly,monthly,187,187,0,exact
+2023 Q2,quarterly,monthly,209,209,0,exact
+2023 Q3,quarterly,monthly,165,165,0,exact
+2023 Q4,quarterly,monthly,168,168,0,exact
+2024,annual,quarterly,602,602,0,exact
+2024,annual,monthly,602,602,0,exact
+2024 Q1,quarterly,monthly,154,154,0,exact
+2024 Q2,quarterly,monthly,153,153,0,exact
+2024 Q3,quarterly,monthly,158,158,0,exact
+2024 Q4,quarterly,monthly,137,137,0,exact
+2025,annual,quarterly,502,502,0,exact
+2025,annual,monthly,502,502,0,exact
+2025 Q1,quarterly,monthly,134,134,0,exact
+2025 Q2,quarterly,monthly,115,115,0,exact
+2025 Q3,quarterly,monthly,114,114,0,exact
+2025 Q4,quarterly,monthly,139,139,0,exact
+2026 Q1,quarterly,monthly,177,177,0,exact
+2026 Q2,quarterly,monthly,191,191,0,exact
+2026 Q3,quarterly,monthly,159,159,0,exact

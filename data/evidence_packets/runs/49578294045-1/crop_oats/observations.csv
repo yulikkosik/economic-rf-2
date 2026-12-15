@@ -1,0 +1,73 @@
+commodity,attribute,marketing_year,vintage_year,vintage_month,unit_as_published,value,source_rows,distinct_vintages,status
+Oats,Area Harvested,1991,2012,5,(1000 HA),8570.0000,9378,1,estimate_or_forecast_unresolved
+Oats,Production,1991,2012,5,(1000 MT),10372.0000,9386,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1992,2012,5,(1000 HA),7810.0000,9393,1,estimate_or_forecast_unresolved
+Oats,Production,1992,2012,5,(1000 MT),11241.0000,9401,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1993,2012,5,(1000 HA),7630.0000,9408,1,estimate_or_forecast_unresolved
+Oats,Production,1993,2012,5,(1000 MT),11600.0000,9416,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1994,2012,5,(1000 HA),7540.0000,9423,1,estimate_or_forecast_unresolved
+Oats,Production,1994,2012,5,(1000 MT),10700.0000,9431,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1995,2012,5,(1000 HA),7050.0000,9438,1,estimate_or_forecast_unresolved
+Oats,Production,1995,2012,5,(1000 MT),8600.0000,9446,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1996,2012,5,(1000 HA),5990.0000,9453,1,estimate_or_forecast_unresolved
+Oats,Production,1996,2012,5,(1000 MT),8326.0000,9461,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1997,2012,5,(1000 HA),5830.0000,9468,1,estimate_or_forecast_unresolved
+Oats,Production,1997,2012,5,(1000 MT),9383.0000,9476,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1998,2012,5,(1000 HA),3950.0000,9483,1,estimate_or_forecast_unresolved
+Oats,Production,1998,2012,5,(1000 MT),4656.0000,9491,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,1999,2012,5,(1000 HA),3890.0000,9498,1,estimate_or_forecast_unresolved
+Oats,Production,1999,2012,5,(1000 MT),4393.0000,9506,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2000,2012,5,(1000 HA),4080.0000,9513,1,estimate_or_forecast_unresolved
+Oats,Production,2000,2012,5,(1000 MT),6002.0000,9521,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2001,2012,5,(1000 HA),4510.0000,9528,1,estimate_or_forecast_unresolved
+Oats,Production,2001,2012,5,(1000 MT),7719.0000,9536,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2002,2012,5,(1000 HA),3640.0000,9543,1,estimate_or_forecast_unresolved
+Oats,Production,2002,2012,5,(1000 MT),5683.0000,9551,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2003,2012,5,(1000 HA),3080.0000,9558,1,estimate_or_forecast_unresolved
+Oats,Production,2003,2012,5,(1000 MT),5169.0000,9566,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2004,2012,5,(1000 HA),3270.0000,9573,1,estimate_or_forecast_unresolved
+Oats,Production,2004,2012,5,(1000 MT),4937.0000,9581,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2005,2012,5,(1000 HA),3160.0000,9588,1,estimate_or_forecast_unresolved
+Oats,Production,2005,2012,5,(1000 MT),4545.0000,9596,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2006,2012,5,(1000 HA),3310.0000,9603,1,estimate_or_forecast_unresolved
+Oats,Production,2006,2012,5,(1000 MT),4860.0000,9611,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2007,2012,5,(1000 HA),3300.0000,9618,1,estimate_or_forecast_unresolved
+Oats,Production,2007,2012,5,(1000 MT),5384.0000,9626,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2008,2012,5,(1000 HA),3410.0000,9633,1,estimate_or_forecast_unresolved
+Oats,Production,2008,2012,5,(1000 MT),5835.0000,9641,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2009,2012,5,(1000 HA),3020.0000,9648,1,estimate_or_forecast_unresolved
+Oats,Production,2009,2012,5,(1000 MT),5401.0000,9656,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2010,2012,5,(1000 HA),2240.0000,9663,1,estimate_or_forecast_unresolved
+Oats,Production,2010,2012,5,(1000 MT),3218.0000,9671,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2011,2013,5,(1000 HA),2930.0000,9678,1,estimate_or_forecast_unresolved
+Oats,Production,2011,2013,5,(1000 MT),5332.0000,9686,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2012,2014,2,(1000 HA),2856.0000,9693,1,estimate_or_forecast_unresolved
+Oats,Production,2012,2014,2,(1000 MT),4027.0000,9701,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2013,2018,5,(1000 HA),3007.0000,9708,1,estimate_or_forecast_unresolved
+Oats,Production,2013,2018,5,(1000 MT),4932.0000,9716,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2014,2018,5,(1000 HA),3077.0000,9723,1,estimate_or_forecast_unresolved
+Oats,Production,2014,2018,5,(1000 MT),5267.0000,9731,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2015,2018,5,(1000 HA),2829.0000,9738,1,estimate_or_forecast_unresolved
+Oats,Production,2015,2018,5,(1000 MT),4527.0000,9746,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2016,2019,3,(1000 HA),2746.0000,9753,1,estimate_or_forecast_unresolved
+Oats,Production,2016,2019,3,(1000 MT),4750.0000,9761,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2017,2019,4,(1000 HA),2780.0000,9768,1,estimate_or_forecast_unresolved
+Oats,Production,2017,2019,4,(1000 MT),5448.0000,9776,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2018,2019,12,(1000 HA),2725.0000,9783,1,estimate_or_forecast_unresolved
+Oats,Production,2018,2019,12,(1000 MT),4715.0000,9791,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2019,2020,12,(1000 HA),2429.0000,9798,1,estimate_or_forecast_unresolved
+Oats,Production,2019,2020,12,(1000 MT),4420.0000,9806,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2020,2022,1,(1000 HA),2331.0000,9813,1,estimate_or_forecast_unresolved
+Oats,Production,2020,2022,1,(1000 MT),4127.0000,9821,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2021,2022,4,(1000 HA),2170.0000,9828,1,estimate_or_forecast_unresolved
+Oats,Production,2021,2022,4,(1000 MT),3733.0000,9836,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2022,2023,4,(1000 HA),2130.0000,9843,1,estimate_or_forecast_unresolved
+Oats,Production,2022,2023,4,(1000 MT),4500.0000,9851,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2023,2024,8,(1000 HA),1770.0000,9858,1,estimate_or_forecast_unresolved
+Oats,Production,2023,2024,8,(1000 MT),3300.0000,9866,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2024,2025,7,(1000 HA),1600.0000,9873,1,estimate_or_forecast_unresolved
+Oats,Production,2024,2025,7,(1000 MT),3000.0000,9881,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2025,2026,11,(1000 HA),1700.0000,9888,1,estimate_or_forecast_unresolved
+Oats,Production,2025,2026,11,(1000 MT),3800.0000,9896,1,estimate_or_forecast_unresolved
+Oats,Area Harvested,2026,2026,12,(1000 HA),1500.0000,9903,1,estimate_or_forecast_unresolved
+Oats,Production,2026,2026,12,(1000 MT),2900.0000,9911,1,estimate_or_forecast_unresolved

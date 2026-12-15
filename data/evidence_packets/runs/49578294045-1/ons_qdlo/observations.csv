@@ -1,0 +1,138 @@
+series,period,frequency,value,unit_as_published,source_row,classification
+QDLO,1999,annual,561,,1,UK_partner_BOP_auxiliary
+QDLO,2000,annual,701,,2,UK_partner_BOP_auxiliary
+QDLO,2001,annual,917,,3,UK_partner_BOP_auxiliary
+QDLO,2002,annual,1004,,4,UK_partner_BOP_auxiliary
+QDLO,2003,annual,1396,,5,UK_partner_BOP_auxiliary
+QDLO,2004,annual,1476,,6,UK_partner_BOP_auxiliary
+QDLO,2005,annual,1862,,7,UK_partner_BOP_auxiliary
+QDLO,2006,annual,2059,,8,UK_partner_BOP_auxiliary
+QDLO,2007,annual,2882,,9,UK_partner_BOP_auxiliary
+QDLO,2008,annual,4095,,10,UK_partner_BOP_auxiliary
+QDLO,2009,annual,2332,,11,UK_partner_BOP_auxiliary
+QDLO,2010,annual,3286,,12,UK_partner_BOP_auxiliary
+QDLO,2011,annual,4532,,13,UK_partner_BOP_auxiliary
+QDLO,2012,annual,4797,,14,UK_partner_BOP_auxiliary
+QDLO,2013,annual,4299,,15,UK_partner_BOP_auxiliary
+QDLO,2014,annual,3688,,16,UK_partner_BOP_auxiliary
+QDLO,2015,annual,2572,,17,UK_partner_BOP_auxiliary
+QDLO,2016,annual,2695,,18,UK_partner_BOP_auxiliary
+QDLO,2017,annual,3029,,19,UK_partner_BOP_auxiliary
+QDLO,2018,annual,2715,,20,UK_partner_BOP_auxiliary
+QDLO,2019,annual,2781,,21,UK_partner_BOP_auxiliary
+QDLO,2020,annual,2496,,22,UK_partner_BOP_auxiliary
+QDLO,2021,annual,3177,,23,UK_partner_BOP_auxiliary
+QDLO,2022,annual,1260,,24,UK_partner_BOP_auxiliary
+QDLO,2023,annual,729,,25,UK_partner_BOP_auxiliary
+QDLO,2024,annual,602,,26,UK_partner_BOP_auxiliary
+QDLO,2025,annual,502,,27,UK_partner_BOP_auxiliary
+QDLO,1999 Q1,quarterly,126,,28,UK_partner_BOP_auxiliary
+QDLO,1999 Q2,quarterly,135,,29,UK_partner_BOP_auxiliary
+QDLO,1999 Q3,quarterly,139,,30,UK_partner_BOP_auxiliary
+QDLO,1999 Q4,quarterly,161,,31,UK_partner_BOP_auxiliary
+QDLO,2000 Q1,quarterly,146,,32,UK_partner_BOP_auxiliary
+QDLO,2000 Q2,quarterly,140,,33,UK_partner_BOP_auxiliary
+QDLO,2000 Q3,quarterly,190,,34,UK_partner_BOP_auxiliary
+QDLO,2000 Q4,quarterly,225,,35,UK_partner_BOP_auxiliary
+QDLO,2001 Q1,quarterly,182,,36,UK_partner_BOP_auxiliary
+QDLO,2001 Q2,quarterly,194,,37,UK_partner_BOP_auxiliary
+QDLO,2001 Q3,quarterly,224,,38,UK_partner_BOP_auxiliary
+QDLO,2001 Q4,quarterly,317,,39,UK_partner_BOP_auxiliary
+QDLO,2002 Q1,quarterly,211,,40,UK_partner_BOP_auxiliary
+QDLO,2002 Q2,quarterly,264,,41,UK_partner_BOP_auxiliary
+QDLO,2002 Q3,quarterly,286,,42,UK_partner_BOP_auxiliary
+QDLO,2002 Q4,quarterly,243,,43,UK_partner_BOP_auxiliary
+QDLO,2003 Q1,quarterly,314,,44,UK_partner_BOP_auxiliary
+QDLO,2003 Q2,quarterly,337,,45,UK_partner_BOP_auxiliary
+QDLO,2003 Q3,quarterly,354,,46,UK_partner_BOP_auxiliary
+QDLO,2003 Q4,quarterly,391,,47,UK_partner_BOP_auxiliary
+QDLO,2004 Q1,quarterly,291,,48,UK_partner_BOP_auxiliary
+QDLO,2004 Q2,quarterly,372,,49,UK_partner_BOP_auxiliary
+QDLO,2004 Q3,quarterly,427,,50,UK_partner_BOP_auxiliary
+QDLO,2004 Q4,quarterly,386,,51,UK_partner_BOP_auxiliary
+QDLO,2005 Q1,quarterly,337,,52,UK_partner_BOP_auxiliary
+QDLO,2005 Q2,quarterly,535,,53,UK_partner_BOP_auxiliary
+QDLO,2005 Q3,quarterly,461,,54,UK_partner_BOP_auxiliary
+QDLO,2005 Q4,quarterly,529,,55,UK_partner_BOP_auxiliary
+QDLO,2006 Q1,quarterly,455,,56,UK_partner_BOP_auxiliary
+QDLO,2006 Q2,quarterly,450,,57,UK_partner_BOP_auxiliary
+QDLO,2006 Q3,quarterly,525,,58,UK_partner_BOP_auxiliary
+QDLO,2006 Q4,quarterly,629,,59,UK_partner_BOP_auxiliary
+QDLO,2007 Q1,quarterly,568,,60,UK_partner_BOP_auxiliary
+QDLO,2007 Q2,quarterly,746,,61,UK_partner_BOP_auxiliary
+QDLO,2007 Q3,quarterly,646,,62,UK_partner_BOP_auxiliary
+QDLO,2007 Q4,quarterly,922,,63,UK_partner_BOP_auxiliary
+QDLO,2008 Q1,quarterly,834,,64,UK_partner_BOP_auxiliary
+QDLO,2008 Q2,quarterly,1029,,65,UK_partner_BOP_auxiliary
+QDLO,2008 Q3,quarterly,1174,,66,UK_partner_BOP_auxiliary
+QDLO,2008 Q4,quarterly,1058,,67,UK_partner_BOP_auxiliary
+QDLO,2009 Q1,quarterly,562,,68,UK_partner_BOP_auxiliary
+QDLO,2009 Q2,quarterly,582,,69,UK_partner_BOP_auxiliary
+QDLO,2009 Q3,quarterly,484,,70,UK_partner_BOP_auxiliary
+QDLO,2009 Q4,quarterly,704,,71,UK_partner_BOP_auxiliary
+QDLO,2010 Q1,quarterly,536,,72,UK_partner_BOP_auxiliary
+QDLO,2010 Q2,quarterly,774,,73,UK_partner_BOP_auxiliary
+QDLO,2010 Q3,quarterly,935,,74,UK_partner_BOP_auxiliary
+QDLO,2010 Q4,quarterly,1041,,75,UK_partner_BOP_auxiliary
+QDLO,2011 Q1,quarterly,1002,,76,UK_partner_BOP_auxiliary
+QDLO,2011 Q2,quarterly,1068,,77,UK_partner_BOP_auxiliary
+QDLO,2011 Q3,quarterly,1149,,78,UK_partner_BOP_auxiliary
+QDLO,2011 Q4,quarterly,1313,,79,UK_partner_BOP_auxiliary
+QDLO,2012 Q1,quarterly,1232,,80,UK_partner_BOP_auxiliary
+QDLO,2012 Q2,quarterly,1377,,81,UK_partner_BOP_auxiliary
+QDLO,2012 Q3,quarterly,1194,,82,UK_partner_BOP_auxiliary
+QDLO,2012 Q4,quarterly,994,,83,UK_partner_BOP_auxiliary
+QDLO,2013 Q1,quarterly,1090,,84,UK_partner_BOP_auxiliary
+QDLO,2013 Q2,quarterly,1029,,85,UK_partner_BOP_auxiliary
+QDLO,2013 Q3,quarterly,1070,,86,UK_partner_BOP_auxiliary
+QDLO,2013 Q4,quarterly,1110,,87,UK_partner_BOP_auxiliary
+QDLO,2014 Q1,quarterly,996,,88,UK_partner_BOP_auxiliary
+QDLO,2014 Q2,quarterly,896,,89,UK_partner_BOP_auxiliary
+QDLO,2014 Q3,quarterly,949,,90,UK_partner_BOP_auxiliary
+QDLO,2014 Q4,quarterly,847,,91,UK_partner_BOP_auxiliary
+QDLO,2015 Q1,quarterly,598,,92,UK_partner_BOP_auxiliary
+QDLO,2015 Q2,quarterly,679,,93,UK_partner_BOP_auxiliary
+QDLO,2015 Q3,quarterly,704,,94,UK_partner_BOP_auxiliary
+QDLO,2015 Q4,quarterly,591,,95,UK_partner_BOP_auxiliary
+QDLO,2016 Q1,quarterly,569,,96,UK_partner_BOP_auxiliary
+QDLO,2016 Q2,quarterly,787,,97,UK_partner_BOP_auxiliary
+QDLO,2016 Q3,quarterly,639,,98,UK_partner_BOP_auxiliary
+QDLO,2016 Q4,quarterly,700,,99,UK_partner_BOP_auxiliary
+QDLO,2017 Q1,quarterly,733,,100,UK_partner_BOP_auxiliary
+QDLO,2017 Q2,quarterly,704,,101,UK_partner_BOP_auxiliary
+QDLO,2017 Q3,quarterly,829,,102,UK_partner_BOP_auxiliary
+QDLO,2017 Q4,quarterly,763,,103,UK_partner_BOP_auxiliary
+QDLO,2018 Q1,quarterly,759,,104,UK_partner_BOP_auxiliary
+QDLO,2018 Q2,quarterly,680,,105,UK_partner_BOP_auxiliary
+QDLO,2018 Q3,quarterly,628,,106,UK_partner_BOP_auxiliary
+QDLO,2018 Q4,quarterly,648,,107,UK_partner_BOP_auxiliary
+QDLO,2019 Q1,quarterly,695,,108,UK_partner_BOP_auxiliary
+QDLO,2019 Q2,quarterly,695,,109,UK_partner_BOP_auxiliary
+QDLO,2019 Q3,quarterly,727,,110,UK_partner_BOP_auxiliary
+QDLO,2019 Q4,quarterly,664,,111,UK_partner_BOP_auxiliary
+QDLO,2020 Q1,quarterly,714,,112,UK_partner_BOP_auxiliary
+QDLO,2020 Q2,quarterly,510,,113,UK_partner_BOP_auxiliary
+QDLO,2020 Q3,quarterly,640,,114,UK_partner_BOP_auxiliary
+QDLO,2020 Q4,quarterly,632,,115,UK_partner_BOP_auxiliary
+QDLO,2021 Q1,quarterly,728,,116,UK_partner_BOP_auxiliary
+QDLO,2021 Q2,quarterly,721,,117,UK_partner_BOP_auxiliary
+QDLO,2021 Q3,quarterly,780,,118,UK_partner_BOP_auxiliary
+QDLO,2021 Q4,quarterly,948,,119,UK_partner_BOP_auxiliary
+QDLO,2022 Q1,quarterly,597,,120,UK_partner_BOP_auxiliary
+QDLO,2022 Q2,quarterly,213,,121,UK_partner_BOP_auxiliary
+QDLO,2022 Q3,quarterly,228,,122,UK_partner_BOP_auxiliary
+QDLO,2022 Q4,quarterly,222,,123,UK_partner_BOP_auxiliary
+QDLO,2023 Q1,quarterly,194,,124,UK_partner_BOP_auxiliary
+QDLO,2023 Q2,quarterly,186,,125,UK_partner_BOP_auxiliary
+QDLO,2023 Q3,quarterly,165,,126,UK_partner_BOP_auxiliary
+QDLO,2023 Q4,quarterly,184,,127,UK_partner_BOP_auxiliary
+QDLO,2024 Q1,quarterly,165,,128,UK_partner_BOP_auxiliary
+QDLO,2024 Q2,quarterly,133,,129,UK_partner_BOP_auxiliary
+QDLO,2024 Q3,quarterly,156,,130,UK_partner_BOP_auxiliary
+QDLO,2024 Q4,quarterly,148,,131,UK_partner_BOP_auxiliary
+QDLO,2025 Q1,quarterly,137,,132,UK_partner_BOP_auxiliary
+QDLO,2025 Q2,quarterly,100,,133,UK_partner_BOP_auxiliary
+QDLO,2025 Q3,quarterly,113,,134,UK_partner_BOP_auxiliary
+QDLO,2025 Q4,quarterly,152,,135,UK_partner_BOP_auxiliary
+QDLO,2026 Q1,quarterly,187,,136,UK_partner_BOP_auxiliary
+QDLO,2026 Q2,quarterly,165,,137,UK_partner_BOP_auxiliary

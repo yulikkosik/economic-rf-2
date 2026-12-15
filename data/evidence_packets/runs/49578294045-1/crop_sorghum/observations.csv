@@ -1,0 +1,3 @@
+commodity,attribute,marketing_year,vintage_year,vintage_month,unit_as_published,value,source_rows,distinct_vintages,status
+Sorghum,Area Harvested,1994,2006,7,(1000 HA),0.0000,17251,1,estimate_or_forecast_unresolved
+Sorghum,Production,1994,2006,7,(1000 MT),0.0000,17259,1,estimate_or_forecast_unresolved

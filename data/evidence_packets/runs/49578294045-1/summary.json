@@ -1,0 +1,12 @@
+{
+  "planned": 16,
+  "received": 16,
+  "agriculture_packet_rows": 506,
+  "partner_trade_rows_overlapping_frequencies": 1504,
+  "within_series_checks": 435,
+  "nonexact_checks": 0,
+  "balance_checks": 164,
+  "balance_nonexact": 0,
+  "core_admissions": 0,
+  "scope": "Review packets, not approvals; no automatic unit inference or equivalence with canonical definitions"
+}

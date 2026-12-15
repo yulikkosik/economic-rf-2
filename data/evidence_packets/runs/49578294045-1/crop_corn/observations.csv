@@ -1,0 +1,73 @@
+commodity,attribute,marketing_year,vintage_year,vintage_month,unit_as_published,value,source_rows,distinct_vintages,status
+Corn,Area Harvested,1991,2012,5,(1000 HA),680.0000,2652,1,estimate_or_forecast_unresolved
+Corn,Production,1991,2012,5,(1000 MT),1969.0000,2660,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1992,2012,5,(1000 HA),740.0000,2667,1,estimate_or_forecast_unresolved
+Corn,Production,1992,2012,5,(1000 MT),2135.0000,2675,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1993,2012,5,(1000 HA),760.0000,2682,1,estimate_or_forecast_unresolved
+Corn,Production,1993,2012,5,(1000 MT),2447.0000,2690,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1994,2012,5,(1000 HA),460.0000,2697,1,estimate_or_forecast_unresolved
+Corn,Production,1994,2012,5,(1000 MT),900.0000,2705,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1995,2012,5,(1000 HA),590.0000,2712,1,estimate_or_forecast_unresolved
+Corn,Production,1995,2012,5,(1000 MT),1700.0000,2720,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1996,2012,5,(1000 HA),460.0000,2727,1,estimate_or_forecast_unresolved
+Corn,Production,1996,2012,5,(1000 MT),1081.0000,2735,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1997,2012,5,(1000 HA),850.0000,2742,1,estimate_or_forecast_unresolved
+Corn,Production,1997,2012,5,(1000 MT),2652.0000,2750,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1998,2012,5,(1000 HA),490.0000,2757,1,estimate_or_forecast_unresolved
+Corn,Production,1998,2012,5,(1000 MT),800.0000,2765,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,1999,2012,5,(1000 HA),520.0000,2772,1,estimate_or_forecast_unresolved
+Corn,Production,1999,2012,5,(1000 MT),1034.0000,2780,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2000,2012,5,(1000 HA),700.0000,2787,1,estimate_or_forecast_unresolved
+Corn,Production,2000,2012,5,(1000 MT),1489.0000,2795,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2001,2012,5,(1000 HA),450.0000,2802,1,estimate_or_forecast_unresolved
+Corn,Production,2001,2012,5,(1000 MT),808.0000,2810,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2002,2012,5,(1000 HA),530.0000,2817,1,estimate_or_forecast_unresolved
+Corn,Production,2002,2012,5,(1000 MT),1499.0000,2825,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2003,2012,5,(1000 HA),640.0000,2832,1,estimate_or_forecast_unresolved
+Corn,Production,2003,2012,5,(1000 MT),2031.0000,2840,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2004,2012,5,(1000 HA),840.0000,2847,1,estimate_or_forecast_unresolved
+Corn,Production,2004,2012,5,(1000 MT),3373.0000,2855,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2005,2012,5,(1000 HA),800.0000,2862,1,estimate_or_forecast_unresolved
+Corn,Production,2005,2012,5,(1000 MT),3060.0000,2870,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2006,2012,5,(1000 HA),970.0000,2877,1,estimate_or_forecast_unresolved
+Corn,Production,2006,2012,5,(1000 MT),3510.0000,2885,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2007,2012,5,(1000 HA),1300.0000,2892,1,estimate_or_forecast_unresolved
+Corn,Production,2007,2012,5,(1000 MT),3798.0000,2900,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2008,2012,5,(1000 HA),1730.0000,2907,1,estimate_or_forecast_unresolved
+Corn,Production,2008,2012,5,(1000 MT),6682.0000,2915,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2009,2016,1,(1000 HA),1120.0000,2922,1,estimate_or_forecast_unresolved
+Corn,Production,2009,2016,1,(1000 MT),3963.0000,2930,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2010,2016,1,(1000 HA),1020.0000,2937,1,estimate_or_forecast_unresolved
+Corn,Production,2010,2016,1,(1000 MT),3075.0000,2945,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2011,2016,1,(1000 HA),1604.0000,2952,1,estimate_or_forecast_unresolved
+Corn,Production,2011,2016,1,(1000 MT),6962.0000,2960,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2012,2017,12,(1000 HA),1937.0000,2967,1,estimate_or_forecast_unresolved
+Corn,Production,2012,2017,12,(1000 MT),8213.0000,2975,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2013,2018,8,(1000 HA),2322.0000,2982,1,estimate_or_forecast_unresolved
+Corn,Production,2013,2018,8,(1000 MT),11635.0000,2990,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2014,2018,8,(1000 HA),2596.0000,2997,1,estimate_or_forecast_unresolved
+Corn,Production,2014,2018,8,(1000 MT),11325.0000,3005,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2015,2018,8,(1000 HA),2671.0000,3012,1,estimate_or_forecast_unresolved
+Corn,Production,2015,2018,8,(1000 MT),13168.0000,3020,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2016,2020,11,(1000 HA),2777.0000,3027,1,estimate_or_forecast_unresolved
+Corn,Production,2016,2020,11,(1000 MT),15305.0000,3035,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2017,2019,4,(1000 HA),2694.0000,3042,1,estimate_or_forecast_unresolved
+Corn,Production,2017,2019,4,(1000 MT),13201.0000,3050,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2018,2019,12,(1000 HA),2373.0000,3057,1,estimate_or_forecast_unresolved
+Corn,Production,2018,2019,12,(1000 MT),11415.0000,3065,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2019,2021,5,(1000 HA),2504.0000,3072,1,estimate_or_forecast_unresolved
+Corn,Production,2019,2021,5,(1000 MT),14275.0000,3080,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2020,2022,1,(1000 HA),2731.0000,3087,1,estimate_or_forecast_unresolved
+Corn,Production,2020,2022,1,(1000 MT),13872.0000,3095,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2021,2022,11,(1000 HA),2900.0000,3102,1,estimate_or_forecast_unresolved
+Corn,Production,2021,2022,11,(1000 MT),15225.0000,3110,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2022,2023,11,(1000 HA),2640.0000,3117,1,estimate_or_forecast_unresolved
+Corn,Production,2022,2023,11,(1000 MT),15832.0000,3125,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2023,2024,11,(1000 HA),2400.0000,3132,1,estimate_or_forecast_unresolved
+Corn,Production,2023,2024,11,(1000 MT),16600.0000,3140,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2024,2025,11,(1000 HA),2700.0000,3147,1,estimate_or_forecast_unresolved
+Corn,Production,2024,2025,11,(1000 MT),14000.0000,3155,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2025,2026,8,(1000 HA),2300.0000,3162,1,estimate_or_forecast_unresolved
+Corn,Production,2025,2026,8,(1000 MT),14800.0000,3170,1,estimate_or_forecast_unresolved
+Corn,Area Harvested,2026,2026,12,(1000 HA),2400.0000,3177,1,estimate_or_forecast_unresolved
+Corn,Production,2026,2026,12,(1000 MT),16500.0000,3185,1,estimate_or_forecast_unresolved

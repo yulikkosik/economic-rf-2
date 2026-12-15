@@ -1,0 +1,35 @@
+{
+  "task": "ons_qdlq",
+  "type": "partner_trade",
+  "records": 27,
+  "evidence": [
+    {
+      "path": "data/publisher_wave/runs/49564040607-1/ons_qdlq/observations.csv",
+      "sha256": "4c710d9d2e8125f2f833005045684ec493ad48435f358ce6bb81efaf7474cb12"
+    },
+    {
+      "path": "data/publisher_wave/runs/49564040607-1/ons_qdlq/result.json",
+      "sha256": "f1df82d1b873f35df88f7f128d3d1b36ebf998446c0bb0c92d6fba2a47b2b94f"
+    }
+  ],
+  "source_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Fqdlq%2Fpb",
+  "source_sha256": "63f1395730410c9f67d8f547f663e9ff5ef2025a99274b7819da5dfb6ebbc5dd",
+  "series_title": "BOP: Balance: NSA: Russia: Trade in goods",
+  "scope": "UK goods balance with Russia, not seasonally adjusted",
+  "frequency_counts": {
+    "annual": 27
+  },
+  "unit_verified": false,
+  "reconciliations": 0,
+  "exact_reconciliations": 0,
+  "nonexact_reconciliations": 0,
+  "core_admissions": 0,
+  "review_required": [
+    "explicit published currency and scale",
+    "balance-of-payments not interchangeable with customs FOB/CIF",
+    "separate adjustment, services and frequencies",
+    "no national Russian totals"
+  ],
+  "classification": "partner_trade_research_packet",
+  "observations_sha256": "2b30ed1ef34d5ffc30cdf4150772a6d4d3a88ee456ecf143bfd35c530ffe73ec"
+}

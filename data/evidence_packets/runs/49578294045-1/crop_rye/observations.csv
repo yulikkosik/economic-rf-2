@@ -1,0 +1,73 @@
+commodity,attribute,marketing_year,vintage_year,vintage_month,unit_as_published,value,source_rows,distinct_vintages,status
+Rye,Area Harvested,1991,2012,5,(1000 HA),6440.0000,16711,1,estimate_or_forecast_unresolved
+Rye,Production,1991,2012,5,(1000 MT),10624.0000,16719,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1992,2012,5,(1000 HA),7510.0000,16726,1,estimate_or_forecast_unresolved
+Rye,Production,1992,2012,5,(1000 MT),13887.0000,16734,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1993,2012,5,(1000 HA),5790.0000,16741,1,estimate_or_forecast_unresolved
+Rye,Production,1993,2012,5,(1000 MT),9151.0000,16749,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1994,2012,5,(1000 HA),3850.0000,16756,1,estimate_or_forecast_unresolved
+Rye,Production,1994,2012,5,(1000 MT),6000.0000,16764,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1995,2012,5,(1000 HA),3110.0000,16771,1,estimate_or_forecast_unresolved
+Rye,Production,1995,2012,5,(1000 MT),4100.0000,16779,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1996,2012,5,(1000 HA),3980.0000,16786,1,estimate_or_forecast_unresolved
+Rye,Production,1996,2012,5,(1000 MT),5928.0000,16794,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1997,2012,5,(1000 HA),3890.0000,16801,1,estimate_or_forecast_unresolved
+Rye,Production,1997,2012,5,(1000 MT),7476.0000,16809,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1998,2012,5,(1000 HA),3200.0000,16816,1,estimate_or_forecast_unresolved
+Rye,Production,1998,2012,5,(1000 MT),3266.0000,16824,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,1999,2012,5,(1000 HA),3250.0000,16831,1,estimate_or_forecast_unresolved
+Rye,Production,1999,2012,5,(1000 MT),4781.0000,16839,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2000,2012,5,(1000 HA),3450.0000,16846,1,estimate_or_forecast_unresolved
+Rye,Production,2000,2012,5,(1000 MT),5444.0000,16854,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2001,2012,5,(1000 HA),3530.0000,16861,1,estimate_or_forecast_unresolved
+Rye,Production,2001,2012,5,(1000 MT),6632.0000,16869,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2002,2012,5,(1000 HA),3750.0000,16876,1,estimate_or_forecast_unresolved
+Rye,Production,2002,2012,5,(1000 MT),7122.0000,16884,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2003,2012,5,(1000 HA),2230.0000,16891,1,estimate_or_forecast_unresolved
+Rye,Production,2003,2012,5,(1000 MT),4147.0000,16899,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2004,2012,5,(1000 HA),1860.0000,16906,1,estimate_or_forecast_unresolved
+Rye,Production,2004,2012,5,(1000 MT),2864.0000,16914,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2005,2012,5,(1000 HA),2310.0000,16921,1,estimate_or_forecast_unresolved
+Rye,Production,2005,2012,5,(1000 MT),3622.0000,16929,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2006,2012,5,(1000 HA),1730.0000,16936,1,estimate_or_forecast_unresolved
+Rye,Production,2006,2012,5,(1000 MT),2959.0000,16944,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2007,2012,5,(1000 HA),2040.0000,16951,1,estimate_or_forecast_unresolved
+Rye,Production,2007,2012,5,(1000 MT),3909.0000,16959,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2008,2012,5,(1000 HA),2140.0000,16966,1,estimate_or_forecast_unresolved
+Rye,Production,2008,2012,5,(1000 MT),4505.0000,16974,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2009,2013,1,(1000 HA),2090.0000,16981,1,estimate_or_forecast_unresolved
+Rye,Production,2009,2013,1,(1000 MT),4333.0000,16989,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2010,2015,5,(1000 HA),1380.0000,16996,1,estimate_or_forecast_unresolved
+Rye,Production,2010,2015,5,(1000 MT),1642.0000,17004,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2011,2013,1,(1000 HA),1522.0000,17011,1,estimate_or_forecast_unresolved
+Rye,Production,2011,2013,1,(1000 MT),2967.0000,17019,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2012,2016,4,(1000 HA),1421.0000,17026,1,estimate_or_forecast_unresolved
+Rye,Production,2012,2016,4,(1000 MT),2132.0000,17034,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2013,2016,4,(1000 HA),1777.0000,17041,1,estimate_or_forecast_unresolved
+Rye,Production,2013,2016,4,(1000 MT),3360.0000,17049,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2014,2016,4,(1000 HA),1853.0000,17056,1,estimate_or_forecast_unresolved
+Rye,Production,2014,2016,4,(1000 MT),3279.0000,17064,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2015,2020,3,(1000 HA),1249.0000,17071,1,estimate_or_forecast_unresolved
+Rye,Production,2015,2020,3,(1000 MT),2084.0000,17079,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2016,2020,3,(1000 HA),1251.0000,17086,1,estimate_or_forecast_unresolved
+Rye,Production,2016,2020,3,(1000 MT),2538.0000,17094,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2017,2020,3,(1000 HA),1171.0000,17101,1,estimate_or_forecast_unresolved
+Rye,Production,2017,2020,3,(1000 MT),2540.0000,17109,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2018,2020,3,(1000 HA),957.0000,17116,1,estimate_or_forecast_unresolved
+Rye,Production,2018,2020,3,(1000 MT),1914.0000,17124,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2019,2020,12,(1000 HA),823.0000,17131,1,estimate_or_forecast_unresolved
+Rye,Production,2019,2020,12,(1000 MT),1424.0000,17139,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2020,2022,1,(1000 HA),974.0000,17146,1,estimate_or_forecast_unresolved
+Rye,Production,2020,2022,1,(1000 MT),2376.0000,17154,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2021,2022,10,(1000 HA),992.0000,17161,1,estimate_or_forecast_unresolved
+Rye,Production,2021,2022,10,(1000 MT),1716.0000,17169,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2022,2023,4,(1000 HA),880.0000,17176,1,estimate_or_forecast_unresolved
+Rye,Production,2022,2023,4,(1000 MT),2000.0000,17184,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2023,2024,11,(1000 HA),790.0000,17191,1,estimate_or_forecast_unresolved
+Rye,Production,2023,2024,11,(1000 MT),1700.0000,17199,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2024,2025,4,(1000 HA),580.0000,17206,1,estimate_or_forecast_unresolved
+Rye,Production,2024,2025,4,(1000 MT),1200.0000,17214,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2025,2026,7,(1000 HA),410.0000,17221,1,estimate_or_forecast_unresolved
+Rye,Production,2025,2026,7,(1000 MT),1000.0000,17229,1,estimate_or_forecast_unresolved
+Rye,Area Harvested,2026,2026,12,(1000 HA),380.0000,17236,1,estimate_or_forecast_unresolved
+Rye,Production,2026,2026,12,(1000 MT),850.0000,17244,1,estimate_or_forecast_unresolved

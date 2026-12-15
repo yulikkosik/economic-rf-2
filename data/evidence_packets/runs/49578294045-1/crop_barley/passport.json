@@ -1,0 +1,28 @@
+{
+  "task": "crop_barley",
+  "type": "agriculture",
+  "records": 72,
+  "evidence": [
+    {
+      "path": "data/dispatcher/runs/49549549116-1/source_usda/usda_russia.csv",
+      "sha256": "cae2ab7e9f644cfde393a7a790dc355179e73a9672972f722ed1db1f4d09eb85"
+    },
+    {
+      "path": "data/dispatcher/runs/49549549116-1/source_usda/manifest.json",
+      "sha256": "942e7ec0e0705ed40ad80f7c9025c45b3ad922f1c1d29c38f40c69938834d944"
+    }
+  ],
+  "source_url": "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip",
+  "source_sha256": "fd93e6fd244ce0e212957d6c377dc1b57c09a75875b48587e2d83bdcb0cf5f4d",
+  "conflicts": [],
+  "excluded": {},
+  "core_admissions": 0,
+  "review_required": [
+    "USDA calendar/market-year definition and estimate versus actual status",
+    "source independence from Russian official inputs",
+    "grain after cleaning not proven",
+    "harvested area is not sown area"
+  ],
+  "classification": "commodity_marketing_year_research_packet",
+  "observations_sha256": "94e106aa72937464a16eeaa9df0f18f86a5ef5ef21ab6fcb35e5ec9f0b0848bb"
+}

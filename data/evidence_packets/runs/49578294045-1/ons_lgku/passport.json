@@ -1,0 +1,35 @@
+{
+  "task": "ons_lgku",
+  "type": "partner_trade",
+  "records": 27,
+  "evidence": [
+    {
+      "path": "data/publisher_wave/runs/49564040607-1/ons_lgku/observations.csv",
+      "sha256": "a8564af3a444ce6931b629eb4cd8b6021c6c66c70faab93083681107d66462e3"
+    },
+    {
+      "path": "data/publisher_wave/runs/49564040607-1/ons_lgku/result.json",
+      "sha256": "da60e900ab6ae585334914e620d40302a79a36ca12c47cf5d10efc20081a9be0"
+    }
+  ],
+  "source_url": "https://www.ons.gov.uk/generator?format=csv&uri=%2Feconomy%2Fnationalaccounts%2Fbalanceofpayments%2Ftimeseries%2Flgku%2Fpb",
+  "source_sha256": "7caaeea8e678bff6bd5f7fa9f837e24f8222ff3eead623804c9e1562043d82fb",
+  "series_title": "BoP: Current Account: Goods & Services: Imports: Russia",
+  "scope": "UK goods and services imports from Russia",
+  "frequency_counts": {
+    "annual": 27
+  },
+  "unit_verified": false,
+  "reconciliations": 0,
+  "exact_reconciliations": 0,
+  "nonexact_reconciliations": 0,
+  "core_admissions": 0,
+  "review_required": [
+    "explicit published currency and scale",
+    "balance-of-payments not interchangeable with customs FOB/CIF",
+    "separate adjustment, services and frequencies",
+    "no national Russian totals"
+  ],
+  "classification": "partner_trade_research_packet",
+  "observations_sha256": "5e6d7bc76bce2d2d7f40338e22d361330a532dfc019e277b014c4af348127644"
+}

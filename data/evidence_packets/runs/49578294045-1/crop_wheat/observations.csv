@@ -1,0 +1,73 @@
+commodity,attribute,marketing_year,vintage_year,vintage_month,unit_as_published,value,source_rows,distinct_vintages,status
+Wheat,Area Harvested,1991,2012,5,(1000 HA),22520.0000,18225,1,estimate_or_forecast_unresolved
+Wheat,Production,1991,2012,5,(1000 MT),38900.0000,18233,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1992,2012,5,(1000 HA),23550.0000,18240,1,estimate_or_forecast_unresolved
+Wheat,Production,1992,2012,5,(1000 MT),46170.0000,18248,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1993,2012,5,(1000 HA),23880.0000,18255,1,estimate_or_forecast_unresolved
+Wheat,Production,1993,2012,5,(1000 MT),43500.0000,18263,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1994,2012,5,(1000 HA),20990.0000,18270,1,estimate_or_forecast_unresolved
+Wheat,Production,1994,2012,5,(1000 MT),32100.0000,18278,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1995,2012,5,(1000 HA),21570.0000,18285,1,estimate_or_forecast_unresolved
+Wheat,Production,1995,2012,5,(1000 MT),30100.0000,18293,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1996,2012,5,(1000 HA),22540.0000,18300,1,estimate_or_forecast_unresolved
+Wheat,Production,1996,2012,5,(1000 MT),34900.0000,18308,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1997,2012,5,(1000 HA),24020.0000,18315,1,estimate_or_forecast_unresolved
+Wheat,Production,1997,2012,5,(1000 MT),44250.0000,18323,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1998,2012,5,(1000 HA),19950.0000,18330,1,estimate_or_forecast_unresolved
+Wheat,Production,1998,2012,5,(1000 MT),27012.0000,18338,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,1999,2012,5,(1000 HA),19820.0000,18345,1,estimate_or_forecast_unresolved
+Wheat,Production,1999,2012,5,(1000 MT),30995.0000,18353,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2000,2012,5,(1000 HA),21300.0000,18360,1,estimate_or_forecast_unresolved
+Wheat,Production,2000,2012,5,(1000 MT),34455.0000,18368,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2001,2016,6,(1000 HA),22780.0000,18375,1,estimate_or_forecast_unresolved
+Wheat,Production,2001,2016,6,(1000 MT),46982.0000,18383,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2002,2016,6,(1000 HA),24430.0000,18390,1,estimate_or_forecast_unresolved
+Wheat,Production,2002,2016,6,(1000 MT),50609.0000,18398,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2003,2016,6,(1000 HA),20020.0000,18405,1,estimate_or_forecast_unresolved
+Wheat,Production,2003,2016,6,(1000 MT),34070.0000,18413,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2004,2016,6,(1000 HA),22920.0000,18420,1,estimate_or_forecast_unresolved
+Wheat,Production,2004,2016,6,(1000 MT),45434.0000,18428,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2005,2016,6,(1000 HA),24580.0000,18435,1,estimate_or_forecast_unresolved
+Wheat,Production,2005,2016,6,(1000 MT),47615.0000,18443,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2006,2016,6,(1000 HA),22960.0000,18450,1,estimate_or_forecast_unresolved
+Wheat,Production,2006,2016,6,(1000 MT),44927.0000,18458,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2007,2016,6,(1000 HA),23480.0000,18465,1,estimate_or_forecast_unresolved
+Wheat,Production,2007,2016,6,(1000 MT),49368.0000,18473,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2008,2016,6,(1000 HA),26100.0000,18480,1,estimate_or_forecast_unresolved
+Wheat,Production,2008,2016,6,(1000 MT),63765.0000,18488,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2009,2016,6,(1000 HA),26690.0000,18495,1,estimate_or_forecast_unresolved
+Wheat,Production,2009,2016,6,(1000 MT),61770.0000,18503,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2010,2017,11,(1000 HA),21750.0000,18510,1,estimate_or_forecast_unresolved
+Wheat,Production,2010,2017,11,(1000 MT),41508.0000,18518,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2011,2017,11,(1000 HA),24814.0000,18525,1,estimate_or_forecast_unresolved
+Wheat,Production,2011,2017,11,(1000 MT),56240.0000,18533,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2012,2017,11,(1000 HA),21296.0000,18540,1,estimate_or_forecast_unresolved
+Wheat,Production,2012,2017,11,(1000 MT),37720.0000,18548,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2013,2020,7,(1000 HA),23399.0000,18555,1,estimate_or_forecast_unresolved
+Wheat,Production,2013,2020,7,(1000 MT),52091.0000,18563,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2014,2021,3,(1000 HA),23636.0000,18570,1,estimate_or_forecast_unresolved
+Wheat,Production,2014,2021,3,(1000 MT),59080.0000,18578,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2015,2021,3,(1000 HA),25577.0000,18585,1,estimate_or_forecast_unresolved
+Wheat,Production,2015,2021,3,(1000 MT),61044.0000,18593,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2016,2022,8,(1000 HA),27004.0000,18600,1,estimate_or_forecast_unresolved
+Wheat,Production,2016,2022,8,(1000 MT),72529.0000,18608,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2017,2023,5,(1000 HA),27370.0000,18615,1,estimate_or_forecast_unresolved
+Wheat,Production,2017,2023,5,(1000 MT),85167.0000,18623,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2018,2024,10,(1000 HA),26344.0000,18630,1,estimate_or_forecast_unresolved
+Wheat,Production,2018,2024,10,(1000 MT),71685.0000,18638,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2019,2024,10,(1000 HA),27312.0000,18645,1,estimate_or_forecast_unresolved
+Wheat,Production,2019,2024,10,(1000 MT),73610.0000,18653,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2020,2026,8,(1000 HA),28683.0000,18660,1,estimate_or_forecast_unresolved
+Wheat,Production,2020,2026,8,(1000 MT),85352.0000,18668,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2021,2026,8,(1000 HA),27630.0000,18675,1,estimate_or_forecast_unresolved
+Wheat,Production,2021,2026,8,(1000 MT),75158.0000,18683,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2022,2026,8,(1000 HA),29000.0000,18690,1,estimate_or_forecast_unresolved
+Wheat,Production,2022,2026,8,(1000 MT),92000.0000,18698,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2023,2026,8,(1000 HA),28830.0000,18705,1,estimate_or_forecast_unresolved
+Wheat,Production,2023,2026,8,(1000 MT),91500.0000,18713,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2024,2026,8,(1000 HA),27800.0000,18720,1,estimate_or_forecast_unresolved
+Wheat,Production,2024,2026,8,(1000 MT),81600.0000,18728,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2025,2026,8,(1000 HA),26300.0000,18735,1,estimate_or_forecast_unresolved
+Wheat,Production,2025,2026,8,(1000 MT),90300.0000,18743,1,estimate_or_forecast_unresolved
+Wheat,Area Harvested,2026,2026,12,(1000 HA),25100.0000,18750,1,estimate_or_forecast_unresolved
+Wheat,Production,2026,2026,12,(1000 MT),88000.0000,18758,1,estimate_or_forecast_unresolved
