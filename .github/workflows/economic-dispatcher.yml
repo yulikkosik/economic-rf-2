@@ -15,45 +15,61 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      plan: ${{ steps.plan.outputs.plan }}
+      count: ${{ steps.plan.outputs.count }}
       source_sha: ${{ steps.plan.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: engie-chat-sync
+          persist-credentials: false
       - id: plan
         run: |
-          matrix="$(python scripts/dispatcher/pipeline.py plan)"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          python scripts/dispatcher/incremental.py plan > "$RUNNER_TEMP/plan.json"
+          python - <<'PY'
+          import json,os,pathlib
+          p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"plan.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k,v in [("plan",p),("matrix",p["matrix"])]:
+                  f.write(k+"="+json.dumps(v,separators=(",",":"))+"\n")
+              f.write("count="+str(len(p["pending"]))+"\n")
+          msg="Fresh tasks: %d; cached: %d; retry deferred: %d; workers: %d"%(len(p["pending"]),len(p["cached"]),len(p["deferred"]),len(p["matrix"]["include"]))
+          print(msg)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write(msg+"\n")
+          PY
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   work:
     needs: plan
+    if: ${{ needs.plan.outputs.count != '0' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 16
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.plan.outputs.source_sha }}
-      - name: Execute delegated task
+          persist-credentials: false
+      - name: Execute independent task batch
         env:
-          TASK: ${{ matrix.id }}
-        run: python scripts/dispatcher/pipeline.py "$TASK"
+          TASKS: ${{ toJSON(matrix.tasks) }}
+        run: python scripts/dispatcher/incremental.py work
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dispatch-${{ matrix.id }}
-          path: dispatch-output/${{ matrix.id }}/
+          path: dispatch-output/
           retention-days: 3
-          if-no-files-found: warn
+          if-no-files-found: error
   publish:
     needs: [plan, work]
-    if: ${{ always() && needs.plan.result == 'success' }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' && needs.work.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -67,20 +83,22 @@ jobs:
         with:
           pattern: dispatch-*
           path: collected
-      - run: python scripts/dispatcher/pipeline.py collect
+      - name: Validate exact planned outputs and checkpoint
+        env:
+          PLAN: ${{ needs.plan.outputs.plan }}
+        run: python scripts/dispatcher/incremental.py collect
       - uses: actions/upload-artifact@v4
         with:
           name: dispatcher-summary
           path: data/dispatcher/runs/${{ github.run_id }}-${{ github.run_attempt }}/
           retention-days: 7
-      - name: Persist validated task outputs
-        shell: bash
+      - name: Publish incremental state on research branch
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "data/dispatcher/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git commit -m "Dispatcher research checkpoint ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git add -- data/dispatcher/incremental_state.json "data/dispatcher/runs/$(echo "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")"
+          git commit -m "Incremental dispatcher checkpoint $GITHUB_RUN_ID"
           for i in 1 2 3 4 5; do
             git fetch origin engie-chat-sync
             git rebase origin/engie-chat-sync
