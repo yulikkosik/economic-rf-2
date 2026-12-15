@@ -1,0 +1,6 @@
+{
+  "request": "initial-reserve-check",
+  "reason": "User authorized backup for missed scheduled dispatcher runs",
+  "policy": "guard rechecks API; no paid resources; no duplicate active dispatch",
+  "source_head": "45b7bfb5f2d523d7c765316df90e355d4c27cfae"
+}
