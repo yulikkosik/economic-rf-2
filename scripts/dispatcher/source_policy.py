@@ -1,12 +1,12 @@
 """Circuit breaker for source failures, without invalidating existing input checkpoints."""
-import json,os,time
+import json,os,re,time
 import incremental as d
 
 def policy(error):
     s=str(error).lower()
-    if any(x in s for x in ("403:","403 forbidden","certificate_verify_failed","hostname mismatch")):
+    if re.search(r"\b(?:401|403|413)(?=\s*[:\s]|\b)",s) or any(x in s for x in ("unauthorized","forbidden","certificate_verify_failed","hostname mismatch","sslcertverificationerror","redirect policy","unapproved redirect")):
         return "manual_review_required",None
-    if "429:" in s or "too many requests" in s:return "rate_limit",86400
+    if re.search(r"\b429\b",s) or "too many requests" in s:return "rate_limit",86400
     return "normal_retry",0
 
 def plan(now,force=False):
@@ -14,7 +14,9 @@ def plan(now,force=False):
     blocked=[];pending=[]
     for task in p["pending"]:
         e=state.get(task)
-        if not force and task.startswith("source_") and e and e["key"]==p["inventory"][task]["key"]:
+        # A changed code fingerprint or force flag is not permission to retry a blocked source.
+        # A reviewed replacement endpoint must have a distinct source identity or documented clearance.
+        if task.startswith("source_") and e:
             try:m=d.verify(e,task)
             except (OSError,ValueError,KeyError):m={}
             if m.get("status")=="failed":
@@ -35,4 +37,8 @@ if __name__=="__main__":
     assert policy("CERTIFICATE_VERIFY_FAILED")[1] is None
     assert policy("HTTPError 429: Too Many Requests")[1]==86400
     assert policy("HTTPError 503: Service Unavailable")[1]==0
+    assert policy("HTTPError 401: Unauthorized")[1] is None
+    assert policy("HTTPError 413: Request Entity Too Large")[1] is None
+    assert policy("URLError(SSLCertVerificationError: certificate failed)")[1] is None
+    assert policy("HTTP 429")[1]==86400
     print(json.dumps(plan(int(time.time()),os.environ.get("FORCE_ALL")=="true"),separators=(",",":")))
