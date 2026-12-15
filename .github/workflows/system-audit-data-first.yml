@@ -1,0 +1,47 @@
+name: System audit and offline historical recovery
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/system-audit-data-first.yml','scripts/system_audit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - run: python3 scripts/system_audit/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: system-audit
+          path: audit-output/
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          python3 scripts/system_audit/recover_brazil.py
+          git add -- "data/brazil_historical_recovery/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Recover historical Brazil records from saved API responses'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1

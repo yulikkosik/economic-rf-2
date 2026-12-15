@@ -22,15 +22,17 @@ def main():
             raw=r.read(2_000_001)
         need(0<len(raw)<=2_000_000,"size")
         (out/"raw.json").write_bytes(raw);meta["raw_sha256"]=hashlib.sha256(raw).hexdigest()
-        obj=json.loads(raw);need(obj.get("success") is True,"publisher did not confirm successful query");data=obj.get("data");need(isinstance(data,dict) and isinstance(data.get("list"),list),"schema")
-        meta["reported_count"]=len(data["list"])
-        for r in data["list"]:
+        obj=json.loads(raw);need(obj.get("success") is True,"publisher did not confirm successful query");data=obj.get("data");data=data.get("list") if isinstance(data,dict) else data;need(isinstance(data,list),"schema")
+        meta["reported_count"]=len(data)
+        for r in data:
             need(country(r.get("country")) in ("russia","federacao russa","russia, federacao da","russia, federacao de"),"unexpected origin: "+str(r.get("country")))
             y,m=int(r["year"]),int(r["monthNumber"]);need(1<=m<=12,"month")
             p=f"{y:04d}-{m:02d}";need(f"{YEAR}-01"<=p<=f"{YEAR}-12" and p not in vals,"period scope/duplicate")
             v=Decimal(str(r["metricFOB"]));need(v.is_finite() and v>=0 and v==v.to_integral_value(),"FOB USD value")
             vals[p]=v
-        need(bool(vals),"empty result")
+        if not vals:
+            meta.update(status="empty_result_not_zero",monthly_rows=0,candidate_cells=0)
+            dump(out/"summary.json",meta);print(json.dumps(meta,ensure_ascii=False));return
         meta.update(status="parsed",monthly_rows=len(vals),first=min(vals),last=max(vals))
         cells=[]
         for y in range(max(YEAR,1992),YEAR+1):

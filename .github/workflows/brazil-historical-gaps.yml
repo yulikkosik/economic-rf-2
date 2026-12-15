@@ -2,7 +2,7 @@ name: Historical Brazil trade gap acquisition
 on:
   push:
     branches: [engie-chat-sync]
-    paths: ['.github/workflows/brazil-historical-gaps.yml','scripts/brazil_historical/**']
+    paths: ['scripts/brazil_historical/run.py']
 permissions:
   contents: read
 concurrency:
