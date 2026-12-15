@@ -1,0 +1,61 @@
+name: Admit reviewed 2014 Q4 EU first listings
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/eu-q4-2014-admission.yml']
+permissions: {}
+concurrency:
+  group: core-admission
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/engie-chat-sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch origin main
+      - name: Rebuild only reviewed evidence
+        run: |
+          set -euo pipefail
+          node reports/block0051/build_tables.mjs
+          node reports/block0051/verify_tables.mjs > reports/block0051/verification.json
+          python3 scripts/engie_shared/render_status.py
+          python3 - <<'PY'
+          import csv,io,json,pathlib,subprocess
+          b=pathlib.Path("reports/block0051")
+          old=list(csv.DictReader(io.StringIO(subprocess.check_output(["git","show","HEAD:reports/block0051/table1.csv"],text=True))))
+          new=list(csv.DictReader((b/"table1.csv").open()))
+          assert len(old)==len(new)==38
+          changes=[]
+          for a,z in zip(old,new):
+              assert all(a[k]==z[k] for k in ["code","indicator","geography","unit","frequency","status","expected"])
+              if a["code"]!="SANCTION_ADD":assert a==z
+              else:assert int(z["confirmed"])==int(a["confirmed"])+1
+              for k in list(a)[10:]:
+                  if a[k]==z[k]:continue
+                  assert a["code"]=="SANCTION_ADD" and k=="2014-Q4" and a[k]=="" and z[k]=="18"
+                  changes.append({"code":a["code"],"period":k,"value":18,"confirmed":True})
+          assert len(changes)==1
+          for name in ["table2.csv","table3.csv","table4.csv","model_candidates.csv"]:
+              assert (b/name).read_bytes()==subprocess.check_output(["git","show","HEAD:reports/block0051/"+name]),"forecast changed "+name
+          summary=json.loads((b/"summary.json").read_text())
+          before=sum(int(r["filled"]) for r in old)
+          assert summary["catalog_cells"]==before+1 and summary["catalog_expected"]==6230
+          assert summary["confirmed_cells"]==sum(int(r["confirmed"]) for r in old)+1
+          verification=json.loads((b/"verification.json").read_text());assert verification["all_passed"]
+          (b/"eu_q4_2014_admission.json").write_text(json.dumps({"before":before,"after":summary["catalog_cells"],"new_cells":1,"changes":changes,"confirmed_cells":summary["confirmed_cells"],"verification":verification,"scope":"Existing targeted-list scope; broader Q3 held; no forecast changes"},indent=2)+"\n")
+          print("ADMITTED",1,"CORE",summary["catalog_cells"],"CHECKS",verification["checks"])
+          PY
+      - name: Publish only validated outputs
+        run: |
+          set -euo pipefail
+          git add -- reports/block0051/{table1.csv,table1_auxiliary.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json,verification.json,eu_q4_2014_admission.json} docs/chat-history/ENGIE-STATUS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Admit verified scoped Q4 2014 EU first listings'
+          git push origin HEAD:engie-chat-sync
