@@ -8,7 +8,7 @@
     "source_requests_in_pilot": "bounded by source-specific limits; stop on 401/403/429",
     "write_back": "validated candidate archive via GitHub only",
     "pilot_parallel_jobs_per_provider": 8,
-    "quota_gate": "recurring dispatch disabled until current actual quota is verified",
+    "quota_gate": "Recurring CircleCI scheduler authorized through reviewed January 15 budget; other recurring external research dispatch remains disabled pending actual quota review",
     "archive_reuse_first": true
   },
   "providers": {
@@ -35,7 +35,14 @@
       "verified_parallel_workers": 8,
       "observed_plan_parallel_ceiling": 30,
       "bridge": ".github/workflows/circleci-bridge.yml",
-      "shared_queue": ".github/workflows/external-shared-queue.yml"
+      "shared_queue": ".github/workflows/external-shared-queue.yml",
+      "scheduler": {
+        "status": "schedule_created_and_readback_verified_pilot_success",
+        "receipt": "data/external_workers/circleci/scheduler_activation_20261215.json",
+        "per_hour": 4,
+        "scope": "guarded GitHub trigger only",
+        "regular_cadence_verified": false
+      }
     },
     "huggingface": {
       "status": "candidate_only",
