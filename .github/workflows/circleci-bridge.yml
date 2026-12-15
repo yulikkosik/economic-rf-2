@@ -90,13 +90,13 @@ jobs:
                   raise SystemExit("Artifact download HTTP "+str(e.code))
           else: raise SystemExit("Artifact redirect limit")
           s=json.loads(raw)
-          need(s["provider"]=="circleci" and s["tasks_planned"]==2 and s["tasks_received"]==2 and s["core_admissions"]==0 and s["numeric_rows"]==sum(len(x["result"]["rows"]) for x in s["results"]) and {x["task"] for x in s["results"]}=={"eurostat","comtrade"} and all(x["result"]["source_sha"]==s["source_sha"] and x["result"]["core_admissions"]==0 for x in s["results"]),"Invalid research summary")
+          need(s["provider"]=="circleci" and s["tasks_planned"]==2 and s["tasks_received"]==2 and s["core_admissions"]==0 and s["candidate_rows"]==sum(len(x["result"]["rows"]) for x in s["results"]) and {x["task"] for x in s["results"]}=={"swiss_import","swiss_export"} and all(x["result"]["source_sha"]==s["source_sha"] and x["result"]["core_admissions"]==0 for x in s["results"]),"Invalid research summary")
           rev=api("pipeline/"+pid).get("vcs",{}).get("revision")
           need(rev and rev==s["source_sha"],"Source commit mismatch")
           out=pathlib.Path("circleci-bridge-result");out.mkdir()
           (out/"summary.json").write_text(json.dumps(s,indent=2)+"\n")
-          (out/"receipt.json").write_text(json.dumps({"pipeline_id":pid,"workflow_id":workflow["id"],"source_sha":rev,"tasks_received":2,"numeric_rows":s["numeric_rows"],"core_admissions":0},indent=2)+"\n")
-          print("Verified source research; numeric rows:",s["numeric_rows"],"statuses:",[(x["task"],x["status"]) for x in s["results"]])
+          (out/"receipt.json").write_text(json.dumps({"pipeline_id":pid,"workflow_id":workflow["id"],"source_sha":rev,"tasks_received":2,"candidate_rows":s["candidate_rows"],"core_admissions":0},indent=2)+"\n")
+          print("Verified source research; candidate rows:",s["candidate_rows"],"statuses:",[(x["task"],x["status"]) for x in s["results"]])
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -104,3 +104,49 @@ jobs:
           path: circleci-bridge-result/
           retention-days: 7
           if-no-files-found: error
+  preserve:
+    needs: bridge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: circleci-bridge-result
+          path: recovered
+      - name: Preserve validated candidate report in research branch
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,re,shutil
+          p=pathlib.Path("recovered")
+          s=json.loads((p/"summary.json").read_text())
+          r=json.loads((p/"receipt.json").read_text())
+          assert s["provider"]=="circleci" and s["source_sha"]==r["source_sha"]
+          assert s["core_admissions"]==r["core_admissions"]==0
+          assert re.fullmatch(r"[a-f0-9-]{36}",r["pipeline_id"])
+          assert s["candidate_rows"]==r["candidate_rows"]==sum(len(x["result"]["rows"]) for x in s["results"])
+          out=pathlib.Path("data/external_workers/circleci/runs")/r["pipeline_id"]
+          out.mkdir(parents=True,exist_ok=True)
+          for name in ("summary.json","receipt.json"):
+              q=out/name
+              if q.exists():assert q.read_bytes()==(p/name).read_bytes()
+              else:shutil.copyfile(p/name,q)
+          print(json.dumps({"candidate_rows":s["candidate_rows"],"core_admissions":0,"sources":[{"task":x["task"],"status":x["status"],"rows":len(x["result"]["rows"]),"columns":x["result"].get("columns",[]),"reason":x["result"].get("reason"),"http_status":x["result"].get("http_status")} for x in s["results"]]}))
+          PY
+          git add -- data/external_workers/circleci/runs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve validated CircleCI source candidates'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep 3
+          done
+          exit 1
