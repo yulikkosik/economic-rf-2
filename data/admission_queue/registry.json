@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "approved": [],
+  "archive": [
+    {
+      "id": "steel_1992_1995",
+      "code": "STEEL",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/admission_0108.json",
+      "git_blob": "41fdb4513b498f9e74f5c89acd700f58ee08280c"
+    },
+    {
+      "id": "eu_first_listings_2014_h1",
+      "code": "SANCTION_ADD",
+      "decision": "already_integrated_scoped_confirmed",
+      "path": "reports/block0051/core_admission_0118/admission.json",
+      "git_blob": "c67f15502cafe3ff4d6f252275fdef4afcc0b849"
+    },
+    {
+      "id": "brazil_fob_initial",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_fob_admission_0124/admission.json",
+      "git_blob": "945dc4208e7f985a4c9e7fd35750e5ca3b7ecf8b"
+    },
+    {
+      "id": "brazil_december",
+      "code": "EXPORT",
+      "decision": "already_integrated_research",
+      "path": "reports/block0051/brazil_december_admission_0126/admission.json",
+      "git_blob": "8a44c88292264e28b4073a9b8f9c90452fabe018"
+    },
+    {
+      "id": "us_census_0122",
+      "code": "EXPORT/IMPORT",
+      "decision": "blocked_valuation_mismatch",
+      "path": "data/admission_wave_0122/runs/49392614908-1/correction.json",
+      "git_blob": "4945da4b18c777ec8951456443c01ae35ae4dce9"
+    },
+    {
+      "id": "comtrade_preview_0124",
+      "code": "EXPORT/IMPORT",
+      "decision": "blocked_HTTP429_do_not_retry_without_new_basis",
+      "path": "data/trade_basis_0124/runs/49394040763-1/summary.json",
+      "git_blob": "e0e67b8a207f5f2d5cd0db51dce4e58f197f485e"
+    },
+    {
+      "id": "quarantine_12",
+      "code": "multiple",
+      "decision": "blocked_until_new_definition_or_provenance_evidence",
+      "path": "reports/block0051/quarantine.csv",
+      "git_blob": "b064cf8e833487701189913f5797a6af062e29be"
+    }
+  ]
+}
