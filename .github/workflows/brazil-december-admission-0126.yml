@@ -1,0 +1,91 @@
+name: Admit Brazil December gaps 0126
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/brazil-december-admission-0126.yml']
+permissions: {}
+concurrency:
+  group: core-admission
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch origin main
+      - name: Check archived source bytes and both monthly datasets
+        run: |
+          python3 - <<'PY'
+          import json,csv,hashlib,pathlib,unicodedata
+          from decimal import Decimal
+          roots=[pathlib.Path("data/brazil_fob_0124/runs/49394313815-1"),pathlib.Path("data/brazil_december_0126/runs/49470382372-1")]
+          combined={}
+          for i,root in enumerate(roots):
+              meta=json.loads((root/"summary.json").read_text())
+              raw=(root/"raw.json").read_bytes()
+              digest=hashlib.sha256(raw).hexdigest()
+              assert digest==meta["raw_sha256"] and meta["status"]=="parsed"
+              records=json.loads(raw)["data"]["list"]
+              src={}
+              for a in records:
+                  country="".join(c for c in unicodedata.normalize("NFKD",a["country"].lower()) if not unicodedata.combining(c)).strip()
+                  assert country in ("russia","federacao russa","russia, federacao da","russia, federacao de")
+                  p=f'{int(a["year"]):04d}-{int(a["monthNumber"]):02d}'
+                  assert p not in src
+                  src[p]=Decimal(str(a["metricFOB"]))
+              rows=list(csv.DictReader((root/"monthly.csv").open()))
+              assert len(rows)==(330 if i==0 else 29)
+              for row in rows:
+                  p=row["period"]
+                  assert p not in combined and row["source_sha256"]==digest
+                  assert (row["reporter"],row["origin"],row["flow"],row["valuation"])==("Brazil","Russia","import","FOB")
+                  assert Decimal(row["value_usd"])==src[p] and src[p]>=0
+                  combined[p]=src[p]
+          expected={f"{y}-{m:02d}" for y in range(1997,2027) for m in range(1,12 if y==2026 else 13)}
+          assert set(combined)==expected and len(combined)==359
+          print("Verified 359 source monthly values, no overlaps or gaps")
+          PY
+      - name: Regenerate canonical tables and verify changes
+        run: |
+          set -euo pipefail
+          node reports/block0051/build_tables.mjs
+          node reports/block0051/verify_tables.mjs > reports/block0051/verification.json
+          python3 scripts/engie_shared/render_status.py
+          python3 - <<'PY'
+          import csv,io,json,pathlib,subprocess
+          b=pathlib.Path("reports/block0051")
+          old=list(csv.DictReader(io.StringIO(subprocess.check_output(["git","show","HEAD:reports/block0051/table1.csv"],text=True))))
+          new=list(csv.DictReader((b/"table1.csv").open()))
+          assert len(old)==len(new)==38
+          expected={f"{y}-Q4" for y in range(1997,2022)}|{f"{y}-12" for y in range(2022,2026)}
+          changes=[]
+          for a,z in zip(old,new):
+              assert all(a[k]==z[k] for k in ["code","indicator","geography","unit","frequency","expected","confirmed","status"])
+              if a["code"]!="EXPORT": assert a==z
+              for k in list(a)[10:]:
+                  if a[k]==z[k]:continue
+                  assert a["code"]=="EXPORT" and a[k]=="" and k in expected
+                  changes.append({"code":"EXPORT","period":k,"value":z[k],"confirmed":False})
+          assert len(changes)==29 and {x["period"] for x in changes}==expected
+          s=json.loads((b/"summary.json").read_text())
+          assert (s["catalog_cells"],s["catalog_expected"],s["confirmed_cells"],s["core_forecast_series"])==(326,6230,2,2)
+          assert s["holdout_prediction_rows"]==360 and s["forecast_model_horizon_pairs"]==20
+          summary={"before":297,"after":326,"expected":6230,"confirmed_before":2,"confirmed_after":2,"new_cells":29,"changes":changes,"core_forecast_series":2,"new_retrospective_holdout_predictions":72,"verification":json.loads((b/"verification.json").read_text()),"limitations":"Brazil partner FOB mirror research series; no national total, no new strict independence confirmation; forecast is retrospective, not a real-time vintage test."}
+          (b/"brazil_december_admission_0126/admission.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          print("ADMITTED",len(changes),"CORE",s["catalog_cells"],"CHECKS",summary["verification"]["checks"])
+          PY
+      - name: Publish verified tables and canonical status
+        run: |
+          set -euo pipefail
+          git add -- reports/block0051/{table1.csv,table1_auxiliary.csv,table2.csv,table3.csv,table4.csv,model_candidates.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json,verification.json} reports/block0051/brazil_december_admission_0126/admission.json docs/chat-history/ENGIE-STATUS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Admit 29 missing Brazil FOB periods and regenerate retrospective forecasts'
+          git pull --rebase origin engie-chat-sync
+          git push origin HEAD:engie-chat-sync
