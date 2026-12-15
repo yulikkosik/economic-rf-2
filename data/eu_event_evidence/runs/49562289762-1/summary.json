@@ -1,0 +1,8 @@
+{
+  "planned": 20,
+  "received": 20,
+  "source_phrase_matches": 0,
+  "additions_with_phrase_match": 0,
+  "core_admissions": 0,
+  "scope": "Exact phrase confirmation only, not legal identity-level or independent proof."
+}
