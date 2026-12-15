@@ -1,0 +1,35 @@
+{
+  "year": 1992,
+  "status": "empty_result_not_zero",
+  "requests": 1,
+  "url": "https://api-comexstat.mdic.gov.br/historical-data?language=pt",
+  "payload": {
+    "flow": "import",
+    "monthDetail": true,
+    "period": {
+      "from": "1992-01",
+      "to": "1992-12"
+    },
+    "filters": [
+      {
+        "filter": "country",
+        "values": [
+          676
+        ]
+      }
+    ],
+    "details": [
+      "country"
+    ],
+    "metrics": [
+      "metricFOB"
+    ]
+  },
+  "retrieved_utc": "2026-12-15T19:58:23.237280+00:00",
+  "methodology": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/perguntas-frequentes-faq",
+  "core_admissions": 0,
+  "raw_sha256": "e56b192f40c0ba83800868b6657b7d87708336457db34c5ed7289c5c88dcf15a",
+  "reported_count": 0,
+  "monthly_rows": 0,
+  "candidate_cells": 0
+}
