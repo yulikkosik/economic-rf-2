@@ -71,6 +71,13 @@
       "decision": "already_integrated_scoped_confirmed",
       "path": "reports/block0051/eu_q4_2014_admission.json",
       "git_blob": "e96b854356be757f0454f775e797b038de154e0d"
+    },
+    {
+      "id": "eu_first_listings_2015",
+      "code": "SANCTION_ADD",
+      "decision": "already_integrated_scoped_confirmed",
+      "path": "reports/block0051/eu_2015_admission.json",
+      "git_blob": "3d943ab275a8ed73e74581a9ba35b481a689f6c9"
     }
   ]
 }

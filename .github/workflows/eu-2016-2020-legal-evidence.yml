@@ -1,0 +1,81 @@
+name: EU 2016-2020 legal operations evidence
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['scripts/eu_2016_2020_legal/recover.py','.github/workflows/eu-2016-2020-legal-evidence.yml']
+permissions:
+  contents: read
+concurrency:
+  group: eu-2016-2020-legal-evidence
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: [snapshot_2016, snapshot_2017, snapshot_2018, snapshot_2020]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python3 scripts/eu_2016_2020_legal/recover.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legal2016_2020-${{ matrix.task }}
+          path: legal2016_2020/
+          retention-days: 30
+  collect:
+    needs: recover
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: legal2016_2020-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,json,os,shutil,hashlib
+          out=pathlib.Path("data/eu_2016_2020_legal/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);out.mkdir(parents=True)
+          rows=[]
+          for p in sorted(pathlib.Path("collected").glob("*/result.json")):
+              r=json.loads(p.read_text());assert r["core_admissions"]==0
+              assert p.parent.name=="legal2016_2020-"+r["task"]
+              if "sha256" in r:assert hashlib.sha256((p.parent/"source.pdf").read_bytes()).hexdigest()==r["sha256"]
+              dest=out/r["task"];dest.mkdir()
+              for n in ("result.json","source.txt"):
+                  if (p.parent/n).is_file():shutil.copy2(p.parent/n,dest/n)
+              rows.append(r)
+          s={"planned":4,"received":len(rows),"retrieved":sum(r["status"]=="retrieved_review_required" for r in rows),"core_admissions":0,"results":rows}
+          (out/"summary.json").write_text(json.dumps(s,ensure_ascii=False,indent=2)+"\n");print(json.dumps(s,ensure_ascii=False))
+          PY
+          git add -- "data/eu_2016_2020_legal/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive reviewed-target 2016-2020 EU legal evidence'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
