@@ -1,0 +1,19 @@
+{
+  "status": "parsed",
+  "source": {
+    "url": "https://jrc-ghsl.s3.amazonaws.com/?list-type=2&prefix=ghs-built-s/r2023a/&delimiter=%2F&max-keys=100",
+    "http_status": 200,
+    "content_range": null,
+    "bytes": 430,
+    "sha256": "0d61f2f1496e8759903a9baab98120762ca5ec580df934af2ac9aca753ac0633",
+    "retrieved": "2026-12-15T14:12:26.679096+00:00"
+  },
+  "prefixes": [
+    "ghs-built-s/r2023a/4326/",
+    "ghs-built-s/r2023a/54009/"
+  ],
+  "keys": [],
+  "truncated": "false",
+  "task": "mask",
+  "core_admissions": 0
+}

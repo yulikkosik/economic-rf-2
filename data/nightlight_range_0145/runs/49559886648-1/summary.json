@@ -1,0 +1,288 @@
+{
+  "planned": 4,
+  "received": 4,
+  "parsed": 3,
+  "core_admissions": 0,
+  "results": [
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://api.figshare.com/v2/file/download/61878016",
+        "http_status": 206,
+        "content_range": "bytes 1680165795-1680231351/1680231352",
+        "bytes": 65557,
+        "sha256": "7a0ea175273e08ee0527614ea9bb801bed25add2236a4cb2d27c3a1b0f9dfafa",
+        "retrieved": "2026-12-15T14:12:35.855165+00:00"
+      },
+      "archive_year": 1992,
+      "archive_size": 1680231352,
+      "directory_verified": true,
+      "entries": [
+        {
+          "name": "1992/",
+          "compressed_bytes": 0,
+          "uncompressed_bytes": 0,
+          "method": 0,
+          "local_header_offset": 0,
+          "crc32": "00000000",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199204.tif",
+          "compressed_bytes": 181953856,
+          "uncompressed_bytes": 213998627,
+          "method": 8,
+          "local_header_offset": 35,
+          "crc32": "d94db604",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199205.tif",
+          "compressed_bytes": 181310715,
+          "uncompressed_bytes": 213357336,
+          "method": 8,
+          "local_header_offset": 181953956,
+          "crc32": "e907ee8e",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199206.tif",
+          "compressed_bytes": 181243394,
+          "uncompressed_bytes": 213287749,
+          "method": 8,
+          "local_header_offset": 363264736,
+          "crc32": "fc8c3666",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199207.tif",
+          "compressed_bytes": 207642390,
+          "uncompressed_bytes": 240034016,
+          "method": 8,
+          "local_header_offset": 544508195,
+          "crc32": "14893484",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199208.tif",
+          "compressed_bytes": 207656519,
+          "uncompressed_bytes": 240065029,
+          "method": 8,
+          "local_header_offset": 752150650,
+          "crc32": "2b140f1f",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199209.tif",
+          "compressed_bytes": 181316949,
+          "uncompressed_bytes": 213368283,
+          "method": 8,
+          "local_header_offset": 959807234,
+          "crc32": "01bd9aec",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199210.tif",
+          "compressed_bytes": 179760954,
+          "uncompressed_bytes": 211767714,
+          "method": 8,
+          "local_header_offset": 1141124248,
+          "crc32": "6940b056",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199211.tif",
+          "compressed_bytes": 173388728,
+          "uncompressed_bytes": 205401779,
+          "method": 8,
+          "local_header_offset": 1320885267,
+          "crc32": "1e300442",
+          "encrypted": false
+        },
+        {
+          "name": "1992/SVDNB_npp_simulated_199212.tif",
+          "compressed_bytes": 185956065,
+          "uncompressed_bytes": 218099051,
+          "method": 8,
+          "local_header_offset": 1494274060,
+          "crc32": "e0577451",
+          "encrypted": false
+        }
+      ],
+      "tiff_count": 9,
+      "compression_methods": [
+        8
+      ],
+      "tiff_total_compressed": 1680229570,
+      "partial_read_confirmed": true,
+      "task": "zip1992",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://api.figshare.com/v2/file/download/61858450",
+        "http_status": 206,
+        "content_range": "bytes 2072532247-2072597803/2072597804",
+        "bytes": 65557,
+        "sha256": "82fbb075b9bbde82599f6c5a9a53cc670fe02303af575fc0f34c88f63d6d475b",
+        "retrieved": "2026-12-15T14:12:27.019068+00:00"
+      },
+      "archive_year": 2022,
+      "archive_size": 2072597804,
+      "directory_verified": true,
+      "entries": [
+        {
+          "name": "2022/",
+          "compressed_bytes": 0,
+          "uncompressed_bytes": 0,
+          "method": 0,
+          "local_header_offset": 0,
+          "crc32": "00000000",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202201.tif",
+          "compressed_bytes": 171881398,
+          "uncompressed_bytes": 188825629,
+          "method": 8,
+          "local_header_offset": 35,
+          "crc32": "1340b41e",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202202.tif",
+          "compressed_bytes": 171705244,
+          "uncompressed_bytes": 188665467,
+          "method": 8,
+          "local_header_offset": 171881488,
+          "crc32": "f0494f1c",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202203.tif",
+          "compressed_bytes": 171604597,
+          "uncompressed_bytes": 188544625,
+          "method": 8,
+          "local_header_offset": 343586787,
+          "crc32": "424e3a30",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202204.tif",
+          "compressed_bytes": 177164515,
+          "uncompressed_bytes": 194503778,
+          "method": 8,
+          "local_header_offset": 515191439,
+          "crc32": "fc61a731",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202205.tif",
+          "compressed_bytes": 184427486,
+          "uncompressed_bytes": 202272291,
+          "method": 8,
+          "local_header_offset": 692356009,
+          "crc32": "82782160",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202206.tif",
+          "compressed_bytes": 188023549,
+          "uncompressed_bytes": 206162270,
+          "method": 8,
+          "local_header_offset": 876783550,
+          "crc32": "22cfc8a5",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202207.tif",
+          "compressed_bytes": 159514287,
+          "uncompressed_bytes": 178248312,
+          "method": 8,
+          "local_header_offset": 1064807154,
+          "crc32": "d338f1c3",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202208.tif",
+          "compressed_bytes": 173265676,
+          "uncompressed_bytes": 190754582,
+          "method": 8,
+          "local_header_offset": 1224321496,
+          "crc32": "b8a6586b",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202209.tif",
+          "compressed_bytes": 168827975,
+          "uncompressed_bytes": 185918203,
+          "method": 8,
+          "local_header_offset": 1397587227,
+          "crc32": "6007b9b3",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202210.tif",
+          "compressed_bytes": 166913073,
+          "uncompressed_bytes": 183813239,
+          "method": 8,
+          "local_header_offset": 1566415257,
+          "crc32": "fa492704",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202211.tif",
+          "compressed_bytes": 169367189,
+          "uncompressed_bytes": 186254675,
+          "method": 8,
+          "local_header_offset": 1733328385,
+          "crc32": "1d0dbf8d",
+          "encrypted": false
+        },
+        {
+          "name": "2022/SVDNB_npp_202212.tif",
+          "compressed_bytes": 169900727,
+          "uncompressed_bytes": 186878059,
+          "method": 8,
+          "local_header_offset": 1902695629,
+          "crc32": "d1ae4b9b",
+          "encrypted": false
+        }
+      ],
+      "tiff_count": 12,
+      "compression_methods": [
+        8
+      ],
+      "tiff_total_compressed": 2072595716,
+      "partial_read_confirmed": true,
+      "task": "zip2022",
+      "core_admissions": 0
+    },
+    {
+      "status": "parsed",
+      "source": {
+        "url": "https://jrc-ghsl.s3.amazonaws.com/?list-type=2&prefix=ghs-built-s/r2023a/&delimiter=%2F&max-keys=100",
+        "http_status": 200,
+        "content_range": null,
+        "bytes": 430,
+        "sha256": "0d61f2f1496e8759903a9baab98120762ca5ec580df934af2ac9aca753ac0633",
+        "retrieved": "2026-12-15T14:12:26.679096+00:00"
+      },
+      "prefixes": [
+        "ghs-built-s/r2023a/4326/",
+        "ghs-built-s/r2023a/54009/"
+      ],
+      "keys": [],
+      "truncated": "false",
+      "task": "mask",
+      "core_admissions": 0
+    },
+    {
+      "status": "blocked",
+      "reason": "TimeoutError:The read operation timed out",
+      "task": "flares",
+      "core_admissions": 0
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "status": "parsed",
+  "source": {
+    "url": "https://api.figshare.com/v2/file/download/61878016",
+    "http_status": 206,
+    "content_range": "bytes 1680165795-1680231351/1680231352",
+    "bytes": 65557,
+    "sha256": "7a0ea175273e08ee0527614ea9bb801bed25add2236a4cb2d27c3a1b0f9dfafa",
+    "retrieved": "2026-12-15T14:12:35.855165+00:00"
+  },
+  "archive_year": 1992,
+  "archive_size": 1680231352,
+  "directory_verified": true,
+  "entries": [
+    {
+      "name": "1992/",
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "method": 0,
+      "local_header_offset": 0,
+      "crc32": "00000000",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199204.tif",
+      "compressed_bytes": 181953856,
+      "uncompressed_bytes": 213998627,
+      "method": 8,
+      "local_header_offset": 35,
+      "crc32": "d94db604",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199205.tif",
+      "compressed_bytes": 181310715,
+      "uncompressed_bytes": 213357336,
+      "method": 8,
+      "local_header_offset": 181953956,
+      "crc32": "e907ee8e",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199206.tif",
+      "compressed_bytes": 181243394,
+      "uncompressed_bytes": 213287749,
+      "method": 8,
+      "local_header_offset": 363264736,
+      "crc32": "fc8c3666",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199207.tif",
+      "compressed_bytes": 207642390,
+      "uncompressed_bytes": 240034016,
+      "method": 8,
+      "local_header_offset": 544508195,
+      "crc32": "14893484",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199208.tif",
+      "compressed_bytes": 207656519,
+      "uncompressed_bytes": 240065029,
+      "method": 8,
+      "local_header_offset": 752150650,
+      "crc32": "2b140f1f",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199209.tif",
+      "compressed_bytes": 181316949,
+      "uncompressed_bytes": 213368283,
+      "method": 8,
+      "local_header_offset": 959807234,
+      "crc32": "01bd9aec",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199210.tif",
+      "compressed_bytes": 179760954,
+      "uncompressed_bytes": 211767714,
+      "method": 8,
+      "local_header_offset": 1141124248,
+      "crc32": "6940b056",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199211.tif",
+      "compressed_bytes": 173388728,
+      "uncompressed_bytes": 205401779,
+      "method": 8,
+      "local_header_offset": 1320885267,
+      "crc32": "1e300442",
+      "encrypted": false
+    },
+    {
+      "name": "1992/SVDNB_npp_simulated_199212.tif",
+      "compressed_bytes": 185956065,
+      "uncompressed_bytes": 218099051,
+      "method": 8,
+      "local_header_offset": 1494274060,
+      "crc32": "e0577451",
+      "encrypted": false
+    }
+  ],
+  "tiff_count": 9,
+  "compression_methods": [
+    8
+  ],
+  "tiff_total_compressed": 1680229570,
+  "partial_read_confirmed": true,
+  "task": "zip1992",
+  "core_admissions": 0
+}
