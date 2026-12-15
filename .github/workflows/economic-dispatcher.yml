@@ -22,6 +22,8 @@ jobs:
       plan: ${{ steps.plan.outputs.plan }}
       count: ${{ steps.plan.outputs.count }}
       source_sha: ${{ steps.plan.outputs.sha }}
+      admission_first: ${{ steps.plan.outputs.admission_first }}
+      parallel: ${{ steps.plan.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,14 +32,24 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
+          python3 scripts/admission_queue/queue.py plan > "$RUNNER_TEMP/admission-first.json"
           python scripts/dispatcher/source_policy.py > "$RUNNER_TEMP/plan.json"
           python - <<'PY'
           import json,os,pathlib
-          p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"plan.json").read_text())
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          p=json.loads((tmp/"plan.json").read_text())
+          a=json.loads((tmp/"admission-first.json").read_text())
+          ready=len(a["ready_cells"])
+          # Local checks before catalog-only retrieval; preserve exact plan membership.
+          p["matrix"]["include"].sort(key=lambda g: (g["id"].startswith("source_"), -max(p["inventory"][t]["priority"] for t in g["tasks"]),g["id"]))
+          parallel=max(1,min(16,len(p["matrix"]["include"])))
+          print("Priority route:", "admission_first" if ready else "incremental_review", "ready cells:",ready,"worker ceiling:",parallel)
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               for k,v in [("plan",p),("matrix",p["matrix"])]:
                   f.write(k+"="+json.dumps(v,separators=(",",":"))+"\n")
               f.write("count="+str(len(p["pending"]))+"\n")
+              f.write("admission_first="+str(ready>0).lower()+"\n")
+              f.write("parallel="+str(parallel)+"\n")
           msg="Fresh tasks: %d; cached: %d; retry deferred: %d; workers: %d"%(len(p["pending"]),len(p["cached"]),len(p["deferred"]),len(p["matrix"]["include"]))
           print(msg)
           print("Source circuit breakers:",json.dumps(p.get("source_circuit_breakers",[])))
@@ -46,12 +58,12 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   work:
     needs: plan
-    if: ${{ needs.plan.outputs.count != '0' }}
+    if: ${{ needs.plan.outputs.count != '0' && needs.plan.outputs.admission_first != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
@@ -71,7 +83,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [plan, work]
-    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' && needs.work.result == 'success' }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && needs.plan.outputs.count != '0' && needs.work.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -111,7 +123,7 @@ jobs:
 
   evidence_index:
     needs: [plan, work, publish]
-    if: ${{ always() && needs.plan.result == 'success' && (needs.publish.result == 'success' || needs.plan.outputs.count == '0') }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && (needs.publish.result == 'success' || needs.plan.outputs.count == '0') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -194,15 +206,15 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("ready="+str(ready>0).lower()+"\n")
           PY
   reviewed_admission:
-    needs: evidence_index
-    if: needs.evidence_index.outputs.ready == 'true'
+    needs: [plan, evidence_index]
+    if: ${{ always() && needs.plan.result == 'success' && (needs.plan.outputs.admission_first == 'true' || (needs.evidence_index.result == 'success' && needs.evidence_index.outputs.ready == 'true')) }}
     permissions:
       contents: write
     uses: yulikkosik/economic-rf-2/.github/workflows/admission-queue.yml@engie-chat-sync
 
   methodology_review:
     needs: [evidence_index]
-    if: ${{ needs.evidence_index.result == 'success' }}
+    if: ${{ needs.evidence_index.result == 'success' && needs.evidence_index.outputs.ready != 'true' }}
     permissions:
       contents: write
     uses: ./.github/workflows/methodology-packets.yml
