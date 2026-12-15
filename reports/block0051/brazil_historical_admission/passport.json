@@ -1,0 +1,28 @@
+{
+  "code": "EXPORT",
+  "status": "reviewed_partner_mirror_research_estimate",
+  "geography": "Бразилія (дзеркальні дані)",
+  "unit": "тис. дол. США",
+  "period": "1993-01–1996-12",
+  "monthly": 48,
+  "quarters": 16,
+  "confirmed_cells": 0,
+  "source_url": "https://api-comexstat.mdic.gov.br/historical-data?language=pt",
+  "publisher_documentation": [
+    "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta",
+    "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/perguntas-frequentes-faq",
+    "https://comexstat.mdic.gov.br/pt/dado-historico"
+  ],
+  "method": "Publisher documents historical NBM imports by origin, month and FOB US dollars. Archived responses identify Russia explicitly; 1993–96 complete all months. Identical raw SHA-256 in two acquisitions, not independent corroboration. NBM to NCM transition disclosed; aggregate all products, not product-level comparability. No data for 1991–92; absence not zero. Mirror estimate, not RF declarations or total exports. Preserve existing forecast training windows pending user authorization.",
+  "monthly_blob": "0bb8b927944ba36ffd3bc171f7ea2248c3143bdf",
+  "raw_sha256_by_year": {
+    "1993": "45df32569feb3ea7a322924fde3b04610bbbe5e2247637400d65c10cda3cd340",
+    "1994": "071bbfd4f2a91494fc422f4baec37d352ed39d85dfbd3be6f1edbabd2e2a02cb",
+    "1995": "19f4a27cc7876971267c2c873d5ee8731a85f0869e26dce4ed3767498aae47f0",
+    "1996": "327916b37fbfd7bd79817048518b61254fa068bdd01a014c990e57b2762dab39"
+  },
+  "source_runs": [
+    "49632174022-1",
+    "49633699958-1"
+  ]
+}
