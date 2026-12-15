@@ -160,6 +160,18 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Evidence index checkpoint'
           git push origin HEAD:engie-chat-sync
+      - name: Build deterministic source health report from observed checkpoints
+        run: |
+          set -euo pipefail
+          git fetch origin engie-chat-sync
+          git reset --hard origin/engie-chat-sync
+          python3 scripts/evidence_index/source_health.py data/evidence_index/source_health.json
+          if git diff --quiet -- data/evidence_index/source_health.json && test -z "$(git status --porcelain -- data/evidence_index/source_health.json)"; then exit 0; fi
+          git add -- data/evidence_index/source_health.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Source health checkpoint'
+          git push origin HEAD:engie-chat-sync
       - id: gate
         name: Check reviewed admission queue on latest research branch
         run: |
