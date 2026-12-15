@@ -3,6 +3,8 @@
 import {execFileSync} from 'node:child_process';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const pins={
+  "brazilDecemberMonthly": {"ref":"engie-chat-sync","path":"data/brazil_december_0126/runs/49470382372-1/monthly.csv","blob":"29ff4d835b39e48ca662b566be62c709e3ce2ea9"},
+  "brazilDecemberPassport": {"ref":"engie-chat-sync","path":"reports/block0051/brazil_december_admission_0126/passport.json","blob":"42593a6da28f196d87ae5e8b488097bb9479e634"},
   "brazilFobMonthly": {"ref":"engie-chat-sync","path":"data/brazil_fob_0124/runs/49394313815-1/monthly.csv","blob":"6a747ed5805ae7d364ebcf5b69091202cc98758c"},
   "brazilFobPassport": {"ref":"engie-chat-sync","path":"reports/block0051/brazil_fob_admission_0124/passport.json","blob":"654fd8f5035110bdd257d5b65a09f468e15436fa"},
   "catalog": {
@@ -126,11 +128,18 @@ function build(inputs){
  const brazil=series.get("EXPORT"), brPassport=JSON.parse(inputs.brazilFobPassport), brRows=parse(inputs.brazilFobMonthly);
  assert(brPassport.code==="EXPORT"&&brPassport.unit===brazil.unit&&brPassport.confirmed_cells===0&&brPassport.monthly_rows===330&&brPassport.calendar_cells===130,"Brazil restricted admission");
  assert(catalog.find(r=>r.code==="EXPORT").meaning.includes("FOB"),"catalog FOB definition");
- brazil.geo=brPassport.geography;brazil.status=brPassport.source_status;brazil.source="Comex Stat (Brazil): reported import from Russian origin, FOB; mirror research estimate, not RF declaration; missing Decembers not imputed";
+ brazil.geo=brPassport.geography;brazil.status=brPassport.source_status;brazil.source="Comex Stat (Brazil): reported import from Russian origin, FOB; mirror research estimate, not RF declaration; all months 1997–2026-11 recovered from two source snapshots; not national exports";
  assert(brRows.length===330,"Brazil monthly cardinality");
  for(const r of brRows){assert(r.reporter==="Brazil"&&r.origin==="Russia"&&r.flow==="import"&&r.valuation==="FOB"&&r.source_sha256===brPassport.raw_sha256&&/^\d+$/.test(r.value_usd)&&Number.isSafeInteger(+r.value_usd)&&r.period>="1997-01"&&r.period<="2026-11"&&!r.period.endsWith("-12"),"Brazil source passport or scope");
    add(brazil,r.period,Number(r.value_usd)/1000,brPassport.source_url);
    lineage.at(-1)[7]="Brazil-origin attribution for imports from RF; mirror FOB research estimate; original release vintage not established; passport brazil_fob_admission_0124/passport.json";
+ }
+ const decPassport=JSON.parse(inputs.brazilDecemberPassport), decRows=parse(inputs.brazilDecemberMonthly);
+ assert(decPassport.code==="EXPORT"&&decPassport.geography===brazil.geo&&decPassport.unit===brazil.unit&&decPassport.confirmed_cells===0&&decRows.length===29,"December admission scope");
+ for(const [i,r] of decRows.entries()){
+   assert(r.period===month(1997+i,12)&&r.reporter==="Brazil"&&r.origin==="Russia"&&r.flow==="import"&&r.valuation==="FOB"&&r.source_sha256===decPassport.december_raw_sha256&&/^\d+$/.test(r.value_usd)&&Number.isSafeInteger(+r.value_usd),"December exact source");
+   add(brazil,r.period,Number(r.value_usd)/1000,brPassport.source_url);
+   lineage.at(-1)[6]="2026-12-15";lineage.at(-1)[7]="Complementary December snapshot; mirror FOB research estimate; see brazil_december_admission_0126/passport.json";
  }
  const ux=newSeries("US_RU_EXPORT_MIRROR","Дзеркальний експорт РФ до США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; general imports, customs value, not exact FOB");
  const ui=newSeries("US_RU_IMPORT_MIRROR","Дзеркальний імпорт РФ із США","США","млн дол. США","M","auxiliary","sum","partner_customs_snapshot","US Census; exports FAS, not exact CIF");
@@ -149,7 +158,7 @@ function build(inputs){
  for(const r of parse(inputs.audited))quarantine.push([r.code,r.period,r.value,r.unit,r.url,r.status,r.explanation]);
  function expected(s,p){if(s.freq==="M")return true;if(s.freq==="Q")return p.includes("Q")||Number(p.slice(5))%3===0;return p.endsWith("-Q4")||p.endsWith("-12")}
  for(const s of series.values())for(const p of grid){if(!expected(s,p))continue;if(p.includes("Q")){const y=Number(p.slice(0,4)),q=Number(p.at(-1)),ms=[1,2,3].map(i=>s.monthly.get(month(y,3*(q-1)+i)));if(ms.every(finite))s.cells.set(p,s.agg==="mean"?mean(ms):sum(ms))}else if(s.monthly.has(p))s.cells.set(p,s.monthly.get(p))}
- assert(brazil.monthly.size===330&&brazil.cells.size===130,"Brazil full-period coverage");assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(legal.cells.size===2&&legal.cells.get("2014-Q1")===33&&legal.cells.get("2014-Q2")===30,"EU quarter coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
+ assert(brazil.monthly.size===359&&brazil.cells.size===159,"Brazil full-period coverage");assert(steel.monthly.size===379,"steel monthly count");assert(steel.cells.size===165,"steel coverage");assert(legal.cells.size===2&&legal.cells.get("2014-Q1")===33&&legal.cells.get("2014-Q2")===30,"EU quarter coverage");assert(ux.cells.size===178&&ui.cells.size===178&&b.cells.size===183,"aux coverage");
  const factHead=["code","indicator","geography","unit","frequency","status","expected","filled","filled_pct","confirmed",...grid];
  function factRow(s){const exp=grid.filter(p=>expected(s,p)),n=s.cells.size;gaps.push([s.code,s.layer,s.geo,s.freq,exp.length,n,exp.length-n,s.status,exp.filter(p=>!s.cells.has(p)).join(";"),s.source]);const confirmed=[...s.cells.keys()].filter(p=>{if(!p.includes("Q"))return s.confirmedMonths.has(p);const y=Number(p.slice(0,4)),q=Number(p.at(-1));return [1,2,3].every(i=>s.confirmedMonths.has(month(y,3*(q-1)+i)))}).length;return [s.code,s.label,s.geo,s.unit,s.freq,s.status,exp.length,n,100*n/exp.length,confirmed,...grid.map(p=>s.cells.get(p)??"")]}
  const primary=[],aux=[];for(const s of series.values())(s.layer==="catalog"?primary:aux).push(factRow(s));
@@ -159,7 +168,7 @@ function build(inputs){
  function evalModel(s,starts,h,m){const rows=[];for(const start of starts){const x=[];for(let p=next(start,-1);s.monthly.has(p)&&p>="1991-01";p=next(p,-1))x.unshift(s.monthly.get(p));if(x.length<24)return null;const future=Array.from({length:h},(_,j)=>next(start,j));if(!future.every(p=>s.monthly.has(p)))return null;const f=pred(x,h,m);for(let j=0;j<h;j++)rows.push({start,p:future[j],actual:s.monthly.get(future[j]),pred:f[j]})}return rows}
  const metrics=rows=>{const e=rows.map(r=>r.actual-r.pred),den=sum(rows.map(r=>Math.abs(r.actual)));return {n:rows.length,mae:mean(e.map(Math.abs)),rmse:Math.sqrt(mean(e.map(v=>v*v))),wape:den?100*sum(e.map(Math.abs))/den:null,bias:mean(e)}};
  const futureRows=[],compare=[],analysis=[],modelStats=[];let forecasts=0,blocked=0,checks=0;
- for(const s of series.values())for(const h of [3,6]){const isEligible=["STEEL","US_RU_EXPORT_MIRROR","US_RU_IMPORT_MIRROR","BRENT"].includes(s.code);if(!isEligible){let reason=s.monthly.size?"insufficient contiguous history / source audit pending":"no admitted observations at matching definition";futureRows.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","blocked",reason]);compare.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","blocked: "+reason]);analysis.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","","","blocked",reason,"no causal attribution"]);blocked++;continue}
+ for(const s of series.values())for(const h of [3,6]){const isEligible=["STEEL","EXPORT","US_RU_EXPORT_MIRROR","US_RU_IMPORT_MIRROR","BRENT"].includes(s.code);if(!isEligible){let reason=s.monthly.size?"insufficient contiguous history / source audit pending":"no admitted observations at matching definition";futureRows.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","blocked",reason]);compare.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","blocked: "+reason]);analysis.push([s.code,s.layer,s.geo,s.unit,h,"","","","","","","","","","blocked",reason,"no causal attribution"]);blocked++;continue}
  const validation=Array.from({length:12/h},(_,j)=>month(2024,1+j*h)),test=Array.from({length:18/h},(_,j)=>next("2025-01",j*h));
  const candidates=defs.map(([family,m])=>{const v=evalModel(s,validation,h,m),t=evalModel(s,test,h,m);assert(v&&t,"missing evaluation "+s.code);return {family,m,v,t,vm:metrics(v),tm:metrics(t)}});
  for(const family of ["academic","experimental"]){const group=candidates.filter(c=>c.family===family).sort((a,b)=>a.vm.mae-b.vm.mae||a.m.localeCompare(b.m));const winner=group[0];for(const c of group){modelStats.push([s.code,h,family,c.m,c.m===winner.m,c.vm.n,c.vm.mae,c.tm.n,c.tm.mae,c.tm.rmse,c.tm.wape,c.tm.bias]);assert(c.vm.n===12&&c.tm.n===18,"split size");checks++}
@@ -169,7 +178,7 @@ function build(inputs){
  const base=candidates.find(c=>c.m==="last").tm.mae,skill=base?100*(1-winner.tm.mae/base):null,diagnosis=[winner.tm.wape===null?"undefined relative error":winner.tm.wape>30?"large relative error":"relative error below 30% (not acceptance threshold)",winner.tm.bias>0?"underforecast on average":winner.tm.bias<0?"overforecast on average":"no mean signed error",skill!==null&&skill<0?"worse than last observation":"not worse than last observation"].join("; ");
  analysis.push([s.code,s.layer,s.geo,s.unit,h,family,winner.m,winner.vm.mae,winner.tm.n,winner.tm.mae,winner.tm.rmse,winner.tm.wape,winner.tm.bias,skill,"retrospective_only",diagnosis,"causal factors not established; source revisions and shocks may matter"]);forecasts++;
  }}
- assert(primary.length===38&&aux.length===9,"series count");assert(forecasts===16&&blocked===86,"forecast coverage");assert(compare.filter(r=>r.at(-1)==="retrospective_holdout").length===288,"holdout count");
+ assert(primary.length===38&&aux.length===9,"series count");assert(forecasts===20&&blocked===84,"forecast coverage");assert(compare.filter(r=>r.at(-1)==="retrospective_holdout").length===360,"holdout count");
  const result={
  "table1.csv":csv(factHead,primary),
  "table1_auxiliary.csv":csv(factHead,aux),
@@ -180,7 +189,7 @@ function build(inputs){
  "gaps.csv":csv(["code","layer","geography","frequency","expected","filled","missing","status","missing_periods","source_or_candidate"],gaps),
  "quarantine.csv":csv(["code","period","value","unit","source","status","reason"],quarantine),
  "lineage.csv":csv(["code","period","value","unit","source","status","snapshot_date","vintage_warning"],lineage),
- "summary.json":JSON.stringify({catalog_indicators:38,calendar_periods:183,catalog_nonempty:primary.filter(r=>r[7]>0).length,catalog_cells:sum(primary.map(r=>r[7])),catalog_expected:sum(primary.map(r=>r[6])),confirmed_cells:sum(primary.map(r=>r[9])),auxiliary_series:aux.length,auxiliary_cells:sum(aux.map(r=>r[7])),steel_months:steel.monthly.size,steel_periods:steel.cells.size,forecast_series:4,core_forecast_series:1,forecast_model_horizon_pairs:forecasts,blocked_series_horizons:blocked,holdout_prediction_rows:288,model_candidate_rows:modelStats.length,lineage_rows:lineage.length,quarantined_rows:quarantine.length,executed_assertion_counter:checks,strict_real_time_forecast:false,source_independence_not_reconfirmed:true},null,2)+"\n"
+ "summary.json":JSON.stringify({catalog_indicators:38,calendar_periods:183,catalog_nonempty:primary.filter(r=>r[7]>0).length,catalog_cells:sum(primary.map(r=>r[7])),catalog_expected:sum(primary.map(r=>r[6])),confirmed_cells:sum(primary.map(r=>r[9])),auxiliary_series:aux.length,auxiliary_cells:sum(aux.map(r=>r[7])),steel_months:steel.monthly.size,steel_periods:steel.cells.size,forecast_series:5,core_forecast_series:2,forecast_model_horizon_pairs:forecasts,blocked_series_horizons:blocked,holdout_prediction_rows:360,model_candidate_rows:modelStats.length,lineage_rows:lineage.length,quarantined_rows:quarantine.length,executed_assertion_counter:checks,strict_real_time_forecast:false,source_independence_not_reconfirmed:true},null,2)+"\n"
  };
  return result;
 }
