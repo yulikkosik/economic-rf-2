@@ -1,0 +1,110 @@
+{
+  "review_date": "2026-12-15",
+  "status": "documented_source_review_not_core_admission",
+  "ons": [
+    {
+      "id": "erec",
+      "series_url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/timeseries/erec/mret",
+      "release": "2026-12-11",
+      "unit_evidence_url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/july2026?push_animated=1&show_loading=0&theme=light&webview_progress_bar=1",
+      "unit_interpretation": "million GBP, current prices, seasonally adjusted; inferred from MRET publisher bulletin and exact series title, not explicit CSV unit",
+      "annual": {
+        "1997": 1524,
+        "1998": 1368,
+        "1999": 1299,
+        "2000": 1771,
+        "2001": 2228,
+        "2002": 2112,
+        "2003": 2707,
+        "2004": 3937,
+        "2005": 5495,
+        "2006": 6436,
+        "2007": 6071,
+        "2008": 7241,
+        "2009": 4777,
+        "2010": 6085,
+        "2011": 8331,
+        "2012": 9081,
+        "2013": 7797,
+        "2014": 7180,
+        "2015": 4963,
+        "2016": 4484,
+        "2017": 5165,
+        "2018": 8135,
+        "2019": 8213,
+        "2020": 7633,
+        "2021": 9221,
+        "2022": 5261,
+        "2023": 69,
+        "2024": 136,
+        "2025": 136
+      }
+    },
+    {
+      "id": "erdq",
+      "series_url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/timeseries/erdq/mret",
+      "release": "2026-12-11",
+      "unit_evidence_url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/july2026?push_animated=1&show_loading=0&theme=light&webview_progress_bar=1",
+      "unit_interpretation": "million GBP, current prices, seasonally adjusted; inferred from MRET publisher bulletin and exact series title, not explicit CSV unit",
+      "annual": {
+        "1997": 1244,
+        "1998": 969,
+        "1999": 561,
+        "2000": 701,
+        "2001": 917,
+        "2002": 1004,
+        "2003": 1396,
+        "2004": 1476,
+        "2005": 1862,
+        "2006": 2059,
+        "2007": 2882,
+        "2008": 4095,
+        "2009": 2332,
+        "2010": 3286,
+        "2011": 4532,
+        "2012": 4797,
+        "2013": 4299,
+        "2014": 3688,
+        "2015": 2572,
+        "2016": 2695,
+        "2017": 3029,
+        "2018": 2715,
+        "2019": 2781,
+        "2020": 2496,
+        "2021": 3177,
+        "2022": 1260,
+        "2023": 729,
+        "2024": 602,
+        "2025": 502
+      }
+    }
+  ],
+  "usda": {
+    "url": "https://apps.fas.usda.gov/PSDOnline/Circulars/2025/12/production.pdf#page=4",
+    "publication": "2025-12",
+    "printed_page": 4,
+    "visual_review": true,
+    "scope": "wheat MY 2025/26 December 2025 vintage",
+    "finding": "USDA explicitly attributes the upward production revision to Russian Ministry of Agriculture harvest data. This is evidence of mixed upstream provenance for that revision, not proof that every USDA row has the same origin.",
+    "production_million_tonnes": 87.5,
+    "harvested_area_million_hectares": 26.5,
+    "classification": "auxiliary_not_independent"
+  },
+  "core_admissions": 0,
+  "archive_comparison": [
+    {
+      "id": "erec",
+      "source_rows": 29,
+      "matched": 29,
+      "diffs": [],
+      "archive_path": "data/publisher_wave/runs/49564040607-1/ons_erec/observations.csv"
+    },
+    {
+      "id": "erdq",
+      "source_rows": 29,
+      "matched": 29,
+      "diffs": [],
+      "archive_path": "data/publisher_wave/runs/49564040607-1/ons_erdq/observations.csv"
+    }
+  ]
+}

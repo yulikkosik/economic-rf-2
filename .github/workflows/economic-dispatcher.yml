@@ -199,3 +199,10 @@ jobs:
     permissions:
       contents: write
     uses: yulikkosik/economic-rf-2/.github/workflows/admission-queue.yml@engie-chat-sync
+
+  methodology_review:
+    needs: [evidence_index]
+    if: ${{ needs.evidence_index.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/methodology-packets.yml
