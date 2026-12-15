@@ -30,7 +30,7 @@ def main():
         assert sum(bool(r[p].strip()) for p in periods)==int(r["filled"])
         assert 0<=int(r["confirmed"])<=int(r["filled"])<=int(r["expected"])
     t2,t3,t4=[read_csv(n) for n in names[1:4]]
-    labels={"no_admitted_observation":"Немає допущених даних","research_estimate_not_independently_confirmed":"Дослідницька оцінка; незалежність не підтверджено","research_estimate_brazil_partner_fob":"Дзеркальна оцінка FOB за митницею Бразилії; не національний експорт РФ","verified_eu_legal_first_listings":"Підтверджено за правовим переліком ЄС (перше півріччя 2014)"}
+    labels={"no_admitted_observation":"Немає допущених даних","research_estimate_not_independently_confirmed":"Дослідницька оцінка; незалежність не підтверджено","research_estimate_brazil_partner_fob":"Дзеркальна оцінка FOB за митницею Бразилії; не національний експорт РФ","research_estimate_reviewed_additive":"Дослідницька оцінка з рецензованого пакета; не суворо незалежне підтвердження","verified_eu_legal_first_listings":"Підтверджено за правовим переліком ЄС (перше півріччя 2014)"}
     l=["# Енжі — єдиний стан проєкту","", "Джерело: канонічні таблиці проєкту «Економіка РФ 2.0». Цей звіт відтворюється автоматично; перед використанням звірити хеші файлів.","",
        "## Таблиця №1 — фактичні дані та дослідницькі оцінки","",
        f"- Наповнення: **{count(filled)} / {count(expected)} ({pct(filled,expected)})**.",
