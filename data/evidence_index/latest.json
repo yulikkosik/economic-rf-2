@@ -1,0 +1,30 @@
+{
+  "input_sha256": "6e6d65244debb0f2c598e69a515ad82af09793e9e295efe2b806b2a0dae2bfcd",
+  "built_epoch": 1797347617,
+  "source_files": 66,
+  "archive_records": 33420,
+  "family_counts": {
+    "brazil_december_0126": 29,
+    "brazil_fob_0124": 330,
+    "bulk_expansion": 9416,
+    "bulk_ingest": 1033,
+    "bulk_v4": 13290,
+    "external_research": 3360,
+    "firecrawl_economic": 12,
+    "gemini": 12,
+    "parallel_research_0103": 15,
+    "price_match_0139": 178,
+    "price_research": 2734,
+    "publisher_wave": 1504,
+    "raw": 973,
+    "research_products": 534
+  },
+  "exact_payload_duplicate_groups": 839,
+  "review_inbox_records": 25163,
+  "core_admissions": 0,
+  "scope": "Raw archive record index; overlapping frequencies, units, geographic scopes and editions remain distinct. Exact payload match is not semantic deduplication.",
+  "artifact_hashes": {
+    "evidence.duckdb": "9a6c65f70b6ae3f178ec6582691991237824f23eadc70a6917cf07f478e8598c",
+    "evidence.parquet": "1cfcde16a0b23baa1da4b23fd81c3886ebca8661c1a315dccd3b9312307e8497"
+  }
+}
