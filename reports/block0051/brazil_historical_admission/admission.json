@@ -1,0 +1,95 @@
+{
+  "before": 338,
+  "after": 354,
+  "new_cells": 16,
+  "changes": [
+    {
+      "period": "1993-Q1",
+      "value": "6793.653",
+      "confirmed": false
+    },
+    {
+      "period": "1993-Q2",
+      "value": "21286.432",
+      "confirmed": false
+    },
+    {
+      "period": "1993-Q3",
+      "value": "111755.227",
+      "confirmed": false
+    },
+    {
+      "period": "1993-Q4",
+      "value": "73780.634",
+      "confirmed": false
+    },
+    {
+      "period": "1994-Q1",
+      "value": "83959.234",
+      "confirmed": false
+    },
+    {
+      "period": "1994-Q2",
+      "value": "108985.471",
+      "confirmed": false
+    },
+    {
+      "period": "1994-Q3",
+      "value": "98395.963",
+      "confirmed": false
+    },
+    {
+      "period": "1994-Q4",
+      "value": "144902.294",
+      "confirmed": false
+    },
+    {
+      "period": "1995-Q1",
+      "value": "112285.931",
+      "confirmed": false
+    },
+    {
+      "period": "1995-Q2",
+      "value": "111052.275",
+      "confirmed": false
+    },
+    {
+      "period": "1995-Q3",
+      "value": "87443.289",
+      "confirmed": false
+    },
+    {
+      "period": "1995-Q4",
+      "value": "98719.233",
+      "confirmed": false
+    },
+    {
+      "period": "1996-Q1",
+      "value": "78197.427",
+      "confirmed": false
+    },
+    {
+      "period": "1996-Q2",
+      "value": "109657.885",
+      "confirmed": false
+    },
+    {
+      "period": "1996-Q3",
+      "value": "99640.094",
+      "confirmed": false
+    },
+    {
+      "period": "1996-Q4",
+      "value": "116460.99",
+      "confirmed": false
+    }
+  ],
+  "confirmed_cells": 2,
+  "forecast_files_unchanged": true,
+  "verification": {
+    "checks": 9669,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  }
+}
