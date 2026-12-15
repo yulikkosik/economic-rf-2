@@ -1,7 +1,8 @@
 name: Economic RF autonomous dispatcher
 on:
   schedule:
-    - cron: '37 4 * * 2,5'
+    # Every 15 minutes, offset from the busiest quarter-hour boundaries.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   issue_comment:
     types: [created]
