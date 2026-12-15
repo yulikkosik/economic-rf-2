@@ -1,0 +1,49 @@
+{
+  "source": "IISI SSY Supplement 1997 Table B-14",
+  "source_blob": "f81ee8fb6424aab2a6498ebc43c22e885e3307b2",
+  "source_url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1997-3.pdf",
+  "method": "Visual review of original page images; Russia row, thousand metric tonnes, published totals exactly reconciled. 1997 source is Jan–Sep partial vintage, no full-year claim.",
+  "series": [
+    {
+      "year": 1996,
+      "values": [
+        3823,
+        3792,
+        4353,
+        4170,
+        4335,
+        4200,
+        4070,
+        4247,
+        4110,
+        4060,
+        4002,
+        4031
+      ],
+      "total": 49193,
+      "page": 59,
+      "printed": 51
+    },
+    {
+      "year": 1997,
+      "values": [
+        3777,
+        3700,
+        4200,
+        3981,
+        4147,
+        4112,
+        3898,
+        3920,
+        3920
+      ],
+      "total": 35655,
+      "page": 61,
+      "printed": 53
+    }
+  ],
+  "correction": "May 1997 is 4147, not 4447 as in earlier web text extraction.",
+  "blocked": "1997-Q4, 1998, 1991, 2002-Q4 and 2026-11 not admitted in this wave.",
+  "strictly_confirmed": 0,
+  "limitations": "IISI source upstream independence unresolved; research estimate only."
+}
