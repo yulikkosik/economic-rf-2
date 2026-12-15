@@ -130,7 +130,7 @@ workflows:
           matrix:
             alias: source_batches
             parameters:
-              task: [eurostat, comtrade]
+              task: [swiss_import, swiss_export]
       - collect_sources:
           requires:
             - source_batches
