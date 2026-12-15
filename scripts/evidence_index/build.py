@@ -28,6 +28,8 @@ PATTERNS=[
  "data/external_workers/shared_queue/swiss_candidates.csv",
  "data/external_workers/eurostat/runs/*/observations.csv",
  "data/external_workers/eurostat/runs/*/result.json",
+ "data/external_workers/eurostat_sectors/runs/*/observations.csv",
+ "data/external_workers/eurostat_sectors/runs/*/result.json",
 ]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def canonical(o):return json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(",",":"))
@@ -45,7 +47,7 @@ def inputs():
             assert json.loads(m.read_text())==e["manifest"] and sha(p.read_bytes())==e["manifest"]["files"][p.name]
             files=sorted(set(files+[m,p]))
     for p in files:
-        if p.name=="observations.csv" and p.parts[:3]==("data","external_workers","eurostat"):
+        if p.name=="observations.csv" and p.parts[:2]==("data","external_workers") and p.parts[2] in ("eurostat","eurostat_sectors"):
             m=p.parent/"result.json";raw=p.parent/"response.json"
             assert m in files and raw.is_file()
             meta=json.loads(m.read_text())
