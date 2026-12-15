@@ -1,0 +1,227 @@
+{
+  "as_of": "2026-12-15",
+  "scope": "Council announcements for territorial integrity of Ukraine listing regime; not all EU sanctions",
+  "core_code": "SANCTION_ADD",
+  "core_admissions": 0,
+  "events": [
+    {
+      "date": "2016-11-09",
+      "persons_added": 6,
+      "entities_added": 0,
+      "total_additions": 6,
+      "persons_stock_after": 152,
+      "entities_stock_after": 37,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2017-08-04",
+      "persons_added": 3,
+      "entities_added": 3,
+      "total_additions": 6,
+      "persons_stock_after": null,
+      "entities_stock_after": null,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2017-11-21",
+      "persons_added": 1,
+      "entities_added": 0,
+      "total_additions": 1,
+      "persons_stock_after": 150,
+      "entities_stock_after": 38,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2018-05-14",
+      "persons_added": 5,
+      "entities_added": 0,
+      "total_additions": 5,
+      "persons_stock_after": 155,
+      "entities_stock_after": 38,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2018-07-31",
+      "persons_added": 0,
+      "entities_added": 6,
+      "total_additions": 6,
+      "persons_stock_after": null,
+      "entities_stock_after": null,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2018-12-10",
+      "persons_added": 9,
+      "entities_added": 0,
+      "total_additions": 9,
+      "persons_stock_after": null,
+      "entities_stock_after": null,
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2019/02/12/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-with-council-decision-concerning-ukraine/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2019-03-15",
+      "persons_added": 8,
+      "entities_added": 0,
+      "total_additions": 8,
+      "persons_stock_after": 170,
+      "entities_stock_after": 44,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2020-01-28",
+      "persons_added": 7,
+      "entities_added": 0,
+      "total_additions": 7,
+      "persons_stock_after": null,
+      "entities_stock_after": null,
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2020/03/11/declaration-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-third-countries-concerning-restrictive-measures-in-respect-of-actions-undermining-or-threatening-the-territorial-integrity-sovereignty-and-independence-o/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2020-10-01",
+      "persons_added": 2,
+      "entities_added": 4,
+      "total_additions": 6,
+      "persons_stock_after": null,
+      "entities_stock_after": null,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    },
+    {
+      "date": "2021-10-11",
+      "persons_added": 8,
+      "entities_added": 0,
+      "total_additions": 8,
+      "persons_stock_after": 185,
+      "entities_stock_after": 48,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "status": "explicit_council_announced_additions_pending_legal_identity_review"
+    }
+  ],
+  "announced_additions_total": 62,
+  "quarterly_event_subtotals": {
+    "2016-Q4": 6,
+    "2017-Q3": 6,
+    "2017-Q4": 1,
+    "2018-Q2": 5,
+    "2018-Q3": 6,
+    "2018-Q4": 9,
+    "2019-Q1": 8,
+    "2020-Q1": 7,
+    "2020-Q4": 6,
+    "2021-Q4": 8
+  },
+  "quarterly_status": "lower bound of documented event additions; completeness, date of legal effect and first-list identity deduplication not established; absent quarter is not zero",
+  "stock_snapshots": [
+    {
+      "date": "2015-09-14",
+      "persons": 149,
+      "entities": 37,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2016-03-10",
+      "persons": 146,
+      "entities": 37,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2016-11-09",
+      "persons": 152,
+      "entities": 37,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2017-03-13",
+      "persons": 150,
+      "entities": 37,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2017-09-14",
+      "persons": 149,
+      "entities": 38,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2017-11-21",
+      "persons": 150,
+      "entities": 38,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2018-03-12",
+      "persons": 150,
+      "entities": 38,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2018-09-13",
+      "persons": 155,
+      "entities": 44,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2019-03-15",
+      "persons": 170,
+      "entities": 44,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2019-09-12",
+      "persons": 170,
+      "entities": 44,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2020-03-13",
+      "persons": 175,
+      "entities": 44,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2021-03-12",
+      "persons": 177,
+      "entities": 48,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2021-09-10",
+      "persons": 177,
+      "entities": 48,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    },
+    {
+      "date": "2021-10-11",
+      "persons": 185,
+      "entities": 48,
+      "source_url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/",
+      "classification": "stock_not_flow"
+    }
+  ],
+  "limitations": [
+    "Council official timeline omits at least one documented addition (2020-01-28); do not infer completeness from silence.",
+    "EUR-Lex HTML returned robot verification interstitial; no bypass. Direct legal name-level reconciliation remains necessary. Do not admit into core automatically.",
+    "2016–2017 stock shifts require removal and reclassification evidence."
+  ]
+}
