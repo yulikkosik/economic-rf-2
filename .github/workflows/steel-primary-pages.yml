@@ -1,0 +1,62 @@
+name: Retrieve original steel historical evidence
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/steel-primary-pages.yml']
+permissions:
+  contents: read
+concurrency:
+  group: steel-primary-pages
+  cancel-in-progress: false
+jobs:
+  pages:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - edition: 1998
+            page: 74
+          - edition: 1999
+            page: 76
+    steps:
+      - name: Retrieve public publisher PDF, render exact page, record integrity
+        env:
+          EDITION: ${{ matrix.edition }}
+          PAGE: ${{ matrix.page }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,urllib.request,urllib.error,urllib.parse
+          edition=os.environ["EDITION"];page=int(os.environ["PAGE"])
+          url=f"https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-{edition}.pdf"
+          out=pathlib.Path("evidence")
+          m={"url":url,"edition":edition,"pdf_page":page,"core_admissions":0}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"EconomicRFResearch/1.0"}),timeout=30) as r:
+                  if urllib.parse.urlsplit(r.url).scheme!="https":raise ValueError("HTTPS required")
+                  raw=r.read(60000001)
+              if len(raw)>60000000 or not raw.startswith(b"%PDF-"):raise ValueError("Not a bounded PDF")
+              pathlib.Path("original.pdf").write_bytes(raw)
+              m.update(status="retrieved",source_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw))
+          except urllib.error.HTTPError as e:m.update(status="blocked",http_status=e.code)
+          except (OSError,ValueError) as e:m.update(status="unresolved",reason=str(e)[:150])
+          (out/"receipt.json").write_text(json.dumps(m,indent=2)+"\n")
+          print(json.dumps(m))
+          PY
+          if test -f original.pdf; then
+            if ! command -v pdftoppm >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+            pdftoppm -f "$PAGE" -l "$PAGE" -r 160 -png -singlefile original.pdf evidence/source-page
+            pdftotext -f "$PAGE" -l "$PAGE" -layout original.pdf evidence/source-page.txt
+            sha256sum evidence/source-page.png evidence/source-page.txt > evidence/page-hashes.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steel-primary-page-${{ matrix.edition }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
