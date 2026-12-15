@@ -1,0 +1,17 @@
+{
+  "id": "ons_qdlq-6f9e96eb31ebc621",
+  "task": "ons_qdlq",
+  "path": "data/evidence_packets/runs/49578294045-1/ons_qdlq",
+  "input_sha256": "6f9e96eb31ebc621ab4312b82f2e1e9783969adf0205f275538481ad7cdfe37e",
+  "priority": 80,
+  "records_reproduced": 27,
+  "source_sha256": "4c710d9d2e8125f2f833005045684ec493ad48435f358ce6bb81efaf7474cb12",
+  "verified_sha256": "ea57814b0062d350389120155fdc68256c1c84f170dde463bdff9174f83861fb",
+  "blocker_counts": {
+    "partner_BOP_not_canonical_customs_valuation": 27,
+    "geographic_scope_not_national": 27,
+    "unit_missing": 27
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}

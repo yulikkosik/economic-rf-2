@@ -1,0 +1,17 @@
+{
+  "id": "ons_lgku-5a508f14d70b8650",
+  "task": "ons_lgku",
+  "path": "data/evidence_packets/runs/49578294045-1/ons_lgku",
+  "input_sha256": "5a508f14d70b86500862cfb36a2cc879b7f12e32d06551ffa2876d4e1bcf1bf3",
+  "priority": 80,
+  "records_reproduced": 27,
+  "source_sha256": "a8564af3a444ce6931b629eb4cd8b6021c6c66c70faab93083681107d66462e3",
+  "verified_sha256": "e2c3da512fd189944fea977397be84784ea0db9e77c8628f8080451bab538201",
+  "blocker_counts": {
+    "partner_BOP_not_canonical_customs_valuation": 27,
+    "geographic_scope_not_national": 27,
+    "unit_missing": 27
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}

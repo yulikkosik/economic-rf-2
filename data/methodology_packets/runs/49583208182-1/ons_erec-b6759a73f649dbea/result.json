@@ -1,0 +1,17 @@
+{
+  "id": "ons_erec-b6759a73f649dbea",
+  "task": "ons_erec",
+  "path": "data/evidence_packets/runs/49578294045-1/ons_erec",
+  "input_sha256": "b6759a73f649dbea3717ce6471ebe708ea66e3f9a3f609402cee0b04ae842940",
+  "priority": 80,
+  "records_reproduced": 506,
+  "source_sha256": "ea7062993d34cf24538d9cc32622f313639be0a4920163587b7fbf5ca38b44d7",
+  "verified_sha256": "e2a795783cf665e3bbda72a0294a34a2334f3fd74ac712056ba0c7333d7643f5",
+  "blocker_counts": {
+    "partner_BOP_not_canonical_customs_valuation": 506,
+    "geographic_scope_not_national": 506,
+    "unit_missing": 506
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}

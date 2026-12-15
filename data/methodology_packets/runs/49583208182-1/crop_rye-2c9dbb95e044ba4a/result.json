@@ -1,0 +1,19 @@
+{
+  "id": "crop_rye-2c9dbb95e044ba4a",
+  "task": "crop_rye",
+  "path": "data/evidence_packets/runs/49578294045-1/crop_rye",
+  "input_sha256": "2c9dbb95e044ba4a8268ae84290bd19a8709a69e317ca1e8eed2dbc9f1e3bc9a",
+  "priority": 100,
+  "records_reproduced": 72,
+  "source_sha256": "cae2ab7e9f644cfde393a7a790dc355179e73a9672972f722ed1db1f4d09eb85",
+  "verified_sha256": "1f9f1e69e3d56bb99d7b30e769a04bd643048c1e517d94eb82a96d682a7107b1",
+  "blocker_counts": {
+    "independence_unresolved": 72,
+    "marketing_year_not_calendar_year": 72,
+    "actual_vs_forecast_unresolved": 72,
+    "harvested_not_sown": 36,
+    "commodity_component_not_national_cleaned_grain": 36
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "crop_oats-d8942a9dc73e7e33",
+  "task": "crop_oats",
+  "path": "data/evidence_packets/runs/49578294045-1/crop_oats",
+  "input_sha256": "d8942a9dc73e7e331bfd7180fba5f87af55248b69492ab50dfeed53fc8e2c68f",
+  "priority": 100,
+  "records_reproduced": 72,
+  "source_sha256": "cae2ab7e9f644cfde393a7a790dc355179e73a9672972f722ed1db1f4d09eb85",
+  "verified_sha256": "ecad65f2526cd18cdc6c4cd716447912009f0c6fe2d5fb696837cb7d145db484",
+  "blocker_counts": {
+    "independence_unresolved": 72,
+    "marketing_year_not_calendar_year": 72,
+    "actual_vs_forecast_unresolved": 72,
+    "harvested_not_sown": 36,
+    "commodity_component_not_national_cleaned_grain": 36
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}

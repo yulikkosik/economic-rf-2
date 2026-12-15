@@ -1,0 +1,16 @@
+{
+  "packets": 16,
+  "archive_rows_reproduced": 2010,
+  "blockers": {
+    "independence_unresolved": 506,
+    "marketing_year_not_calendar_year": 506,
+    "actual_vs_forecast_unresolved": 506,
+    "harvested_not_sown": 253,
+    "commodity_component_not_national_cleaned_grain": 253,
+    "milled_not_raw_harvest": 72,
+    "partner_BOP_not_canonical_customs_valuation": 1504,
+    "geographic_scope_not_national": 1504,
+    "unit_missing": 1504
+  },
+  "core_admissions": 0
+}

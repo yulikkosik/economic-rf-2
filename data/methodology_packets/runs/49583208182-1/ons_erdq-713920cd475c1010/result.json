@@ -1,0 +1,17 @@
+{
+  "id": "ons_erdq-713920cd475c1010",
+  "task": "ons_erdq",
+  "path": "data/evidence_packets/runs/49578294045-1/ons_erdq",
+  "input_sha256": "713920cd475c1010a6d039d8ddabe3d6b135e7840a95ca22084dda127ab7dac1",
+  "priority": 80,
+  "records_reproduced": 506,
+  "source_sha256": "8e8bb855bc95924c6555e04e876de474551ecd2f4c31e252b52bac7329e05592",
+  "verified_sha256": "4ad9a5465dd29d3e6aa06d7c05255e85598fd3091f788cdfee4b1576e81ed969",
+  "blocker_counts": {
+    "partner_BOP_not_canonical_customs_valuation": 506,
+    "geographic_scope_not_national": 506,
+    "unit_missing": 506
+  },
+  "core_admissions": 0,
+  "scope": "Exact archived row reconstruction only. No claim of independently verified original publication."
+}
