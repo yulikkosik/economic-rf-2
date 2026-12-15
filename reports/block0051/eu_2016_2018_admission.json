@@ -1,0 +1,87 @@
+{
+  "before": 359,
+  "after": 371,
+  "new_cells": 12,
+  "changes": [
+    {
+      "code": "SANCTION_ADD",
+      "period": "2016-Q1",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2016-Q2",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2016-Q3",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2016-Q4",
+      "value": 6,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2017-Q1",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2017-Q2",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2017-Q3",
+      "value": 7,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2017-Q4",
+      "value": 1,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2018-Q1",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2018-Q2",
+      "value": 5,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2018-Q3",
+      "value": 6,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2018-Q4",
+      "value": 9,
+      "confirmed": true
+    }
+  ],
+  "confirmed_cells": 19,
+  "verification": {
+    "checks": 9873,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  },
+  "scope": "Existing targeted-list scope; broader Q3 held; no forecast changes"
+}
