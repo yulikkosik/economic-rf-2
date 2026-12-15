@@ -1,4 +1,6 @@
 """Bounded independent partner-trade collection, candidates only."""
+import csv
+import io
 import datetime as dt
 import hashlib
 import itertools
@@ -16,7 +18,7 @@ import urllib.request
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
 import comtrade_preview as ct
-TASKS=("eurostat","comtrade")
+TASKS=("swiss_import","swiss_export")
 def need(ok,msg):
     if not ok: raise ValueError(msg)
 def dump(path,obj):
@@ -74,12 +76,38 @@ def comtrade():
             events.append({"url":url,"status":"unresolved","reason":type(e).__name__})
         time.sleep(2)
     return {"status":"parsed" if rows else "unresolved","rows":rows,"events":events,"scope":"Japan, South Korea, India reporter-side customs data via UN Comtrade; partner observations only, no conversion of CIF/FOB or national totals."}
+def swiss(flow):
+    suffix="IMP" if flow=="import" else "EXP"
+    url=f"https://ocean.bazg.admin.ch/open-data-reports/SA_COUNTRY_{suffix}_en_v1/SA_COUNTRY_{suffix}_en_v1.csv"
+    req=urllib.request.Request(url,headers={"User-Agent":"EconomicRFResearch/1.0","Accept":"text/csv"})
+    with urllib.request.urlopen(req,timeout=35) as r:
+        raw=r.read(8000001)
+        need(0<len(raw)<=8000000 and urllib.parse.urlsplit(r.url).scheme=="https","response cap/protocol")
+    text=raw.decode("utf-8-sig")
+    dialect=csv.Sniffer().sniff(text[:12000],delimiters=",;\t")
+    reader=csv.DictReader(io.StringIO(text),dialect=dialect)
+    headers=reader.fieldnames or []
+    need(len(headers)>=3 and len(headers)==len(set(headers)),"CSV schema")
+    matches=[]
+    aliases={"russia","russian federation","ru","rus","russia (russian federation)"}
+    country_fields=[k for k in headers if "country" in k.casefold() or "partner" in k.casefold() or "iso" in k.casefold()]
+    need(country_fields,"country field not identified")
+    for row in reader:
+        if any((row.get(k) or "").strip().casefold() in aliases for k in country_fields):
+            need(None not in row and all(v is not None for v in row.values()),"malformed row")
+            matches.append(row)
+    need(matches and len(matches)<=10000,"no Russia rows or excessive scope")
+    need(len({json.dumps(x,sort_keys=True) for x in matches})==len(matches),"duplicate rows")
+    # Preserve publisher fields without guessing date, currency or adjustment.
+    return {"status":"parsed","source":{"url":url,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"retrieved_utc":dt.datetime.now(dt.timezone.utc).isoformat()},"columns":headers,"country_fields":country_fields,"rows":matches,"scope":"Swiss customs reporter-side trade; publisher-adjusted dataset since 1997, preserve original fields. Candidate rows only; confirm units, adjustment and frequency before any numeric admission.","flow":flow}
+def swiss_import():return swiss("import")
+def swiss_export():return swiss("export")
 def worker(task,out):
     need(task in TASKS,"task")
     out.mkdir(parents=True,exist_ok=False)
     try:r=globals()[task]()
     except urllib.error.HTTPError as e:r={"status":"blocked","http_status":e.code,"rows":[]}
-    except (ValueError,OSError,KeyError,TypeError) as e:r={"status":"unresolved","reason":str(e)[:180],"rows":[]}
+    except (ValueError,OSError,KeyError,TypeError,csv.Error) as e:r={"status":"unresolved","reason":str(e)[:180],"rows":[]}
     r.update(task=task,source_sha=rev(),core_admissions=0)
     dump(out/"result.json",r)
     print(json.dumps({"task":task,"status":r["status"],"numeric_rows":len(r["rows"])}))
