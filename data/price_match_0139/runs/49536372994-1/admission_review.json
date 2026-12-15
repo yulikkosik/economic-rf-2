@@ -1,0 +1,96 @@
+{
+  "status": "completed_review_no_core_admission",
+  "source_doi": "10.17632/n3zjsfdbvr.2",
+  "raw_rows": 8936849,
+  "excluded_conflicting_name_date_pairs": 1450,
+  "category_months": 178,
+  "months": [
+    {
+      "month": "2022-03",
+      "categories": 34,
+      "food": {
+        "c": "1-1_food",
+        "n": 2177,
+        "v": 15.964896
+      },
+      "range": [
+        -1.183846,
+        34.146568
+      ]
+    },
+    {
+      "month": "2022-04",
+      "categories": 36,
+      "food": {
+        "c": "1-1_food",
+        "n": 2111,
+        "v": 23.766511
+      },
+      "range": [
+        -4.346071,
+        45.151969
+      ]
+    },
+    {
+      "month": "2022-05",
+      "categories": 36,
+      "food": {
+        "c": "1-1_food",
+        "n": 2290,
+        "v": 25.316857
+      },
+      "range": [
+        -12.642114,
+        46.011152
+      ]
+    },
+    {
+      "month": "2022-08",
+      "categories": 36,
+      "food": {
+        "c": "1-1_food",
+        "n": 2038,
+        "v": 22.833181
+      },
+      "range": [
+        -7.98399,
+        33.437957
+      ]
+    },
+    {
+      "month": "2022-09",
+      "categories": 36,
+      "food": {
+        "c": "1-1_food",
+        "n": 1914,
+        "v": 22.551682
+      },
+      "range": [
+        -11.745515,
+        36.648661
+      ]
+    }
+  ],
+  "core_admissions": 0,
+  "reason": "Unweighted matched exact-name estimates, one retail source; no expenditure weights or national representative frame; no evidence for fixed quantities per person. Do not combine overlapping food aggregate and food subcategories. No national CPI or basket admission.",
+  "shopoclick": {
+    "url": "https://shopoclick.ru/dannye",
+    "status": "requires_provider_approval",
+    "free": "One city, weekly snapshot, application required and attribution on price screens",
+    "history": "Full history and all 18 cities are by separate agreement, not verified free access. Do not submit application, pay, or access partner feeds without permission.",
+    "sample": "30-product example not historical series"
+  },
+  "wherefuel": {
+    "url": "https://wherefuel.ru/fuel-index",
+    "status": "blocked_for_monthly_admission",
+    "reason": "Rolling seven-day sample and comparison to earlier level not full monthly average"
+  },
+  "steel": {
+    "url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1999.pdf",
+    "status": "blocked",
+    "reason": "Page image unavailable; no safe reading of 1998 row"
+  },
+  "license": "Source data CC BY-NC-SA 4.0; derived price estimates retain attribution and license notice.",
+  "canonical_before": 333,
+  "canonical_after": 333
+}
