@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "code": "STEEL",
+  "period": "1997-Q4",
+  "unit": "тис. т",
+  "geography": "РФ",
+  "status": "candidate_not_admitted",
+  "source": "IISI Steel Statistical Yearbook 1998, Table B-14, printed p. 68",
+  "source_url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1998.pdf#page=74",
+  "candidate_months": {
+    "1997-10": 3787,
+    "1997-11": 3776,
+    "1997-12": 3688
+  },
+  "candidate_quarter_sum": 11251,
+  "prior_visual_verified_jan_sep": 35655,
+  "published_annual_total_1998_edition": 46906,
+  "reconciled_annual_total": 46906,
+  "difference": 0,
+  "prior_extraction_may": 4447,
+  "prior_visual_verified_may": 4147,
+  "prior_passport": "reports/block0051/steel_1996_1997_partial_passport.json",
+  "verification": "Web indexed text line 3716 returned Q4 candidate and annual total. Prior repository passport confirms Jan-Sep visually in 1997 edition. Exact annual arithmetic reconciliation after correcting May from prior visual review. Direct PDF screenshot requests for 1998 and 1999 editions failed; no new visual verification. Upstream independence unresolved. Do not admit until original page is visually verified; no imputation.",
+  "other_gap_1998": {
+    "candidate_jan_sep_sum": 31340,
+    "published_jan_sep": 31840,
+    "difference": -500,
+    "status": "blocked; no guessed corrections"
+  },
+  "canonical_table_changed": false,
+  "strictly_confirmed": false,
+  "next": "Visually verify the original 1998 edition page 74 and 1999 edition page 76 via existing permitted archival retrieval; compare revisions and retain source image/hash before admission."
+}
