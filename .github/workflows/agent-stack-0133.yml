@@ -1,0 +1,125 @@
+name: Engie agent stack pilot 0133
+on:
+  push:
+    branches: [android/agent-stack-0133]
+    paths: ['.github/workflows/agent-stack-0133.yml']
+permissions:
+  contents: read
+concurrency:
+  group: engie-agent-stack-0133
+  cancel-in-progress: false
+jobs:
+  dispatcher:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/agent_stack_0133/pilot.py plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dispatcher
+          path: pilot-output/dispatcher.json
+          retention-days: 3
+  parquet:
+    needs: dispatcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check --no-cache-dir 'duckdb==1.5.6'
+          "$RUNNER_TEMP/venv/bin/python" scripts/agent_stack_0133/pilot.py parquet
+          cat pilot-output/parquet.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parquet
+          path: pilot-output/
+          retention-days: 3
+  incremental:
+    needs: dispatcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      RUNTIME__DLTHUB_TELEMETRY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check --no-cache-dir 'dlt[duckdb]==1.33.0' 'duckdb==1.5.6'
+          "$RUNNER_TEMP/venv/bin/python" scripts/agent_stack_0133/pilot.py incremental
+          cat pilot-output/incremental.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: incremental
+          path: pilot-output/incremental.json
+          retention-days: 3
+  agent_compile:
+    needs: dispatcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify pinned compiler and compile template only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pilot-output
+          curl -fL --max-time 120 --max-filesize 60000000 'https://github.com/github/gh-aw/releases/download/v1.2.0/linux-amd64' -o "$RUNNER_TEMP/gh-aw"
+          echo 'e4a0c59c57a974dc08f682eeed0d4e4d2404bf8b7a9c09adfbc79281a8d0c602  '"$RUNNER_TEMP/gh-aw" | sha256sum -c -
+          chmod 700 "$RUNNER_TEMP/gh-aw"
+          "$RUNNER_TEMP/gh-aw" version
+          "$RUNNER_TEMP/gh-aw" compile agent-review-0133
+          test -s .github/workflows/agent-review-0133.lock.yml
+          cp .github/workflows/agent-review-0133.lock.yml pilot-output/
+          echo '{"status":"compiled_only","version":"v1.2.0","remote_model_calls":0,"core_admissions":0}' > pilot-output/compile.json
+          cat pilot-output/compile.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-compile
+          path: pilot-output/
+          retention-days: 3
+  local_model:
+    needs: dispatcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Download and verify bounded CPU model and runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pilot-output "$RUNNER_TEMP/llama"
+          curl -fL --max-time 90 --max-filesize 20000000 'https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip' -o "$RUNNER_TEMP/llama.zip"
+          echo '716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2  '"$RUNNER_TEMP/llama.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/llama.zip" -d "$RUNNER_TEMP/llama"
+          curl -fL --max-time 180 --max-filesize 550000000 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$RUNNER_TEMP/model.gguf"
+          echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  '"$RUNNER_TEMP/model.gguf" | sha256sum -c -
+          cli="$(find "$RUNNER_TEMP/llama" -type f -name llama-cli -print -quit)"
+          test -n "$cli"
+          chmod +x "$cli"
+          export LD_LIBRARY_PATH="$(dirname "$cli"):${LD_LIBRARY_PATH:-}"
+          timeout 60s "$cli" -m "$RUNNER_TEMP/model.gguf" -t 2 -c 512 -n 24 --temp 0 -no-cnv --no-display-prompt -p 'Extract the count. Return exactly JSON with key value and an integer. Text: The legal list added 33 persons in the quarter. JSON:' > pilot-output/model.txt 2>pilot-output/model-log.txt
+          python3 - <<'PY'
+          import json,re,pathlib
+          p=pathlib.Path("pilot-output")
+          raw=(p/"model.txt").read_text(errors="replace")
+          matches=re.findall(r'\{\s*"value"\s*:\s*(\d+)\s*\}',raw)
+          result={"status":"inference_executed","model":"Qwen2.5-0.5B-Instruct Q4_K_M","runtime":"llama.cpp b6500","cpu_threads":2,"test_cases":1,"exact_numeric_match":matches==["33"],"remote_model_calls":0,"core_admissions":0,"limitation":"One controlled extraction; not proof of research accuracy or autonomy."}
+          (p/"model.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-model
+          path: pilot-output/
+          retention-days: 3
