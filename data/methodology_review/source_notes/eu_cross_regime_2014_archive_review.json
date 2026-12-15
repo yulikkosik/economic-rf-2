@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "target": "SANCTION_ADD",
+  "decision": "hold_cross_regime_scope",
+  "new_evidence": [
+    {
+      "url": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2014-11-29_en.pdf",
+      "finding": "UK public legislative archive provides the 29 November 2014 consolidated EU text; page 1 visually checked: amendments M1–M14 and publication dates; original EUR-Lex annex retrieval intermittently blocked.",
+      "visual_review_pages": [
+        1
+      ]
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/269/2014-11-29/eng",
+      "finding": "Historical consolidated versions index lists 29 November 2014 followed by 15 March 2015. This is evidence of edition chronology, not proof of every individual designation."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2014/833/pdfs/eur_20140833_2014-12-06_en.pdf",
+      "finding": "Identified archival text for distinct sectoral named lists; Annexes III–VI require identity reconciliation."
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/960/oj/eng",
+      "finding": "September amendment to 833/2014 introduces further named annexes; cannot equate 269/2014 counts to all named sanctions."
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/1290/oj/eng",
+      "finding": "December amendment replaces Annex IV; compare names before counting any new designation."
+    }
+  ],
+  "candidate_269_only": {
+    "2014-Q3": 79,
+    "2014-Q4": 18
+  },
+  "core_admissions": 0,
+  "steel_retrieval_run": 49633327124,
+  "remaining": "Review identity-level annexes and distinguish targeted asset freezes from sectoral named measures before canonical admission."
+}
