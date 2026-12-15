@@ -1,0 +1,90 @@
+name: Publisher evidence wave - EU legal and UK trade
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/publisher-evidence-wave.yml','scripts/publisher_wave/**']
+permissions:
+  contents: read
+concurrency:
+  group: publisher-evidence-wave
+  cancel-in-progress: false
+jobs:
+  legal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: [law_32014R0284, law_32014R0433, law_32014R0476, law_32014R0477, law_32014R0577, law_32014R0753, law_32014R0783, law_32014R0810, law_32014R0811, law_32014R0826, law_32014R0959, law_32014R0961]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/publisher_wave/run.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publisher-${{ matrix.task }}
+          path: publisher-output/
+          retention-days: 7
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: [ons_erec, ons_erdq, ons_ereo, ons_qdlp, ons_qdlo, ons_qdlq, ons_lgip, ons_lgku]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/publisher_wave/run.py "${{ matrix.task }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publisher-${{ matrix.task }}
+          path: publisher-output/
+          retention-days: 7
+  collect:
+    needs: [legal, trade]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: publisher-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,shutil
+          expected=json.loads(pathlib.Path("scripts/publisher_wave/sources.json").read_text())
+          out=pathlib.Path("data/publisher_wave/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);out.mkdir(parents=True)
+          rows=[]
+          for p in sorted(pathlib.Path("collected").glob("*/result.json")):
+              r=json.loads(p.read_text());assert r["task"] in expected and r["core_admissions"]==0
+              assert p.parent.name=="publisher-"+r["task"]["id"]
+              shutil.copytree(p.parent,out/r["task"]["id"]);rows.append(r)
+          assert len({r["task"]["id"] for r in rows})==len(rows)
+          summary={"planned":len(expected),"received":len(rows),"legal_texts":sum(r["status"]=="legal_text_retrieved_review_required" for r in rows),"trade_series":sum(r["status"]=="partner_series_extracted" for r in rows),"published_observations_overlapping_frequencies":sum(r.get("observations",0) for r in rows),"numbered_legal_rows":sum(r.get("numbered_table_rows",0) for r in rows),"blocked":sum(r["status"]=="blocked" for r in rows),"core_admissions":0,"results":rows}
+          (out/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print(json.dumps({k:v for k,v in summary.items() if k!="results"}))
+          PY
+          git add -- "data/publisher_wave/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publisher evidence checkpoint'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
