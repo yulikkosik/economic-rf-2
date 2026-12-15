@@ -1,0 +1,195 @@
+name: CREA historical source wave v11
+on:
+  push:
+    branches: [android/agent-stack-0133]
+    paths: ['.github/workflows/crea-history-v11.yml']
+permissions:
+  contents: read
+concurrency:
+  group: crea-history-v11
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        quarter: [2023-Q1, 2023-Q2, 2023-Q3, 2023-Q4, 2024-Q1, 2024-Q2, 2024-Q3, 2024-Q4, 2025-Q1, 2025-Q2, 2025-Q3, 2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3, 2026-Q4]
+    env:
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve, validate and deduplicate monthly energy reports
+        run: |
+          python3 - <<'PY'
+          import calendar,csv,hashlib,json,os,pathlib,re,time,urllib.request,urllib.error,unicodedata
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime,timezone
+          from decimal import Decimal
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          out=pathlib.Path("crea-output");out.mkdir()
+          # Restrict to explicitly identified national revenue categories, not volumes or budget revenue.
+          subjects={
+            "fossil_export_revenue":r"(?:Russia['’]s|Russian)\s+(?:monthly\s+)?fossil fuel export revenues?",
+            "crude_export_revenue":r"(?:(?:Russia['’]s|Russian)\s+)?crude oil (?:export )?revenues?",
+            "seaborne_crude_revenue":r"(?:(?:Russia['’]s|Russian)\s+)?seaborne crude(?: oil)? (?:export )?(?:revenues?|earnings)",
+            "pipeline_crude_revenue":r"(?:(?:Russia['’]s|Russian)\s+)?(?:pipeline crude oil|crude oil via pipeline|crude oil pipeline) (?:export )?(?:revenues?|earnings)",
+            "seaborne_products_revenue":r"(?:Revenue[s]? from (?:exports of seaborne oil products|seaborne oil product exports)(?: unloaded at their destination ports)?|(?:Russian |Russia['’]s )?seaborne oil product export revenues?)",
+            "lng_export_revenue":r"(?:LNG|Liquefied natural gas \(LNG\)) (?:export )?revenues?(?: from unloaded cargoes)?",
+            "pipeline_gas_export_revenue":r"Pipeline gas (?:export )?revenues?",
+            "coal_export_revenue":r"(?:(?:Russia['’]s|Russian)\s+)?coal (?:export )?revenues?",
+          }
+          amount=r"EUR\s+(\d+(?:\.\d+)?)\s+(?:million\s+\(mn\)|mn|million)\s+per day\b"
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.skip=0;self.tag=None;self.current=[];self.blocks=[]
+              def flush(self):
+                  if self.tag:
+                      text=" ".join(" ".join(self.current).split())
+                      if text:self.blocks.append((self.tag,text))
+                  self.tag=None;self.current=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag in ("script","style","noscript","svg","template"):self.skip+=1
+                  if not self.skip and tag in ("h1","h2","h3","h4","li","p"):
+                      self.flush();self.tag=tag
+              def handle_endtag(self,tag):
+                  if tag in ("script","style","noscript","svg","template"):self.skip=max(0,self.skip-1)
+                  if not self.skip and tag==self.tag:self.flush()
+              def handle_data(self,data):
+                  if not self.skip and self.tag:self.current.append(data)
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  u=urlsplit(newurl)
+                  if u.scheme!="https" or u.hostname not in {"energyandcleanair.org","www.energyandcleanair.org"}:raise ValueError("unexpected redirect")
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def extract(blocks,month,year):
+              hits={k:[] for k in subjects}
+              section=""
+              for i,(tag,text) in enumerate(blocks):
+                  text=unicodedata.normalize("NFKC",text)
+                  if tag.startswith("h"):
+                      section=text.lower().strip()
+                      continue
+                  if not (section.startswith("key findings") or section.startswith("trends in total export revenue")):continue
+                  # Article title establishes the report month; reject an explicitly different opening month.
+                  opening=re.match(r"^In\s+([A-Za-z]+)(?:\s+(\d{4}))?,\s*",text,re.I)
+                  if opening and (opening.group(1).lower()!=month.lower() or (opening.group(2) and opening.group(2)!=str(year))):continue
+                  body=text[opening.end():] if opening else text
+                  for metric,subject in subjects.items():
+                      m=re.match(rf"^{subject}\s+",body,re.I)
+                      if not m:continue
+                      tail=body[m.end():]
+                      n=re.search(amount,tail,re.I)
+                      if not n:continue
+                      pre=tail[:n.start()]
+                      if len(pre)>150 or re.search(r"[;]|\.\s+[A-Z]|\b(?:would|could|if|forecast|hypothetical|China|India|EU imports|losses?|difference|by EUR)\b",pre,re.I):continue
+                      # Reject monetary differences and multiple amounts before the target value.
+                      if re.search(r"\bEUR\b",pre,re.I):continue
+                      if not re.search(r"\b(?:to|at|of|reached|stood|totalled|totaled|amounted|earned|were|was)\s*$",pre,re.I):continue
+                      after=tail[n.end():]
+                      explicit=re.match(r"\s+in\s+([A-Za-z]+)(?:\s+(\d{4}))?\b",after,re.I)
+                      if explicit and explicit.group(1).lower() in [x.lower() for x in calendar.month_name if x] and (explicit.group(1).lower()!=month.lower() or (explicit.group(2) and explicit.group(2)!=str(year))):continue
+                      hits[metric].append({"value":n.group(1),"block":i,"section":section,"evidence_sha256":hashlib.sha256(text.encode()).hexdigest(),"source_number":n.group(0)})
+              return hits
+          def fetch(item):
+              y,m=item;month=calendar.month_name[m];period=f"{y}-{m:02}"
+              prep="on" if y==2023 else "of"
+              url=f"https://energyandcleanair.org/{month.lower()}-{y}-monthly-analysis-{prep}-russian-fossil-fuel-exports-and-sanctions/"
+              manifest={"period":period,"source_url":url}
+              rows=[]
+              try:
+                  opener=urllib.request.build_opener(Redirect())
+                  req=urllib.request.Request(url,headers={"User-Agent":"EconomicResearchEvidencePilot/1.0"})
+                  with opener.open(req,timeout=20) as response:
+                      if "html" not in response.headers.get("Content-Type","").lower():raise ValueError("not HTML")
+                      raw=response.read(5000001);final=response.geturl()
+                  if len(raw)>5000000:raise ValueError("oversized")
+                  p=Parser();p.feed(raw.decode("utf-8",errors="replace"));p.flush()
+                  assert any(tag.startswith("h") and re.search(rf"{month}\s+{y}\b",t,re.I) and "monthly analysis" in t.lower() and "fossil fuel" in t.lower() for tag,t in p.blocks),"wrong article identity"
+                  digest=hashlib.sha256(raw).hexdigest()
+                  clean="\n".join(f"{tag}: {text}" for tag,text in p.blocks)
+                  # Store hashes and numeric evidence references, not whole copyrighted reports.
+                  manifest.update(sha256=digest,text_sha256=hashlib.sha256(clean.encode()).hexdigest(),final_url=final,retrieved_utc=datetime.now(timezone.utc).isoformat(),blocks=len(p.blocks),revision_warning=bool(re.search(r"corrigendum|correction",clean,re.I)))
+                  for metric,observations in extract(p.blocks,month,y).items():
+                      values={Decimal(h["value"]) for h in observations}
+                      sections={h["section"] for h in observations}
+                      if len(values)==1 and any(s.startswith("trends in total export revenue") for s in sections):
+                          rows.append({"period":period,"metric":metric,"value":str(next(iter(values))),"unit":"EUR_million_per_day","source_url":url,"source_sha256":digest,"evidence":observations,"classification":"published_estimate_candidate","core_admitted":False,"review_status":"source_section_candidate_manual_review_required"})
+                      else:
+                          manifest.setdefault("unresolved",{})[metric]={"matches":len(observations),"distinct_values":len(values),"sections":len(sections)}
+              except (OSError,ValueError,AssertionError) as e:manifest["error"]=str(e)
+              return manifest,rows
+          # Regression fixtures test rule shape, not independently sourced accuracy.
+          sample=[("h2","Key findings"),("li","In October 2026, Russia’s fossil fuel export revenues rose 5% to EUR 123 mn per day."),("h2","Trends in total export revenues"),("li","Russia’s fossil fuel export revenues rose 5% to EUR 123 mn per day in October 2026."),("li","China spent EUR 777 mn per day in October 2026.")]
+          assert {h["value"] for h in extract(sample,"October",2026)["fossil_export_revenue"]}=={"123"}
+          sample[3]=("li","Russia’s fossil fuel export revenues rose to EUR 123 mn per day in September 2026.")
+          assert len(extract(sample,"October",2026)["fossil_export_revenue"])==1
+          year,q=os.environ["QUARTER"].split("-Q");year=int(year);q=int(q)
+          periods=[(year,m) for m in range(3*q-2,3*q+1) if (year,m)<=(2026,11)]
+          results=[]
+          for period in periods:
+              results.append(fetch(period));time.sleep(2)
+          manifest=[m for m,r in results];rows=[x for m,r in results for x in r]
+          assert len({(r["period"],r["metric"]) for r in rows})==len(rows)
+          old=pathlib.Path("data/firecrawl_economic/runs/49363609768-1/candidates.csv")
+          with old.open(newline="",encoding="utf-8") as f:
+              prior={(r["period"],r["metric"]):Decimal(r["value"]) for r in csv.DictReader(f) if r["provider"]=="CREA"}
+          for r in rows:
+              key=(r["period"],r["metric"])
+              r["prior_archive_status"]="not_in_compared_archive" if key not in prior else ("reproduced" if Decimal(r["value"])==prior[key] else "conflict")
+          (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          (out/"candidates.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          summary={"pages_attempted":len(periods),"pages_retrieved":sum("sha256" in m for m in manifest),"candidate_records":len(rows),"not_in_compared_archive":sum(r["prior_archive_status"]=="not_in_compared_archive" for r in rows),"reproduced":sum(r["prior_archive_status"]=="reproduced" for r in rows),"conflicts":sum(r["prior_archive_status"]=="conflict" for r in rows),"remote_model_calls":0,"core_admissions":0,"limitations":"Single-section candidates or repeated figures are not independent corroboration. Corrected vintages require review. Scope is export revenue, not production or federal budget. Novelty is relative only to compared archive; candidates require full project deduplication and review."}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crea-history-v11-${{ matrix.quarter }}
+          path: crea-output/
+          retention-days: 7
+      - name: Verify no unreviewed admissions
+        run: python3 -c 'import json; s=json.load(open("crea-output/summary.json")); assert s["core_admissions"]==0'
+  consolidate:
+    needs: extract
+    if: always() && needs.extract.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: crea-history-v11-*
+          path: collected
+      - name: Consolidate distinct period and metric candidates
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,csv
+          root=pathlib.Path("collected");out=pathlib.Path("review");out.mkdir()
+          files=sorted(root.glob("*/summary.json"))
+          assert len(files)==16
+          records={};manifests=[]
+          for f in files:
+              manifests.extend(json.loads((f.parent/"manifest.json").read_text()))
+              for r in json.loads((f.parent/"candidates.json").read_text()):
+                  key=(r["period"],r["metric"])
+                  assert key not in records and r["core_admitted"] is False
+                  records[key]=r
+          assert len(manifests)==47 and len({m["period"] for m in manifests})==47
+          rows=list(records.values())
+          (out/"candidates.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          (out/"manifest.json").write_text(json.dumps(manifests,ensure_ascii=False,indent=2))
+          summary={"periods_attempted":47,"pages_retrieved":sum("sha256" in m for m in manifests),"candidate_records":len(rows),"compared_archive_matches":sum(r["prior_archive_status"]=="reproduced" for r in rows),"compared_archive_conflicts":sum(r["prior_archive_status"]=="conflict" for r in rows),"core_admissions":0}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crea-history-v11-consolidated
+          path: review/
+          retention-days: 7
