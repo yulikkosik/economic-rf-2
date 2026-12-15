@@ -247,7 +247,9 @@
           "GHSL r2023a mask directory inventory",
           "Read flare data dictionary; determine coordinates and period"
         ],
-        "limit": "4 standard runners, 5 minutes, four source requests plus redirects; no full archives, stop on 403/429, no paid services"
+        "limit": "4 standard runners, 5 minutes, four source requests plus redirects; no full archives, stop on 403/429, no paid services",
+        "run_id": 49559886648,
+        "execution_status": "queued"
       }
     },
     "astra": null,
