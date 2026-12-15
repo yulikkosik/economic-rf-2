@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "RETAIL_REAL",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "prices",
+    "prices_old"
+  ],
+  "task": "audit_RETAIL_REAL",
+  "files": {
+    "gaps.csv": "387b8cb0f52a1d0c5b63c54820988764a2e73b23a02690b235e767669596803c"
+  }
+}

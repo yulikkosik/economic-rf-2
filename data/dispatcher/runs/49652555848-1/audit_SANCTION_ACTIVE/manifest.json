@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "SANCTION_ACTIVE",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_SANCTION_ACTIVE",
+  "files": {
+    "gaps.csv": "a579e1dea0747c0f6662aee9d2bb29e51b784ec93e0e2140127c09453c699945"
+  }
+}
