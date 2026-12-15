@@ -1,0 +1,16 @@
+{
+  "task": "eu833",
+  "sha256": "0665243ab945dc7d2cca10b24bd2644dd77a8f873e28419be32619823b3dd44a",
+  "pages": 23,
+  "network_source_requests": 0,
+  "core_admissions": 0,
+  "source_run": 49635557188,
+  "status": "sector_snapshot_review_required",
+  "visual_counts": {
+    "III": 5,
+    "IV": 9,
+    "V": 3,
+    "VI": 3
+  },
+  "scope": "20 named sectoral positions on 6 Dec 2014, not unique first listings."
+}
