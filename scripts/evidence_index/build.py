@@ -25,6 +25,7 @@ PATTERNS=[
  "data/raw/**/*.csv",
  "data/external_research/runs/*/nasa_*/climate.csv",
  "data/nightlight_extract_0147/runs/*/**/*.csv",
+ "data/external_workers/shared_queue/swiss_candidates.csv",
 ]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def canonical(o):return json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(",",":"))
@@ -101,6 +102,7 @@ def build(out):
             period=next((str(r[k]) for k in ("period","period_as_published","month","date","marketing_year","event_period","interval_start","period_start","week","year") if r.get(k) is not None),"")
             metric=next((str(r[k]) for k in ("metric","code","indicator","target","measurement","grade","parameter","category") if r.get(k) is not None),"")
             unit=str(r.get("unit") or "")
+            if p.name=="swiss_candidates.csv" and unit.endswith("_candidate"):unit=""
             # ONS archive currently omits explicit units. Never infer GBP millions.
             if metadata and p.parent.name.startswith("ons_") and p.suffix==".csv":metric=metadata.get("metadata",{}).get("Title",metric);unit=metadata.get("metadata",{}).get("Unit","")
             url=source_url(r,metadata)
