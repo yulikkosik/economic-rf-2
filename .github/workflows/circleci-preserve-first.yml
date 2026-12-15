@@ -1,0 +1,58 @@
+name: Preserve first CircleCI source evidence
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/circleci-preserve-first.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: circleci-preserve-first
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: circleci-bridge-result
+          run-id: 49612170050
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Validate and preserve candidate evidence
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,shutil
+          p=pathlib.Path("recovered")
+          s=json.loads((p/"summary.json").read_text())
+          r=json.loads((p/"receipt.json").read_text())
+          assert s["provider"]=="circleci" and s["core_admissions"]==r["core_admissions"]==0
+          assert s["source_sha"]==r["source_sha"] and s["tasks_received"]==2 and s["numeric_rows"]==1
+          assert r["pipeline_id"]=="c22d5af4-402b-4e0a-9e0e-727d17a989ff"
+          assert sum(len(x["result"]["rows"]) for x in s["results"])==1
+          assert {x["task"] for x in s["results"]}=={"eurostat","comtrade"}
+          out=pathlib.Path("data/external_workers/circleci/runs")/r["pipeline_id"]
+          out.mkdir(parents=True,exist_ok=True)
+          for name in ("summary.json","receipt.json"):
+              target=out/name
+              if target.exists():assert target.read_bytes()==(p/name).read_bytes()
+              else:shutil.copyfile(p/name,target)
+          print(json.dumps({"source_results":[{"task":x["task"],"status":x["status"],"numeric_rows":x["numeric_rows"],"events":x["result"].get("events",[]),"http_status":x["result"].get("http_status")} for x in s["results"]],"candidate_records":1,"core_admissions":0},ensure_ascii=False))
+          PY
+          git add -- data/external_workers/circleci/runs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve first CircleCI independent source evidence'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep 3
+          done
+          exit 1
