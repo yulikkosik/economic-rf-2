@@ -238,8 +238,20 @@
         "report": "data/nightlight_0143/runs/49544410557-1/admission_review.json"
       },
       "active_work": {
-        "id": "ANDROID-0145",
+        "id": "ANDROID-0147",
         "status": "ПРАЦЮЄ",
+        "scope": "scripts/nightlight_extract_0147/, data/nightlight_extract_0147/, .github/workflows/nightlight-extract-0147.yml",
+        "tasks": [
+          "Extract April 1992 simulated TIFF by verified ZIP range + CRC; inspect raster metadata",
+          "Extract January 2022 observed TIFF by verified ZIP range + CRC; inspect raster metadata",
+          "Inspect GHSL 4326 mask file directory",
+          "Review fixed-mask weighting and exclusion acceptance criteria offline"
+        ],
+        "limit": "4 standard runners; 5 minutes each; up to 5 public source requests; bounded 400 MB aggregate raster compressed download; no retry on access errors; no paid resources or core admission from metadata"
+      },
+      "last_nightlight_range_0145": {
+        "id": "ANDROID-0145",
+        "status": "ЗАВЕРШЕНО / ЧАСТКОВО",
         "scope": "scripts/nightlight_range_0145/, data/nightlight_range_0145/, .github/workflows/nightlight-range-0145.yml",
         "tasks": [
           "Read last 65557 bytes of original 2022 ZIP; verify range and central directory",
@@ -249,7 +261,10 @@
         ],
         "limit": "4 standard runners, 5 minutes, four source requests plus redirects; no full archives, stop on 403/429, no paid services",
         "run_id": 49559886648,
-        "execution_status": "queued"
+        "execution_status": "queued",
+        "closed_by": "ANDROID-0146",
+        "result": "4/4 tasks complete, 3 parsed. 2 original ZIP range reads verified; 21 monthly TIFF entries, 131114 bytes vs 3752829156 archive bytes. GHSL CRS prefixes found. Flares dictionary timeout; no retry. No core admissions.",
+        "report": "data/nightlight_range_0145/runs/49559886648-1/admission_review.json"
       }
     },
     "astra": null,
