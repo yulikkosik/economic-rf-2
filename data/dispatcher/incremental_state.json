@@ -852,15 +852,15 @@
     },
     "source_kontur": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49568582359-1",
+      "checked_at": 1797346433,
       "manifest": {
         "status": "failed",
         "error": "<HTTPError 403: 'Forbidden'>",
         "task": "source_kontur",
         "files": {}
       },
-      "failures": 1
+      "failures": 2
     },
     "source_bofit": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
@@ -1184,15 +1184,15 @@
     },
     "source_cropwatch": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
-      "run": "49549549116-1",
-      "checked_at": 1797340830,
+      "run": "49568582359-1",
+      "checked_at": 1797346433,
       "manifest": {
         "status": "failed",
         "error": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.cropwatch.com.cn'. (_ssl.c:1081)\"))",
         "task": "source_cropwatch",
         "files": {}
       },
-      "failures": 1
+      "failures": 2
     },
     "source_levada": {
       "key": "b33c71b9e794e17e9d841ab86de9f3bf0505e6f5040fc9e7551f4d96652f5ab6",
