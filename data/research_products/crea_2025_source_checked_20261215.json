@@ -1,0 +1,319 @@
+{
+  "as_of": "2026-12-15",
+  "classification": "published_estimate_candidate",
+  "scope": "CREA published daily average export earnings estimates; auxiliary research only, not Russian federal budget revenue or physical production. Four months directly checked against publisher's Trends in total export revenue section. Not proof of independent primary inputs. Novelty against all project datasets not established.",
+  "unit": "EUR_million_per_day",
+  "core_admissions": 0,
+  "rows": [
+    {
+      "period": "2025-07",
+      "metric": "fossil_export_revenue",
+      "value": 585,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "seaborne_crude_revenue",
+      "value": 192,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "pipeline_crude_revenue",
+      "value": 75,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "lng_export_revenue",
+      "value": 30,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 71,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "seaborne_products_revenue",
+      "value": 147,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-07",
+      "metric": "coal_export_revenue",
+      "value": 68,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/july-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "fossil_export_revenue",
+      "value": 546,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "seaborne_crude_revenue",
+      "value": 173,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "pipeline_crude_revenue",
+      "value": 62,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "lng_export_revenue",
+      "value": 40.5,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 73,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "seaborne_products_revenue",
+      "value": 129,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-09",
+      "metric": "coal_export_revenue",
+      "value": 68,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "fossil_export_revenue",
+      "value": 524,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "seaborne_crude_revenue",
+      "value": 179,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "pipeline_crude_revenue",
+      "value": 59,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "lng_export_revenue",
+      "value": 38,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 69,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "seaborne_products_revenue",
+      "value": 114,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-10",
+      "metric": "coal_export_revenue",
+      "value": 62,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "fossil_export_revenue",
+      "value": 500,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "seaborne_crude_revenue",
+      "value": 139,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "pipeline_crude_revenue",
+      "value": 59,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "lng_export_revenue",
+      "value": 48,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 70,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "seaborne_products_revenue",
+      "value": 116,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    },
+    {
+      "period": "2025-12",
+      "metric": "coal_export_revenue",
+      "value": 67,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/december-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenue",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false
+    }
+  ],
+  "checks": [
+    {
+      "period": "2025-07",
+      "published_total": 585,
+      "sum_components": 583,
+      "difference": -2,
+      "status": "preserve_source_values_do_not_reconcile_by_adjustment"
+    },
+    {
+      "period": "2025-09",
+      "published_total": 546,
+      "sum_components": 545.5,
+      "difference": -0.5,
+      "status": "preserve_source_values_do_not_reconcile_by_adjustment"
+    },
+    {
+      "period": "2025-10",
+      "published_total": 524,
+      "sum_components": 521,
+      "difference": -3,
+      "status": "preserve_source_values_do_not_reconcile_by_adjustment"
+    },
+    {
+      "period": "2025-12",
+      "published_total": 500,
+      "sum_components": 499,
+      "difference": -1,
+      "status": "preserve_source_values_do_not_reconcile_by_adjustment"
+    }
+  ]
+}
