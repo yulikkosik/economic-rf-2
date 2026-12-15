@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-12-15",
+  "status": "source_checked_auxiliary_candidates_only",
+  "unit": "EUR_million_per_day",
+  "scope": "Published CREA estimates of export earnings, not budget revenue, national production or independently measured actuals",
+  "source_run": 49535786761,
+  "prior_archive": "data/firecrawl_economic/runs/49363609768-1/candidates.csv",
+  "rows": [
+    {
+      "period": "2026-10",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 88,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenues",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false,
+      "novel_relative_to_prior_archive": true
+    },
+    {
+      "period": "2026-10",
+      "metric": "coal_export_revenue",
+      "value": 56,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/october-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenues",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false,
+      "novel_relative_to_prior_archive": true
+    },
+    {
+      "period": "2026-11",
+      "metric": "pipeline_gas_export_revenue",
+      "value": 90,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/november-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenues",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false,
+      "novel_relative_to_prior_archive": true
+    },
+    {
+      "period": "2026-11",
+      "metric": "coal_export_revenue",
+      "value": 56,
+      "unit": "EUR_million_per_day",
+      "source_url": "https://energyandcleanair.org/november-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+      "section": "Trends in total export revenues",
+      "classification": "published_estimate_candidate",
+      "core_admitted": false,
+      "novel_relative_to_prior_archive": true
+    }
+  ],
+  "warnings": [
+    "July–September 2026 CREA reports have a corrigendum concerning crude revenue estimates; do not automatically admit values from this period.",
+    "The reported total and sum of component values need not exactly reconcile because estimates can have rounding or scope differences. Do not adjust any source values."
+  ]
+}
