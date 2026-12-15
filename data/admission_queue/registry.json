@@ -64,6 +64,13 @@
       "decision": "already_integrated_research",
       "path": "reports/block0051/brazil_historical_admission/admission.json",
       "git_blob": "9ef65ee1ea75752a92caf5dd59fb87e3434ac105"
+    },
+    {
+      "id": "eu_first_listings_2014_q4",
+      "code": "SANCTION_ADD",
+      "decision": "already_integrated_scoped_confirmed",
+      "path": "reports/block0051/eu_q4_2014_admission.json",
+      "git_blob": "e96b854356be757f0454f775e797b038de154e0d"
     }
   ]
 }
