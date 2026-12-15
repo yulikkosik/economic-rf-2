@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-15",
+  "scope": "Complementary gap only; concurrent worker covers 2016/17/18/October2020 snapshots, no duplicate requests",
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/eur/2019/409/pdfs/eur_20190409_adopted_en.pdf",
+      "purpose": "2019 named first listings; published 15 March"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2019-03-16_en.pdf",
+      "purpose": "March 2019 consolidated inventory"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2019-09-14_en.pdf",
+      "purpose": "September 2019 consolidated inventory"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2020/119/pdfs/eur_20200119_adopted_en.pdf",
+      "purpose": "January 2020 addition act; archive URL candidate"
+    }
+  ],
+  "candidate_counts": {
+    "2019_Q1": 8,
+    "2020_Q1": 7
+  },
+  "decision": "Original publication index identifies additions; no admission until retrieval, individual names, scope and complete quarter review. 2021 EUR-Lex direct HTML verification interstitial; no bypass.",
+  "core_admissions": 0
+}
