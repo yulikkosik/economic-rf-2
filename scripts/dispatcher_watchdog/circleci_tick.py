@@ -44,7 +44,7 @@ def main():
     opener=urllib.request.build_opener(NoRedirect())
     def api(path,body=None):
         req=urllib.request.Request(BASE+path,headers={**headers,"Content-Type":"application/json"},data=None if body is None else json.dumps(body).encode())
-        with opener.open(req,timeout=15) as r:
+        with opener.open(req,timeout=10) as r:
             raw=r.read(3000001)
             if len(raw)>3000000:raise ValueError("response size")
             return r.status,json.loads(raw) if raw else None
@@ -60,9 +60,10 @@ def main():
         if verdict!="dispatch_due":save();return
         # Invoke existing default-branch entry point; no modifications to main.
         # Dispatcher itself checks out the working branch and serializes work.
-        status,_=api("/actions/workflows/"+TARGET+"/dispatches",{"ref":"main"})
+        status,response=api("/actions/workflows/"+TARGET+"/dispatches",{"ref":"main"})
         if status not in (200,204):raise ValueError("unexpected dispatch response")
         report.update(status="dispatch_accepted",dispatch_sent=True,http_status=status)
+        if isinstance(response,dict) and isinstance(response.get("workflow_run_id"),int):report["github_run_id"]=response["workflow_run_id"]
     except urllib.error.HTTPError as e:report.update(status="blocked",http_status=e.code,reason="API rejected request; no retry")
     except (OSError,ValueError,KeyError,TypeError) as e:report.update(status="unconfirmed",reason=type(e).__name__+"; no retry; inspect GitHub log")
     save()

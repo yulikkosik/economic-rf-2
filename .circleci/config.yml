@@ -131,12 +131,14 @@ jobs:
       - image: cimg/python:3.12
     resource_class: small
     steps:
-      - exact_snapshot
       - run:
-          name: Check dispatcher and send at most one authorized trigger
+          name: Fetch exact scheduler script and send at most one authorized trigger
           command: |
-            cd source
-            timeout 90 python3 scripts/dispatcher_watchdog/circleci_tick.py ../scheduler-tick.json
+            set -euo pipefail
+            test "$CIRCLE_BRANCH" = "engie-chat-sync"
+            [[ "$CIRCLE_SHA1" =~ ^[0-9a-f]{40}$ ]]
+            curl --fail --silent --show-error --max-time 15 --max-filesize 32768 "https://raw.githubusercontent.com/yulikkosik/economic-rf-2/$CIRCLE_SHA1/scripts/dispatcher_watchdog/circleci_tick.py" -o circleci_tick.py
+            timeout 60 python3 circleci_tick.py scheduler-tick.json
       - store_artifacts:
           path: scheduler-tick.json
 workflows:

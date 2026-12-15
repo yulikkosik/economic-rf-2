@@ -1,0 +1,32 @@
+name: CircleCI guarded scheduler activation
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/circleci-scheduler-activation.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: circleci-scheduler-activation
+  cancel-in-progress: false
+jobs:
+  activate:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - name: One reverse pilot and conditional schedule creation
+        env:
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/dispatcher_watchdog/circleci_activate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scheduler-activation
+          path: scheduler-activation/
+          retention-days: 14
