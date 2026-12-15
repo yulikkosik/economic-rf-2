@@ -19,7 +19,7 @@ jobs:
         with:
           ref: engie-chat-sync
           persist-credentials: false
-      - name: One reverse pilot and conditional schedule creation
+      - name: Retest reviewed budget expiry and conditional schedule creation
         env:
           CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
           GH_TOKEN: ${{ github.token }}

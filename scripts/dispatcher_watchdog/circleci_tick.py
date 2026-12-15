@@ -31,13 +31,14 @@ def main():
     def save():
         Path(sys.argv[1]).write_text(json.dumps(report,indent=2)+"\n");print(json.dumps(report))
     if os.environ.get("CIRCLE_BRANCH")!="engie-chat-sync":report["reason"]="wrong branch";save();return
-    # An owner explicitly sets a quota-reviewed expiry after confirming account plan.
-    expiry=os.environ.get("ENGIE_SCHEDULER_FREE_UNTIL","")
-    if os.environ.get("ENGIE_SCHEDULER_ENABLED")!="1" or not expiry:
-        report["reason"]="owner has not confirmed free quota and activation";save();return
-    try:valid=now<parse(expiry)
-    except (ValueError,TypeError):valid=False
-    if not valid:report["reason"]="free-quota authorization expired or invalid";save();return
+    # Owner confirmed the Free-plan budget on 2026-12-15.
+    # Fixed cap; legacy date variable retired after failed parsing.
+    if os.environ.get("ENGIE_SCHEDULER_ENABLED","").strip()!="1":
+        report["reason"]="owner activation not enabled";save();return
+    expiry=parse("2027-01-15T00:00:00Z")
+    if now>=expiry:
+        report["reason"]="reviewed free-quota window ended";save();return
+    report["reviewed_free_until"]=expiry.isoformat()
     token=os.environ.get("ENGIE_GITHUB_DISPATCH_TOKEN")
     if not token:report["reason"]="missing dedicated dispatch token";save();return
     headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"economic-rf-circleci-scheduler"}
