@@ -1,0 +1,42 @@
+name: Resolve 2002 Q4 steel observation gap
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/steel-2002-press.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: steel-2002-press
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/external_workers/steel_2002_press.py "data/external_workers/steel_2002_press/runs/$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steel-2002-press-review
+          path: data/external_workers/steel_2002_press/runs/${{ github.run_id }}/
+          retention-days: 7
+      - name: Preserve source review
+        run: |
+          set -euo pipefail
+          git add -- "data/external_workers/steel_2002_press/runs/$GITHUB_RUN_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive targeted 2002 steel publication review'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep 3
+          done
+          exit 1
