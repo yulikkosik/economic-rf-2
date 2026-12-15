@@ -7,6 +7,7 @@ on:
       - 'data/external_workers/circleci/runs/**'
       - '.github/workflows/external-shared-queue.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -60,3 +61,9 @@ jobs:
             sleep 3
           done
           exit 1
+  review:
+    needs: plan
+    if: needs.plan.result == 'success' && github.ref == 'refs/heads/engie-chat-sync'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/external-incremental-routing.yml
