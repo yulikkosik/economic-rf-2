@@ -117,6 +117,17 @@
         ],
         "result": "330 первинних місячних FOB значень Бразилії, 130 повних клітинок EXPORT допущено в дослідницький шар із географією Бразилія (дзеркальні дані); 167→297/6230 (4,77%), 2 незалежно підтверджені без змін. 29 груднів відсутні, не заповнено; 8898 перевірок 10 файлів пройдено. UN Comtrade: 2 запити, 1 без даних, 1 HTTP429, решту не виконано. IMPORT CIF не допущено.",
         "report": "https://github.com/yulikkosik/economic-rf-2/blob/engie-chat-sync/reports/block0051/brazil_fob_admission_0124/admission.json"
+      },
+      "active_work": {
+        "id": "ANDROID-0126",
+        "status": "ПРАЦЮЄ",
+        "scope": "scripts/brazil_december_0126/, .github/workflows/brazil-december-0126.yml, data/brazil_december_0126/, reports/block0051/ тільки після перевірки, власний журнал/слот",
+        "tasks": [
+          "Один обмежений запит груднів 1997–2025 до Comex Stat",
+          "Звірка значень і відсутніх кварталів з попереднім архівом; допуск без імпутації",
+          "Перевірка відтворюваності основних таблиць"
+        ],
+        "limit": "1 запит, без платних API, main та GEMINI-0006"
       }
     },
     "astra": null,
