@@ -1,4 +1,4 @@
-name: Gemini coding and first evidence cell pilot
+name: Gemini programs autonomous table ingestion
 on:
   push:
     branches: [gemini-first-cell-pilot]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 jobs:
-  gemini:
+  gemini-programmer:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -14,13 +14,7 @@ jobs:
         with:
           ref: gemini-first-cell-pilot
           persist-credentials: true
-      - name: Reduce Gemini workspace context
-        run: |
-          mkdir -p /tmp/gemini-pilot-source
-          cp -a .git /tmp/gemini-pilot-source/.git
-          mkdir -p gemini-pilot
-          printf 'Only edit gemini-pilot/. Do not read unrelated files.\\n' > gemini-pilot/README.md
-      - name: Gemini researches and prepares one missing economic cell
+      - name: Gemini writes the SYSTEM code, not economic observations
         uses: google-github-actions/run-gemini-cli@v0.1.22
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -28,41 +22,19 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: gemini-3.5-flash-lite
-          prompt: "You are the Gemini coding and research agent. Your ONLY goal this run is ONE genuinely NEW economic observation for canonical table1.csv, not a test. Read reports/block0051/table1.csv and identify a currently blank cell, preferably STEEL 2026-11 or another non-SANCTION_ADD indicator. Research independent non-Russian-government sources using available network access. NEVER fabricate data, URLs or dates; check the actual source text and exact definition, period and units. Work only in gemini-pilot/. Write gemini-pilot/one_cell_candidate.csv with EXACTLY ONE row and columns indicator,period,value,source_url,source_path,observed_date,citation. Save a verbatim brief source excerpt with publication date and URL into gemini-pilot/source_evidence.txt, set source_path to gemini-pilot/source_evidence.txt. If no verifiable NEW cell, update gemini-pilot/blocked.json with exact blockers and do not produce a candidate. Do not modify main or canonical tables yourself, do not touch SANCTION_ADD, do not invoke Copilot, do not invent values. Report in Ukrainian."
-      - name: Run pilot tests and verify evidence
+          prompt: "You are ONLY the software engineer. Do NOT manually research or fill any economic cell. Write executable Python program gemini-pilot/auto_ingest.py and tests gemini-pilot/test_auto_ingest.py. Program runs WITHOUT Gemini/API keys. It automatically downloads a genuine independently sourced machine-readable monthly economic dataset from an international non-Russian-government provider, parses it, maps ONE missing observation to the existing reports/block0051/table1.csv canonical format, validates period, units, numeric value, HTTPS source and provenance, and safely writes exactly one new missing cell in a COPY of table1.csv at gemini-pilot/output/table1.csv. If source cannot be reached or mapping is not demonstrably correct, exit with explicit blocked report; never invent numbers or overwrite existing values. No Copilot. Do not touch SANCTION_ADD, main, or existing canonical tables. Make the script runnable via python gemini-pilot/auto_ingest.py. Your role is coding, not data research. Keep dependencies stdlib where possible."
+      - name: Test programmer output
         run: |
-          set -e
+          set -eu
+          test -f gemini-pilot/auto_ingest.py
           python -m unittest discover -s gemini-pilot -p 'test_*.py' -v
-          python - <<'PY'
-          from pathlib import Path
-          import json
-          p=Path('gemini-pilot/one_cell_candidate.csv')
-          b=Path('gemini-pilot/blocked.json')
-          assert p.exists() or b.exists(), 'Gemini produced neither verified candidate nor explicit blocker'
-          if p.exists():
-              import csv
-              rows=list(csv.DictReader(p.open()))
-              assert len(rows)==1, 'exactly one evidence cell required'
-              assert rows[0].get('source_url','').startswith('https://')
-              assert rows[0].get('source_path',''), 'repository source path required'\n              assert rows[0]['period'] and rows[0]['indicator'] and rows[0]['value'], 'required candidate fields missing'
-              assert Path(rows[0]['source_path']).exists(), 'source evidence path must exist'
-              print('ONE_CELL_CANDIDATE_VALIDATED')
-          else:
-              print('BLOCKED:',b.read_text()[:1200])
-          PY
-          git diff --name-only | grep -v '^gemini-pilot/' && exit 1 || true
-      - name: Save Gemini code and verified evidence to isolated branch
+          python -m py_compile gemini-pilot/auto_ingest.py
+      - name: Save system code only
         run: |
-          set -e
+          set -eu
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add gemini-pilot/
-          git diff --cached --quiet && { echo 'Gemini made no changes'; exit 1; }
-          git commit -m 'Gemini: isolated first-cell pilot with source validation'
+          git add gemini-pilot/auto_ingest.py gemini-pilot/test_auto_ingest.py
+          git diff --cached --quiet && { echo 'No new system code'; exit 1; }
+          git commit -m 'Gemini programs autonomous one-cell ingestion system'
           git push origin HEAD:gemini-first-cell-pilot
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gemini-first-cell-pilot-logs
-          path: gemini-artifacts/
-          if-no-files-found: warn
