@@ -1,0 +1,38 @@
+{
+  "code": "SANCTION_ADD",
+  "period": "2021-Q4",
+  "value": 11,
+  "unit": "од.",
+  "scope": "New individual/entity first listings in EU Regulation 269/2014 Annex I only",
+  "status": "verified_eu_legal_first_listings",
+  "snapshot_date": "2026-12-16",
+  "months": {
+    "2021-10": 8,
+    "2021-11": 0,
+    "2021-12": 3
+  },
+  "acts": [
+    {
+      "date": "2021-10-11",
+      "regulation": "2021/1791",
+      "new_people": 8,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1791",
+      "evidence": "Recital 5: eight individuals should be added; Article 1 adds annex persons; Annex entries 193–200."
+    },
+    {
+      "date": "2021-12-13",
+      "regulation": "2021/2193",
+      "new_people": 3,
+      "source": "https://eur-lex.europa.eu/eli/reg_impl/2021/2193/oj/eng",
+      "evidence": "Recital 2: three persons should be added; Article 1 adds persons listed in annex; Annex entries 201–203."
+    }
+  ],
+  "november_zero_basis": "Consolidated 269/2014 amendment vintages 2021-10-11 and 2021-12-13; no intervening Annex I addition identified; checked against secondary annex version chronology.",
+  "chronology_sources": [
+    "https://eur-lex.europa.eu/eli/reg/2014/269/2021-10-11/eng",
+    "https://eur-lex.europa.eu/eli/reg/2014/269/2021-12-13/eng",
+    "https://service.betterregulation.com/document/2014/05/29/640683"
+  ],
+  "method": "Manual review of EUR-Lex legal acts and 2021 Annex I amendment chronology; October 8 plus November 0 plus December 3 equals Q4 11; no Russian government data.",
+  "limitations": "Only targeted EU Regulation 269/2014 Annex I first listings, not all sanctions; manually transcribed legal summaries, not original PDF bytes; legal URLs are reproducible."
+}
