@@ -28,7 +28,7 @@ jobs:
               print('Copilot not assignable with current token:',err[:500])
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                   f.write('Copilot agent is not assignable with current repository permissions; no issue assigned.\\n')
-              raise SystemExit(0)
+              raise SystemExit(1)
           print('Copilot is assignable; testing existing issue 57')
           code,out,err=gh(f'repos/{repo}/issues/57','-X','POST','-f','assignees[]=copilot-swe-agent')
           if code:
