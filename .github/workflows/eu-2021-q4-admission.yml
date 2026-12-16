@@ -2,7 +2,7 @@ name: Admit verified EU 2021 Q4 single canonical cell
 on:
   push:
     branches: [engie-chat-sync]
-    paths: ['.github/workflows/eu-2021-q4-admission.yml']
+    paths: ['.github/workflows/eu-2021-q4-admission.yml', 'reports/block0051/verify_tables.mjs']
   workflow_dispatch:
 permissions: {}
 concurrency:
