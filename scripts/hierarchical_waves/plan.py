@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded, deterministic nested research-wave planner. No network, dispatch or admission."""
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -10,6 +11,30 @@ MAX_PARALLEL = 16
 TARGETS = {
     "STEEL": ("1991-Q1", "1991-Q2", "1991-Q3", "1991-Q4", "2002-Q4", "2026-11"),
 }
+
+def gaps_from_core(path, code="STEEL"):
+    """Read canonical grid without writing it; refuse unexpected uncovered periods."""
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    matches = [row for row in rows if row.get("code") == code]
+    if len(matches) != 1:
+        raise ValueError("Missing or duplicated core indicator")
+    row = matches[0]
+    allowed = set(TARGETS[code])
+    missing = [p for p in allowed if p not in row]
+    if missing:
+        raise ValueError("Missing canonical grid columns")
+    # The reviewed set must remain the complete gap set, not just an intersection.
+    uncovered = [p for p, value in row.items()
+                 if p and (p.endswith("-Q1") or p.endswith("-Q2")
+                           or p.endswith("-Q3") or p.endswith("-Q4")
+                           or (len(p) == 7 and p[4] == "-"))
+                 and value == ""]
+    if set(uncovered) != set(uncovered).intersection(allowed):
+        raise ValueError("New unreviewed gaps; update the approved target list")
+    if int(row["filled"]) + len(uncovered) != int(row["expected"]):
+        raise ValueError("Core coverage mismatch")
+    return [p for p in TARGETS[code] if row[p] == ""]
 
 def plan(code="STEEL", gaps=None, max_leaves=MAX_LEAVES):
     if code not in TARGETS:
@@ -82,13 +107,23 @@ def selftest():
         pass
     else:
         raise AssertionError("Invalid cap accepted")
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        pth = Path(d) / "table1.csv"
+        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\\n" +
+                       "STEEL,0,6," + ",".join([""] * 6) + "\\n")
+        assert gaps_from_core(pth) == list(TARGETS["STEEL"])
+        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\\n" +
+                       "STEEL,1,6,10," + ",".join([""] * 5) + "\\n")
+        assert len(gaps_from_core(pth)) == 5
     print("nested wave planner selftest: passed")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("plan", "selftest"))
+    parser.add_argument("--core", help="Read the current canonical table without modifying it")
     args = parser.parse_args()
     if args.command == "selftest":
         selftest()
     else:
-        print(json.dumps(plan(), ensure_ascii=False, indent=2))
+        print(json.dumps(plan(gaps=gaps_from_core(args.core) if args.core else None), ensure_ascii=False, indent=2))
