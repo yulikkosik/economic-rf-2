@@ -1,0 +1,28 @@
+{
+  "before": 382,
+  "after": 384,
+  "new_cells": 2,
+  "changes": [
+    {
+      "code": "SANCTION_ADD",
+      "period": "2021-Q1",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2022-01",
+      "value": 0,
+      "confirmed": true
+    }
+  ],
+  "confirmed_cells": 32,
+  "verification": {
+    "checks": 10022,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  },
+  "source_review": "reports/block0051/eu_two_cell_review.json",
+  "scope": "EU 269/2014 Annex I first listings only"
+}
