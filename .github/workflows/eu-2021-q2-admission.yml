@@ -1,0 +1,65 @@
+name: Admit verified EU 2021 Q2 single canonical cell
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/eu-2021-q2-admission.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: core-admission
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/engie-chat-sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - run: git fetch origin main
+      - name: Rebuild and check exactly one new cell
+        run: |
+          set -euo pipefail
+          node reports/block0051/build_tables.mjs
+          node reports/block0051/verify_tables.mjs > reports/block0051/verification.json
+          python3 scripts/engie_shared/render_status.py
+          python3 - <<'PY'
+          import csv,io,json,pathlib,subprocess
+          b=pathlib.Path("reports/block0051")
+          old=list(csv.DictReader(io.StringIO(subprocess.check_output(["git","show","HEAD:reports/block0051/table1.csv"],text=True))))
+          new=list(csv.DictReader((b/"table1.csv").open()))
+          assert len(old)==len(new)==38
+          changes=[]
+          for a,z in zip(old,new):
+              assert all(a[k]==z[k] for k in ["code","indicator","geography","unit","frequency","status","expected"])
+              if a["code"]!="SANCTION_ADD":assert a==z,("unexpected series change",a["code"])
+              else:
+                  assert int(z["confirmed"])==int(a["confirmed"])+1
+                  assert int(z["filled"])==int(a["filled"])+1
+              for k in list(a)[10:]:
+                  if a[k]==z[k]:continue
+                  assert a["code"]=="SANCTION_ADD" and k=="2021-Q2" and a[k]=="" and z[k]=="0",("unapproved change",a["code"],k)
+                  changes.append({"code":a["code"],"period":k,"value":int(z[k]),"confirmed":True})
+          assert changes==[{"code":"SANCTION_ADD","period":"2021-Q2","value":0,"confirmed":True}],changes
+          for name in ["table2.csv","table3.csv","table4.csv","model_candidates.csv"]:
+              assert (b/name).read_bytes()==subprocess.check_output(["git","show","HEAD:reports/block0051/"+name]),"forecast changed "+name
+          summary=json.loads((b/"summary.json").read_text())
+          before=sum(int(r["filled"]) for r in old)
+          assert summary["catalog_cells"]==before+1 and summary["catalog_expected"]==6230
+          assert summary["confirmed_cells"]==sum(int(r["confirmed"]) for r in old)+1
+          verification=json.loads((b/"verification.json").read_text());assert verification["all_passed"]
+          (b/"eu_2021_q2_admission.json").write_text(json.dumps({"before":before,"after":summary["catalog_cells"],"new_cells":1,"changes":changes,"confirmed_cells":summary["confirmed_cells"],"verification":verification,"source_review":"reports/block0051/eu_2021_q2_review.json","scope":"EU 269/2014 Annex I first listings only; not all sanctions"},indent=2)+"\n")
+          print("ADMITTED",1,"CORE",summary["catalog_cells"],"CHECKS",verification["checks"])
+          PY
+      - name: Commit exactly one approved change
+        run: |
+          set -euo pipefail
+          git add -- reports/block0051/{table1.csv,table1_auxiliary.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json,verification.json,eu_2021_q2_admission.json} docs/chat-history/ENGIE-STATUS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Admit one verified 2021 Q2 EU legal listing cell'
+          git push origin HEAD:engie-chat-sync
