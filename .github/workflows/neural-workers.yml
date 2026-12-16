@@ -15,9 +15,9 @@ jobs:
     timeout-minutes: 12
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        agent: [qwen, smollm]
+        agent: [qwen, smollm, qwen_large, smollm_large]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download verified public weights and execute actual archived-source review
+      - name: Execute second qualification with stronger models and strict evidence checks
         run: python scripts/neural_workers/worker.py "${{ matrix.agent }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -57,13 +57,13 @@ jobs:
           import os,json,pathlib
           p=pathlib.Path("data/neural_workers/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);p.mkdir(parents=True)
           rows=[]
-          for a in ("qwen","smollm"):
+          for a in ("qwen","smollm","qwen_large","smollm_large"):
               f=pathlib.Path("collected")/("neural-"+a)/"result.json"
               if not f.exists():continue
               r=json.loads(f.read_text())
               assert r["agent"]==a and r["core_admissions"]==0 and r["model_can_write"] is False
               rows.append(r)
-          s={"planned":2,"received":len(rows),"inference_verified":sum(r["status"] in ("qualified_for_candidate_review","inference_verified_quality_insufficient") for r in rows),"qualified":sum(r["status"]=="qualified_for_candidate_review" for r in rows),"core_admissions":0,"results":rows}
+          s={"planned":4,"received":len(rows),"inference_verified":sum(bool(r.get("tests")) for r in rows),"qualified":sum(r["status"]=="qualified_for_candidate_review" for r in rows),"core_admissions":0,"results":rows}
           (p/"summary.json").write_text(json.dumps(s,ensure_ascii=False,indent=2)+"\n");print(json.dumps(s,ensure_ascii=False))
           PY
           git add -- "data/neural_workers/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

@@ -8,9 +8,9 @@
     "provider": "public repository standard GitHub hosted CPU runners",
     "model_access": "public downloads only; no private context, credentials or direct repository writes",
     "admission": "candidate only; deterministic source proof and existing admission review required",
-    "status": "pilot_pending",
-    "max_model_jobs": 2,
-    "max_tests_per_job": 4,
+    "status": "second_qualification_pending",
+    "max_model_jobs": 4,
+    "max_tests_per_job": 6,
     "max_job_minutes": 12
   },
   "runtime": {
@@ -25,14 +25,35 @@
       "revision": "9217f5d",
       "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
       "role": "extract legal operations and economic evidence",
-      "status": "qualification_pending"
+      "status": "inference_observed_retest_required"
     },
     "smollm": {
       "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
       "revision": "593b5a2",
       "filename": "smollm2-360m-instruct-q8_0.gguf",
       "role": "independent candidate classification and cross-check",
+      "status": "inference_observed_quality_insufficient_retest"
+    },
+    "qwen_large": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51",
+      "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "role": "legal evidence extraction and classification",
+      "status": "qualification_pending"
+    },
+    "smollm_large": {
+      "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+      "revision": "2d4a76a",
+      "filename": "smollm2-1.7b-instruct-q4_k_m.gguf",
+      "role": "independent candidate classification and evidence cross-check",
       "status": "qualification_pending"
     }
+  },
+  "previous_run": {
+    "path": "data/neural_workers/runs/49749847178-1/summary.json",
+    "actual_inference_models": 2,
+    "completed_cases_per_model": 3,
+    "qualified": 0,
+    "blocker": "whitespace-sensitive selection; quality failures independently observed"
   }
 }
