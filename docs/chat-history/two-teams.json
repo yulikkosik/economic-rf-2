@@ -126,5 +126,19 @@
     "independence_rules": "unchanged",
     "new_paid_resources": "not_authorized",
     "main_branch_changes": "not_authorized"
+  },
+  "participants": {
+    "effective_date": "2026-12-16",
+    "active": [
+      "android",
+      "astra",
+      "github",
+      "circleci",
+      "existing_local_tools"
+    ],
+    "excluded": [
+      "gemini"
+    ],
+    "new_models": "subject_to_existing_data_first_policy_and_owner_authorization"
   }
 }

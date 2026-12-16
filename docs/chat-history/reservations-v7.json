@@ -406,5 +406,31 @@
       "finished_at": "2026-12-14",
       "reason": "Користувач передав програмування Android через вичерпання ліміту Work; не вважати виконаним."
     }
-  ]
+  ],
+  "participant_policy": {
+    "effective_date": "2026-12-16",
+    "active": [
+      "android",
+      "astra"
+    ],
+    "excluded": [
+      "gemini"
+    ],
+    "gemini_status": "excluded_by_owner_no_new_tasks",
+    "gemini_reactivation": "explicit_owner_authorization_only",
+    "server_workers": [
+      "github",
+      "circleci",
+      "existing_local_tools"
+    ],
+    "unassigned_backlog": [
+      {
+        "previous_id": "GEMINI-0006",
+        "code": "WAGE_DUE",
+        "status": "unassigned_incomplete",
+        "archive": "data/engie_shared/handoffs/gemini-0006-observations.csv",
+        "admission": "not_authorized_without_primary_source_review"
+      }
+    ]
+  }
 }
