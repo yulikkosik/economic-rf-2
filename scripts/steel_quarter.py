@@ -180,7 +180,7 @@ def apply(online):
                                    "verification.json")} | {Path("docs/chat-history/ENGIE-STATUS.md")}
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
-        run("git", "clone", "--quiet", "--local", "--no-checkout", ".", folder)
+        run("git", "clone", "--quiet", "--shared", "--no-checkout", ".", folder)
         run("git", "checkout", "--quiet", "--detach", head, cwd=tmp)
         run("node", BASE / "build_tables.mjs", cwd=tmp)
         check = run("node", BASE / "verify_tables.mjs", cwd=tmp)
