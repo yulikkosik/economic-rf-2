@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "eu_2021_scoped_first_listings_v1",
+  "code": "SANCTION_ADD",
+  "scope": "Regulation 269/2014 Annex I only, same scope as admitted 2014–2020 cells. Existing 2014 Q3 hold remains.",
+  "year": 2021,
+  "source_review": [
+    "https://eur-lex.europa.eu/eli/reg/2014/269/2021-12-13/eng",
+    "https://eur-lex.europa.eu/eli/reg_impl/2021/1791/oj/eng",
+    "https://eur-lex.europa.eu/eli/reg_impl/2021/2193/oj/eng",
+    "https://eur-lex.europa.eu/eli/reg_impl/2021/446/oj/eng",
+    "https://eur-lex.europa.eu/eli/reg_impl/2021/1464/oj/eng"
+  ],
+  "sources": {
+    "snapshot": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02014R0269-20211213",
+    "march": "https://eur-lex.europa.eu/eli/reg_impl/2021/446/oj/eng/pdf",
+    "september": "https://eur-lex.europa.eu/eli/reg_impl/2021/1464/oj/eng/pdf",
+    "october": "https://eur-lex.europa.eu/eli/reg_impl/2021/1791/oj/eng/pdf",
+    "december": "https://eur-lex.europa.eu/eli/reg_impl/2021/2193/oj/eng/pdf"
+  },
+  "amendments": [
+    "2021/446",
+    "2021/1464",
+    "2021/1791",
+    "2021/2193"
+  ],
+  "events": {
+    "2021-10-11": 8,
+    "2021-12-13": 3
+  },
+  "months": {
+    "2021-01": 0,
+    "2021-02": 0,
+    "2021-03": 0,
+    "2021-04": 0,
+    "2021-05": 0,
+    "2021-06": 0,
+    "2021-07": 0,
+    "2021-08": 0,
+    "2021-09": 0,
+    "2021-10": 8,
+    "2021-11": 0,
+    "2021-12": 3
+  },
+  "quarters": {
+    "2021-Q1": 0,
+    "2021-Q2": 0,
+    "2021-Q3": 0,
+    "2021-Q4": 11
+  },
+  "limits": "One attempt for this recipe revision; 5 source URLs maximum; stop on first access, extraction or verification failure; no paid resources; no generic automatic approval. Archive source PDF text and hashes; require all proofs and exact table delta before publication."
+}

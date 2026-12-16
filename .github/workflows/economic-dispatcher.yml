@@ -23,6 +23,7 @@ jobs:
       count: ${{ steps.plan.outputs.count }}
       source_sha: ${{ steps.plan.outputs.sha }}
       admission_first: ${{ steps.plan.outputs.admission_first }}
+      productive_ready: ${{ steps.plan.outputs.productive_ready }}
       parallel: ${{ steps.plan.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/admission_queue/queue.py plan > "$RUNNER_TEMP/admission-first.json"
+          python3 scripts/dispatcher/productive_backlog.py selftest
+          python3 scripts/dispatcher/productive_backlog.py plan > "$RUNNER_TEMP/productive.json"
           python scripts/dispatcher/source_policy.py > "$RUNNER_TEMP/plan.json"
           python - <<'PY'
           import json,os,pathlib
@@ -40,6 +43,8 @@ jobs:
           p=json.loads((tmp/"plan.json").read_text())
           a=json.loads((tmp/"admission-first.json").read_text())
           ready=len(a["ready_cells"])
+          productive=json.loads((tmp/"productive.json").read_text())
+          print("Productive fallback:",productive)
           # Local checks before catalog-only retrieval; preserve exact plan membership.
           p["matrix"]["include"].sort(key=lambda g: (g["id"].startswith("source_"), -max(p["inventory"][t]["priority"] for t in g["tasks"]),g["id"]))
           parallel=max(1,min(16,len(p["matrix"]["include"])))
@@ -49,6 +54,7 @@ jobs:
                   f.write(k+"="+json.dumps(v,separators=(",",":"))+"\n")
               f.write("count="+str(len(p["pending"]))+"\n")
               f.write("admission_first="+str(ready>0).lower()+"\n")
+              f.write("productive_ready="+str(ready==0 and productive["ready"]).lower()+"\n")
               f.write("parallel="+str(parallel)+"\n")
           msg="Fresh tasks: %d; cached: %d; retry deferred: %d; workers: %d"%(len(p["pending"]),len(p["cached"]),len(p["deferred"]),len(p["matrix"]["include"]))
           print(msg)
@@ -58,7 +64,7 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   work:
     needs: plan
-    if: ${{ needs.plan.outputs.count != '0' && needs.plan.outputs.admission_first != 'true' }}
+    if: ${{ needs.plan.outputs.count != '0' && needs.plan.outputs.admission_first != 'true' && needs.plan.outputs.productive_ready != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     strategy:
@@ -83,7 +89,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [plan, work]
-    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && needs.plan.outputs.count != '0' && needs.work.result == 'success' }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && needs.plan.outputs.productive_ready != 'true' && needs.plan.outputs.count != '0' && needs.work.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -123,7 +129,7 @@ jobs:
 
   evidence_index:
     needs: [plan, work, publish]
-    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && (needs.publish.result == 'success' || needs.plan.outputs.count == '0') }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.admission_first != 'true' && needs.plan.outputs.productive_ready != 'true' && (needs.publish.result == 'success' || needs.plan.outputs.count == '0') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -218,3 +224,31 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/methodology-packets.yml
+
+  productive_archive:
+    needs: plan
+    if: needs.plan.outputs.productive_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: core-admission
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          git fetch origin main
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils; fi
+          python3 scripts/dispatcher/productive_backlog.py selftest
+          python3 scripts/dispatcher/productive_backlog.py run
+          if test -z "$(git status --porcelain)"; then exit 0; fi
+          git add -- data/dispatcher/productive_runs reports/block0051/{build_tables.mjs,verify_tables.mjs,table1.csv,table1_auxiliary.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json,verification.json} docs/chat-history/ENGIE-STATUS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Productive archive fallback: verified admission or blocked receipt"
+          git push origin HEAD:engie-chat-sync
