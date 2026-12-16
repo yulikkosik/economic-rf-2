@@ -1,0 +1,112 @@
+[
+  {
+    "period": "2024-09",
+    "observed_dates": [
+      "2024-09-09",
+      "2024-09-16"
+    ],
+    "missing_mondays": [
+      "2024-09-02",
+      "2024-09-23",
+      "2024-09-30"
+    ],
+    "quote_count": 2,
+    "sample_mean_rub_l": "58.68",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2024-12",
+    "observed_dates": [
+      "2024-12-09"
+    ],
+    "missing_mondays": [
+      "2024-12-02",
+      "2024-12-16",
+      "2024-12-23",
+      "2024-12-30"
+    ],
+    "quote_count": 1,
+    "sample_mean_rub_l": "59.88",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2025-05",
+    "observed_dates": [
+      "2025-05-19"
+    ],
+    "missing_mondays": [
+      "2025-05-05",
+      "2025-05-12",
+      "2025-05-26"
+    ],
+    "quote_count": 1,
+    "sample_mean_rub_l": "61.57",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2025-06",
+    "observed_dates": [
+      "2025-06-09"
+    ],
+    "missing_mondays": [
+      "2025-06-02",
+      "2025-06-16",
+      "2025-06-23",
+      "2025-06-30"
+    ],
+    "quote_count": 1,
+    "sample_mean_rub_l": "61.72",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2026-05",
+    "observed_dates": [
+      "2026-05-04"
+    ],
+    "missing_mondays": [
+      "2026-05-11",
+      "2026-05-18",
+      "2026-05-25"
+    ],
+    "quote_count": 1,
+    "sample_mean_rub_l": "69.14",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2026-06",
+    "observed_dates": [
+      "2026-06-22"
+    ],
+    "missing_mondays": [
+      "2026-06-01",
+      "2026-06-08",
+      "2026-06-15",
+      "2026-06-29"
+    ],
+    "quote_count": 1,
+    "sample_mean_rub_l": "74.17",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  },
+  {
+    "period": "2026-08",
+    "observed_dates": [
+      "2026-08-17",
+      "2026-08-31"
+    ],
+    "missing_mondays": [
+      "2026-08-03",
+      "2026-08-10",
+      "2026-08-24"
+    ],
+    "quote_count": 2,
+    "sample_mean_rub_l": "80.955",
+    "core_admitted": false,
+    "reason": "end-of-period quotes; not a verified weighted monthly station sample"
+  }
+]

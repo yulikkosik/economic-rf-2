@@ -1,0 +1,12 @@
+{
+  "recipe": "fuel_quote_coverage_v1",
+  "code": "PETROL_PRICE",
+  "core_admissions": 0,
+  "status": "review_candidates",
+  "source": "data/price_research/runs/49320166440-1/fuel_consolidated.csv",
+  "source_sha256": "093e22b1dc82d97ee153ec1a17451ef836216bf369ff6a1e79bf0891c3bbbd2c",
+  "candidate_sha256": "9cf67e5aa7671f2a31c9480e54e0fa6ee7641295cf86ede09533db5348d35a5e",
+  "input_rows": 53,
+  "candidate_rows": 7,
+  "reason": "candidate evidence only; no verified national definition or full source provenance"
+}
