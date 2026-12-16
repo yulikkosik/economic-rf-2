@@ -1,5 +1,5 @@
 {
-  "checks": 9981,
+  "checks": 9993,
   "all_passed": true,
   "files_verified": 10,
   "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."

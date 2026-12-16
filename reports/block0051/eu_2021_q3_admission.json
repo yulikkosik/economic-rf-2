@@ -1,0 +1,22 @@
+{
+  "before": 380,
+  "after": 381,
+  "new_cells": 1,
+  "changes": [
+    {
+      "code": "SANCTION_ADD",
+      "period": "2021-Q3",
+      "value": 0,
+      "confirmed": true
+    }
+  ],
+  "confirmed_cells": 29,
+  "verification": {
+    "checks": 9993,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  },
+  "source_review": "reports/block0051/eu_2021_q3_review.json",
+  "scope": "EU 269/2014 Annex I first listings only; not all sanctions"
+}
