@@ -20,6 +20,10 @@ jobs:
           ref: engie-chat-sync
           fetch-depth: 0
           persist-credentials: false
+      - name: Compile data-path Python scripts before running audits
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/dispatcher/productivity_diagnostic.py scripts/dispatcher/pipeline.py scripts/dispatcher/incremental.py scripts/admission_queue/queue.py scripts/admission_queue/integration_test.py
       - name: Verify source-to-core boundary without network
         run: |
           set -euo pipefail
@@ -69,7 +73,8 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write('## Independent path audit\n')
               f.write(f"Canonical: {d['core_filled']}/{d['core_expected']}; reviewed packages: {d['approved_package_count']}\n\n")
-              f.write('An isolated synthetic end-to-end test is NOT real source admission.\n')
+              f.write(f"Generic admission supports {d['generic_admission_supported_count']}/38 indicators; specialized adapters needed for {d['specialized_adapter_required_count']}.\\n\\n")
+              f.write('An isolated synthetic end-to-end test is NOT real source admission.\\n')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
