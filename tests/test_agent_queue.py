@@ -104,6 +104,16 @@ class Queue(unittest.TestCase):
                 [{"filename": "adapter"}], [{"filename": "new", "previous_filename": q.GUIDE}]]):
             self.assertIsNone(q.reserve(self.db, 0, q.conflicts(), "a"))
 
+    def test_pr_path_boundaries(self):
+        self.t.update(owner="astra", files=["scripts/foo"])
+        for path in ("scripts/foo/bar.py", "scripts", "scripts/foo"):
+            with self.subTest(path=path):
+                db = copy.deepcopy(self.db)
+                self.assertIsNone(q.reserve(db, 0, {path}, "a", self.t["id"]))
+                self.assertEqual(db, self.db)
+        blocked = {"scripts/foobar/bar.py", "scripts/foo.py", "script"}
+        self.assertIs(q.reserve(self.db, 0, blocked, "a", self.t["id"]), self.t)
+
     def test_no_admission(self):
         self.t["confirmed_new_cells"] = 1
         with self.assertRaises(ValueError):

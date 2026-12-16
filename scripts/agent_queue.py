@@ -77,6 +77,10 @@ def record(db, t, status, now, outcome):
                              attempt=t["attempts"], run_url=t["run_url"]))
 
 
+def paths_overlap(left, right):
+    return left == right or left.startswith(right + "/") or right.startswith(left + "/")
+
+
 def reserve(db, now, blocked, run, requested=None):
     validate(db)
     for t in db["tasks"]:
@@ -89,7 +93,9 @@ def reserve(db, now, blocked, run, requested=None):
     for t in sorted(db["tasks"], key=lambda x: (x["priority"], x["id"])):
         if t["status"] not in {"queued", "awaiting_human_launch"}:
             continue
-        if not set(t["prerequisites"]) <= done or set(t["files"]) & blocked:
+        if not set(t["prerequisites"]) <= done:
+            continue
+        if any(paths_overlap(path, other) for path in t["files"] for other in blocked):
             continue
         if requested and requested != t["id"]:
             continue
