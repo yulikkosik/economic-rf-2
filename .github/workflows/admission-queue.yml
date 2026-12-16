@@ -66,6 +66,11 @@ jobs:
           else
             git diff --exit-code -- reports/block0051/{table1.csv,table1_auxiliary.csv,table2.csv,table3.csv,table4.csv,model_candidates.csv,gaps.csv,quarantine.csv,lineage.csv,summary.json} docs/chat-history/ENGIE-STATUS.md
           fi
+          # A zero-delta audit must not create a new commit or trigger more CI.
+          if [ "$n" -eq 0 ]; then
+            echo "No reviewed observations admitted: canonical table unchanged; checkpoint kept in job log."
+            exit 0
+          fi
           git add -- "data/admission_queue/runs/${GITHUB_RUN_ID}-1"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
