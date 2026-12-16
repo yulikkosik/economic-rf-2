@@ -60,18 +60,21 @@ jobs:
           assert len(rows)==38 and sum(int(r["filled"]) for r in rows)==s["catalog_cells"]
           pending=len(p["ready_cells"])
           print("CORE",s["catalog_cells"],"/",s["catalog_expected"],"CONFIRMED",s["confirmed_cells"],"READY",pending)
-          if pending:
-              print("BLOCKED: reviewed queue still has cells; investigate admission failure")
-              raise SystemExit(1)
           baseline=int(os.environ["BASELINE_CELLS"])
           # Require two new canonical cells during THIS run, not cumulative historic growth.
           admitted=s["catalog_cells"]-baseline
           print("STRICT_ADMISSION_TARGET",2,"ACTUAL_NEW_CELLS",admitted)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"### Autonomous research → admission status\\n\\nCore: **{s['catalog_cells']} / {s['catalog_expected']}**; independently confirmed: **{s['confirmed_cells']}**; reviewed queue ready: **{pending}**.\\n\\n")
+              f.write(f"Actual new cells in this run: **{admitted}** (target: 2).\\n\\n")
+              if pending:
+                  f.write("**Blocked:** reviewed cells remain in the queue; investigate admission failure.\\n")
+              if admitted<2:
+                  f.write("**Blocked:** fewer than two new canonical cells. Research alone is not admission.\\n")
+              if pending==0 and admitted<2:
+                  f.write("No reviewed candidates ready; source discovery did not yield admissible core observations.\\n")
+          if pending:
+              raise SystemExit("ADMISSION_FAILED: reviewed queue contains unadmitted cells")
           if admitted<2:
               raise SystemExit("ADMISSION_FAILED: fewer than two new canonical cells; research-only run is NOT successful")
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
-              f.write(f"### Autonomous research → admission status\n\nCore: **{s['catalog_cells']} / {s['catalog_expected']}**; independently confirmed by project: **{s['confirmed_cells']}**; ready reviewed queue: **{pending}**.\n\n")
-              f.write("Two new cells are required for a successful run; research alone is insufficient.\n")
-              if pending==0:
-                  f.write("\nNo reviewed candidates ready: source discovery did not lead to an admissible core observation in this cycle.\n")
           PY
