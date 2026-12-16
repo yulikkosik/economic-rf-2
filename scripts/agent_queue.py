@@ -1,6 +1,7 @@
 """One bounded tick. Only a successful fast-forward push grants a lease."""
 import argparse
 import copy
+import hashlib
 import json
 import re
 import secrets
@@ -21,6 +22,18 @@ def require(ok):
         raise ValueError("invalid queue or transition")
 
 
+def smoke():
+    return dict(id="43-smoke", owner="github-actions", priority=1, status="queued",
+                files=[GUIDE], acceptance_tests=["queue-guide"], prerequisites=[],
+                attempts=0, lease=None, pr=None, run_url=None, outcome=None,
+                confirmed_new_cells=0)
+
+
+def spec(t):
+    fields = ("id", "owner", "files", "acceptance_tests", "prerequisites")
+    return hashlib.sha256(json.dumps([t[k] for k in fields]).encode()).hexdigest()
+
+
 def validate(db):
     require(db["version"] == 1 and len(db["tasks"]) <= 100)
     ids = set()
@@ -39,6 +52,7 @@ def validate(db):
         require(isinstance(t["prerequisites"], list))
         require({"pr", "run_url", "outcome"} <= t.keys())
         if t["status"] == "leased":
+            require(t["lease"]["spec"] == spec(t))
             require(t["lease"]["token"] and isinstance(t["lease"]["expiry"], int))
         else:
             require(t["lease"] is None)
@@ -47,6 +61,14 @@ def validate(db):
     require(sum(t["status"] == "leased" for t in db["tasks"]) <= 1)
     for t in db["tasks"]:
         require(set(t["prerequisites"]) <= ids - {t["id"]})
+
+
+    remaining = {t["id"]: set(t["prerequisites"]) for t in db["tasks"]}
+    while remaining:
+        ready = [i for i, deps in remaining.items() if deps.isdisjoint(remaining)]
+        require(ready)
+        for i in ready:
+            del remaining[i]
 
 
 def record(db, t, status, now, outcome):
@@ -80,7 +102,7 @@ def reserve(db, now, blocked, run, requested=None):
         require(t["attempts"] < 3)
         t["attempts"] += 1
         t["run_url"] = run
-        t["lease"] = dict(token=secrets.token_hex(16), expiry=now + (3600 if requested else 300))
+        t["lease"] = dict(spec=spec(t), token=secrets.token_hex(16), expiry=now + (3600 if requested else 300))
         record(db, t, "leased", now, "reserved")
         return t
 
@@ -131,12 +153,15 @@ def publish(db):
     command("git", "push", "origin", "HEAD:refs/heads/" + BASE)
 
 
-def tick(run, requested=None, complete=None, demo=False):
+def tick(run, requested=None, complete=None, demo=False, failed=False):
     db = json.loads(QUEUE.read_text())
     validate(db)
+    if demo:
+        db = dict(version=1, tasks=[smoke()], events=[])
     before = copy.deepcopy(db)
     if complete:
-        finish(db, requested, complete, int(time.time()), True)
+        require(any(t["id"] == requested and t["owner"] != "github-actions" for t in db["tasks"]))
+        finish(db, requested, complete, int(time.time()), not failed)
         publish(db)
         return
     plans = json.loads(V7.read_text())["plans"]
@@ -148,6 +173,8 @@ def tick(run, requested=None, complete=None, demo=False):
         # Read-only check of the guide introduced by this PR, in a disposable clone.
         blocked.discard(GUIDE)
     t = reserve(db, int(time.time()), blocked, run, requested)
+    if requested and not t:
+        raise RuntimeError("claim unavailable, do not start")
     if db != before:
         publish(db)
     if t and not requested:
@@ -165,6 +192,7 @@ if __name__ == "__main__":
     parser.add_argument("--run")
     parser.add_argument("--claim")
     parser.add_argument("--complete")
+    parser.add_argument("--failed", action="store_true")
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
     require(not command("git", "status", "--porcelain"))
@@ -175,4 +203,7 @@ if __name__ == "__main__":
         require(remote.removesuffix(".git") == "https://github.com/" + REPO)
         require(command("git", "rev-parse", "HEAD") ==
                 command("git", "ls-remote", "origin", "refs/heads/" + BASE).split()[0])
-    tick(args.run, args.claim, args.complete, args.demo)
+    require(not args.failed or args.complete)
+    require(args.complete or (args.run and re.fullmatch(
+        "https://github[.]com/" + REPO + r"/(actions/runs|pull|issues)/[0-9]+", args.run)))
+    tick(args.run, args.claim, args.complete, args.demo, args.failed)

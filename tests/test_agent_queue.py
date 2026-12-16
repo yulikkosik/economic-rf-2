@@ -11,11 +11,33 @@ from scripts import agent_queue as q
 
 class Queue(unittest.TestCase):
     def setUp(self):
-        self.db = json.loads(q.QUEUE.read_text())
+        self.db = dict(version=1, tasks=[q.smoke()], events=[])
         self.t = self.db["tasks"][0]
         self.db["tasks"] = [self.t]
         self.db["events"] = []
         self.t.update(status="queued", attempts=0, lease=None, prerequisites=[])
+
+    def test_checked_in_queue(self):
+        q.validate(json.loads(q.QUEUE.read_text()))
+
+    def test_manual_failure_and_frozen_scope(self):
+        self.t["owner"] = "astra"
+        q.reserve(self.db, 0, set(), "a", self.t["id"])
+        self.t["files"].append("another")
+        with self.assertRaises(ValueError):
+            q.validate(self.db)
+        self.t["files"].pop()
+        q.finish(self.db, self.t["id"], self.t["lease"]["token"], 1, False)
+        self.assertEqual(self.t["status"], "failed")
+
+    def test_dependencies_and_cycle(self):
+        other = dict(q.smoke(), id="second", priority=0, prerequisites=[self.t["id"]])
+        self.db["tasks"].append(other)
+        self.t["prerequisites"] = ["second"]
+        with self.assertRaises(ValueError):
+            q.validate(self.db)
+        self.t["prerequisites"] = []
+        self.assertIs(q.reserve(self.db, 0, set(), "a"), self.t)
 
     def test_two_contenders(self):
         with tempfile.TemporaryDirectory() as directory:
