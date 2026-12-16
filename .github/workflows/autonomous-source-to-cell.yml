@@ -1,0 +1,57 @@
+name: Autonomous source-to-cell research controller
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/autonomous-source-to-cell.yml']
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-source-to-cell
+  cancel-in-progress: false
+jobs:
+  discover_review_and_admit:
+    permissions:
+      contents: write
+      actions: write
+    uses: ./.github/workflows/economic-dispatcher.yml
+  verify_real_outcome:
+    needs: discover_review_and_admit
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - name: Check published core against reviewed queue and report truthful delta
+        run: |
+          set -euo pipefail
+          python3 scripts/admission_queue/queue.py plan > "$RUNNER_TEMP/plan.json"
+          node reports/block0051/verify_tables.mjs > "$RUNNER_TEMP/verify.json"
+          python3 - <<'PY'
+          import csv,json,os,pathlib,subprocess
+          b=pathlib.Path("reports/block0051")
+          s=json.loads((b/"summary.json").read_text())
+          p=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"plan.json").read_text())
+          v=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"verify.json").read_text())
+          assert v["all_passed"] and s["catalog_expected"]==6230
+          with (b/"table1.csv").open() as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==38 and sum(int(r["filled"]) for r in rows)==s["catalog_cells"]
+          pending=len(p["ready_cells"])
+          print("CORE",s["catalog_cells"],"/",s["catalog_expected"],"CONFIRMED",s["confirmed_cells"],"READY",pending)
+          if pending:
+              print("BLOCKED: reviewed queue still has cells; investigate admission failure")
+              raise SystemExit(1)
+          if s["catalog_cells"]<4:
+              raise SystemExit("Invalid core count")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"### Autonomous research → admission status\n\nCore: **{s['catalog_cells']} / {s['catalog_expected']}**; independently confirmed by project: **{s['confirmed_cells']}**; ready reviewed queue: **{pending}**.\n\n")
+              f.write("Four new cells is a target, never a fabricated quota. Source discovery or methodology rejection cannot count as admission.\n")
+          PY
