@@ -22,17 +22,25 @@ def diagnose():
     approved = registry.get("approved", [])
     if not isinstance(approved, list):
         raise ValueError("Invalid admission queue")
-    # The source dispatcher is intentionally research-only; a successful source fetch\n    # does not imply a reviewed package or an admissible observation.\n    blockers = []
+    # The source dispatcher is intentionally research-only; a successful source fetch
+    # does not imply a reviewed package or an admissible observation.
+    blockers = []
     if not approved:
         blockers.append("no_reviewed_packages_in_admission_queue")
     if zero:
         blockers.append("indicators_with_zero_coverage")
+    if not approved and zero:
+        blockers.append("source_to_admission_pipeline_not_connected")
     return {"status": "blocked" if blockers else "ready_for_admission_review",
             "core_filled": filled, "core_expected": EXPECTED,
             "core_coverage_pct": round(100*filled/EXPECTED, 4),
             "core_confirmed": confirmed,
             "zero_indicators": zero, "zero_indicator_count": len(zero),
-            "approved_package_count": len(approved),\n            "generic_admission_supported_codes": sorted({"FED_SPEND","FED_REVENUE","OIL_OUTPUT","GAS_OUTPUT","REFINING","CORP_FAILURES","CASH_WITHDRAWALS"}),\n            "generic_admission_supported_count": 7,\n            "specialized_adapter_required_count": 31,\n            "blockers": blockers,
+            "approved_package_count": len(approved),
+            "generic_admission_supported_codes": sorted({"FED_SPEND","FED_REVENUE","OIL_OUTPUT","GAS_OUTPUT","REFINING","CORP_FAILURES","CASH_WITHDRAWALS"}),
+            "generic_admission_supported_count": 7,
+            "specialized_adapter_required_count": 31,
+            "blockers": blockers,
             "next_action": "obtain and independently review source observations; do not repeat catalog-only tasks",
             "core_admissions": 0}
 
