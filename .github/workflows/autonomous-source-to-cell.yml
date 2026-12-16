@@ -71,7 +71,7 @@ jobs:
               raise SystemExit("ADMISSION_FAILED: fewer than two new canonical cells; research-only run is NOT successful")
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
               f.write(f"### Autonomous research → admission status\n\nCore: **{s['catalog_cells']} / {s['catalog_expected']}**; independently confirmed by project: **{s['confirmed_cells']}**; ready reviewed queue: **{pending}**.\n\n")
-              f.write("Four new cells is a target, never a fabricated quota. Source discovery or methodology rejection cannot count as admission.\n")
+              f.write("Two new cells are required for a successful run; research alone is insufficient.\n")
               if pending==0:
                   f.write("\nNo reviewed candidates ready: source discovery did not lead to an admissible core observation in this cycle.\n")
           PY
