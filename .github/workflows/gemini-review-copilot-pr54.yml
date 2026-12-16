@@ -1,0 +1,39 @@
+name: Gemini independent review of Copilot PR 54
+on:
+  push:
+    branches: [gemini-review-copilot-pr54]
+    paths: ['.github/workflows/gemini-review-copilot-pr54.yml']
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: copilot/benchmark-b1-evidence-validator
+          persist-credentials: false
+      - name: Independently execute Copilot tests
+        run: |
+          python -m unittest discover -s benchmarks/b1/copilot -p 'test_*.py' -v 2>&1 | tee /tmp/copilot-tests.log
+      - name: Gemini independent security and correctness review
+        uses: google-github-actions/run-gemini-cli@v0.1.22
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: gemini-3.5-flash-lite
+          prompt: "Review ONLY Copilot PR #54 code in benchmarks/b1/copilot/evidence_validator.py, test_evidence_validator.py, and README.md. Independently audit correctness, CSV parsing edge cases, security, invalid encodings, excessive field size, malformed inputs, and missing tests. Do not edit any files or run network commands. Report concrete findings with file and line numbers, severity, reproduction steps, and recommended fixes. Distinguish confirmed defects from hypotheses. Respond in Ukrainian."
+      - name: Archive review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-review-copilot-pr54
+          path: |
+            gemini-artifacts/stdout.log
+            gemini-artifacts/stderr.log
+          if-no-files-found: warn
+          retention-days: 7
