@@ -23,7 +23,7 @@ jobs:
       - name: Compile data-path Python scripts before running audits
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/dispatcher/productivity_diagnostic.py scripts/dispatcher/pipeline.py scripts/dispatcher/incremental.py scripts/admission_queue/queue.py scripts/admission_queue/integration_test.py
+          python3 -m py_compile scripts/dispatcher/productivity_diagnostic.py scripts/dispatcher/pipeline.py scripts/dispatcher/incremental.py scripts/admission_queue/queue.py scripts/admission_queue/integration_test.py scripts/admission_queue/core_delta_guard.py
       - name: Verify source-to-core boundary without network
         run: |
           set -euo pipefail
