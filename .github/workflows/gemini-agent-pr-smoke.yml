@@ -1,5 +1,8 @@
 name: Gemini coding agent draft PR smoke
 on:
+  push:
+    branches: [gemini-agent-pr-smoke]
+    paths: ['.github/workflows/gemini-agent-pr-smoke.yml']
   workflow_dispatch:
 permissions:
   contents: write
