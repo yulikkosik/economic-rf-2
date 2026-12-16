@@ -2,7 +2,7 @@
 """Independent EU legal-source retrieval and conservative one-cell candidate extractor.
 Does not infer zero from missing documents. Never changes canonical tables without review.
 """
-import csv, hashlib, json, pathlib, re, urllib.parse, urllib.request
+import csv, hashlib, json, pathlib, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -57,7 +57,11 @@ def verify_act_identity(page, act):
     if not re.search(r"(?:%s|%s|%s)"%(identifier,reverse,celex),page,re.I):
         raise ValueError("SOURCE_WRONG_ACT: legal act identifier missing in original document")
 
-def main():
+def enforce_admission_gate(result, validate_only=False):
+    if not validate_only and result["new_cells"]<1:
+        raise SystemExit("NO_NEW_CELL: canonical admission requires at least one new cell")
+
+def main(validate_only=False):
     review=json.loads(REVIEW.read_text())
     assert review["period"]=="2022-09" and review["value"]==3
     assert [x["act"] for x in review["sources"]]==["2022/1446","2022/1529"]
@@ -82,9 +86,13 @@ def main():
         rows=[r for r in csv.DictReader(f) if r["code"]=="SANCTION_ADD"]
     if len(rows)!=1:raise ValueError("ambiguous SANCTION_ADD row in Table #1")
     row=rows[0]
-    result={"time":datetime.now(timezone.utc).isoformat(),"candidate":{"code":"SANCTION_ADD","period":"2022-09","value":3},"primary_evidence":evidence,"existing_cell":row["2022-09"],"new_cells":0,"status":"already_present" if row["2022-09"]=="3" else "requires_new_admission","scope":"Independent source fetch; not proof of complete monthly EU amendment coverage"}
+    result={"time":datetime.now(timezone.utc).isoformat(),"candidate":{"code":"SANCTION_ADD","period":"2022-09","value":3},"primary_evidence":evidence,"existing_cell":row["2022-09"],"new_cells":0,"mode":"source_validation_only_not_admission" if validate_only else "admission_candidate_check","status":"already_present" if row["2022-09"]=="3" else "requires_new_admission","scope":"Independent source fetch; not proof of complete monthly EU amendment coverage"}
     pathlib.Path("autonomous-evidence").mkdir(exist_ok=True)
     pathlib.Path("autonomous-evidence/result.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result))
-    if result["existing_cell"]:raise SystemExit("NO_NEW_CELL: reviewed source is already admitted; never double-count")
-if __name__=="__main__":main()
+    enforce_admission_gate(result,validate_only)
+if __name__=="__main__":
+    args=sys.argv[1:]
+    if args not in ([],["--validate-only"]):
+        raise SystemExit("usage: autonomous_legal_source.py [--validate-only]")
+    main(validate_only=args==["--validate-only"])

@@ -84,6 +84,12 @@ class AutonomousLegalSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SOURCE_WRONG_ACT"):
             source.verify_act_identity(page, "2022/1529")
 
+    def test_zero_new_cells_fail_admission_but_source_validation_is_not_admission(self):
+        receipt = {"new_cells": 0, "existing_cell": "3"}
+        with self.assertRaisesRegex(SystemExit, "requires at least one new cell"):
+            source.enforce_admission_gate(receipt)
+        source.enforce_admission_gate(receipt, validate_only=True)
+
 
 if __name__ == "__main__":
     unittest.main()
