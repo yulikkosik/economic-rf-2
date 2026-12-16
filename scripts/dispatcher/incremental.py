@@ -100,7 +100,19 @@ def collect(plan):
             if m["status"]=="audited":audits.append(m)
     if len(audits)!=38 or sum(m["expected"] for m in audits)!=6230:raise ValueError("incomplete core audit")
     legacy.write(out/"gap_priority.csv",["code","expected","filled","confirmed","missing"],[(m["code"],m["expected"],m["filled"],m["confirmed"],m["missing"]) for m in sorted(audits,key=lambda m:-m["missing"])])
+    # A successful HTTP request is not a successful economic observation.
+    source_manifests=[verify(e,t) for t,e in state.items()
+                      if t.startswith("source_") and t in inv and e["key"]==inv[t]["key"]]
+    catalog_only=[m["task"] for m in source_manifests if m.get("status")=="catalog_retrieved" and not m.get("rows")]
+    extracts=[m for m in source_manifests if m.get("status")=="research_extract" and int(m.get("rows",0))>0]
+    source_metrics={"catalog_only_sources":sorted(catalog_only),
+                    "catalog_only_count":len(catalog_only),
+                    "extracted_source_rows":sum(int(m["rows"]) for m in extracts),
+                    "extracted_source_tasks":[m["task"] for m in extracts],
+                    "new_core_cells":0,
+                    "productivity_status":"no_new_core_admissions"}
     report={"version":VERSION,"planned_tasks":len(inv),"fresh_tasks":len(received),"cached_tasks":len(plan["cached"]),"deferred_tasks":len(plan["deferred"]),"failed_tasks":[t for t,m in received.items() if m["status"]=="failed"],"core_expected":6230,"core_filled":sum(m["filled"] for m in audits),"core_confirmed":sum(m["confirmed"] for m in audits),"core_admissions":0,"checkpoint_refs":{t:e["run"] for t,e in state.items()},"scope":"Checkpoint reuse only; no new independent data admission."}
+    report.update(source_metrics)
     legacy.dump(out/"summary.json",report);legacy.dump(STATE,{"version":VERSION,"tasks":state})
     print(json.dumps(report))
 if __name__=="__main__":
