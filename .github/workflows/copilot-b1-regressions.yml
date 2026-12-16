@@ -1,0 +1,16 @@
+name: Copilot B1 independent regression checks
+on:
+  push:
+    branches: [review/copilot-b1-regression-tests]
+    paths: ['.github/workflows/copilot-b1-regressions.yml', 'benchmarks/b1/copilot/test_review_regressions.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run original and independent tests
+        run: python -m unittest discover -s benchmarks/b1/copilot -p 'test_*.py' -v
