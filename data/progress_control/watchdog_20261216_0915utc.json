@@ -1,0 +1,60 @@
+{
+  "checked_utc": "2026-12-16T09:15:40Z",
+  "branch": "engie-chat-sync",
+  "head": "b0da0cc3055f7b8b545e684c82ada08a9ebd2de9",
+  "core": {
+    "filled": 379,
+    "expected": 6230,
+    "coverage_pct": 6.0835,
+    "confirmed": 27,
+    "nonempty_indicators": 3
+  },
+  "progress": {
+    "last_core_change_utc": "2026-12-16T04:56:40Z",
+    "last_1h_delta": 0,
+    "last_3h_delta": 0,
+    "previous_3h_delta": 8,
+    "last_6h_delta": 8,
+    "last_24h_delta": "not independently established",
+    "three_hour_rate_cells_per_hour": 0
+  },
+  "admission": {
+    "approved_packages": 0,
+    "last_run": 49761307195,
+    "conclusion": "success",
+    "actual_delta": 0,
+    "checks": 9969
+  },
+  "github": {
+    "latest_core_ci": 49761307096,
+    "conclusion": "success",
+    "latest_independent_audit": 49760469969,
+    "conclusion_audit": "success",
+    "last_dispatch_run": 49760323310,
+    "dispatch_completed_utc": "2026-12-16T09:07:47Z",
+    "dispatch_conclusion": "success",
+    "active_dispatchers_seen": 0,
+    "watchdog_triggered": false,
+    "watchdog_reason": "last successful dispatcher <20 minutes old; do not duplicate"
+  },
+  "circleci": {
+    "saved_receipts": [
+      "data/external_workers/circleci/runs/c22d5af4-402b-4e0a-9e0e-727d17a989ff/receipt.json",
+      "data/external_workers/circleci/runs/756b3587-dda4-4068-a411-708bc1d5febf/receipt.json"
+    ],
+    "saved_core_admissions": 0,
+    "live_account_status": "not verified",
+    "credit_balance": "not verified"
+  },
+  "evidence": {
+    "indexed_records": 55506,
+    "exact_duplicate_groups": 839,
+    "core_admissions": 0,
+    "source_health_access_denied": 21,
+    "source_health_redirect_block": 12
+  },
+  "diagnosis": "No new independently reviewed numeric package; catalog-only extraction and methodological mismatch; technical CI success not growth",
+  "actions": "No backup dispatch or repeated source extraction; retained data-first allocation 60/25/10/5 as no new verified admissible candidate; report checkpoint only",
+  "next_review": "Re-evaluate on new approved packet, source scope proof, or dispatcher age >20min with all guard conditions; preserve main and source restrictions",
+  "tests": "Existing GitHub 49761307195: 9969 checks passed; no new local code patch or tests in this review."
+}
