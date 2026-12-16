@@ -1,0 +1,10 @@
+{
+  "status": "candidate_extract",
+  "rows": 356,
+  "source_sha256": "df8c6bd8f3df0a6686ede2ed4090ab9181143b65104ef3b4413633f8895cc97c",
+  "core_admissions": 0,
+  "task": "trade_candidates",
+  "files": {
+    "core_trade_candidates.csv": "9d5c7e5bfcada7f6021b7f76c5008fe16c65662f82d4302382035151d995ec84"
+  }
+}
