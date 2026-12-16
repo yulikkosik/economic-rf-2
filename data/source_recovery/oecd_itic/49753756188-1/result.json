@@ -1,0 +1,606 @@
+{
+  "status": "metadata_retrieved_review_required",
+  "source_url": "https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.SDD.TPS/DSD_ITIC@DF_ITIC/1.1?references=all",
+  "request_limit": 1,
+  "requests": 1,
+  "core_admissions": 0,
+  "purpose": "Check dimensions, codes and provenance attributes before requesting bilateral data; no modeled values treated as facts.",
+  "observed_utc": "2026-12-16T08:29:29.690012+00:00",
+  "sha256": "62eb516a6064caa6f3815d74bcb5b043843d7c5af79410d60627ff7fcde42841",
+  "dimensions": [
+    {
+      "id": "REF_AREA",
+      "position": "1",
+      "refs": [
+        {
+          "id": "REF_AREA",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_AREA",
+          "version": "1.3",
+          "agencyID": "OECD",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "COUNTERPART_AREA",
+      "position": "2",
+      "refs": [
+        {
+          "id": "COUNTERPART_AREA",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_AREA",
+          "version": "1.3",
+          "agencyID": "OECD",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "MEASURE",
+      "position": "3",
+      "refs": [
+        {
+          "id": "MEASURE",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_MEASURE",
+          "version": "1.0",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "PRODUCT_TYPE",
+      "position": "4",
+      "refs": [
+        {
+          "id": "PRODUCT_TYPE",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_PRODUCT_TYPE",
+          "version": "1.0",
+          "agencyID": "OECD",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "COMM_HS2017",
+      "position": "5",
+      "refs": [
+        {
+          "id": "COMM_HS2017",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_PRODUCT_HS2017",
+          "version": "1.0",
+          "agencyID": "OECD",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "FREQ",
+      "position": "6",
+      "refs": [
+        {
+          "id": "FREQ",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_FREQ",
+          "version": "2.1",
+          "agencyID": "SDMX",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "UNIT_MEASURE",
+      "position": "7",
+      "refs": [
+        {
+          "id": "UNIT_MEASURE",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_UNIT_MEASURE",
+          "version": "1.14",
+          "agencyID": "OECD",
+          "class": "Codelist"
+        }
+      ]
+    },
+    {
+      "id": "TIME_PERIOD",
+      "position": "8",
+      "refs": [
+        {
+          "id": "TIME_PERIOD",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "REF_AREA"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "COUNTERPART_AREA"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "MEASURE"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "PRODUCT_TYPE"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "COMM_HS2017"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "FREQ"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "UNIT_MEASURE"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "REF_AREA"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "COUNTERPART_AREA"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "MEASURE"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "PRODUCT_TYPE"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "COMM_HS2017"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "FREQ"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "position": null,
+      "refs": [
+        {
+          "id": "UNIT_MEASURE"
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "id": "OBS_STATUS",
+      "position": null,
+      "refs": [
+        {
+          "id": "OBS_STATUS",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_OBS_STATUS",
+          "version": "2.2",
+          "agencyID": "SDMX",
+          "class": "Codelist"
+        },
+        {
+          "id": "OBS_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "METHODOLOGY_TYPE",
+      "position": null,
+      "refs": [
+        {
+          "id": "METHODOLOGY_TYPE",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_METHODOLOGY_TYPE",
+          "version": "1.0",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Codelist"
+        },
+        {
+          "id": "OBS_VALUE"
+        }
+      ]
+    },
+    {
+      "id": "UNIT_MULT",
+      "position": null,
+      "refs": [
+        {
+          "id": "UNIT_MULT",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_UNIT_MULT",
+          "version": "1.1",
+          "agencyID": "SDMX",
+          "class": "Codelist"
+        },
+        {
+          "id": "REF_AREA"
+        },
+        {
+          "id": "COUNTERPART_AREA"
+        },
+        {
+          "id": "MEASURE"
+        },
+        {
+          "id": "PRODUCT_TYPE"
+        },
+        {
+          "id": "COMM_HS2017"
+        },
+        {
+          "id": "FREQ"
+        },
+        {
+          "id": "UNIT_MEASURE"
+        }
+      ]
+    },
+    {
+      "id": "DECIMALS",
+      "position": null,
+      "refs": [
+        {
+          "id": "DECIMALS",
+          "agencyID": "OECD.SDD.TPS",
+          "class": "Concept"
+        },
+        {
+          "id": "CL_DECIMALS",
+          "version": "1.0",
+          "agencyID": "SDMX",
+          "class": "Codelist"
+        },
+        {
+          "id": "REF_AREA"
+        },
+        {
+          "id": "COUNTERPART_AREA"
+        },
+        {
+          "id": "MEASURE"
+        },
+        {
+          "id": "PRODUCT_TYPE"
+        },
+        {
+          "id": "COMM_HS2017"
+        },
+        {
+          "id": "FREQ"
+        },
+        {
+          "id": "UNIT_MEASURE"
+        }
+      ]
+    }
+  ],
+  "codelists": [
+    {
+      "id": "CL_AREA",
+      "selected_codes": [
+        {
+          "id": "EST",
+          "names": [
+            "إستونيا",
+            "Estonia",
+            "Estonie"
+          ]
+        },
+        {
+          "id": "CHE",
+          "names": [
+            "سويسرا",
+            "Switzerland",
+            "Suisse"
+          ]
+        },
+        {
+          "id": "BRA",
+          "names": [
+            "البرازيل",
+            "Brazil",
+            "Brésil"
+          ]
+        },
+        {
+          "id": "RUS",
+          "names": [
+            "روسيا",
+            "Russia",
+            "Russie"
+          ]
+        },
+        {
+          "id": "A",
+          "names": [
+            "America",
+            "Amérique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_PRODUCT_HS2017",
+      "selected_codes": [
+        {
+          "id": "_T",
+          "names": [
+            "Total",
+            "Total"
+          ]
+        },
+        {
+          "id": "HS17_0801",
+          "names": [
+            "Nuts, edible; coconuts, brazil nuts and cashew nuts, fresh or dried, whether or not shelled or peeled",
+            "Noix de coco, noix du Brésil et noix de cajou, fraîches ou sèches, même sans leurs coques ou décortiquées."
+          ]
+        },
+        {
+          "id": "HS17_080121",
+          "names": [
+            "Nuts, edible; brazil nuts, fresh or dried, in shell",
+            "Noix du Brésil, fraîches ou sèches, en coques"
+          ]
+        },
+        {
+          "id": "HS17_080122",
+          "names": [
+            "Nuts, edible; brazil nuts, fresh or dried, shelled",
+            "Noix du Brésil, fraîches ou sèches, sans coques"
+          ]
+        },
+        {
+          "id": "HS17_0802",
+          "names": [
+            "Nuts (excluding coconuts, brazils and cashew nuts); fresh or dried, whether or not shelled or peeled",
+            "Autres fruits à coques, frais ou secs, même sans leurs coques ou décortiqués."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_PRODUCT_TYPE",
+      "selected_codes": [
+        {
+          "id": "_T",
+          "names": [
+            "Total - all products",
+            "Total - tous les produits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_UNIT_MEASURE",
+      "selected_codes": [
+        {
+          "id": "EST",
+          "names": [
+            "Establishments",
+            "Établissements"
+          ]
+        },
+        {
+          "id": "BRL",
+          "names": [
+            "Brazilian real",
+            "Réal brésilien"
+          ]
+        },
+        {
+          "id": "CHE",
+          "names": [
+            "WIR euro",
+            "Euro WIR"
+          ]
+        },
+        {
+          "id": "RC",
+          "names": [
+            "Reported currency",
+            "Devise déclarée"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E",
+          "names": [
+            "Percentage of total support estimate",
+            "Pourcentage de l'estimation du soutien total"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E_ALL",
+          "names": [
+            "Percentage of total support estimate for all countries",
+            "Pourcentage de l'estimation du soutien total pour tous les pays"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E_PRDC",
+          "names": [
+            "Percentage of producer support estimate",
+            "Pourcentage de l'estimation du soutien aux producteurs"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E_PRDC_ALL",
+          "names": [
+            "Percentage of producer support estimate for all countries",
+            "Pourcentage de l'estimation du soutien aux producteurs pour tous les pays"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E_GN_SRV",
+          "names": [
+            "Percentage of general services support estimate",
+            "Pourcentage de l'estimation du soutien aux services d'intérêt général"
+          ]
+        },
+        {
+          "id": "PT_SUPP_E_GN_SRV_ALL",
+          "names": [
+            "Percentage of general services support estimate for all countries",
+            "Pourcentage de l'estimation du soutien aux services d'intérêt général pour tous les pays"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_MEASURE",
+      "selected_codes": []
+    },
+    {
+      "id": "CL_METHODOLOGY_TYPE",
+      "selected_codes": []
+    },
+    {
+      "id": "CL_DECIMALS",
+      "selected_codes": []
+    },
+    {
+      "id": "CL_FREQ",
+      "selected_codes": [
+        {
+          "id": "A",
+          "names": [
+            "Annual",
+            "Annuelle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_OBS_STATUS",
+      "selected_codes": [
+        {
+          "id": "A",
+          "names": [
+            "Normal value",
+            "Valeur normale"
+          ]
+        },
+        {
+          "id": "E",
+          "names": [
+            "Estimated value",
+            "Valeur estimée"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL_UNIT_MULT",
+      "selected_codes": []
+    }
+  ]
+}
