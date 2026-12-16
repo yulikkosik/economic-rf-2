@@ -1,0 +1,22 @@
+{
+  "url": "https://www.levada.ru/indikatory/sotsialno-ekonomicheskie-indikatory/",
+  "final_host": "www.levada.ru",
+  "bytes": 169925,
+  "sha256": "09a20224d462714fa6f40c3ddb82ca748425c5544c0930b53fc563fe598f2c6e",
+  "content_type": "text/html; charset=UTF-8",
+  "etag": null,
+  "last_modified": null,
+  "retrieved": "2026-12-16T08:49:47.074911+00:00",
+  "targets": [
+    "REAL_INCOME",
+    "EMP_RATE",
+    "BUY_POWER"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "Левада-Центр : Социально-экономические индикаторы",
+  "task": "source_levada",
+  "files": {}
+}
