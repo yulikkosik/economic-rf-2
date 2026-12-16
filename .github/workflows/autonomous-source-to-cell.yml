@@ -13,17 +13,31 @@ concurrency:
   group: autonomous-source-to-cell
   cancel-in-progress: false
 jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.count.outputs.cells }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - id: count
+        run: |
+          echo "cells=$(python3 -c 'import json;print(json.load(open("reports/block0051/summary.json"))["catalog_cells"])')" >> "$GITHUB_OUTPUT"
   discover_review_and_admit:
+    needs: baseline:
     permissions:
       contents: write
       actions: write
     uses: ./.github/workflows/economic-dispatcher.yml
   verify_real_outcome:
-    needs: discover_review_and_admit
+    needs: [baseline, discover_review_and_admit]
     if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      BASELINE_CELLS: ${{ needs.baseline.outputs.cells }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,11 +63,8 @@ jobs:
           if pending:
               print("BLOCKED: reviewed queue still has cells; investigate admission failure")
               raise SystemExit(1)
-          before=json.loads(subprocess.check_output(["git","show","HEAD:reports/block0051/summary.json"],text=True))["catalog_cells"]
-          # Baseline is persisted per successful admission, not inferred from research job success.
-          # For this first strict cycle require exactly two genuinely new cells compared with
-          # the last accepted baseline (384). Never count an unchanged table as success.
-          baseline=384
+          baseline=int(os.environ["BASELINE_CELLS"])
+          # Require two new canonical cells during THIS run, not cumulative historic growth.
           admitted=s["catalog_cells"]-baseline
           print("STRICT_ADMISSION_TARGET",2,"ACTUAL_NEW_CELLS",admitted)
           if admitted<2:
