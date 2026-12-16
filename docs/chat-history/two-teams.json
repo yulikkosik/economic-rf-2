@@ -109,17 +109,17 @@
       "recovery"
     ],
     "deferred": [
-      "new_neural_network_models",
       "forecasting_ensembles",
-      "infrastructure_expansion_not_needed_for_table1"
+      "infrastructure_expansion_not_needed_for_table1",
+      "new_forecast_neural_network_models"
     ]
   },
   "current_priority": {
     "effective_date": "2026-12-15",
     "phase": "finish_existing_integration_then_fill_table1",
     "supersedes": "previous infrastructure expansion priority",
-    "existing_tools_only": true,
-    "new_neural_network_integration": "deferred_until_user_confirmed_near_complete_table1",
+    "existing_tools_only": false,
+    "new_neural_network_integration": "owner_authorized_work_agents_only_candidate_qualification",
     "forecast_model_development": "deferred_until_user_confirmed_sufficient_actual_series",
     "table1": "primary",
     "resource_policy": "All available research resources go to existing integration, then actual numeric observations and evidence-based admission; infrastructure work limited to direct blockers and essential maintenance.",
@@ -139,6 +139,6 @@
     "excluded": [
       "gemini"
     ],
-    "new_models": "subject_to_existing_data_first_policy_and_owner_authorization"
+    "new_models": "work_agents_authorized; candidate-only qualification required; Gemini excluded"
   }
 }

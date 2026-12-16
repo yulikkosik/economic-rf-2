@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "owner_authorization": "2026-12-16: підключай мережі",
+  "policy": {
+    "gemini_excluded": true,
+    "paid_api": false,
+    "forecast_models": false,
+    "provider": "public repository standard GitHub hosted CPU runners",
+    "model_access": "public downloads only; no private context, credentials or direct repository writes",
+    "admission": "candidate only; deterministic source proof and existing admission review required",
+    "status": "pilot_pending",
+    "max_model_jobs": 2,
+    "max_tests_per_job": 4,
+    "max_job_minutes": 12
+  },
+  "runtime": {
+    "tag": "b13358",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz",
+    "sha256": "ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821",
+    "size": 24399188
+  },
+  "models": {
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5d",
+      "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "role": "extract legal operations and economic evidence",
+      "status": "qualification_pending"
+    },
+    "smollm": {
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+      "revision": "593b5a2",
+      "filename": "smollm2-360m-instruct-q8_0.gguf",
+      "role": "independent candidate classification and cross-check",
+      "status": "qualification_pending"
+    }
+  }
+}
