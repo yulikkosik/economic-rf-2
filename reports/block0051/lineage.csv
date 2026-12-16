@@ -2289,3 +2289,5 @@ ROMIR_FMCG_INDEX,2024-04,216.4,січень 2019=100,https://t.me/s/romir_real/9
 ROMIR_FMCG_INDEX,2024-05,220.6,січень 2019=100,https://romir.ru/feed/deflyator-pribavil-v-mae-42-pp,private_panel_not_national_CPI,2026-12-14,published 2024-06-27; FMCG only
 ROMIR_FMCG_INDEX,2024-08,227.7,січень 2019=100,https://romir.ru/feed/deflyator-pribavil-v-avguste-01,private_panel_not_national_CPI,2026-12-14,published 2024-09-16; FMCG only
 ROMIR_FMCG_INDEX,2024-09,231,січень 2019=100,https://romir.ru/feed/deflyator-pribavil-v-sentyabre-14,private_panel_not_national_CPI,2026-12-14,published 2024-10-17; FMCG only
+SANCTION_ADD,2022-10,37,од.,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1906,reviewed_eu_legal_first_listings,2026-12-16,EU primary act; 30 persons + 7 entities; manual transcription; source bytes not archived
+SANCTION_ADD,2022-10,4,од.,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1985,reviewed_eu_legal_first_listings,2026-12-16,EU primary act; 3 persons + 1 entity; manual transcription; source bytes not archived
