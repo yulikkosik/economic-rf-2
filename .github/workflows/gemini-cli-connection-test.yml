@@ -29,5 +29,5 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          gemini_model: gemini-2.5-flash
+          gemini_model: gemini-3.5-flash-lite
           prompt: "Read the repository README and briefly describe the project in Ukrainian. Do not modify files, create commits, open pull requests, or execute commands that change the repository."
