@@ -1,0 +1,22 @@
+{
+  "before": 384,
+  "after": 385,
+  "new_cells": 1,
+  "changes": [
+    {
+      "code": "SANCTION_ADD",
+      "period": "2022-09",
+      "value": 3,
+      "confirmed": true
+    }
+  ],
+  "confirmed_cells": 33,
+  "verification": {
+    "checks": 10027,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  },
+  "source_review": "reports/block0051/eu_2022_sep_review.json",
+  "scope": "EU 269/2014 Annex I first listings only"
+}
