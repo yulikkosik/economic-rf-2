@@ -1,0 +1,21 @@
+{
+  "url": "https://data.mendeley.com/datasets/wt93jy5f2x/1",
+  "final_host": "data.mendeley.com",
+  "bytes": 123213,
+  "sha256": "85f812e00c32717ff59294cd5e23750cd20ac7b7a96666f6188212189cd70246",
+  "content_type": "text/html; charset=utf-8",
+  "etag": "W/\"1e14d-wOVKcDTW2MWfUQdW8UVWkGyhxAk\"",
+  "last_modified": null,
+  "retrieved": "2026-12-16T08:17:25.751160+00:00",
+  "targets": [
+    "CPI_YOY",
+    "RETAIL_REAL"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "Household applicances prices from a Russian online marketplace - Mendeley Data",
+  "task": "source_prices_old",
+  "files": {}
+}

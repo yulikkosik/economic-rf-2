@@ -1,0 +1,20 @@
+{
+  "url": "https://www.novatek.ru/common/upload/doc/Novatek_FS_12m2025_ENG.pdf",
+  "final_host": "www.novatek.ru",
+  "bytes": 1785499,
+  "sha256": "f1e32777cd9a3dcfcd383119afb7604a2a33482c9767d21ab7c0fc2f959d2520",
+  "content_type": "application/pdf",
+  "etag": "\"698c2901-1b3e9b\"",
+  "last_modified": "Wed, 11 Feb 2026 07:00:17 GMT",
+  "retrieved": "2026-12-16T08:17:27.871708+00:00",
+  "targets": [
+    "CORP_DEBT",
+    "GAS_OUTPUT"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "task": "source_novatek",
+  "files": {}
+}

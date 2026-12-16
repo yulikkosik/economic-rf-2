@@ -1,0 +1,22 @@
+{
+  "url": "https://energyandcleanair.org/",
+  "final_host": "energyandcleanair.org",
+  "bytes": 485378,
+  "sha256": "4640bf966e78d5a0c0bd313c18834d9325c6f6259ab37f8817f30f2b4ca7c902",
+  "content_type": "text/html; charset=UTF-8",
+  "etag": null,
+  "last_modified": null,
+  "retrieved": "2026-12-16T08:17:27.570490+00:00",
+  "targets": [
+    "OIL_OUTPUT",
+    "EXPORT",
+    "FED_REVENUE"
+  ],
+  "status": "catalog_retrieved",
+  "core_admissions": 0,
+  "scope": "candidate source; primary provenance and definitions require audit",
+  "rows": 0,
+  "title": "Centre for Research on Energy and Clean Air",
+  "task": "source_crea",
+  "files": {}
+}
