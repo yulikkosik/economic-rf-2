@@ -1,0 +1,62 @@
+name: Gemini coding and first evidence cell pilot
+on:
+  push:
+    branches: [gemini-first-cell-pilot]
+    paths: ['.github/workflows/gemini-first-cell-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gemini-first-cell-pilot
+          persist-credentials: true
+      - name: Gemini fixes isolated code and prepares one real cell
+        uses: google-github-actions/run-gemini-cli@v0.1.22
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: gemini-3.5-flash-lite
+          prompt: "You are the ONLY coding agent for this pilot; do not invoke Copilot. Inspect docs/chat-history/ENGIE.md, coordination-protocol.md, reservations-v7.json and ENGIE-STATUS.md first. Work ONLY inside gemini-pilot/ (new directory). Write Python program gemini-pilot/first_cell.py that safely validates a local CSV candidate row with required indicator, period, numeric value, https source URL, observed date, independent source evidence citation, and rejects fabricated/missing provenance. Write unittest tests. Find ONE actual pre-existing independently sourced and verified economic observation from repository data, excluding SANCTION_ADD (reserved by Android), and write gemini-pilot/one_cell_candidate.csv containing exactly one validated observation with traceable original repository source path and URL. Never invent numbers, dates or URLs. If no eligible observation exists, write gemini-pilot/blocked.json explaining precisely why and DO NOT write a fake cell. Do not modify canonical tables, main, other agents' scopes, or PR54. Do not commit or push yourself. Reply in Ukrainian."
+      - name: Run pilot tests and verify evidence
+        run: |
+          set -e
+          python -m unittest discover -s gemini-pilot -p 'test_*.py' -v
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('gemini-pilot/one_cell_candidate.csv')
+          b=Path('gemini-pilot/blocked.json')
+          assert p.exists() or b.exists(), 'Gemini produced neither verified candidate nor explicit blocker'
+          if p.exists():
+              import csv
+              rows=list(csv.DictReader(p.open()))
+              assert len(rows)==1, 'exactly one evidence cell required'
+              assert rows[0].get('source_url','').startswith('https://')
+              assert rows[0].get('source_path',''), 'repository source path required'
+              assert Path(rows[0]['source_path']).exists(), 'source evidence path must exist'
+              print('ONE_CELL_CANDIDATE_VALIDATED')
+          else:
+              print('BLOCKED:',b.read_text()[:1200])
+          PY
+          git diff --name-only | grep -v '^gemini-pilot/' && exit 1 || true
+      - name: Save Gemini code and verified evidence to isolated branch
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gemini-pilot/
+          git diff --cached --quiet && { echo 'Gemini made no changes'; exit 1; }
+          git commit -m 'Gemini: isolated first-cell pilot with source validation'
+          git push origin HEAD:gemini-first-cell-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemini-first-cell-pilot-logs
+          path: gemini-artifacts/
+          if-no-files-found: warn
