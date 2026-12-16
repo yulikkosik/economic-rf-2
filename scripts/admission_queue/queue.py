@@ -2,6 +2,7 @@
 import csv, hashlib, json, re, sys
 from collections import defaultdict
 from decimal import Decimal
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -48,6 +49,10 @@ def catalog(root):
 def facts(root):
     h,r=read(root/"reports/block0051/table1.csv")
     need(len(r)==38 and len(h[10:])==183 and len({x["code"] for x in r})==38,"table identity")
+    need(len(set(h))==len(h),"duplicate table column")
+    for row in r:
+        need(None not in row and None not in row.values(),"table row width")
+        need(0 <= int(row["confirmed"]) <= int(row["filled"]) <= int(row["expected"]),"coverage bounds")
     need(sum(int(x["expected"]) for x in r)==6230,"denominator")
     for x in r:need(sum(bool(x[p]) for p in h[10:])==int(x["filled"]),"filled mismatch")
     return h[10:],{x["code"]:x for x in r}
@@ -68,10 +73,14 @@ def validate(root,registry,cat):
         need(text(review.get("reviewer"),3) and text(review.get("method"),30) and text(review.get("limitations"),20),"review record incomplete")
         need(https(j.get("source_url")) and isinstance(j.get("snapshot_date"),str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}",j["snapshot_date"]),"source/date")
         ev=j.get("evidence",[]);need(isinstance(ev,list) and 1<=len(ev)<=12,"pinned source evidence required")
-        for e in ev:pinned(root,e)
+        date.fromisoformat(j["snapshot_date"])
+        for e in ev:
+            need(pinned(root,e).stat().st_size > 0,"empty evidence")
+        need(len({e["sha256"] for e in ev}) == len(ev),"duplicate evidence")
         data=pinned(root,j.get("observations"))
         h,rows=read(data);need(h==["period","value","zero_documented"] and 1<=len(rows)<=431,"monthly observations schema/count")
         for r in rows:
+            need(None not in r and None not in r.values(),"observation row width")
             m=r["period"];need(MONTH.fullmatch(m) and "1991-01"<=m<="2026-11","month outside calendar")
             v=value(r["value"]);need(r["zero_documented"] in ("true","false") and (v!=0 or r["zero_documented"]=="true"),"undocumented zero")
             if code=="CORP_FAILURES":need(v==v.to_integral_value(),"bankruptcy count not integer")
