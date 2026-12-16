@@ -1,0 +1,2 @@
+indicator,period,value,unit,source_url,observed_date,citation,source_type,verification_status,notes
+STEEL,2025,67900,thousand tonnes,https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/,2026-12-16,"World Steel Association, World Steel in Figures 2026, Major steel-producing countries, Russia 2025: 67.9 million tonnes",industry_association,independent_source_estimate,"Annual cross-check only; canonical STEEL series is monthly, so DO NOT count as new table1 cell; reported as estimate, not independently audited raw output"
