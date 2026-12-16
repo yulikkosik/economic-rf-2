@@ -1,0 +1,86 @@
+{
+  "month": {
+    "url": "https://raw.githubusercontent.com/kmlebedev/clickhouse-import-rosstat/1d137f91c54aea096278fe0cbf4a2e2d63429635/minfin/testdata/Prilozhenie_3_dannye_109-111_mes_202610.xlsx",
+    "original": "https://minfin.gov.ru/common/upload/library/2026/10/main/Prilozhenie_3_dannye_109-111_%E2%80%94_mes.xlsx",
+    "sha256": "f88b5bc12a597af9f0e413f4a21b2aa60cc9862b51ff6a48210a505df8932dfb",
+    "published_at": "2026-10-09",
+    "retrieved_at": "2026-12-12"
+  },
+  "page": {
+    "url": "https://raw.githubusercontent.com/kmlebedev/clickhouse-import-rosstat/45dbefa3a053fc5e9d07d910a3b213afaf5c3bb7/minfin/testdata/fedbud_page.html",
+    "original": "https://minfin.gov.ru/ru/statistics/fedbud/execute",
+    "sha256": "4abb79f597285bda06f3b1d2bfd7db3eae1222bdae91142fc3fa3d1629649ebd",
+    "published_at": "2026-10-19",
+    "retrieved_at": "2026-12-12"
+  },
+  "annual": {
+    "url": "https://raw.githubusercontent.com/akitaonrails/worldreports/9eff75e2025e3a656c99e3ea2163eafc2de3ef3f/countries/russia/data/fiscal/federal_budget_from_minfin.csv",
+    "original": "https://minfin.gov.ru/common/upload/library/2026/05/main/Prilozhenie_3_dannye_109-111_%E2%80%94_god.xlsx",
+    "sha256": "89a1ec7457275d2e38cdd446ef67fdb5364cd1f002c5efd54452266003ef53be",
+    "published_at": "2026-10-25",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng0": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2025/06/16/gotov-dengi-letom.md",
+    "original": "https://novayagazeta.ru/articles/2025/06/16/gotov-dengi-letom",
+    "sha256": "76b1c5573c5aea211f439803dad7a25184a2650f00ee06608de49b20fb62495f",
+    "published_at": "2025-06-16",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng1": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2025/06/04/napravo-poidesh-poteriaesh-a-nalevo-idti-nelzia.md",
+    "original": "https://novayagazeta.ru/articles/2025/06/04/napravo-poidesh-poteriaesh-a-nalevo-idti-nelzia",
+    "sha256": "8908e2548ef487ef291b83c57d93132e7fe63e578dcc3769d08927eec7736335",
+    "published_at": "2025-06-04",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng2": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2025/08/18/defitsit-biudzheta-infliatsiia-chetyrekhdnevka-tsifro-kartochnaia-sistema.md",
+    "original": "https://novayagazeta.ru/articles/2025/08/18/defitsit-biudzheta-infliatsiia-chetyrekhdnevka-tsifro-kartochnaia-sistema",
+    "sha256": "ee605056e64429575c66181850c7f72f3f591b50fbac11c0bc8dd322d1522d19",
+    "published_at": "2025-08-18",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng3": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2025/09/11/skinutsia-na-trillion.md",
+    "original": "https://novayagazeta.ru/articles/2025/09/11/skinutsia-na-trillion",
+    "sha256": "48c1945f6c2dc65f6948a3b522573c76bb1d72b8b35e42109881e62e82efdd2f",
+    "published_at": "2025-09-11",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng4": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2026/01/21/spetsialnaia-biudzhetnaia-operatsiia.md",
+    "original": "https://novayagazeta.ru/articles/2026/01/21/spetsialnaia-biudzhetnaia-operatsiia",
+    "sha256": "e42a3331a860b22628c1d908e81f063cf4502f0c0a740958312c01520cfd735b",
+    "published_at": "2026-01-21",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng5": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2026/02/27/v-rezhime-ekstremalnoi-ekonomii.md",
+    "original": "https://novayagazeta.ru/articles/2026/02/27/v-rezhime-ekstremalnoi-ekonomii",
+    "sha256": "5f264d21e501102e5151fe43c3a4d205838ed5db80bd73fc2617b188b35dbd82",
+    "published_at": "2026-02-27",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng6": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2026/03/31/gosdolg-rossii-vyros-do-351-trln-rublei-defitsit-zafiksirovali-v-bolshinstve-regionov-news.md",
+    "original": "https://novayagazeta.ru/articles/2026/03/31/gosdolg-rossii-vyros-do-351-trln-rublei-defitsit-zafiksirovali-v-bolshinstve-regionov-news",
+    "sha256": "d5e1b1ce07e0ca873893dc457e3a6618271f39e177591162ca4f59a4a6571b4d",
+    "published_at": "2026-03-31",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng7": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2026/05/29/neistoshchimyi-zapas-vsiakikh-podatnykh-vznosov.md",
+    "original": "https://novayagazeta.ru/articles/2026/05/29/neistoshchimyi-zapas-vsiakikh-podatnykh-vznosov",
+    "sha256": "2dbed1229dcc5f33d23c7a7a194a968925f0bbe763bae21cb463f7962598b9ce",
+    "published_at": "2026-05-29",
+    "retrieved_at": "2026-12-12"
+  },
+  "ng8": {
+    "url": "https://raw.githubusercontent.com/novaya-gazeta-ru/archive/06fa3fe0a9e703e45308f5b6f94fe8f497b28659/articles/2026/10/13/novaia-filosofiia-biudzheta.md",
+    "original": "https://novayagazeta.ru/articles/2026/10/13/novaia-filosofiia-biudzheta",
+    "sha256": "5023ffafb11488ae6b4645ae919445b6a4917d7acbadd02fc06db19e86927cc4",
+    "published_at": "2026-10-13",
+    "retrieved_at": "2026-12-12"
+  }
+}

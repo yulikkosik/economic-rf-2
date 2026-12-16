@@ -1,0 +1,28 @@
+name: Перевірка бюджетних публікацій
+on:
+  workflow_dispatch:
+  push:
+    branches: [budget-monthly]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Відтворити бюджетні таблиці та порівняти з репозиторієм
+        run: |
+          python -m src.budget
+          git diff --exit-code -- reports/budget_month.csv reports/budget_ytd.csv reports/budget_comparison.csv
+      - run: python -m src.budget_access
+      - uses: actions/upload-artifact@v6
+        with:
+          name: budget-access
+          path: budget-check/
