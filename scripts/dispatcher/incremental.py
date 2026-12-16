@@ -40,7 +40,7 @@ def inventory():
                  legacy.SOURCES[name][0]+"|"+kind).encode()
             ).hexdigest()
             tasks["source_"+name]={"key":source_fingerprint,"priority":gap,
-                                  "ttl":86400 if kind=="usda_zip" else 0}
+                                  "ttl":86400}
     for task,inputs,priority in [("trade_candidates",[legacy.CORE,legacy.CENSUS],366),("aux_diagnostics",[legacy.AUX],200),("registry_audit",[pathlib.Path("data/data_sources_registry.csv")],100)]:
         tasks[task]={"key":key(script+inputs),"priority":priority,"ttl":0}
     return tasks
