@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "id": "eu_2021_scoped_first_listings_pdf_v2",
+  "id": "eu_2021_scoped_first_listings_v1",
   "code": "SANCTION_ADD",
   "scope": "Regulation 269/2014 Annex I only, same scope as admitted 2014–2020 cells. Existing 2014 Q3 hold remains.",
   "year": 2021,
@@ -13,10 +13,10 @@
   ],
   "sources": {
     "snapshot": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02014R0269-20211213",
-    "march": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0446",
-    "september": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R1464",
-    "october": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R1791",
-    "december": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2193"
+    "march": "https://eur-lex.europa.eu/eli/reg_impl/2021/446/oj/eng/pdf",
+    "september": "https://eur-lex.europa.eu/eli/reg_impl/2021/1464/oj/eng/pdf",
+    "october": "https://eur-lex.europa.eu/eli/reg_impl/2021/1791/oj/eng/pdf",
+    "december": "https://eur-lex.europa.eu/eli/reg_impl/2021/2193/oj/eng/pdf"
   },
   "amendments": [
     "2021/446",
@@ -48,5 +48,5 @@
     "2021-Q3": 0,
     "2021-Q4": 11
   },
-  "limits": "Revision 2: canonical EUR-Lex PDF URLs (previous /eli/.../eng/pdf yielded non-PDF). Fail closed on non-PDF or proof mismatch. One bounded attempt, no paid resources. Retain v1 blocked receipt."
+  "limits": "One attempt for this recipe revision; 5 source URLs maximum; stop on first access, extraction or verification failure; no paid resources; no generic automatic approval. Archive source PDF text and hashes; require all proofs and exact table delta before publication."
 }
