@@ -1,6 +1,9 @@
 name: Test Copilot assignment with user PAT
 on:
   workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/test-copilot-pat-assignment.yml']
 
 permissions:
   contents: read
