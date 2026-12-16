@@ -1,0 +1,104 @@
+{
+  "checked_at_utc": "2026-12-16T08:12:37Z",
+  "branch": "engie-chat-sync",
+  "observed_head": "609203951e27506b189ed5d0e5e6f691f12d3e5d",
+  "previous_audit": "data/audits/2026-12-16-0708-kyiv.json",
+  "table1": {
+    "filled": 379,
+    "expected": 6230,
+    "percent": 6.08,
+    "confirmed": 27,
+    "missing": 5851,
+    "delta_since_previous": 0,
+    "delta_three_hours": "0 versus 05:08 audit; latest canonical status unchanged",
+    "source": "docs/chat-history/ENGIE-STATUS.md"
+  },
+  "dispatcher": {
+    "last_autonomous": {
+      "id": 49749258515,
+      "created_at": "2026-12-16T08:02:12Z",
+      "conclusion": "success",
+      "productive_archive": "success",
+      "publish": "skipped",
+      "reviewed_admission": "skipped"
+    },
+    "last_gap": {
+      "id": 49746478360,
+      "created_at": "2026-12-16T07:44:23Z",
+      "conclusion": "success"
+    },
+    "reserve_triggered": false,
+    "reason": "latest autonomous dispatcher <20 minutes old; no reserve condition"
+  },
+  "active": {
+    "neural_workers_run": 49750856339,
+    "status": "in_progress",
+    "note": "do not duplicate or interrupt"
+  },
+  "ci": {
+    "run": 49750856384,
+    "conclusion": "success",
+    "tests_step": "success",
+    "live_full_hash_recheck": false,
+    "table_files_read": [
+      "table1.csv",
+      "table2.csv",
+      "table3.csv",
+      "table4.csv"
+    ],
+    "regression": "no failing CI step observed; independent full rebuild not executed"
+  },
+  "circleci": {
+    "schedule_receipt": "data/external_workers/circleci/scheduler_activation_20261215.json",
+    "owner_screenshot_used": 29,
+    "owner_screenshot_total": 30000,
+    "verified_live_balance": false,
+    "receipt_core_admissions": 0,
+    "attribution_to_recurring_dispatch": "not independently verified"
+  },
+  "evidence": {
+    "index": "data/evidence_index/latest.json",
+    "archive_records": 55506,
+    "source_files": 73,
+    "exact_duplicate_groups": 839,
+    "review_inbox": 47249,
+    "source_health_checks": 56,
+    "source_health_denied": 21,
+    "redirect_block": 12,
+    "tls_error": 1,
+    "live_binary_rehash": false
+  },
+  "admission_queue": {
+    "approved": 0,
+    "source": "data/admission_queue/registry.json",
+    "note": "archive contains already-integrated and blocked entries; no new independently verified package in this audit"
+  },
+  "blockers": [
+    "No new admitted cells despite green runs",
+    "EU 2021 PDF format verification blocked; no reattempt",
+    "Kontur access denied; CropWatch TLS",
+    "STEEL 1991 Q1-Q4, 2002 Q4, 2026-11 unresolved; issue 37",
+    "Current CircleCI credit balance unavailable"
+  ],
+  "external_source_check": {
+    "source": "https://worldsteel.org/media/press-releases/2026/",
+    "latest_observed": "October 2026 production published 2026-11-24; no November 2026 monthly release in checked listing; no new STEEL-2026-11 evidence"
+  },
+  "resources": {
+    "previous": "60/25/10/5",
+    "current": "60/25/10/5",
+    "reason": "no measured evidence supporting safer reallocation; active neural worker run"
+  },
+  "changes": {
+    "code_fixes": 0,
+    "new_admissions": 0,
+    "new_collection_runs": 0,
+    "report_only": true
+  },
+  "limitations": [
+    "No full archive binary SHA recomputation",
+    "No direct live CircleCI credit API",
+    "No complete isolated local test run",
+    "No validated new numeric evidence packet for current unresolved cells"
+  ]
+}
