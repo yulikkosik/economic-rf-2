@@ -31,7 +31,15 @@ def inventory():
         tasks["audit_"+r["code"]]={"key":ck,"priority":int(r["expected"])-int(r["filled"]),"ttl":0}
     for name,(_,codes,kind) in legacy.SOURCES.items():
         gap=sum(int(r["expected"])-int(r["filled"]) for r in rows if r["code"] in codes)
-        if gap:tasks["source_"+name]={"key":key(script),"priority":gap,"ttl":86400 if kind=="usda_zip" else 21600}
+        if gap:
+            # Catalog landing pages contain no observations. Do not refetch every six
+            # hours and count a metadata-only response as productive data collection.
+            # Re-evaluate when source definition or dispatcher implementation changes.
+            source_fingerprint=hashlib.sha256(
+                (key(script)+"|"+name+"|"+legacy.SOURCES[name][0]+"|"+kind).encode()
+            ).hexdigest()
+            tasks["source_"+name]={"key":source_fingerprint,"priority":gap,
+                                  "ttl":86400 if kind=="usda_zip" else 0}
     for task,inputs,priority in [("trade_candidates",[legacy.CORE,legacy.CENSUS],366),("aux_diagnostics",[legacy.AUX],200),("registry_audit",[pathlib.Path("data/data_sources_registry.csv")],100)]:
         tasks[task]={"key":key(script+inputs),"priority":priority,"ttl":0}
     return tasks
