@@ -23,8 +23,9 @@ jobs:
       - name: Checkout project read-only
         uses: actions/checkout@v4
       - name: Run official Gemini CLI GitHub Action (read-only)
-        uses: google-github-actions/run-gemini-cli@v1
+        uses: google-github-actions/run-gemini-cli@v0.1.22
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: "Read the repository README and briefly describe the project in Ukrainian. Do not modify files, create commits, open pull requests, or execute commands that change the repository."
