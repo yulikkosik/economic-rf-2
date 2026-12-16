@@ -347,3 +347,6 @@ CHROME-0049. Після повторної звірки конфліктів н�
 ### CHROME-0052 — ПРАЦЮЄ
 astra/table1-audit: scripts/admission_queue/{queue,selftest}.py, scripts/dispatcher/incremental.py, tests/test_table1_cache.py, docs/table1-audit.md. Без EUR-Lex і змін даних.
 Перевірити архітектуру, Звірити джерела, Посилити перевірку походження, Виявити дублікати, Оптимізувати кеш та протестувати.
+
+### CHROME-0053 — ЗАВЕРШЕНО CHROME-0052
+Аудит і тести у docs/table1-audit.md. 385 заповнених, 33 підтверджені, приріст 0. Адаптер #41 без змін.
