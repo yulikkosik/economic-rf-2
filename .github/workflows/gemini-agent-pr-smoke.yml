@@ -1,0 +1,54 @@
+name: Gemini coding agent draft PR smoke
+on:
+  push:
+    branches: [gemini-agent-pr-smoke]
+    paths: ['.github/workflows/gemini-agent-pr-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  agent-pr-smoke:
+    if: github.ref_name == 'gemini-agent-pr-smoke'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gemini-agent-pr-smoke
+          persist-credentials: true
+      - name: Prepare isolated tracked fixture
+        run: |
+          mkdir -p agent-smoke
+          printf 'def square(n):\n    raise NotImplementedError\n' > agent-smoke/fixture.py
+          git add agent-smoke/fixture.py
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add disposable Gemini agent coding fixture'
+      - name: Let Gemini edit only the fixture
+        uses: google-github-actions/run-gemini-cli@v0.1.22
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: gemini-3.5-flash-lite
+          prompt: "Edit ONLY agent-smoke/fixture.py in the current repository. Replace raise NotImplementedError with return n*n inside square(n). Do not edit any other tracked file. Do not commit, push or open a PR yourself. Reply briefly in Ukrainian."
+      - name: Validate agent code and file scope
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, 'agent-smoke')
+          from fixture import square
+          assert [square(x) for x in (-4, 0, 3, 7)] == [16, 0, 9, 49]
+          print('PASS: Gemini generated working code')
+          PY
+          test "$(git diff --name-only)" = "agent-smoke/fixture.py"
+      - name: Push isolated agent changes and open draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add agent-smoke/fixture.py
+          git commit -m 'Gemini coding agent: implement isolated square fixture'
+          git push origin HEAD:gemini-agent-pr-smoke
+          gh pr create --draft --base engie-chat-sync --head gemini-agent-pr-smoke --title 'TEST: Gemini agent autonomous code change (do not merge)' --body 'Controlled coding-agent smoke test. Only agent-smoke/fixture.py is added. Independent Python assertions passed. This draft PR targets engie-chat-sync, never main. Do not merge until reviewed.'
