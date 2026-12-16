@@ -1,0 +1,34 @@
+name: Nested wave planner isolated tests
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths:
+      - 'scripts/hierarchical_waves/**'
+      - '.github/workflows/nested-wave-planner-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nested-wave-planner-test
+  cancel-in-progress: false
+jobs:
+  offline-selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify nested planning safety offline
+        run: |
+          python3 -m py_compile scripts/hierarchical_waves/plan.py
+          python3 scripts/hierarchical_waves/plan.py selftest
+          python3 scripts/hierarchical_waves/plan.py plan > /tmp/nested-plan.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/nested-plan.json'))
+          assert p['mode']=='plan-only' and p['dispatch'] is False
+          assert p['core_admissions']==0 and p['max_parallel']<=16
+          print('Plan-only safeguards verified')
+          PY
