@@ -8,10 +8,13 @@
     "provider": "public repository standard GitHub hosted CPU runners",
     "model_access": "public downloads only; no private context, credentials or direct repository writes",
     "admission": "candidate only; deterministic source proof and existing admission review required",
-    "status": "second_qualification_pending",
-    "max_model_jobs": 4,
+    "status": "selection_qualification_pending",
+    "max_model_jobs": 3,
     "max_tests_per_job": 6,
-    "max_job_minutes": 12
+    "max_job_minutes": 15,
+    "selection_only": true,
+    "model_revision_rule": "For new models resolve public main once, then verify immutable full revision, exact filename, LFS SHA256 and size; archive receipt; do not repeat floating revision after qualification.",
+    "scope": "Qualification on known archived source documents; not general autonomy certification"
   },
   "runtime": {
     "tag": "b13358",
@@ -25,35 +28,54 @@
       "revision": "9217f5d",
       "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
       "role": "extract legal operations and economic evidence",
-      "status": "inference_observed_retest_required"
+      "status": "paused_quality_insufficient"
     },
     "smollm": {
       "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
       "revision": "593b5a2",
       "filename": "smollm2-360m-instruct-q8_0.gguf",
       "role": "independent candidate classification and cross-check",
-      "status": "inference_observed_quality_insufficient_retest"
+      "status": "paused_quality_insufficient"
     },
     "qwen_large": {
       "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
       "revision": "91cad51",
       "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
       "role": "legal evidence extraction and classification",
-      "status": "qualification_pending"
+      "status": "selection_requalification_pending"
     },
     "smollm_large": {
       "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
       "revision": "2d4a76a",
       "filename": "smollm2-1.7b-instruct-q4_k_m.gguf",
       "role": "independent candidate classification and evidence cross-check",
+      "status": "paused_quality_insufficient"
+    },
+    "qwen_3b": {
+      "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "revision": "main",
+      "filename": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "role": "source passage selection and evidence routing",
+      "status": "qualification_pending"
+    },
+    "qwen_7b": {
+      "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+      "revision": "main",
+      "filename": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "role": "higher-capacity source passage selection and cross-check",
       "status": "qualification_pending"
     }
   },
   "previous_run": {
-    "path": "data/neural_workers/runs/49749847178-1/summary.json",
-    "actual_inference_models": 2,
-    "completed_cases_per_model": 3,
+    "path": "data/neural_workers/runs/49750361449-1/summary.json",
+    "actual_inference_models": 4,
+    "completed_cases": 24,
     "qualified": 0,
-    "blocker": "whitespace-sensitive selection; quality failures independently observed"
+    "scores": {
+      "qwen": 1,
+      "smollm": 1,
+      "qwen_large": 2,
+      "smollm_large": 0
+    }
   }
 }

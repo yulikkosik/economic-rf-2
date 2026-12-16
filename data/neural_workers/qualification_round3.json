@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "previous": "data/neural_workers/runs/49750361449-1/summary.json",
+  "scores": {
+    "qwen": 1,
+    "smollm": 1,
+    "qwen_large": 2,
+    "smollm_large": 0
+  },
+  "decision": "Pause three weaker models. Change task from free generation to evidence selection with programmatic exact quote extraction. Test Qwen 1.5B, 3B, 7B on six known legal source cases each. No production qualification from this narrow test alone. Retain evidence identity, no table writes, no paid API, no Gemini.",
+  "new_model_sources": [
+    "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/tree/main",
+    "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/blob/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+  ],
+  "max_download_per_model_bytes": 5000000000
+}

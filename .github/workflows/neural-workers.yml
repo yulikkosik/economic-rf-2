@@ -12,12 +12,12 @@ jobs:
   review:
     if: github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix:
-        agent: [qwen, smollm, qwen_large, smollm_large]
+        agent: [qwen_large, qwen_3b, qwen_7b]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Execute second qualification with stronger models and strict evidence checks
+      - name: Select archived evidence passages; extract exact evidence programmatically
         run: python scripts/neural_workers/worker.py "${{ matrix.agent }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -57,13 +57,13 @@ jobs:
           import os,json,pathlib
           p=pathlib.Path("data/neural_workers/runs")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);p.mkdir(parents=True)
           rows=[]
-          for a in ("qwen","smollm","qwen_large","smollm_large"):
+          for a in ("qwen_large","qwen_3b","qwen_7b"):
               f=pathlib.Path("collected")/("neural-"+a)/"result.json"
               if not f.exists():continue
               r=json.loads(f.read_text())
               assert r["agent"]==a and r["core_admissions"]==0 and r["model_can_write"] is False
               rows.append(r)
-          s={"planned":4,"received":len(rows),"inference_verified":sum(bool(r.get("tests")) for r in rows),"qualified":sum(r["status"]=="qualified_for_candidate_review" for r in rows),"core_admissions":0,"results":rows}
+          s={"planned":3,"received":len(rows),"inference_verified":sum(bool(r.get("tests")) for r in rows),"qualified":sum(r["status"]=="qualified_for_passage_selection_only" for r in rows),"core_admissions":0,"results":rows}
           (p/"summary.json").write_text(json.dumps(s,ensure_ascii=False,indent=2)+"\n");print(json.dumps(s,ensure_ascii=False))
           PY
           git add -- "data/neural_workers/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
