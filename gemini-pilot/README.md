@@ -1,0 +1,1 @@
+Only edit gemini-pilot/. Do not read unrelated files.\n
