@@ -1,0 +1,34 @@
+[
+  {
+    "code": "STEEL",
+    "period": "2002-Q4",
+    "value": 14914,
+    "unit": "тис. т",
+    "geography": "РФ",
+    "confirmed": false,
+    "review_status": "approved_research_only",
+    "reviewer": "Engie / ANDROID-0154",
+    "source_url": "https://www.thecoaltrader.com/tools/crude_steel_db.js",
+    "evidence_file": "data/reviewed_admissions/evidence/steel_2002_q4.json",
+    "evidence_sha256": "139237ba525fbc5efac55327e0973c5e7b574626570664ec2180cca16fc814c8",
+    "source_independence_checked": true,
+    "definition_match_checked": true,
+    "review": "The Coal Trader labels its Bloomberg series historical IISI. Russia (RUS), crude, thousand tonnes. All twelve revised observations from one release. Source precision warning on the page (kt rounded to 100) conflicts with displayed integers. Preserve the reported series without assuming physical precision.",
+    "limits": "Shared or mixed upstream sources possible. No independent confirmation, no production training. The 12-month feed sum is lower than the separate annual edition. Never infer Q4 as annual minus Jan-Sep.",
+    "overlap": {
+      "url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2002.pdf#page=51",
+      "table": 13,
+      "printed_page": 49,
+      "sha256": "d2ab8923e6ffe1fdd6a1bf751d7037f45ba3bcdf5c55f691ddc9af9b0de1560f",
+      "observations": 9
+    },
+    "annual_comparison": {
+      "url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2003.pdf#page=14",
+      "table": 4,
+      "printed_page": 10,
+      "sha256": "f1c62d9f29b59064fbe4be691c793573a60bd0d5b9276d93b730fb43ae72520e",
+      "value_kt": 59777
+    },
+    "reviewed_annual_difference_kt": 1210
+  }
+]

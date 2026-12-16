@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 // Run from repo root: node reports/block0051/verify_tables.mjs
 import {readFileSync} from 'node:fs';
 const names=["table1.csv","table1_auxiliary.csv","table2.csv","table3.csv","table4.csv","model_candidates.csv","gaps.csv","quarantine.csv","lineage.csv","summary.json"];const files=Object.fromEntries(names.map(n=>[n,readFileSync('reports/block0051/'+n,'utf8')]));
@@ -10,6 +11,19 @@ function verify(files){
  const all=[...fact.rows,...aux.rows],sum=x=>x.reduce((s,v)=>s+v,0),mean=x=>sum(x)/x.length;
  const lin=parsed["lineage.csv"].rows,lk=new Map(),verified=new Set();for(const r of lin){const k=r.code+"|"+r.period;ok(!lk.has(k)&&r.source.startsWith("https://")&&Number.isFinite(+r.value)&&r.value!=="","unique sourced value");lk.set(k,+r.value);if(r.status==="verified_eu_legal_first_listings"){ok(r.code==="SANCTION_ADD"&&/^(2014-(0[1-6]|1[0-2])|(201[5-9]|2020)-(0[1-9]|1[0-2])|2021-(0[1-9]|1[0-2])|2022-(01|09))$/.test(r.period)&&Number.isSafeInteger(+r.value)&&+r.value>=0,"legal scope");verified.add(k)}}
  for(const r of all){let n=0,expected=0,confirmed=0;for(const p of grid){const allowed=r.frequency==="M"||(r.frequency==="Q"&&(p.includes("Q")||+p.slice(-2)%3===0))||(r.frequency==="Y"&&(p.endsWith("-Q4")||p.endsWith("-12")));if(allowed)expected++;if(r[p]==="")continue;n++;ok(allowed,"frequency");let v;if(p.includes("Q")){const end=+p.at(-1)*3;const m=Array.from({length:3},(_,i)=>lk.get(r.code+"|"+p.slice(0,4)+"-"+String(end-2+i).padStart(2,"0")));ok(m.every(Number.isFinite),"complete quarter");v=r.code==="BRENT"?mean(m):sum(m);if(Array.from({length:3},(_,i)=>r.code+"|"+p.slice(0,4)+"-"+String(end-2+i).padStart(2,"0")).every(k=>verified.has(k)))confirmed++}else{v=lk.get(r.code+"|"+p);if(verified.has(r.code+"|"+p))confirmed++}near(r[p],v,.00001,"fact lineage")}ok(n===+r.filled&&expected===+r.expected&&+r.confirmed===confirmed,"coverage counts");near(r.filled_pct,100*n/expected,.00001,"coverage pct")}
+ const reviewedSteel=JSON.parse(readFileSync("data/reviewed_admissions/steel_2002_q4.json","utf8"))[0];
+ const steelData=readFileSync("data/reviewed_admissions/evidence/steel_2002_q4.json");
+ ok(createHash("sha256").update(steelData).digest("hex")===reviewedSteel.evidence_sha256,"steel extract checksum");
+ const evidence=JSON.parse(steelData), steel=fact.rows.find(r=>r.code==="STEEL");
+ ok(steel["2002-Q4"]===String(reviewedSteel.value) && steel.confirmed==="0" &&
+    steel.status==="research_estimate_not_independently_confirmed" && reviewedSteel.confirmed===false,
+    "STEEL quarter research only");
+ for(const p of ["2002-10","2002-11","2002-12"]){
+   const r=lin.find(x=>x.code==="STEEL"&&x.period===p);
+   ok(r && r.source===reviewedSteel.source_url && r.unit===steel.unit && r.status===steel.status &&
+      r.value===String(evidence.months[p]) && r.snapshot_date===evidence.retrieved_utc.slice(0,10) &&
+      r.vintage_warning.includes(evidence.sha256),"reviewed STEEL lineage "+p);
+ }
  const t2=parsed["table2.csv"].rows,t3=parsed["table3.csv"].rows,t4=parsed["table4.csv"].rows,mc=parsed["model_candidates.csv"].rows;
  const groups=t4.filter(r=>r.status==="retrospective_only"),key=r=>[r.code,r.horizon_months,r.model_family,r.model].join("|");
  ok(groups.length===20,"model selection count");ok(t3.filter(r=>r.status_or_reason==="retrospective_holdout").length===360,"holdout count");ok(mc.length===80,"candidate rows");
