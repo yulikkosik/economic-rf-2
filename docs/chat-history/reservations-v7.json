@@ -405,7 +405,8 @@
       "scope": "reports/block0051/ у engie-chat-sync, без змін main та методики Android",
       "finished_at": "2026-12-14",
       "reason": "Користувач передав програмування Android через вичерпання ліміту Work; не вважати виконаним."
-    }
+    },
+    {"id": "CHROME-0052", "owner": "astra", "status": "ЗАВЕРШЕНО", "tasks": ["Перевірити архітектуру", "Звірити джерела", "Посилити перевірку походження", "Виявити дублікати", "Оптимізувати кеш та протестувати"], "scope": "astra/table1-audit: scripts/admission_queue/{queue,selftest}.py, scripts/dispatcher/incremental.py, tests/test_table1_cache.py, docs/table1-audit.md. Без EUR-Lex і змін даних.", "result": "docs/table1-audit.md, +0 підтверджених клітинок"}
   ],
   "participant_policy": {
     "effective_date": "2026-12-16",

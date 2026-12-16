@@ -36,6 +36,34 @@ class Gate(unittest.TestCase):
         c=q.cells(r);self.assertEqual(c[("FED_SPEND","2021-Q1")],60)
         self.assertNotIn(("FED_SPEND","2021-Q2"),c);self.assertEqual(c[("FED_SPEND","2022-01")],7)
         p=q.plan(self.root,self.registry());self.assertEqual(len(p["ready_cells"]),2)
+    def test_duplicate_column(self):
+        path = self.root / "reports/block0051/table1.csv"
+        path.write_text(path.read_text().replace("1991-Q2", "1991-Q1", 1))
+        with self.assertRaisesRegex(ValueError, "duplicate table column"):
+            q.facts(self.root)
+
+    def test_invalid_date(self):
+        self.j["snapshot_date"] = "2026-02-30"
+        with self.assertRaises(ValueError):
+            self.rows()
+
+    def test_duplicate_evidence(self):
+        self.j["evidence"].append(self.ref(self.e))
+        with self.assertRaisesRegex(ValueError, "duplicate evidence"):
+            self.rows()
+
+    def test_empty_evidence(self):
+        self.e.write_bytes(b"")
+        self.j["evidence"] = [self.ref(self.e)]
+        with self.assertRaisesRegex(ValueError, "empty evidence"):
+            self.rows()
+
+    def test_extra_observation_field(self):
+        self.d.write_text(self.d.read_text().replace("false", "false,extra", 1))
+        self.j["observations"] = self.ref(self.d)
+        with self.assertRaisesRegex(ValueError, "observation row width"):
+            self.rows()
+
     def test_wrong_units(self):
         self.j["unit"]="USD"
         with self.assertRaises(ValueError):self.rows()

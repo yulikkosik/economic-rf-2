@@ -23,11 +23,20 @@ def verify(entry,task):
     return m
 import re
 def inventory():
-    _,rows=legacy.core()
+    grid,rows=legacy.core()
     script=[pathlib.Path(__file__),pathlib.Path(legacy.__file__)]
-    ck=key(script+[legacy.CORE])
+    if len(set(grid)) != len(grid):
+        raise ValueError("duplicate period")
+    implementation = key(script)
     tasks={}
     for r in rows:
+        # audit() uses the ordered grid and this indicator only. core() still
+        # validates the entire table before any checkpoint can be reused.
+        if None in r or None in r.values():
+            raise ValueError("table row width")
+        if not 0 <= int(r["confirmed"]) <= int(r["filled"]) <= int(r["expected"]):
+            raise ValueError("coverage bounds")
+        ck = hashlib.sha256(json.dumps([implementation, grid, r], sort_keys=True).encode()).hexdigest()
         tasks["audit_"+r["code"]]={"key":ck,"priority":int(r["expected"])-int(r["filled"]),"ttl":0}
     for name,(_,codes,kind) in legacy.SOURCES.items():
         gap=sum(int(r["expected"])-int(r["filled"]) for r in rows if r["code"] in codes)
