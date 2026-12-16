@@ -46,13 +46,13 @@ jobs:
           echo "Assignment API HTTP status: $status"
           if [ "$status" != "201" ] && [ "$status" != "200" ]; then
             python3 - "$result_file" <<'PYERR'
-            import json,sys
-            try:
-                d=json.load(open(sys.argv[1],encoding="utf-8"))
-                print("GitHub API error:",str(d.get("message","unknown"))[:400])
-                print("Documentation:",str(d.get("documentation_url",""))[:250])
-            except Exception:
-                print("API error body withheld")
+          import json,sys
+          try:
+              d=json.load(open(sys.argv[1],encoding="utf-8"))
+              print("GitHub API error:",str(d.get("message","unknown"))[:400])
+              print("Documentation:",str(d.get("documentation_url",""))[:250])
+          except Exception:
+              print("API error body withheld")
           PYERR
             echo "::error::Assignment request failed with HTTP $status."
             exit 1
