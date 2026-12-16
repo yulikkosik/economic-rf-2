@@ -45,6 +45,23 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('matrix='+json.dumps({'include':[{'period':x} for x in periods]},separators=(',',':'))+'\\n')
           PY
+      - name: Diagnose real data growth and admission blockers
+        run: |
+          python3 scripts/dispatcher/productivity_diagnostic.py
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open('productivity-diagnostic.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Economic data productivity (not task success)\\n')
+              f.write(f"Core: {d['core_filled']}/{d['core_expected']}; confirmed: {d['core_confirmed']}\\n\\n")
+              f.write(f"Zero-coverage indicators: {d['zero_indicator_count']}; reviewed packages: {d['approved_package_count']}\\n\\n")
+              f.write('Blockers: '+', '.join(d['blockers'])+'\\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-productivity-diagnostic
+          path: productivity-diagnostic.json
+          retention-days: 7
       - name: Save reviewed offline plan
         uses: actions/upload-artifact@v4
         with:
