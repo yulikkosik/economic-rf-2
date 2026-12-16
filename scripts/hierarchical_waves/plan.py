@@ -110,11 +110,11 @@ def selftest():
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         pth = Path(d) / "table1.csv"
-        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\\n" +
-                       "STEEL,0,6," + ",".join([""] * 6) + "\\n")
+        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\n" +
+                       "STEEL,0,6," + ",".join([""] * 6) + "\n")
         assert gaps_from_core(pth) == list(TARGETS["STEEL"])
-        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\\n" +
-                       "STEEL,1,6,10," + ",".join([""] * 5) + "\\n")
+        pth.write_text("code,filled,expected," + ",".join(TARGETS["STEEL"]) + "\n" +
+                       "STEEL,1,6,10," + ",".join([""] * 5) + "\n")
         assert len(gaps_from_core(pth)) == 5
     print("nested wave planner selftest: passed")
 
