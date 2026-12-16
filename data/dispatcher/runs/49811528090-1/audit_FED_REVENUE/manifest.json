@@ -1,0 +1,18 @@
+{
+  "status": "audited",
+  "code": "FED_REVENUE",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "crea",
+    "bofit"
+  ],
+  "task": "audit_FED_REVENUE",
+  "files": {
+    "gaps.csv": "876a6aef4c33eef1f7c362657256e2131e29cdf8f1af44b61f01077828a26b7b"
+  }
+}
