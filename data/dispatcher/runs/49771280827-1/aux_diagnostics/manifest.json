@@ -1,0 +1,12 @@
+{
+  "status": "computed",
+  "rows": 1811,
+  "signals": 69,
+  "series": 93,
+  "limitations": "latest-vintage trailing diagnostics; not causal or calibrated crisis probabilities",
+  "task": "aux_diagnostics",
+  "files": {
+    "structural_diagnostics.csv": "2d2863efb6e1278c0ce8ad3b445b8d026d436014f0f634e98a109e6458d9cf0b",
+    "monthly_coverage.csv": "6b351fa39fe62e9ac42b78362bd83340d967e2314b9ed3f1fde57522a810e0a4"
+  }
+}

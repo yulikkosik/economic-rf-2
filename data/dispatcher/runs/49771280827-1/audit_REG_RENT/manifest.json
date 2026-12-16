@@ -1,0 +1,15 @@
+{
+  "status": "audited",
+  "code": "REG_RENT",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [],
+  "task": "audit_REG_RENT",
+  "files": {
+    "gaps.csv": "f9d6ae1c5f5d898b16009efe6b1331f33cf6418269b007bc23d92fd22bfbcefe"
+  }
+}

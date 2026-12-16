@@ -1,0 +1,17 @@
+{
+  "status": "audited",
+  "code": "IND_OUTPUT",
+  "expected": 183,
+  "filled": 0,
+  "confirmed": 0,
+  "missing": 183,
+  "enumerated_gaps": 183,
+  "grid_rule_matches": true,
+  "candidate_sources": [
+    "portwatch"
+  ],
+  "task": "audit_IND_OUTPUT",
+  "files": {
+    "gaps.csv": "28ddab4966808ff999db18f8a6125185178482c4dd6c2502e9d40ff05275e5fe"
+  }
+}
