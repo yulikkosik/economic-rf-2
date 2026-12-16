@@ -8,12 +8,18 @@ permissions:
 jobs:
   gemini:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           ref: gemini-first-cell-pilot
           persist-credentials: true
+      - name: Reduce Gemini workspace context
+        run: |
+          mkdir -p /tmp/gemini-pilot-source
+          cp -a .git /tmp/gemini-pilot-source/.git
+          mkdir -p gemini-pilot
+          printf 'Only edit gemini-pilot/. Do not read unrelated files.\\n' > gemini-pilot/README.md
       - name: Gemini fixes isolated code and prepares one real cell
         uses: google-github-actions/run-gemini-cli@v0.1.22
         env:
@@ -22,7 +28,7 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: gemini-3.5-flash-lite
-          prompt: "You are the ONLY coding agent for this pilot; do not invoke Copilot. Read only relevant scope in docs/chat-history/reservations-v7.json and summary in docs/chat-history/ENGIE-STATUS.md. Do not scan entire repository or large data files. Work ONLY inside gemini-pilot/ (new directory). Write Python program gemini-pilot/first_cell.py that safely validates a local CSV candidate row with required indicator, period, numeric value, https source URL, observed date, independent source evidence citation, and rejects fabricated/missing provenance. Write unittest tests. Find ONE actual pre-existing independently sourced and verified economic observation from a SMALL existing source file in repository data, excluding SANCTION_ADD (reserved by Android), and write gemini-pilot/one_cell_candidate.csv containing exactly one validated observation with traceable original repository source path and URL. Never invent numbers, dates or URLs. If no eligible observation exists, write gemini-pilot/blocked.json explaining precisely why and DO NOT write a fake cell. Do not modify canonical tables, main, other agents' scopes, or PR54. Do not commit or push yourself. Reply in Ukrainian."
+          prompt: "You are the ONLY coding agent for this pilot; do not invoke Copilot. Do not scan repository files or load full context. Focus ONLY on code validation first. Work ONLY inside gemini-pilot/ (new directory). Write Python program gemini-pilot/first_cell.py that safely validates a local CSV candidate row with required indicator, period, numeric value, https source URL, observed date, independent source evidence citation, and rejects fabricated/missing provenance. Write unittest tests. Do not invent any evidence. For this tiny first step, write gemini-pilot/blocked.json stating that evidence collection is pending. Later run will separately research one cell. Never invent numbers, dates or URLs. If no eligible observation exists, write gemini-pilot/blocked.json explaining precisely why and DO NOT write a fake cell. Do not modify canonical tables, main, other agents' scopes, or PR54. Do not commit or push yourself. Reply in Ukrainian."
       - name: Run pilot tests and verify evidence
         run: |
           set -e
