@@ -1,5 +1,6 @@
 """Productive fallback for a specifically reviewed legal-series recipe; fail closed."""
 import csv,hashlib,io,json,pathlib,re,subprocess,sys,urllib.request,urllib.parse
+import archive_fallback
 ROOT=pathlib.Path(".")
 RECIPE=ROOT/"data/dispatcher/productive_recipe.json"
 B=ROOT/"reports/block0051"
@@ -16,11 +17,16 @@ def recipe():
     return r
 def folder(r):return ROOT/"data/dispatcher/productive_runs"/r["id"]
 def read_table(p):return list(csv.DictReader(io.StringIO(p)))
-def plan():
+def legal_plan():
     r=recipe();p=folder(r)/"result.json"
     t=next(x for x in read_table((B/"table1.csv").read_text()) if x["code"]==r["code"])
     missing=[k for k in r["quarters"] if t[k]==""]
     return {"ready":len(missing)==4 and not p.exists(),"missing":missing,"receipt_exists":p.exists(),"recipe":r["id"],"max_new_cells":len(missing)}
+def plan():
+    p=legal_plan()
+    if p["ready"]:return p
+    fallback=archive_fallback.plan()
+    return {**fallback,"blocked_legal_recipe":p["recipe"],"legal_receipt_exists":p["receipt_exists"]}
 class Redirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         u=urllib.parse.urlsplit(newurl)
@@ -117,7 +123,9 @@ def integrate(r,src,out):
     summary=guard(old,r["quarters"])
     return {"before":sum(int(x["filled"]) for x in old),"after":summary["catalog_cells"],"new_cells":4,"confirmed":summary["confirmed_cells"],"verification":json.loads(report)}
 def run():
-    r=recipe();p=plan()
+    r=recipe();p=legal_plan()
+    if not p["ready"]:
+        archive_fallback.run();return
     if not p["ready"]:
         print(json.dumps(p));return
     out=folder(r);out.mkdir(parents=True,exist_ok=False)
@@ -132,6 +140,7 @@ def run():
         subprocess.run(["git","restore","--worktree","--","reports/block0051","docs/chat-history/ENGIE-STATUS.md"],check=True)
     dump(out/"result.json",result);print(json.dumps(result,ensure_ascii=False))
 def selftest():
+    archive_fallback.selftest()
     need(dates("193. Name 11.10.2021\n194. Another 11.10.2021’\n201. Name 13.12.2021\npage 13.12.2021")=={"11.10.2021":[193,194],"13.12.2021":[201]},"parser")
     need(dates("193. Name 11.10.2020")=={},"reject wrong date")
     try:replace("a a","a","b")

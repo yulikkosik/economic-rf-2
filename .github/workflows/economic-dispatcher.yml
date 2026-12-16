@@ -45,6 +45,8 @@ jobs:
           ready=len(a["ready_cells"])
           productive=json.loads((tmp/"productive.json").read_text())
           print("Productive fallback:",productive)
+          if not ready and not productive["ready"] and not p["pending"]:
+              print("RESULT_BLOCKED: no reviewed admission or unprocessed archive task; human/agent research required")
           # Local checks before catalog-only retrieval; preserve exact plan membership.
           p["matrix"]["include"].sort(key=lambda g: (g["id"].startswith("source_"), -max(p["inventory"][t]["priority"] for t in g["tasks"]),g["id"]))
           parallel=max(1,min(16,len(p["matrix"]["include"])))
