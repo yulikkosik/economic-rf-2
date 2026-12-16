@@ -1,0 +1,12 @@
+{
+  "recipe": "retail_matched_category_weeks_v1",
+  "code": "CPI_YOY",
+  "core_admissions": 0,
+  "status": "review_candidates",
+  "source": "data/price_research/runs/49320166440-1/retail/retail_weekly_research.csv",
+  "source_sha256": "c4eeb424b122024573b9ef72df4ab6694d03e794b285718065fac5e223685f19",
+  "candidate_sha256": "595872daab797d34f8b8109fe1a8a01a12f9e67f9588b8d601d8cef71af1cf0a",
+  "input_rows": 2660,
+  "candidate_rows": 958,
+  "reason": "candidate evidence only; no verified national definition or full source provenance"
+}
