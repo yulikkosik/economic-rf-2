@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "indicator": "STEEL",
+  "target_period": "2002-Q4",
+  "finding": "The Steel Statistical Yearbook 2003 table of monthly crude steel production on PDF page 51 (printed page 47) is labeled 2003 and contains 2003 monthly Russia figures, not 2002. The table of monthly primary iron for 2002 is a different commodity and cannot substitute for crude steel.",
+  "source_url": "https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2003.pdf",
+  "pdf_page_index": 50,
+  "source_sections": [
+    "Table 13 Monthly Crude Steel Production 2003",
+    "Table 3 Monthly Production of Primary Iron 2002"
+  ],
+  "verified_source_facts": {
+    "russia_2003_monthly_crude_steel_thousand_tonnes": [
+      5120,
+      4499,
+      5105,
+      5200,
+      5279,
+      5160,
+      5234,
+      5229,
+      5144,
+      5200,
+      4995,
+      5285
+    ],
+    "russia_2003_total_thousand_tonnes": 61450
+  },
+  "rejection_reason": "Year mismatch; 2002 primary iron is not 2002 crude steel. Do not derive 2002-Q4 from mixed vintages.",
+  "core_admissions": 0,
+  "next_action": "Locate a full 2002 monthly crude-steel table from a single vintage and independently verify upstream provenance before admission."
+}
