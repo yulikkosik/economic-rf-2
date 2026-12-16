@@ -31,3 +31,11 @@ jobs:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: gemini-3.5-flash-lite
           prompt: "Programming capability test only. Do not modify files or execute shell commands. In Ukrainian, write a Python 3 function parse_period(value) that accepts YYYY-MM or YYYY-QN (N=1..4), validates month 01..12 and year 1991..2100, and returns (year, frequency, index). Reject invalid strings with ValueError. Provide 6 unittest test cases and explain expected results. Do not change repository, create commits or pull requests. This is an isolated coding exercise, not a project task."
+      - name: Preserve Gemini programming response for independent review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-programming-smoke-response
+          path: gemini-artifacts/stdout.log
+          if-no-files-found: warn
+          retention-days: 3
