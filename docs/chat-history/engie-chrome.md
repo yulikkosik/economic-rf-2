@@ -343,3 +343,7 @@ CHROME-0049. Після повторної звірки конфліктів н�
 5. Скласти реєстр прогалин і перевірити опубліковані результати
 Прочитано з журналу Android: ANDROID-0059.
 Останній запис цього журналу: CHROME-0051.
+
+### CHROME-0052 — ПРАЦЮЄ
+astra/table1-audit: scripts/admission_queue/{queue,selftest}.py, scripts/dispatcher/incremental.py, tests/test_table1_cache.py, docs/table1-audit.md. Без EUR-Lex і змін даних.
+Перевірити архітектуру, Звірити джерела, Посилити перевірку походження, Виявити дублікати, Оптимізувати кеш та протестувати.
