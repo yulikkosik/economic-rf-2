@@ -39,4 +39,4 @@ def diagnose():
 if __name__ == "__main__":
     result = diagnose()
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    Path("productivity-diagnostic.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\\n")
+    Path("productivity-diagnostic.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
