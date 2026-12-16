@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   offline-selftest:
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -32,10 +34,46 @@ jobs:
           assert p['core_admissions']==0 and p['max_parallel']<=16
           print('Plan-only safeguards verified')
           PY
+      - id: matrix
+        name: Prepare bounded independent period workers
+        run: |
+          python3 - <<'PY'
+          import json,os
+          p=json.load(open('nested-plan.json'))
+          periods=[x['period'] for x in p['root']['children'][0]['children']]
+          assert len(periods)==len(set(periods)) and len(periods)<=16
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':[{'period':x} for x in periods]},separators=(',',':'))+'\\n')
+          PY
       - name: Save reviewed offline plan
         uses: actions/upload-artifact@v4
         with:
           name: nested-steel-plan
           path: nested-plan.json
+          retention-days: 7
+          if-no-files-found: error
+  period-review:
+    needs: offline-selftest
+    if: ${{ needs.offline-selftest.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.offline-selftest.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Inspect cached STEEL archive for assigned period without network
+        env:
+          PERIOD: ${{ matrix.period }}
+        run: |
+          python3 scripts/hierarchical_waves/inspect.py "$PERIOD" --output "period-receipts/$PERIOD.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steel-period-${{ matrix.period }}
+          path: period-receipts/
           retention-days: 7
           if-no-files-found: error
