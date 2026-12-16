@@ -1,0 +1,71 @@
+{
+  "checked_at_utc": "2026-12-16T05:08:48Z",
+  "observed_head": "451d648c10d22fec40a4f5899a2854c728f2c2cc",
+  "previous_audit": "data/audits/2026-12-16-0416-kyiv.json",
+  "table1": {
+    "filled": 379,
+    "expected": 6230,
+    "percent": 6.08347,
+    "confirmed_scoped": 27,
+    "delta_since_previous": 8
+  },
+  "tables": {
+    "saved_verification_checks": 9969,
+    "all_passed": true,
+    "live_rerun": false,
+    "latest_ci_run": 49723671566,
+    "latest_ci_conclusion": "success",
+    "unit_tests": 110
+  },
+  "dispatcher": {
+    "last_main_run": 49723029841,
+    "created_utc": "2026-12-16T05:06:50Z",
+    "conclusion": "success",
+    "latest_gap_run": 49723671437,
+    "productive_archive_job": "success",
+    "productive_archive_admissions": 0,
+    "productive_archive_result": "blocked",
+    "productive_archive_reason": "not a bounded official PDF",
+    "last_reserve_triggered": false,
+    "reserve_reason": "main dispatcher successful 6 minutes earlier; no active overdue condition"
+  },
+  "source_health": {
+    "previous_blockers": [
+      "Kontur HTTP 403",
+      "CropWatch TLS hostname mismatch"
+    ],
+    "new_blocker": "EU 2021 scoped legal PDF response not PDF; no retries allowed without corrected verified source",
+    "circleci": "Schedule and pilot receipt verified, live credits unavailable, recurring GitHub dispatch attribution not independently proven"
+  },
+  "evidence": {
+    "previous_archive_records": 55506,
+    "previous_source_files": 73,
+    "previous_duplicate_groups": 839,
+    "live_reindex": false,
+    "artifact_hashes_recorded": true,
+    "full_binary_rehash": false
+  },
+  "resources": {
+    "previous": "60/25/10/5",
+    "current": "60/25/10/5",
+    "reason": "Newly identified EU 2021 source-format blocker; hold recipe and prioritize verified alternate archival document; no evidence of better safe allocation yet"
+  },
+  "changes": {
+    "technical_fixes": 0,
+    "reason": "HTTP response not PDF is fail-closed and does not prove a code defect; do not bypass guard",
+    "new_collection": 0,
+    "report_only": true
+  },
+  "limitations": [
+    "No live CircleCI credit balance",
+    "No fresh complete binary hash recheck",
+    "No live external source verification",
+    "No proof of CircleCI origin for recurring workflow_dispatch",
+    "No fresh table 1-4 full rebuild in this audit"
+  ],
+  "links": {
+    "gap": "https://github.com/yulikkosik/economic-rf-2/actions/runs/49723671437",
+    "ci": "https://github.com/yulikkosik/economic-rf-2/actions/runs/49723671566",
+    "main": "https://github.com/yulikkosik/economic-rf-2/actions/runs/49723029841"
+  }
+}
