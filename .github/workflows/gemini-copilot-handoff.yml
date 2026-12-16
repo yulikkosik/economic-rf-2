@@ -1,0 +1,44 @@
+name: Gemini to Copilot handoff feasibility
+on:
+  push:
+    branches: [gemini-copilot-handoff]
+    paths: ['.github/workflows/gemini-copilot-handoff.yml']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check whether Copilot coding agent is assignable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def gh(*args):
+              p=subprocess.run(['gh','api',*args],capture_output=True,text=True)
+              return p.returncode,p.stdout,p.stderr
+          repo=os.environ['GH_REPO']
+          code,out,err=gh(f'repos/{repo}/assignees/copilot-swe-agent')
+          print('COPILOT_ASSIGNABLE_CHECK',code)
+          if code:
+              print('Copilot not assignable with current token:',err[:500])
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  f.write('Copilot agent is not assignable with current repository permissions; no issue assigned.\\n')
+              raise SystemExit(0)
+          print('Copilot is assignable; testing existing issue 57')
+          code,out,err=gh(f'repos/{repo}/issues/57','-X','POST','-f','assignees[]=copilot-swe-agent')
+          if code:
+              print('Assignment request failed:',err[:500])
+              raise SystemExit(1)
+          data=json.loads(out)
+          assigned=[x.get('login') for x in data.get('assignees',[])]
+          print('VERIFIED_ASSIGNEES',assigned)
+          if 'copilot-swe-agent' not in assigned:
+              print('Assignment not accepted; no Copilot launch confirmed')
+              raise SystemExit(1)
+          print('COPILOT_HANDOFF_ACCEPTED; inspect issue 57 for agent activity')
+          PY
