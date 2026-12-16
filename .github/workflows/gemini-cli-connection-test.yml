@@ -1,6 +1,9 @@
 name: Gemini CLI connection test (manual)
 on:
   workflow_dispatch:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/gemini-cli-connection-test.yml']
 permissions:
   contents: read
 jobs:
