@@ -1,0 +1,51 @@
+name: EUR-Lex live source validation (no admission)
+on:
+  pull_request:
+    branches: [engie-chat-sync]
+    paths:
+      - '.github/workflows/eur-lex-source-validation.yml'
+      - 'scripts/dispatcher/autonomous_legal_source.py'
+      - 'tests/test_autonomous_legal_source.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source_validation:
+    name: Primary source validation only; zero canonical admissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the EUR-Lex adapter offline
+        run: python -m unittest tests.test_autonomous_legal_source
+      - name: Fetch and validate official EUR-Lex acts
+        run: python scripts/dispatcher/autonomous_legal_source.py --validate-only
+      - name: Verify the source receipt without claiming admission
+        run: |
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib, re
+          receipt = json.loads(pathlib.Path("autonomous-evidence/result.json").read_text())
+          assert receipt["mode"] == "source_validation_only_not_admission"
+          assert receipt["new_cells"] == 0
+          assert receipt["status"] == "already_present"
+          assert len(receipt["primary_evidence"]) == 2
+          for item in receipt["primary_evidence"]:
+              assert item["source_checked"] is True
+              assert re.fullmatch(r"[0-9a-f]{64}", item["sha256"])
+              assert item["bytes"] > 0
+              datetime.date.fromisoformat(item["retrieved_date"])
+              evidence = pathlib.Path("autonomous-evidence") / (item["act"].replace("/", "_") + ".html")
+              assert evidence.is_file()
+              assert hashlib.sha256(evidence.read_bytes()).hexdigest() == item["sha256"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("Source validation completed; canonical admissions: 0. This workflow does not admit cells.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eur-lex-source-validation
+          path: autonomous-evidence/
+          if-no-files-found: warn
