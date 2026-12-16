@@ -24,11 +24,18 @@ jobs:
         run: |
           python3 -m py_compile scripts/hierarchical_waves/plan.py
           python3 scripts/hierarchical_waves/plan.py selftest
-          python3 scripts/hierarchical_waves/plan.py plan > /tmp/nested-plan.json
+          python3 scripts/hierarchical_waves/plan.py plan --core reports/block0051/table1.csv > nested-plan.json
           python3 - <<'PY'
           import json
-          p=json.load(open('/tmp/nested-plan.json'))
+          p=json.load(open('nested-plan.json'))
           assert p['mode']=='plan-only' and p['dispatch'] is False
           assert p['core_admissions']==0 and p['max_parallel']<=16
           print('Plan-only safeguards verified')
           PY
+      - name: Save reviewed offline plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: nested-steel-plan
+          path: nested-plan.json
+          retention-days: 7
+          if-no-files-found: error
