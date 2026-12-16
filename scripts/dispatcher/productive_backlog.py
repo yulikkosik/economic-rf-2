@@ -37,7 +37,8 @@ def source(url,out,key):
     req=urllib.request.Request(url,headers={"User-Agent":"EconomicRFResearch/1.0"})
     with urllib.request.build_opener(Redirect()).open(req,timeout=25) as resp:
         raw=resp.read(15000001);final=resp.geturl()
-    need(raw.startswith(b"%PDF-") and len(raw)<=15000000,"not a bounded official PDF")
+    need(raw.startswith(b"%PDF-") and len(raw)<=15000000,
+         "not a bounded official PDF: source="+key+" final="+final+" bytes="+str(len(raw))+" prefix="+repr(raw[:32]))
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         p=pathlib.Path(d)/"source.pdf";p.write_bytes(raw)
