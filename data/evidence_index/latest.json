@@ -1,6 +1,6 @@
 {
-  "input_sha256": "5a0eed9a0a7708430715ab17d6ec933042b8dd0ad03ffe88891bdfb688b2fe9f",
-  "built_epoch": 1797364207,
+  "input_sha256": "7a37ddc34d2937a94784862a09f81ce1ab9ecc010e3cf72887fe6ff27edf6c5c",
+  "built_epoch": 1797411064,
   "source_files": 73,
   "archive_records": 55506,
   "family_counts": {
@@ -27,9 +27,9 @@
   "core_admissions": 0,
   "scope": "Raw archive record index; overlapping frequencies, units, geographic scopes and editions remain distinct. Exact payload match is not semantic deduplication.",
   "artifact_hashes": {
-    "evidence.duckdb": "7fd4e58dbfe2a4e9de8c84b4acb59ac2cf745060c510b1f666a7760b6b871cb2",
-    "evidence.parquet": "abdaf91b062f938d55a60a971e2bb3c9c758684086a82d97f0ec479b5ac865a0",
-    "review_queue.parquet": "a334e9a634ed65870fa479ff5b04f378e912fb4ea2d35d6b0ff4674ce78d4522",
-    "review_gaps.csv": "6bafb440b4c19d6748a51b2971b0fa86df9a2170cc68619ddc447c570304d195"
+    "evidence.duckdb": "09699bc40a7b8265ebdcfb9a45db610de55ef73c132644d405d34f34b60e878b",
+    "evidence.parquet": "0e7e84b7518850bb7bde1b8f4315dd89346622072006c7852f65dd993bd2dc10",
+    "review_queue.parquet": "239359f9d9d35a0d13f2cbcfc6e197fd5c24433d4aec8d41d03999767349b505",
+    "review_gaps.csv": "1a5f9188f8578aa10bf871a92d6ee59496eba24a05899d22af27efaf5e160b2f"
   }
 }
