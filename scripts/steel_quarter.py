@@ -83,11 +83,16 @@ def extract(raw, year):
                 months=months, monthly_series_total=annual)
 
 
-def collect(year):
+def download():
     page = fetch(PAGE)
     require(b'src="crude_steel_db.js"' in page and b"historical IISI feed" in page
             and b"Crude Steel Production" in page, "publisher context changed")
-    evidence = extract(fetch(URL), year)
+    return page, fetch(URL)
+
+
+def collect(year):
+    page, raw = download()
+    evidence = extract(raw, year)
     evidence.update(page=PAGE, page_sha256=digest(page),
                     retrieved_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     return evidence
@@ -101,6 +106,33 @@ def quarter(evidence, period):
             for i in range(end - 2, end + 1)}
 
 
+def scan(rows):
+    """Report coverage of open quarterly gaps, never auto-approve a new vintage."""
+    steel, = [r for r in rows if r["code"] == "STEEL"]
+    gaps = [k for k, value in steel.items() if "-Q" in k and value == ""]
+    if not gaps:
+        return []
+    page, raw = download()
+    report = []
+    for year in sorted({int(p[:4]) for p in gaps}):
+        periods = [p for p in gaps if p.startswith(str(year))]
+        try:
+            evidence = extract(raw, year)
+        except ValueError as exc:
+            report.append(dict(periods=periods, blocked=str(exc)))
+            continue
+        for period in periods:
+            total = sum(quarter(evidence, period).values())
+            approved = False
+            if period == TARGET:
+                item = reviewed()
+                approved = (digest(raw) == item["sha256"] and total == item["value"]
+                            and digest(page) == json.loads(EVIDENCE.read_bytes())["page_sha256"])
+            report.append(dict(period=period, candidate_kt=total, reviewed=approved,
+                               sha256=evidence["sha256"]))
+    return report
+
+
 def reviewed(online=False):
     approval = APPROVAL.read_bytes()
     require(digest(approval) == "4cfa69681a8c92ed36a1651754fea4dbd4b4c47b228148a4fc68b32a4f24fc8e",
@@ -111,6 +143,7 @@ def reviewed(online=False):
             "unreviewed evidence")
     require(item["review_status"] == "approved_research_only" and item["confirmed"] is False
             and item["definition_match_checked"] is True and item["source_independence_checked"] is True
+            and item["geography"] == "РФ" and item["unit"] == "тис. т"
             and item["code"] == "STEEL" and item["period"] == TARGET and item["source_url"] == URL,
             "invalid review scope")
     e = json.loads(data, object_pairs_hook=unique)
@@ -128,13 +161,13 @@ def reviewed(online=False):
     selected = quarter(e, TARGET)
     require(len(e["months"]) == 12 and sum(prefix) + sum(selected.values()) == e["monthly_series_total"],
             "monthly reconciliation")
-    require(old["annual_2002"]["value"] - e["monthly_series_total"] == item["reviewed_annual_difference_kt"],
+    require(old["annual_2002"]["value"] == item["annual_comparison"]["value_kt"] and
+            old["annual_2002"]["value"] - e["monthly_series_total"] == item["reviewed_annual_difference_kt"],
             "unexpected annual discrepancy")
     require(sum(selected.values()) == item["value"], "reviewed total mismatch")
     return dict(period=TARGET, months=selected, value=sum(selected.values()), url=URL,
                 sha256=e["sha256"], snapshot=e["retrieved_utc"][:10], status=STATUS,
                 overlap=prefix, confirmed=False)
-
 
 
 def run(*args, cwd="."):
@@ -146,6 +179,7 @@ def read_table(root=Path(".")):
         table = csv.DictReader(stream)
         rows = list(table)
         require(len(table.fieldnames) == len(set(table.fieldnames)) == 193, "invalid header")
+    require(all(None not in r and None not in r.values() for r in rows), "table width")
     require(len(rows) == len({r["code"] for r in rows}) == 38, "invalid definitions")
     return rows
 
@@ -205,12 +239,15 @@ def apply(online):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["collect", "export", "apply"])
+    parser.add_argument("action", choices=["scan", "collect", "export", "apply"])
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--year", type=int, default=2002, help="collect candidate only")
     args = parser.parse_args()
     require(args.action == "collect" or args.year == 2002, "new period needs a separate review")
-    if args.action == "collect":
+    if args.action == "scan":
+        require(not args.offline, "scan needs network")
+        result = scan(read_table())
+    elif args.action == "collect":
         require(not args.offline, "collection needs network")
         result = collect(args.year)
     else:
