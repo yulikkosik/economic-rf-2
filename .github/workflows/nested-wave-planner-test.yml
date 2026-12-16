@@ -70,7 +70,7 @@ jobs:
         env:
           PERIOD: ${{ matrix.period }}
         run: |
-          python3 scripts/hierarchical_waves/inspect.py "$PERIOD" --output "period-receipts/$PERIOD.json"
+          python3 scripts/hierarchical_waves/archive_review.py "$PERIOD" --output "period-receipts/$PERIOD.json"
       - uses: actions/upload-artifact@v4
         with:
           name: steel-period-${{ matrix.period }}
