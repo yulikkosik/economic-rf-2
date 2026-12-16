@@ -1,0 +1,27 @@
+name: Gemini CLI connection test (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gemini-connection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check Gemini secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY is not configured. Create a free-tier key in Google AI Studio and save it as a repository Actions secret."
+            exit 1
+          fi
+          echo "Gemini key is configured (value hidden)."
+      - name: Checkout project read-only
+        uses: actions/checkout@v4
+      - name: Run official Gemini CLI GitHub Action (read-only)
+        uses: google-github-actions/run-gemini-cli@v1
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        with:
+          prompt: "Read the repository README and briefly describe the project in Ukrainian. Do not modify files, create commits, open pull requests, or execute commands that change the repository."
