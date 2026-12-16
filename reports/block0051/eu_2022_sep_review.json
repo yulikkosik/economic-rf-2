@@ -1,0 +1,28 @@
+{
+  "id": "eu_2022_sep_first_listings_v1",
+  "code": "SANCTION_ADD",
+  "period": "2022-09",
+  "value": 3,
+  "unit": "new Annex I first listings under EU Regulation 269/2014",
+  "status": "verified_eu_legal_first_listings",
+  "sources": [
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2022/1446/oj/eng",
+      "act": "2022/1446",
+      "action": "add",
+      "persons": 3,
+      "entities": 0
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2022/1529/oj/eng",
+      "act": "2022/1529",
+      "action": "amend_delete_only",
+      "persons_added": 0,
+      "entities_added": 0
+    }
+  ],
+  "registry_url": "https://eur-lex.europa.eu/search.html?DD_MONTH=09&DD_YEAR=2022&DTS_SUBDOM=LEGISLATION&FM_CODED=REG_IMPL&SUBDOM_INIT=LEGISLATION&lang=en&type=advanced",
+  "method": "Search September 2022 Council implementing regulations referring to Regulation 269/2014. 2022/1446 adds three named persons; 2022/1529 updates 548 persons and 2 entities and deletes entries, adding none. Scope excludes delistings, amendments, other sanction regimes. One complete calendar month; independent EU legal originals.",
+  "reviewed_at": "2026-12-16",
+  "limitations": "Exact first-listing count under EU 269/2014 Annex I only; not all EU sanctions."
+}
