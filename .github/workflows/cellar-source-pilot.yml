@@ -1,0 +1,68 @@
+name: CELLAR documented source recovery pilot
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/cellar-source-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cellar-source-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: |
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils; fi
+          python3 scripts/source_recovery/cellar_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cellar-source-pilot
+          path: cellar-output/
+          retention-days: 14
+  archive:
+    needs: pilot
+    if: needs.pilot.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: cellar-source-pilot
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          f=pathlib.Path("collected");r=json.loads((f/"result.json").read_text());assert r["core_admissions"]==0
+          p=pathlib.Path("data/source_recovery/cellar")/(os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]);p.mkdir(parents=True)
+          shutil.copy2(f/"result.json",p/"result.json")
+          if r["status"]=="retrieved_review_required":
+              assert hashlib.sha256((f/"source.pdf").read_bytes()).hexdigest()==r["pdf_sha256"]
+              assert hashlib.sha256((f/"source.txt").read_bytes()).hexdigest()==r["text_sha256"]
+              shutil.copy2(f/"source.txt",p/"source.txt")
+          PY
+          git add -- data/source_recovery/cellar
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive bounded CELLAR official-source recovery receipt'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1
