@@ -1,2 +1,2 @@
 def square(n):
-    raise NotImplementedError
+    return n*n
