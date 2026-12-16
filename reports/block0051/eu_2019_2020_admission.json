@@ -1,0 +1,63 @@
+{
+  "before": 371,
+  "after": 379,
+  "new_cells": 8,
+  "changes": [
+    {
+      "code": "SANCTION_ADD",
+      "period": "2019-Q1",
+      "value": 8,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2019-Q2",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2019-Q3",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2019-Q4",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2020-Q1",
+      "value": 7,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2020-Q2",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2020-Q3",
+      "value": 0,
+      "confirmed": true
+    },
+    {
+      "code": "SANCTION_ADD",
+      "period": "2020-Q4",
+      "value": 6,
+      "confirmed": true
+    }
+  ],
+  "confirmed_cells": 27,
+  "verification": {
+    "checks": 9969,
+    "all_passed": true,
+    "files_verified": 10,
+    "method": "Independent consistency checks against saved CSV lineage, forecasts and errors; not proof of source independence or publication-date availability."
+  },
+  "scope": "Existing targeted-list scope; broader Q3 held; no forecast changes"
+}
