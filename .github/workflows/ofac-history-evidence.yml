@@ -1,0 +1,77 @@
+name: Historical OFAC candidate evidence
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/ofac-history-evidence.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ofac-history-evidence
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        period: ['2025-03','2025-06','2025-09','2025-12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 scripts/source_recovery/ofac_history.py "${{ matrix.period }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ofac-${{ matrix.period }}
+          path: ofac-result/
+          retention-days: 14
+  publish:
+    needs: source
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ofac-*
+          path: collected
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,os,shutil
+          out=pathlib.Path("data/source_recovery/ofac_history")/(os.environ["GITHUB_RUN_ID"]+"-1")
+          out.mkdir(parents=True)
+          rows=[]
+          for f in sorted(pathlib.Path("collected").glob("*/result.json")):
+              r=json.loads(f.read_text())
+              assert r["core_admissions"]==0 and r["requests"]<=1
+              rows.append(r)
+              dest=out/r["period"];dest.mkdir()
+              shutil.copy2(f,dest/"result.json")
+              c=f.parent/"candidates.json"
+              if c.exists():shutil.copy2(c,dest/"candidates.json")
+          s={"planned":4,"received":len(rows),"core_admissions":0,"results":rows}
+          (out/"summary.json").write_text(json.dumps(s,indent=2)+"\n")
+          print(json.dumps(s))
+          PY
+          git add -- "data/source_recovery/ofac_history/$GITHUB_RUN_ID-1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive historical OFAC candidate evidence'
+          for i in 1 2 3; do
+            git fetch origin engie-chat-sync
+            git rebase origin/engie-chat-sync
+            if git push origin HEAD:engie-chat-sync; then exit 0; fi
+            sleep "$((i*3))"
+          done
+          exit 1

@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/jeffallen13/ofac",
+  "license": "MIT",
+  "scope": "SANCTION_ACTIVE historical SDN archive candidate audit; disjoint from EU SANCTION_ADD",
+  "tasks": {
+    "2025-03": "8b361b70f178bc7fe118d0742a49c72373416ffc",
+    "2025-06": "3cdda0aa5d0c4cad03d5c22130d4d35f321bf853",
+    "2025-09": "560fd245186af2b7d370a2f719ea5d7f085adef6",
+    "2025-12": "a3bed114b0e31e67a60054cddd38ea9cb7409793"
+  },
+  "limitations": "Third-party SDN/NSDN combined history. No claim of exact historical program membership; review official records and interval ambiguity before admission."
+}
