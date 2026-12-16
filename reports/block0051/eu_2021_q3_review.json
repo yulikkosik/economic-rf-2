@@ -1,0 +1,19 @@
+{
+  "code": "SANCTION_ADD",
+  "period": "2021-Q3",
+  "value": 0,
+  "unit": "од.",
+  "status": "verified_eu_legal_first_listings",
+  "scope": "EU Regulation 269/2014 Annex I new first listings only",
+  "months": {
+    "2021-07": 0,
+    "2021-08": 0,
+    "2021-09": 0
+  },
+  "source": "https://eur-lex.europa.eu/eli/reg/2014/269/2021-09-14/eng",
+  "chronology": "Consolidated 269/2014 list shows 2021-03-16 then 2021-09-14 then 2021-10-11 versions; the only 2021 Q3 amending act is Implementing Regulation 2021/1464 dated 10 September (published 13 September), which updates information on 19 individuals and 6 entities, not new first listings.",
+  "amendment": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1464",
+  "review_basis": "Verified amendment chronology and original recital (2): information concerning 19 individuals and six entities should be amended; no addition in the quarter. Zero is an observed absence of first listings within this scoped legal series, not a missing datum.",
+  "review_date": "2026-12-16",
+  "limitations": "Only EU 269/2014 Annex I first listings; not all EU restrictive measures."
+}
