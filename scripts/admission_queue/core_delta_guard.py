@@ -6,6 +6,9 @@ adapters after build_tables.mjs and verify_tables.mjs have succeeded.
 """
 import csv
 import io
+import hashlib
+import math
+import re
 import json
 import pathlib
 import subprocess
@@ -20,9 +23,27 @@ def main():
         raise SystemExit("usage: python3 scripts/admission_queue/core_delta_guard.py expected-changes.json")
     expected = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
     assert isinstance(expected, list) and expected, "nonempty reviewed change list required"
+    # A manifest is a claim, not a review. Require a committed evidence packet
+    # with an exact checksum and explicit independent review metadata.
+    for item in expected:
+        assert item.get("review_status") == "approved_research_only", "not reviewed"
+        reviewer = item.get("reviewer", "")
+        assert isinstance(reviewer, str) and len(reviewer.strip()) >= 3, "reviewer missing"
+        source = item.get("source_url", "")
+        assert isinstance(source, str) and source.startswith("https://"), "source URL missing"
+        evidence = item.get("evidence_file", "")
+        assert isinstance(evidence, str) and evidence.startswith("data/reviewed_admissions/evidence/"), "invalid evidence path"
+        path = pathlib.Path(evidence)
+        assert path.is_file() and path.is_relative_to(pathlib.Path("data/reviewed_admissions")), "evidence missing"
+        digest = item.get("evidence_sha256", "")
+        assert isinstance(digest, str) and re.fullmatch(r"[a-f0-9]{64}", digest), "bad evidence checksum"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, "evidence tampered"
+        assert item.get("source_independence_checked") is True, "independence not reviewed"
+        assert item.get("definition_match_checked") is True, "definition not reviewed"
     keys = [(x["code"], x["period"]) for x in expected]
     assert len(keys) == len(set(keys)), "duplicate approved change"
     assert all(isinstance(x["value"], (int, float)) and not isinstance(x["value"], bool)
+               and math.isfinite(x["value"]) and x["value"] >= 0
                and isinstance(x["confirmed"], bool) for x in expected), "invalid change"
     before = list(csv.DictReader(io.StringIO(subprocess.check_output(
         ["git", "show", "HEAD:reports/block0051/table1.csv"], text=True))))
