@@ -1,0 +1,3 @@
+indicator,period,value_thousand_tonnes,source_url,publication_date,source_kind,canonical_value_thousand_tonnes,match,status
+STEEL,2026-09,5500,https://worldsteel.org/media/press-releases/2026/september-2026-crude-steel-production/,2026-10-23,international_industry_association_estimate,5500,true,source_matched_not_independently_audited
+STEEL,2026-10,5400,https://worldsteel.org/media/press-releases/2026/october-2026-crude-steel-production/,2026-11-24,international_industry_association_estimate,5400,true,source_matched_not_independently_audited
