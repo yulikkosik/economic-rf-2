@@ -25,7 +25,7 @@ jobs:
         run: |
           echo "cells=$(python3 -c 'import json;print(json.load(open("reports/block0051/summary.json"))["catalog_cells"])')" >> "$GITHUB_OUTPUT"
   discover_review_and_admit:
-    needs: baseline:
+    needs: baseline
     permissions:
       contents: write
       actions: write
