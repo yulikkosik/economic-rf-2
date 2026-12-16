@@ -20,7 +20,7 @@ jobs:
           cp -a .git /tmp/gemini-pilot-source/.git
           mkdir -p gemini-pilot
           printf 'Only edit gemini-pilot/. Do not read unrelated files.\\n' > gemini-pilot/README.md
-      - name: Gemini fixes isolated code and prepares one real cell
+      - name: Gemini researches and prepares one missing economic cell
         uses: google-github-actions/run-gemini-cli@v0.1.22
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -28,7 +28,7 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: gemini-3.5-flash-lite
-          prompt: "You are the ONLY coding agent for this pilot; do not invoke Copilot. Do not scan repository files or load full context. Focus ONLY on code validation first. Work ONLY inside gemini-pilot/ (new directory). Write Python program gemini-pilot/first_cell.py that safely validates a local CSV candidate row with required indicator, period, numeric value, https source URL, observed date, independent source evidence citation, and rejects fabricated/missing provenance. Write unittest tests. Do not invent any evidence. For this tiny first step, write gemini-pilot/blocked.json stating that evidence collection is pending. Later run will separately research one cell. Never invent numbers, dates or URLs. If no eligible observation exists, write gemini-pilot/blocked.json explaining precisely why and DO NOT write a fake cell. Do not modify canonical tables, main, other agents' scopes, or PR54. Do not commit or push yourself. Reply in Ukrainian."
+          prompt: "You are the Gemini coding and research agent. Your ONLY goal this run is ONE genuinely NEW economic observation for canonical table1.csv, not a test. Read reports/block0051/table1.csv and identify a currently blank cell, preferably STEEL 2026-11 or another non-SANCTION_ADD indicator. Research independent non-Russian-government sources using available network access. NEVER fabricate data, URLs or dates; check the actual source text and exact definition, period and units. Work only in gemini-pilot/. Write gemini-pilot/one_cell_candidate.csv with EXACTLY ONE row and columns indicator,period,value,source_url,source_path,observed_date,citation. Save a verbatim brief source excerpt with publication date and URL into gemini-pilot/source_evidence.txt, set source_path to gemini-pilot/source_evidence.txt. If no verifiable NEW cell, update gemini-pilot/blocked.json with exact blockers and do not produce a candidate. Do not modify main or canonical tables yourself, do not touch SANCTION_ADD, do not invoke Copilot, do not invent values. Report in Ukrainian."
       - name: Run pilot tests and verify evidence
         run: |
           set -e
@@ -44,7 +44,7 @@ jobs:
               rows=list(csv.DictReader(p.open()))
               assert len(rows)==1, 'exactly one evidence cell required'
               assert rows[0].get('source_url','').startswith('https://')
-              assert rows[0].get('source_path',''), 'repository source path required'
+              assert rows[0].get('source_path',''), 'repository source path required'\n              assert rows[0]['period'] and rows[0]['indicator'] and rows[0]['value'], 'required candidate fields missing'
               assert Path(rows[0]['source_path']).exists(), 'source evidence path must exist'
               print('ONE_CELL_CANDIDATE_VALIDATED')
           else:
