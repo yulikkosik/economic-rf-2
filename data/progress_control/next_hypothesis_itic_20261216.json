@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "baseline": {
+    "filled": 379,
+    "expected": 6230,
+    "confirmed_catalog": 27
+  },
+  "neural_qualification": {
+    "receipt": "data/neural_workers/runs/49750856339-1/summary.json",
+    "scores": {
+      "qwen_large": "4/6",
+      "qwen_3b": "0/6",
+      "qwen_7b": "2/6"
+    },
+    "qualified": 0,
+    "decision": "Pause unchanged legal benchmarks. No autonomous allocation. Consider alternate tasks only with fresh measurable hypothesis."
+  },
+  "cellar": {
+    "receipt": "data/source_recovery/cellar/49753039914-1/result.json",
+    "status": "blocked",
+    "reason": "HTTP downgrade redirect; no retry"
+  },
+  "trade": {
+    "status": "new_hypothesis",
+    "code": "IMPORT",
+    "issue": "Foreign partner exports FOB cannot substitute directly for Russian imports CIF. Swiss series currency and scope unresolved.",
+    "sources": [
+      "https://uncomtrade.org/docs/trade-valuation/",
+      "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/informativos/informativo-2024-086",
+      "https://www.oecd.org/en/data/datasets/international-transport-and-insurance-costs-of-merchandise-trade-itic.html",
+      "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.TPS&df%5Bid%5D=DSD_ITIC%40DF_ITIC&lc=en"
+    ],
+    "method": "ITIC margin=(CIF-FOB)/CIF; CIF=FOB/(1-margin). Annual modeled margins are estimates, not direct observations; do not extrapolate to 2025/26 or monthly data without methodological approval; audit Russian upstream sources, direction, commodity coverage and reported/estimated distinctions. Metadata-only request; no automatic admission."
+  },
+  "automation": "Hourly control verified enabled via saved task; no extra recurring task",
+  "core_admissions": 0
+}
