@@ -1,0 +1,34 @@
+name: Integrate tested dispatcher in isolated branch
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/integrate-tested-dispatcher.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-dispatcher
+          run-id: 50084236197
+          github-token: ${{ github.token }}
+          path: /tmp/tested-dispatcher
+      - run: |
+          git switch -c engie/dispatcher-tested-61
+          for f in dispatcher.py test_dispatcher.py; do
+            test ! -e "gemini-pilot/$f"
+            cp "/tmp/tested-dispatcher/$f" "gemini-pilot/$f"
+          done
+          python3 -m unittest discover -s gemini-pilot -v
+          test -z "$(git status --porcelain -- reports/block0051)"
+          git add gemini-pilot/dispatcher.py gemini-pilot/test_dispatcher.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Integrate independently tested Copilot dispatcher'
+          git push origin HEAD:refs/heads/engie/dispatcher-tested-61
