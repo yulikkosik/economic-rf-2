@@ -1,1 +1,1 @@
-Implement reviewed repair following audit 50042935107. No main writes, no paid overage, no fabricated evidence. Return patch and tests for verification.
+Iteration 2: fix failed regression tests and schema mismatch. Owner confirmed 40% included credits remaining at 13:48 Kyiv on 2026-12-17. One bounded request; no paid overage.
