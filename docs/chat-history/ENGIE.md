@@ -102,3 +102,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Copilot run 50072183677 success, artifact 17124553889 (4042 bytes ZIP). Це текстова пропозиція, не інтегрований код. Запущено незалежну перевірку патча; Gemini billing tier невідомий.
 
 17.12.2026: пам’ять прочитано. Dispatcher review 50080060467 failed: corrupt patch line 186, tests not executed. Retry with git apply --recount; generated Python unchanged, main and canonical untouched. Further review required: actual source adapters, quota control, real table compatibility.
+
+17.12.2026: пам’ять прочитано. Recount run 50080259074 failed: new file depends on old contents. Validation now extracts only added lines of two explicitly allowed new files, exclusive create; no code edits or model call. Tests pending.
