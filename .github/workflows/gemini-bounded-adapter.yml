@@ -21,7 +21,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import os,json,urllib.request
+          import os,json,urllib.request,urllib.error,time
           from pathlib import Path
           prompt = """Implement issue 58: independent primary-source discovery and a concrete free public JSON/CSV source adapter compatible with the existing dispatcher and auto_ingest. Preserve original bytes, distinguish mirror trade from total trade, no official Russian sources, no invented data. Return complete proposed Python files and tests as text. No canonical edits. Include real source URL and limitations."""
           for name in ['gemini-pilot/auto_ingest.py','gemini-pilot/first_cell.py']:
@@ -30,7 +30,15 @@ jobs:
           base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
           def call(method,body):
               req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
-              with urllib.request.urlopen(req,timeout=100) as r: return json.load(r)
+              for attempt in range(2):
+                  try:
+                      with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+                  except urllib.error.HTTPError as e:
+                      print('HTTP',e.code,'method',method)
+                      if e.code != 503 or attempt: raise
+                      delay=e.headers.get('Retry-After','65')
+                      if not delay.isdigit() or int(delay)>90: raise
+                      time.sleep(max(65,int(delay)))
           contents=[{'parts':[{'text':prompt}]}]
           count=call('countTokens',{'contents':contents})['totalTokens']
           assert count <= 20000
