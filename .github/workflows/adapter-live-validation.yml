@@ -27,12 +27,24 @@ jobs:
           mkdir -p /tmp/live-evidence
           PYTHONPATH=gemini-pilot python3 - <<'PY'
           from pathlib import Path
-          import json
+          import json,csv,re
           from source_adapter import UNComtradeAdapter
-          adapter=UNComtradeAdapter(evidence_dir=Path('/tmp/live-evidence'))
-          candidate=next(iter(adapter.candidates()),None)
-          if candidate is None:
-              raise SystemExit('No eligible empty monthly EXPORT cells')
+          # Revalidate a populated historical period in a disposable copy only.
+          with Path('reports/block0051/table1.csv').open(encoding='utf-8-sig',newline='') as src:
+              reader=csv.DictReader(src)
+              fields=reader.fieldnames
+              rows=list(reader)
+          row=next(r for r in rows if r['code']=='EXPORT')
+          period=next(p for p in fields if re.fullmatch(r'2024-0[1-9]',p) and row.get(p))
+          print('Existing historical value for comparison:',period,row[period])
+          row[period]=''
+          isolated=Path('/tmp/live-evidence/test-table.csv')
+          with isolated.open('w',encoding='utf-8',newline='') as out:
+              writer=csv.DictWriter(out,fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(rows)
+          adapter=UNComtradeAdapter(periods=[period],table_path=isolated,evidence_dir=Path('/tmp/live-evidence'))
+          candidate=next(iter(adapter.candidates()))
           print('Candidate:',candidate)
           normalized=adapter.fetch(candidate.candidate_url)
           print('Normalized isolated candidate:',normalized.decode('utf-8'))
