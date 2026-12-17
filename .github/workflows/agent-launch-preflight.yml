@@ -1,0 +1,38 @@
+name: Agent launch preflight without model calls
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/agent-launch-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Check CLI and credential presence without inference
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          test -n "$COPILOT_GITHUB_TOKEN"
+          copilot --version
+          copilot --help
+  gemini:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API credential and model metadata without generation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          key=os.environ.get('GEMINI_API_KEY')
+          if not key: raise SystemExit('Gemini credential absent')
+          req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite',headers={'x-goog-api-key':key})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              d=json.load(r)
+              print(d.get('name'),d.get('supportedGenerationMethods'))
+          PY
