@@ -5,6 +5,7 @@ observed date, and independent source evidence citation, rejecting fabricated/mi
 """
 
 import re
+import math
 from datetime import datetime
 from typing import Dict, Any, Tuple, Optional
 
@@ -12,6 +13,8 @@ REQUIRED_FIELDS = [
     "indicator",
     "period",
     "value",
+    "unit",
+    "frequency",
     "source_url",
     "observed_date",
     "citation"
@@ -19,6 +22,8 @@ REQUIRED_FIELDS = [
 
 SUSPICIOUS_CITATIONS = {"none", "n/a", "unknown", "tbd", "pending", "test", "fabricated"}
 SUSPICIOUS_DOMAINS = {"example.com", "test.com", "localhost"}
+PROHIBITED_DOMAINS = ("rosstat.gov.ru", "cbr.ru", "government.ru", "kremlin.ru")
+ALLOWED_FREQUENCIES = {"M", "Q", "Y"}
 
 def validate_candidate_row(row: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
     """
@@ -42,18 +47,26 @@ def validate_candidate_row(row: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
     if len(indicator) < 2:
         return False, "Indicator name is too short or invalid."
 
+    unit = str(row["unit"]).strip()
+    if len(unit) < 1:
+        return False, "Unit cannot be empty."
+
+    frequency = str(row["frequency"]).strip().upper()
+    if frequency not in ALLOWED_FREQUENCIES:
+        return False, f"Invalid frequency: '{row['frequency']}'."
+
     # 2. Period validation (e.g., 2024, 2024-Q1, 2024-12)
     period = str(row["period"]).strip()
-    period_pattern = r"^\d{4}(-Q[1-4]|-\d{2})?$"
-    if not re.match(period_pattern, period):
+    period_match = re.fullmatch(r"(\d{4})(?:-(Q[1-4]|(0[1-9]|1[0-2])))?", period)
+    if not period_match:
         return False, f"Invalid period format: '{period}'."
 
     # 3. Numeric value validation
     raw_value = row["value"]
     try:
         numeric_value = float(raw_value)
-        if numeric_value != numeric_value:  # NaN check
-            return False, "Numeric value cannot be NaN."
+        if not math.isfinite(numeric_value):
+            return False, "Numeric value must be finite."
     except (ValueError, TypeError):
         return False, f"Invalid numeric value: '{raw_value}'."
 
@@ -65,6 +78,8 @@ def validate_candidate_row(row: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
     for domain in SUSPICIOUS_DOMAINS:
         if domain in url.lower():
             return False, f"Suspicious or test domain detected in source URL: '{url}'."
+    if any(domain in url.lower() for domain in PROHIBITED_DOMAINS):
+        return False, f"Prohibited official Russian source: '{url}'."
 
     # 5. Observed date validation
     obs_date = str(row["observed_date"]).strip()
