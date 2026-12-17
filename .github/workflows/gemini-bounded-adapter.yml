@@ -1,0 +1,46 @@
+name: Gemini bounded source adapter task
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/gemini-bounded-adapter.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gemini-shared-quota
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Single bounded generation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt = """Implement issue 58: independent primary-source discovery and a concrete free public JSON/CSV source adapter compatible with the existing dispatcher and auto_ingest. Preserve original bytes, distinguish mirror trade from total trade, no official Russian sources, no invented data. Return complete proposed Python files and tests as text. No canonical edits. Include real source URL and limitations."""
+          for name in ['gemini-pilot/auto_ingest.py','gemini-pilot/first_cell.py']:
+              prompt += '\n'+name+'\n'+Path(name).read_text()
+          assert len(prompt.encode()) < 40000
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=100) as r: return json.load(r)
+          contents=[{'parts':[{'text':prompt}]}]
+          count=call('countTokens',{'contents':contents})['totalTokens']
+          assert count <= 20000
+          print('Input tokens:',count)
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':8192}})
+          Path('/tmp/gemini-result.json').write_text(json.dumps(result,ensure_ascii=False))
+          assert result.get('candidates')
+          print('Usage:',result.get('usageMetadata'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-adapter-proposal
+          path: /tmp/gemini-result.json
