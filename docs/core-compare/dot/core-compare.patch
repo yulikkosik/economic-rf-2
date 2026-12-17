@@ -1,0 +1,323 @@
+--- a/coordinator-pilot/core.py
++++ b/coordinator-pilot/core.py
+@@ -909,6 +909,28 @@
+         proof_ref: str,
+         _allow_in_flight: bool = False,
+     ) -> str:
++        self._verify_cancellation(
++            intent_id,
++            authoritative_no_run=authoritative_no_run,
++            no_live_dispatch=no_live_dispatch,
++            proof_ref=proof_ref,
++        )
++
++        def mutate(state: dict[str, Any]) -> str:
++            return self._apply_verified_cancellation(
++                state, intent_id, proof_ref, allow_in_flight=_allow_in_flight,
++            )
++
++        return self._change(mutate)
++
++    def _verify_cancellation(
++        self,
++        intent_id: str,
++        *,
++        authoritative_no_run: bool,
++        no_live_dispatch: bool,
++        proof_ref: str,
++    ) -> None:
+         if (
+             authoritative_no_run is not True
+             or no_live_dispatch is not True
+@@ -933,57 +955,62 @@
+         if verified is not True:
+             raise ReviewRejected("Verifier не підтвердив доказ безпечного скасування")
+ 
+-        def mutate(state: dict[str, Any]) -> str:
+-            intent = state["dispatch_intents"].get(intent_id)
+-            if intent is None:
+-                raise InvalidState(f"Невідомий намір: {intent_id}")
+-            if intent["state"] == "cancelled":
+-                if intent.get("cancellation_proof_ref") == proof_ref:
+-                    return "duplicate"
+-                raise DispatchNeedsReconciliation("Доказ термінального скасування конфліктує")
+-            if intent["state"] not in {
+-                "prepared",
+-                "ambiguous",
+-                "reconciled_not_found",
+-                "in_flight",
+-            }:
+-                raise DispatchNeedsReconciliation(
+-                    "Намір не можна скасувати, доки dispatch активний або заблокований"
+-                )
+-            if intent["state"] == "in_flight" and not _allow_in_flight:
+-                raise DispatchNeedsReconciliation(
+-                    "Активний dispatch потребує звірки до термінального скасування"
+-                )
+-            if intent.get("observed_run_ref") or intent.get("conflict_evidence"):
+-                raise DispatchNeedsReconciliation(
+-                    "Конфліктні докази виключають термінальне скасування"
+-                )
+-            previous_state = intent["state"]
+-            if (
+-                previous_state == "reconciled_not_found"
+-                and intent.get("no_run_evidence", {}).get("kind")
+-                != "authoritative_no_run"
+-            ):
+-                raise DispatchNeedsReconciliation(
+-                    "Термінальна відсутність не має авторитетного доказу"
+-                )
+-            if (
+-                previous_state == "in_flight"
+-                and intent.get("run_ref") is not None
+-            ):
+-                raise DispatchNeedsReconciliation(
+-                    "Занедбаний dispatch уже має посилання на запуск"
+-                )
+-            intent["state"] = "cancelled"
+-            intent["cancellation_proof_ref"] = proof_ref
+-            if intent["state"] == "cancelled" and intent.get("no_run_evidence") is None:
+-                intent["no_run_evidence"] = {
+-                    "kind": "authoritative_no_run",
+-                    "observed_at": self.clock(),
+-                }
+-            return "cancelled"
+-
+-        return self._change(mutate)
++    def _apply_verified_cancellation(
++        self,
++        state: dict[str, Any],
++        intent_id: str,
++        proof_ref: str,
++        *,
++        allow_in_flight: bool = False,
++    ) -> str:
++        intent = state["dispatch_intents"].get(intent_id)
++        if intent is None:
++            raise InvalidState(f"Невідомий намір: {intent_id}")
++        if intent["state"] == "cancelled":
++            if intent.get("cancellation_proof_ref") == proof_ref:
++                return "duplicate"
++            raise DispatchNeedsReconciliation("Доказ термінального скасування конфліктує")
++        if intent["state"] not in {
++            "prepared",
++            "ambiguous",
++            "reconciled_not_found",
++            "in_flight",
++        }:
++            raise DispatchNeedsReconciliation(
++                "Намір не можна скасувати, доки dispatch активний або заблокований"
++            )
++        if intent["state"] == "in_flight" and not allow_in_flight:
++            raise DispatchNeedsReconciliation(
++                "Активний dispatch потребує звірки до термінального скасування"
++            )
++        if intent.get("observed_run_ref") or intent.get("conflict_evidence"):
++            raise DispatchNeedsReconciliation(
++                "Конфліктні докази виключають термінальне скасування"
++            )
++        previous_state = intent["state"]
++        if (
++            previous_state == "reconciled_not_found"
++            and intent.get("no_run_evidence", {}).get("kind")
++            != "authoritative_no_run"
++        ):
++            raise DispatchNeedsReconciliation(
++                "Термінальна відсутність не має авторитетного доказу"
++            )
++        if (
++            previous_state == "in_flight"
++            and intent.get("run_ref") is not None
++        ):
++            raise DispatchNeedsReconciliation(
++                "Занедбаний dispatch уже має посилання на запуск"
++            )
++        intent["state"] = "cancelled"
++        intent["cancellation_proof_ref"] = proof_ref
++        if intent["state"] == "cancelled" and intent.get("no_run_evidence") is None:
++            intent["no_run_evidence"] = {
++                "kind": "authoritative_no_run",
++                "observed_at": self.clock(),
++            }
++        return "cancelled"
+ 
+     def acquire_lease(
+         self, plan_id: str, worker_id: str, ttl_seconds: float
+@@ -1193,20 +1220,36 @@
+         ):
+             raise ReviewRejected("Звільнення без запуску потребує наміру та proof_ref")
+ 
+-        cancellation = self.cancel_intent(
++        self._verify_cancellation(
+             intent_id,
+             authoritative_no_run=authoritative_no_run,
+             no_live_dispatch=no_live_dispatch,
+             proof_ref=proof_ref,
+         )
+-        if cancellation not in {"cancelled", "duplicate"}:
+-            raise DispatchNeedsReconciliation("Скасування не стало термінальним")
+ 
+         def mutate(state: dict[str, Any]) -> str:
+             reservations = state["reservations_v7"]
++            intent = state["dispatch_intents"].get(intent_id)
++            if (
++                intent is None
++                or intent["plan_id"] != plan_id
++                or state["intent_by_reservation"].get(plan_id) != intent_id
++            ):
++                raise DispatchNeedsReconciliation(
++                    "Доказ скасування не належить наміру цього плану"
++                )
+             for archived in reservations["history"]:
+                 if archived.get("id") == plan_id:
+-                    return "duplicate"
++                    if (
++                        archived.get("release_reason") == "verified_no_run"
++                        and intent["state"] == "cancelled"
++                        and intent.get("cancellation_proof_ref") == proof_ref
++                        and not intent.get("conflict_evidence")
++                    ):
++                        return "duplicate"
++                    raise DispatchNeedsReconciliation(
++                        "Архівний план не дозволяє нове або конфліктне скасування"
++                    )
+             active = _active_reservation_refs(reservations)
+             owner = active.get(plan_id)
+             if owner is None:
+@@ -1215,21 +1258,6 @@
+                 raise ReservationConflict(
+                     "Прийнятий результат забороняє звільнення як беззапускове"
+                 )
+-            intent = state["dispatch_intents"].get(intent_id)
+-            if (
+-                intent is None
+-                or intent.get("plan_id") != plan_id
+-                or intent.get("state") != "cancelled"
+-                or intent.get("cancellation_proof_ref") != proof_ref
+-                or intent.get("no_run_evidence", {}).get("kind")
+-                != "authoritative_no_run"
+-                or intent.get("run_ref") is not None
+-                or intent.get("observed_run_ref") is not None
+-                or intent.get("conflict_evidence")
+-            ):
+-                raise DispatchNeedsReconciliation(
+-                    "Звільнення потребує перевіреного термінального наміру без запуску"
+-                )
+             for other_intent in state["dispatch_intents"].values():
+                 if other_intent["plan_id"] == plan_id and (
+                     other_intent["state"] == "blocked"
+@@ -1243,6 +1271,16 @@
+                 raise LeaseHeld(
+                     "Чинну оренду не можна звільнити до її завершення"
+                 )
++            # Скасування й архівація публікуються одним CAS. Кожен
++            # повтор після конкурентного запису знову перевіряє всі умови.
++            self._apply_verified_cancellation(state, intent_id, proof_ref)
++            if (
++                intent.get("no_run_evidence", {}).get("kind") != "authoritative_no_run"
++                or intent.get("run_ref") is not None
++            ):
++                raise DispatchNeedsReconciliation(
++                    "Звільнення потребує підтвердженої відсутності запуску"
++                )
+             plan = reservations["plans"][owner]
+             plan["status"] = "СКАСОВАНО / ВІЛЬНА"
+             plan["finished_at"] = self.clock()
+--- a/coordinator-pilot/test_core.py
++++ b/coordinator-pilot/test_core.py
+@@ -847,6 +847,95 @@
+         )
+         self.assertIsNotNone(state["reservations_v7"]["plans"]["gemini"])
+ 
++    def test_no_run_finish_does_not_cancel_another_plan_intent(self):
++        self.reserve()
++        other, _ = self.coordinator.prepare_dispatch("ANDROID-0156")
++        before = self.backend.load()
++        with self.assertRaises(DispatchNeedsReconciliation):
++            self.coordinator.finish_no_run(
++                "PILOT-1", intent_id=other, authoritative_no_run=True,
++                no_live_dispatch=True, proof_ref="proof://wrong-plan",
++            )
++        after = self.backend.load()
++        self.assertEqual(after.revision, before.revision)
++        self.assertEqual(after.value["dispatch_intents"][other]["state"], "prepared")
++
++    def test_no_run_finish_with_live_lease_leaves_intent_unchanged(self):
++        self.reserve()
++        intent, _ = self.coordinator.prepare_dispatch("PILOT-1")
++        self.coordinator.acquire_lease("PILOT-1", "worker-a", 5)
++        before = self.backend.load()
++        with self.assertRaises(LeaseHeld):
++            self.coordinator.finish_no_run(
++                "PILOT-1", intent_id=intent, authoritative_no_run=True,
++                no_live_dispatch=True, proof_ref="proof://still-leased",
++            )
++        after = self.backend.load()
++        self.assertEqual(after.revision, before.revision)
++        self.assertEqual(after.value["dispatch_intents"][intent]["state"], "prepared")
++
++    def test_no_run_finish_archives_and_cancels_in_one_commit(self):
++        self.reserve()
++        intent, _ = self.coordinator.prepare_dispatch("PILOT-1")
++        commits = []
++        core = Coordinator(
++            DelayedCommitStore(self.backend, lambda: commits.append(self.backend.load())),
++            clock=self.clock, cancellation_verifier=self.verify_cancellation,
++        )
++        self.assertEqual(core.finish_no_run(
++            "PILOT-1", intent_id=intent, authoritative_no_run=True,
++            no_live_dispatch=True, proof_ref="proof://one-commit",
++        ), "finished_no_run")
++        self.assertEqual(len(commits), 1)
++        state = self.backend.load().value
++        self.assertEqual(state["dispatch_intents"][intent]["state"], "cancelled")
++        self.assertIsNone(state["reservations_v7"]["plans"]["gemini"])
++
++    def test_no_run_finish_rechecks_receipt_after_cas_conflict(self):
++        self.reserve()
++        intent, _ = self.coordinator.prepare_dispatch("PILOT-1")
++        store = InterferingStore(
++            self.backend,
++            on_conflict=lambda: self.coordinator.reconcile(
++                intent, "found", run_ref="run://concurrent-confirmation",
++            ),
++        )
++        core = Coordinator(
++            store, clock=self.clock, cancellation_verifier=self.verify_cancellation,
++        )
++        with self.assertRaises(DispatchNeedsReconciliation):
++            core.finish_no_run(
++                "PILOT-1", intent_id=intent, authoritative_no_run=True,
++                no_live_dispatch=True, proof_ref="proof://superseded",
++            )
++        state = self.backend.load().value
++        self.assertEqual(state["dispatch_intents"][intent]["state"], "dispatched")
++        self.assertEqual(
++            state["dispatch_intents"][intent]["run_ref"], "run://concurrent-confirmation",
++        )
++        self.assertIsNotNone(state["reservations_v7"]["plans"]["gemini"])
++
++    def test_finished_no_run_replay_is_idempotent_but_late_conflict_is_not_ignored(self):
++        self.reserve()
++        intent, _ = self.coordinator.prepare_dispatch("PILOT-1")
++        args = dict(
++            intent_id=intent, authoritative_no_run=True,
++            no_live_dispatch=True, proof_ref="proof://closed",
++        )
++        self.assertEqual(
++            self.coordinator.finish_no_run("PILOT-1", **args), "finished_no_run",
++        )
++        archived = self.backend.load()
++        self.assertEqual(self.coordinator.finish_no_run("PILOT-1", **args), "duplicate")
++        self.assertEqual(self.backend.load().revision, archived.revision)
++        self.assertEqual(
++            self.coordinator.reconcile(intent, "found", run_ref="run://late"), "blocked",
++        )
++        before = self.backend.load()
++        with self.assertRaises(DispatchNeedsReconciliation):
++            self.coordinator.finish_no_run("PILOT-1", **args)
++        self.assertEqual(self.backend.load().revision, before.revision)
++
+     def test_finish_releases_slot_and_old_plan_cannot_be_replayed(self):
+         self.reserve()
+         intent_id, _ = self.coordinator.prepare_dispatch("PILOT-1")
