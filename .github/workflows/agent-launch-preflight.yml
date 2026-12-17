@@ -19,8 +19,20 @@ jobs:
         run: |
           test -n "$COPILOT_GITHUB_TOKEN"
           copilot --version
-          copilot billing --help
-          copilot billing
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          token=os.environ['COPILOT_GITHUB_TOKEN']
+          for path in ['/user','/copilot_internal/user']:
+              req=urllib.request.Request('https://api.github.com'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/json','User-Agent':'Engie-preflight'})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      d=json.load(r)
+                      print(path, r.status)
+                      for k in ['copilot_plan','quota_snapshots','quota_reset_date','limited_user_quotas','monthly_quotas']:
+                          if k in d: print(k,json.dumps(d[k]))
+              except urllib.error.HTTPError as e:
+                  print(path,'HTTP',e.code)
+          PY
   gemini:
     runs-on: ubuntu-latest
     steps:
