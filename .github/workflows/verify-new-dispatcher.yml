@@ -23,11 +23,29 @@ jobs:
       - name: Inspect and validate proposed patch
         run: |
           cat /tmp/copilot-result/result.txt
-          sed -n '/^diff --git /,$p' /tmp/copilot-result/result.txt | sed '/^```/,$d' > /tmp/dispatcher.patch
-          test -s /tmp/dispatcher.patch
-          git apply --recount --stat /tmp/dispatcher.patch
-          git apply --recount --check /tmp/dispatcher.patch
-          git apply --recount /tmp/dispatcher.patch
+          python3 - <<'PY'
+          from pathlib import Path
+          allowed={'gemini-pilot/dispatcher.py','gemini-pilot/test_dispatcher.py'}
+          files={}
+          current=None
+          hunk=False
+          for line in Path('/tmp/copilot-result/result.txt').read_text().splitlines():
+              if line.startswith('diff --git '):
+                  current=line.split()[-1].removeprefix('b/')
+                  assert current in allowed and current not in files
+                  files[current]=[]
+                  hunk=False
+              elif line.startswith('@@ '):
+                  hunk=True
+              elif hunk and line.startswith('+'):
+                  files[current].append(line[1:])
+              elif hunk and line.startswith((' ','-')):
+                  raise SystemExit('Unexpected old content')
+          assert set(files)==allowed and all(files.values())
+          for name,lines in files.items():
+              with Path(name).open('x') as out:
+                  out.write('\n'.join(lines)+'\n')
+          PY
           test -z "$(git status --porcelain -- reports/block0051)"
           python3 -m unittest discover -s gemini-pilot -v
       - uses: actions/upload-artifact@v4
