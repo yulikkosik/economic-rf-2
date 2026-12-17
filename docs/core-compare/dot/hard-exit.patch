@@ -1,0 +1,177 @@
+--- a/coordinator-pilot/core.py
++++ b/coordinator-pilot/core.py
+@@ -334,6 +334,12 @@
+             or not intent["run_ref"].strip()
+         ):
+             raise InvalidState(f"Підтверджений намір не має посилання: {intent_id}")
++        if "dispatch_exit_proof_ref" in intent and (
++            intent["state"] not in {"dispatched", "blocked"}
++            or not isinstance(intent["dispatch_exit_proof_ref"], str)
++            or not intent["dispatch_exit_proof_ref"].strip()
++        ):
++            raise InvalidState(f"Некоректний доказ завершення диспетчера: {intent_id}")
+         if "conflict_evidence" in intent and (
+             not isinstance(intent["conflict_evidence"], list)
+             or any(not isinstance(item, dict) for item in intent["conflict_evidence"])
+@@ -537,11 +543,13 @@
+         conflict_retries: int = 64,
+         review_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+         cancellation_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
++        dispatch_exit_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+     ):
+         self.store = store
+         self.clock = clock
+         self.review_verifier = review_verifier
+         self.cancellation_verifier = cancellation_verifier
++        self.dispatch_exit_verifier = dispatch_exit_verifier
+         if conflict_retries < 1:
+             raise ValueError("conflict_retries має бути додатним")
+         self.conflict_retries = conflict_retries
+@@ -1186,6 +1194,58 @@
+             precondition=self._lease_precondition(plan_id, worker_id, fence),
+         )
+ 
++    def recover_confirmed_dispatch(
++        self, plan_id: str, intent_id: str, *, run_ref: str, proof_ref: str
++    ) -> str:
++        """Promote an observed receipt only after the original dispatch attempt has exited.
++
++        The verifier must independently bind the exact plan, immutable intent, and
++        receipt to a trusted, terminal record of the originating dispatcher.
++        A timeout, unfenced liveness check, or caller assertion is not proof.
++        """
++        if not all(
++            isinstance(value, str) and value.strip()
++            for value in (plan_id, intent_id, run_ref, proof_ref)
++        ):
++            raise ValueError("Потрібні план, намір, квитанція та посилання на доказ")
++        if self.dispatch_exit_verifier is None:
++            raise ReviewRejected("Не налаштовано перевірку завершення диспетчера")
++        claim = {
++            "plan_id": plan_id, "intent_id": intent_id, "run_ref": run_ref,
++            "proof_ref": proof_ref,
++        }
++        try:
++            verified = self.dispatch_exit_verifier(claim)
++        except Exception as exc:
++            raise ReviewRejected("Помилка перевірки доказу завершення диспетчера") from exc
++        if verified is not True:
++            raise ReviewRejected("Не доведено квитанцію та завершення цього диспетчера")
++
++        def mutate(state: dict[str, Any]) -> str:
++            intent = state["dispatch_intents"].get(intent_id)
++            if (
++                intent is None
++                or intent.get("plan_id") != plan_id
++                or state["intent_by_reservation"].get(plan_id) != intent_id
++            ):
++                raise ReservationConflict("Квитанція не прив'язана до наміру плану")
++            if not intent.get("conflict_evidence") and intent["state"] == "dispatched":
++                if intent.get("run_ref") == run_ref:
++                    return "dispatched"
++            if intent["state"] != "in_flight" or intent.get("conflict_evidence"):
++                raise DispatchNeedsReconciliation("Намір не придатний до відновлення")
++            if plan_id not in _active_reservation_refs(state["reservations_v7"]):
++                raise ReservationConflict("План уже не активний")
++            if intent.get("observed_run_ref") != run_ref or intent.get("run_ref") not in {None, run_ref}:
++                raise DispatchNeedsReconciliation("Квитанція не збігається зі звіреним запуском")
++            intent.pop("observed_run_ref")
++            intent["run_ref"] = run_ref
++            intent["dispatch_exit_proof_ref"] = proof_ref
++            intent["state"] = "dispatched"
++            return "dispatched"
++
++        return self._change(mutate)
++
+     def recover_abandoned_intent(
+         self,
+         intent_id: str,
+--- a/coordinator-pilot/test_core.py
++++ b/coordinator-pilot/test_core.py
+@@ -936,6 +936,86 @@
+             self.coordinator.finish_no_run("PILOT-1", **args)
+         self.assertEqual(self.backend.load().revision, before.revision)
+ 
++    def _inflight_with_observed_receipt(self):
++        self.reserve()
++        intent, _ = self.coordinator.prepare_dispatch("PILOT-1")
++        self.coordinator._set_intent_state(intent, "in_flight")
++        self.assertEqual(
++            self.coordinator.reconcile(intent, "found", run_ref="artifact://accepted"),
++            "in_flight",
++        )
++        return intent
++
++    def test_recover_confirmed_dispatch_requires_trusted_exact_exit_evidence(self):
++        intent = self._inflight_with_observed_receipt()
++        before = self.backend.load()
++        for verifier in (None, lambda _: False, lambda _: "truthy"):
++            with self.subTest(verifier=verifier):
++                restarted = Coordinator(self.backend, dispatch_exit_verifier=verifier)
++                with self.assertRaises(ReviewRejected):
++                    restarted.recover_confirmed_dispatch(
++                        "PILOT-1", intent, run_ref="artifact://accepted", proof_ref="proof://exit"
++                    )
++                self.assertEqual(self.backend.load(), before)
++        with self.assertRaises(ReservationConflict):
++            self.coordinator.acquire_lease("PILOT-1", "worker-a", 5)
++
++    def test_recover_confirmed_dispatch_keeps_intent_and_allows_normal_finish(self):
++        intent = self._inflight_with_observed_receipt()
++        claim = dict(plan_id="PILOT-1", intent_id=intent, run_ref="artifact://accepted",
++                     proof_ref="proof://exit")
++        restarted = Coordinator(
++            LocalFileBackend(self.backend.path), clock=self.clock,
++            review_verifier=self.verify_review, dispatch_exit_verifier=lambda c: c == claim,
++        )
++        self.coordinator = restarted
++        for _ in range(2):
++            self.assertEqual(restarted.recover_confirmed_dispatch(**claim), "dispatched")
++        self.assertEqual(
++            self.backend.load().value["dispatch_intents"][intent]["dispatch_exit_proof_ref"],
++            "proof://exit",
++        )
++        with self.assertRaises(DispatchNeedsReconciliation):
++            restarted.dispatch_once("PILOT-1", lambda _: self.fail("duplicate effect"))
++        fence = restarted.acquire_lease("PILOT-1", "worker-a", 5)
++        self.assertEqual(self.accept(fence, intent_id=intent), "accepted")
++        self.clock.advance(6)
++        self.assertEqual(restarted.finish("PILOT-1"), "finished")
++        self.assertEqual(restarted.finish("PILOT-1"), "duplicate")
++        self.assertEqual(restarted.recover_confirmed_dispatch(**claim), "dispatched")
++        self.assertIsNone(self.backend.load().value["reservations_v7"]["plans"]["gemini"])
++
++    def test_recover_confirmed_dispatch_rejects_mismatched_plan_and_receipt(self):
++        intent = self._inflight_with_observed_receipt()
++        restarted = Coordinator(self.backend, dispatch_exit_verifier=lambda _: True)
++        before = self.backend.load()
++        with self.assertRaises(ReservationConflict):
++            restarted.recover_confirmed_dispatch(
++                "WRONG-PLAN", intent, run_ref="artifact://accepted", proof_ref="proof://exit"
++            )
++        with self.assertRaises(DispatchNeedsReconciliation):
++            restarted.recover_confirmed_dispatch(
++                "PILOT-1", intent, run_ref="artifact://different", proof_ref="proof://exit"
++            )
++        self.assertEqual(self.backend.load(), before)
++
++    def test_recover_confirmed_dispatch_rechecks_conflict_after_cas_retry(self):
++        intent = self._inflight_with_observed_receipt()
++        def late_conflict():
++            self.assertEqual(
++                self.coordinator.reconcile(intent, "found", run_ref="artifact://other"),
++                "blocked",
++            )
++        store = InterferingStore(self.backend, on_conflict=late_conflict)
++        restarted = Coordinator(store, dispatch_exit_verifier=lambda _: True)
++        with self.assertRaises(DispatchNeedsReconciliation):
++            restarted.recover_confirmed_dispatch(
++                "PILOT-1", intent, run_ref="artifact://accepted", proof_ref="proof://exit"
++            )
++        persisted = self.backend.load().value["dispatch_intents"][intent]
++        self.assertEqual(persisted["state"], "blocked")
++        self.assertNotIn("dispatch_exit_proof_ref", persisted)
++
+     def test_finish_releases_slot_and_old_plan_cannot_be_replayed(self):
+         self.reserve()
+         intent_id, _ = self.coordinator.prepare_dispatch("PILOT-1")

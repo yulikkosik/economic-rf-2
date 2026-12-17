@@ -1,0 +1,18 @@
+2026-12-17T22:52:30Z
+Python 3.12.16
+829ee8f854e771edeefade8b3d9fb4c67d1e39dad6f6f43e9aa7b120ff6f0279  /tmp/dot-core-run.giOEMt/base.zip
+800893928887cf7da3c5cebc20ac5a60c3ffb981d5b64780c7b4e6b67ebbd3ee  core-compare.patch
+12e5380aef53a24e66e27bf8ae38ee5a0f47559f18fc97571419aa047f193e97  hard-exit.patch
+80f477c8889b02ddbe234d8c6aace3f1ceb225257206966fbf2a41d48f45c21c  recovery-smoke.py
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.863s
+
+OK
+Live dispatcher: positive receipt alone cannot authorize recovery
+Live dispatcher: new lease denied
+Supervisor reaped originating child after SIGKILL before dispatch receipt
+Fresh coordinator: duplicate worker launch denied
+Recovered 1111111100, accepted and archived once, released the slot
+LOCAL SIGKILL SMOKE PASS
+Pinned fixture unchanged. No GitHub adapters or model calls in test.
