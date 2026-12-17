@@ -1,0 +1,46 @@
+name: Dot V7 isolated migration
+on:
+  push:
+    branches: [dot/core-v7-pilot-02]
+    paths: ['.github/workflows/dot-v7-migration-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-v7-isolated
+      - name: Verify isolated migration and recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/docs/core-compare/dot/v7-pilot"
+          test "$GITHUB_REF" = refs/heads/dot/core-v7-pilot-02
+          cd "$RUNNER_TEMP/dot-v7-isolated"
+          export PYTHONDONTWRITEBYTECODE=1
+          find coordinator-pilot -name __pycache__ -exec rm -r {} +
+          printf '%s\n' \
+            '91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  coordinator-pilot/core.py' \
+            '3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a  coordinator-pilot/github_store.py' \
+            '839f6bdcd2fd913fa3ad4c42215790e184c350e64a4dc0ee89189c7766096685  coordinator-pilot/test_core.py' \
+            '6eb48729d275d006cdbdaddcef6cbba95bc0d07b47b91d6cac51874dc403d6c2  coordinator-pilot/test_github_store.py' \
+            'f49f74d562c73fae3093cc282361707e96d46f1978976dd1119b571ce62b0e50  docs/chat-history/reservations-v7.json' | sha256sum -c
+          git apply --check "$p/v7-migration.patch"
+          git apply "$p/v7-migration.patch"
+          cp "$p/test_v7_dot_migration.py" coordinator-pilot/
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee v7-tests.log
+          grep -E '^Ran 59 tests' v7-tests.log
+          cp "$GITHUB_WORKSPACE/docs/core-compare/dot/recovery-smoke.py" .
+          timeout 12s env PYTHONPATH=coordinator-pilot python3 recovery-smoke.py | tee v7-recovery.log
+          grep -Fx 'LOCAL SIGKILL SMOKE PASS' v7-recovery.log
+          test "$(git hash-object docs/chat-history/reservations-v7.json)" = 093ca0271eb434a58340dc039ada75e3640cafb9

@@ -1,0 +1,6 @@
+Live dispatcher: positive receipt alone cannot authorize recovery
+Live dispatcher: new lease denied
+Supervisor reaped originating child after SIGKILL before dispatch receipt
+Fresh coordinator: duplicate worker launch denied
+Recovered 1111111100, accepted and archived once, released the slot
+LOCAL SIGKILL SMOKE PASS

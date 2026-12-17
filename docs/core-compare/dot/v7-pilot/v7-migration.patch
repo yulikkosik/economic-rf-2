@@ -1,0 +1,55 @@
+--- a/coordinator-pilot/core.py
++++ b/coordinator-pilot/core.py
+@@ -18,6 +18,9 @@
+ from contextlib import contextmanager
+ 
+ 
++V7_LEGACY_SLOTS = frozenset({"android", "astra", "gemini"})
++V7_DOT_PILOT_SLOTS = V7_LEGACY_SLOTS | {"dot"}
++
+ V7_KEYS = {
+     "version",
+     "plans",
+@@ -162,10 +165,8 @@
+     if set(document) != V7_KEYS or document.get("version") != 1:
+         raise InvalidState("Несумісна схема reservations-v7.json")
+     plans = document.get("plans")
+-    if not isinstance(plans, dict) or set(plans) != {
+-        "android",
+-        "astra",
+-        "gemini",
++    if not isinstance(plans, dict) or frozenset(plans) not in {
++        V7_LEGACY_SLOTS, V7_DOT_PILOT_SLOTS,
+     }:
+         raise InvalidState("Несподівана структура слотів V7")
+     if not isinstance(document.get("history"), list):
+@@ -207,6 +208,29 @@
+                 raise InvalidState(f"Некоректний слот V7: {owner}")
+ 
+ 
++def migrate_v7_for_dot_pilot(document: dict[str, Any]) -> dict[str, Any]:
++    """Return a validated copy for the explicitly authorized isolated Dot pilot.
++
++    This does not read or write files, reinterpret history, or alter a conflicting
++    existing policy. Normal reservation checks still control use of the slot.
++    """
++    validate_v7(document)
++    migrated = copy.deepcopy(document)
++    plans, policy = migrated["plans"], migrated["participant_policy"]
++    if "dot" in policy["excluded"]:
++        raise ReservationConflict("Явна заборона політики для dot")
++    if "dot" in plans:
++        if "dot" not in policy["active"]:
++            raise ReservationConflict("Існуючий слот dot не має явного дозволу")
++        return migrated
++    if "dot" in policy["active"] or "dot" in policy.get("authorized_pending_quota", []):
++        raise ReservationConflict("Неповний попередній дозвіл dot потребує ручної звірки")
++    plans["dot"] = None
++    policy["active"].append("dot")
++    validate_v7(migrated)
++    return migrated
++
++
+ def _reservation_refs(document: Mapping[str, Any]) -> dict[str, str]:
+     refs: dict[str, str] = {}
+     plans = document["plans"]
