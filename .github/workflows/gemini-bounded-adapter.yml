@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/gemini-bounded-adapter.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: gemini-shared-quota
   cancel-in-progress: false
@@ -17,6 +18,18 @@ jobs:
         with:
           persist-credentials: false
           ref: engie/dispatcher-tested-61
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-review-gemini
+          run-id: 50095669551
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-adapter-proposal
+          run-id: 50094676888
+          github-token: ${{ github.token }}
+          path: /tmp/original
       - name: Single bounded generation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -27,7 +40,11 @@ jobs:
           prompt = """Implement issue 58: independent primary-source discovery and a concrete free public JSON/CSV source adapter compatible with the existing dispatcher and auto_ingest. Preserve original bytes, distinguish mirror trade from total trade, no official Russian sources, no invented data. Return complete proposed Python files and tests as text, without attempting filesystem writes. No canonical edits. Include real source URL and limitations."""
           for name in ['gemini-pilot/auto_ingest.py','gemini-pilot/first_cell.py','gemini-pilot/dispatcher.py']:
               prompt += '\n'+name+'\n'+Path(name).read_text()
-          assert len(prompt.encode()) < 40000
+          prompt += '\nCorrect all findings in independent Copilot review. Never label partial mirror trade as total exports. If no compatible real indicator exists, produce isolated evidence only and explicitly block admission. Return complete files and tests.\n'+Path('/tmp/review/copilot-review.txt').read_text()
+          original=json.loads(Path('/tmp/original/gemini-result.json').read_text())
+          prompt += '\nOriginal proposal:\n'+''.join(p.get('text','') for p in original['candidates'][0]['content']['parts'])
+          prompt += '\nActual table schema and indicator metadata:\n'+'\n'.join(','.join(line.split(',')[:10]) for line in Path('reports/block0051/table1.csv').read_text().splitlines())
+          assert len(prompt.encode()) < 80000
           base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
           def call(method,body):
               req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
@@ -51,5 +68,5 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: gemini-adapter-proposal
+          name: gemini-adapter-corrected
           path: /tmp/gemini-result.json
