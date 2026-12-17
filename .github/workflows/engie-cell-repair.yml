@@ -1,0 +1,32 @@
+name: Engie admission repair
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['engie-queue/cell-repair.txt']
+permissions:
+  contents: read
+jobs:
+  repair:
+    if: github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Copilot repair proposal
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          copilot -p 'Implement a reviewable patch for the missing admission bridge identified by audit run 50042935107. Inspect actual repository files first. Restore guard and atomic adapter for table1, gaps, summary and lineage; preserve existing evidence requirements, confirmed count and all canonical values. Include 12 regression tests for exact delta, idempotency, missing evidence, invalid source, incomplete period, duplicates, metadata mismatch, empty queue, bridge, confirmed count, catalog size and rollback. Return unified diff and test instructions as text. Do not modify files, push, merge, access secrets or fabricate economic values.' -s --no-ask-user --allow-tool 'shell(git)' --allow-tool 'shell(ls)' --allow-tool 'shell(cat)' --allow-tool 'shell(grep)' > "$RUNNER_TEMP/repair.txt"
+          test -s "$RUNNER_TEMP/repair.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-repair
+          path: ${{ runner.temp }}/repair.txt
+          retention-days: 7
