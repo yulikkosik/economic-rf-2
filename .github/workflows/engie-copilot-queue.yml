@@ -19,7 +19,7 @@ jobs:
           node-version: '24'
       - uses: actions/checkout@v4
         with:
-          ref: engie-chat-sync
+          ref: engie/dispatcher-tested-61
           persist-credentials: false
       - run: npm install -g @github/copilot
       - name: Generate isolated implementation
@@ -33,12 +33,12 @@ jobs:
           with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
           assert q['overage_permitted'] is False and q['quota_remaining']>0, 'Stop: no included quota or overage enabled'
           PY
-          copilot -p 'For issue 61 implement a new dispatcher integrating gemini-pilot/auto_ingest.py with a source adapter contract, deduplication, bounded retries, artifact handoff and unit tests. Read repository files as needed. Return unified diff as text only. Do not push, merge, modify canonical data or restore deleted code.' -s --no-ask-user > result.txt
+          copilot -p 'Implement issue 58 fallback after Gemini HTTP 503: concrete free independent public source adapter compatible with existing dispatcher.py and auto_ingest.py, real source URL, preserve original bytes, normalize units, distinguish mirror trade from total trade, no official Russian data. Add executable integration entrypoint and tests including real source smoke instructions. Return complete new files as text with clear filenames. No push, merge, canonical changes or restoration of deleted code.' -s --no-ask-user > result.txt
           test -s result.txt
           mkdir -p "$RUNNER_TEMP/engie-result"
           cp result.txt "$RUNNER_TEMP/engie-result/"
       - uses: actions/upload-artifact@v4
         with:
-          name: engie-task-61
+          name: engie-task-58-fallback
           path: ${{ runner.temp }}/engie-result/result.txt
           retention-days: 7
