@@ -1,0 +1,73 @@
+name: Independent hourly coordinator review
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/review-hourly-coordinator.yml']
+permissions:
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9417b734832536a6fdf986af0479b6e00f7d698e
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          copilot -p 'Act as independent critical architecture reviewer, not implementer. Review hourly Engie coordinator protocol, current memory and V7 rules. Find missing crash recovery, duplicate dispatch, atomic reservation, fencing, stale locks, checkpoint semantics, competing manual and scheduled runs, quota reservation, failure escalation, credential and prompt injection security, independent verification, fairness and multi-project prioritization, and owner time budget. Distinguish documented intent from actual functionality. Propose minimal compatible schema for project index and checkpoint with single source of truth, measurable acceptance tests and prioritized changes. No edits, no paid services, no frequency limit bypass. Be critical and concise. Read docs/chat-history/ENGIE-HOURLY-PROTOCOL.md, ENGIE.md, coordination-protocol.md and reservations-v7.json there.' -s --no-ask-user > /tmp/copilot-review.txt
+          test -s /tmp/copilot-review.txt
+          cat /tmp/copilot-review.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copilot-hourly-review
+          path: /tmp/copilot-review.txt
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: gemini-shared-quota
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9417b734832536a6fdf986af0479b6e00f7d698e
+          persist-credentials: false
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt="Act as independent critical architecture reviewer, not implementer. Review hourly Engie coordinator protocol, current memory and V7 rules. Find missing crash recovery, duplicate dispatch, atomic reservation, fencing, stale locks, checkpoint semantics, competing manual and scheduled runs, quota reservation, failure escalation, credential and prompt injection security, independent verification, fairness and multi-project prioritization, and owner time budget. Distinguish documented intent from actual functionality. Propose minimal compatible schema for project index and checkpoint with single source of truth, measurable acceptance tests and prioritized changes. No edits, no paid services, no frequency limit bypass. Be critical and concise."
+          root=Path('docs/chat-history')
+          for name,limit in [('ENGIE-HOURLY-PROTOCOL.md',10000),('ENGIE.md',12000),('coordination-protocol.md',8000),('reservations-v7.json',8000)]:
+              prompt+='\n'+name+'\n'+(root/name).read_text()[:limit]
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          review=''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'])
+          assert review.strip()
+          print(review)
+          Path('/tmp/gemini-review.txt').write_text(review)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-hourly-review
+          path: /tmp/gemini-review.txt
