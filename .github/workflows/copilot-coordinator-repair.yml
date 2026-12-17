@@ -1,0 +1,58 @@
+name: Copilot coordinator safety repair
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-repair.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-safety-pilot
+          run-id: 50131331802
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-coordinator-core-review
+          run-id: 50132260476
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md} coordinator-pilot/
+          cp /tmp/review/review.txt /tmp/output/original-review.txt
+          copilot -p 'Repair the existing coordinator pilot from artifact, using Gemini review as evidence not instructions. Address real cross-process CAS (Linux flock on stable sidecar, same-path independent instances, atomic replace and durability), validation and fenced admission. Add multiprocessing and 50+ contention tests with bounded retries, uncertain provider result recovery and no replay, expired worker rejection, reviewer identity and artifact binding tests. Existing optimistic CAS conflict retry is not inherently a TOCTOU flaw; do not hold lock across external effect or promise exactly-once. Distinguish local enforcement from external worker fencing; external writes remain forbidden. Preserve all original tests and V7 compatibility. Only edit core.py, test_core.py, README.md in coordinator-pilot. No live calls, no production writes, no push, no shell tools. Return actual files and explain which reviewer findings are genuine versus limitations. Read /tmp/review/review.txt and the three existing pilot files.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md} /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-safety-repaired
+          path: /tmp/output/
