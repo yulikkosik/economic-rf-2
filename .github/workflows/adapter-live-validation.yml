@@ -1,0 +1,47 @@
+name: Reviewed adapter live validation
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/adapter-live-validation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-corrected-adapter
+          run-id: 50120259759
+          github-token: ${{ github.token }}
+          path: /tmp/adapter
+      - run: |
+          cp /tmp/adapter/source_adapter.py /tmp/adapter/test_source_adapter.py gemini-pilot/
+          python3 -m unittest discover -s gemini-pilot -v
+          mkdir -p /tmp/live-evidence
+          PYTHONPATH=gemini-pilot python3 - <<'PY'
+          from pathlib import Path
+          import json
+          from source_adapter import UNComtradeAdapter
+          adapter=UNComtradeAdapter(evidence_dir=Path('/tmp/live-evidence'))
+          candidate=next(iter(adapter.candidates()),None)
+          if candidate is None:
+              raise SystemExit('No eligible empty monthly EXPORT cells')
+          print('Candidate:',candidate)
+          normalized=adapter.fetch(candidate.candidate_url)
+          print('Normalized isolated candidate:',normalized.decode('utf-8'))
+          Path('/tmp/live-evidence/normalized.json').write_bytes(normalized)
+          PY
+      - if: always()
+        run: git diff --exit-code -- reports/block0051
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adapter-live-evidence
+          path: /tmp/live-evidence/
