@@ -8,6 +8,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024, table 3.1"
@@ -21,6 +23,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15"
             # missing citation
@@ -34,6 +38,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -47,6 +53,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "INVALID",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -60,6 +68,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": "not-a-number",
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -73,6 +83,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "http://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -86,6 +98,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://example.com/data",
             "observed_date": "2024-06-15",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -99,6 +113,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "15-06-2024",
             "citation": "Official Federal Statistics Bulletin 2024"
@@ -112,6 +128,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "unknown"
@@ -125,6 +143,8 @@ class TestFirstCellValidator(unittest.TestCase):
             "indicator": "GDP_GROWTH",
             "period": "2024",
             "value": 3.5,
+            "unit": "%",
+            "frequency": "Q",
             "source_url": "https://www.statista.com/statistics/sample",
             "observed_date": "2024-06-15",
             "citation": "short"
