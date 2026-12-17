@@ -1,3 +1,6 @@
+## 17.12.2026 — фактичний запуск адаптера та блокер порівнянності
+Copilot adapter 50120259759: 30/30; Gemini independent review 50121464554: APPROVE. Live validation 50122508085: EXPORT 2024-01 old 758219.123 vs UN Comtrade Brazil imports primaryValue normalized 861298.934 thousand USD. Raw evidence artifact 17147709833. Existing EXPORT is Brazil mirror FOB; new import primaryValue may be CIF, so do not overwrite or admit until valuation basis verified. No empty monthly EXPORT cells. Prioritize 35 empty indicators, no duplicate ANDROID-0156. Gemini two failed generation requests exhausted adapter correction limit; Copilot primary programmer. Read GitHub memory before every action. No canonical or main changes.
+
 ## Чинне рішення власника — 17.12.2026: максимум дві спроби Gemini
 Copilot — основний програміст. Gemini отримує невеликі обмежені завдання та незалежну перевірку. На виправлення 11 зауважень Copilot до адаптера Gemini дозволено максимум дві швидкі спроби; перша вже запущена комітом 67cfa76195101239c4ed793c7d658a7aa31a476a. Якщо після двох спроб помилки не усунено або результат не отримано, припинити її роботу над адаптером і передати код, звіт та завдання Copilot. Без нескінченних повторів, платного перевищення та допуску неперевіреного коду. Незалежну перевірку не підміняти.
 
