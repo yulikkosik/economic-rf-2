@@ -100,3 +100,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Copilot quota verified: chat 71.5/200 (35.7%), overage false; completions 2000, premium 0. Запущено workflow queue із перевіркою квоти перед генерацією, commit 6befe3ca0d3b2afb8a4fb90894a64a17beed3762. Gemini metadata OK, billing tier не підтверджено. Main без змін.
 
 17.12.2026: пам’ять прочитано. Copilot run 50072183677 success, artifact 17124553889 (4042 bytes ZIP). Це текстова пропозиція, не інтегрований код. Запущено незалежну перевірку патча; Gemini billing tier невідомий.
+
+17.12.2026: пам’ять прочитано. Dispatcher review 50080060467 failed: corrupt patch line 186, tests not executed. Retry with git apply --recount; generated Python unchanged, main and canonical untouched. Further review required: actual source adapters, quota control, real table compatibility.
