@@ -1,0 +1,51 @@
+name: Copilot coordinator targeted hardening
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-final-hardening.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-direct-audit-repair
+          run-id: 50134321993
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md} coordinator-pilot/
+          copilot -p 'Targeted final local-pilot hardening: Gemini rejected 23-test revision. Optimistic CAS validation of a private snapshot is correct; do not replace it with unsafe external locks. Reject duplicate JSON keys at load and require valid JSON. Add commit-time lease precondition under local CAS lock, test delayed commit without revision change. Critical Engie finding: reconcile(not_found) can finalize while effect is still in flight; late positive receipt must preserve conflict evidence and block release/relaunch, not discard it. Add explicit uncertain/blocked recovery and tested terminal cancellation only with authoritative proof and no live dispatch. Use trusted injected local verifier for reviewer identity, artifact bytes and review binding/approval; fail closed absent verifier, no invented cryptographic production guarantee. Canonical structured scope keys or conservative conflict rejection, not substring semantic claims. Keep isolated fixture, no external writes. Preserve prior tests where consistent; add focused adversarial tests. Only edit core.py,test_core.py,README.md. No shell tools or push.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md} /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-hardened-pilot
+          path: /tmp/output/
