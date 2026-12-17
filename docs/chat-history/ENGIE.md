@@ -108,3 +108,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026 17:05 EET: власник надав скриншот AI Studio: default Gemini project free tier, Gemini 3.5 Flash Lite peak 10/15 RPM, 251730/250000 TPM, 88/500 RPD over 28 days. Це піки, не залишок. Перевищено TPM. Внутрішні межі залишити 10 RPM, 200000 TPM, 450 RPD. Перед запуском звірити належність API key до цього проєкту; контролювати сукупний контекст і повтори. Оплата не потрібна для усунення хвилинного перевищення.
 
 17.12.2026: пам’ять прочитано. Dispatcher validation 50082320522: 20 tests OK, isolated files only, no canonical changes. Gemini project lookup added using optional OAuth credential; if absent stop without inference. Dispatcher real-source integration not verified.
+
+17.12.2026: пам’ять прочитано. Preflight 50084078096: Copilot 70.3/200 credits, overage false; Gemini OAuth lookup credential absent. No generation. Canonical table has actual period columns (not only coverage). Started packaging tested dispatcher files for integration, no new model call.
