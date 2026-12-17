@@ -1,0 +1,1 @@
+Implement reviewed repair following audit 50042935107. No main writes, no paid overage, no fabricated evidence. Return patch and tests for verification.
