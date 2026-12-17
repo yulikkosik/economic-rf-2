@@ -422,16 +422,18 @@
     }
   ],
   "participant_policy": {
-    "effective_date": "2026-12-16",
+    "effective_date": "2026-12-17",
     "active": [
       "android",
-      "astra"
+      "copilot"
     ],
     "excluded": [
-      "gemini"
+      "astra",
+      "tinyfish",
+      "gitlab"
     ],
-    "gemini_status": "excluded_by_owner_no_new_tasks",
-    "gemini_reactivation": "explicit_owner_authorization_only",
+    "gemini_status": "authorized_pending_verified_launch",
+    "gemini_reactivation": "owner_authorized_2026-12-17",
     "server_workers": [
       "github",
       "circleci",
@@ -445,6 +447,40 @@
         "archive": "data/engie_shared/handoffs/gemini-0006-observations.csv",
         "admission": "not_authorized_without_primary_source_review"
       }
-    ]
-  }
+    ],
+    "gemini_limits": {
+      "requests_per_minute": 10,
+      "input_tokens_per_minute": 200000,
+      "requests_per_day": 450,
+      "paid_usage": false
+    }
+  },
+  "participant_policy_history": [
+    {
+      "effective_date": "2026-12-16",
+      "active": [
+        "android",
+        "astra"
+      ],
+      "excluded": [
+        "gemini"
+      ],
+      "gemini_status": "excluded_by_owner_no_new_tasks",
+      "gemini_reactivation": "explicit_owner_authorization_only",
+      "server_workers": [
+        "github",
+        "circleci",
+        "existing_local_tools"
+      ],
+      "unassigned_backlog": [
+        {
+          "previous_id": "GEMINI-0006",
+          "code": "WAGE_DUE",
+          "status": "unassigned_incomplete",
+          "archive": "data/engie_shared/handoffs/gemini-0006-observations.csv",
+          "admission": "not_authorized_without_primary_source_review"
+        }
+      ]
+    }
+  ]
 }
