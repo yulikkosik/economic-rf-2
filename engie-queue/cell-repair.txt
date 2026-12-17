@@ -1,1 +1,1 @@
-Iteration 2: fix failed regression tests and schema mismatch. Owner confirmed 40% included credits remaining at 13:48 Kyiv on 2026-12-17. One bounded request; no paid overage.
+Iteration 3: supply original patch artifact 17109214401 from run 50043715724. Fix actual code and tests. One bounded request against recently verified included credits; no paid overage.
