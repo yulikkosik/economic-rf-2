@@ -118,3 +118,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Gemini run 50086540145 countTokens 5696 success, generation HTTP 503. Added one bounded retry for 503 only after >=65 seconds, no retry 429 or billing errors. New run triggered; no result yet.
 
 17.12.2026: пам’ять прочитано. Gemini retry run 50086866192 failed twice HTTP 503; pause further Gemini generation. Copilot fallback issue 58 triggered from tested dispatcher branch with included quota guard; no canonical writes. Result pending.
+
+17.12.2026: пам’ять прочитано. Copilot fallback run 50087529985 success, artifact 17133855137 ZIP 1082 bytes. Triggered read-only inspection of result.txt; code quality not yet established.
