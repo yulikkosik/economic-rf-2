@@ -45,14 +45,16 @@ jobs:
           PY
           cp /tmp/review/copilot-review.txt review-input.txt
           cp /tmp/original/gemini-result.json original-input.json
-          copilot -p 'Owner transferred issue 58 to you after Gemini failed twice. Read review-input.txt and original-input.json. Correct all 11 findings against actual table and modules. Implement isolated independent monthly source adapter and unittest tests, preserve raw evidence, no invented dates or mirror-as-total, block incompatible data. Only create gemini-pilot/source_adapter.py and gemini-pilot/test_source_adapter.py. No shell, push, merge, canonical changes or old code restoration.' --allow-tool write -s --no-ask-user > /tmp/result.txt
+          copilot -p 'Owner transferred issue 58 to you after Gemini failed twice. Read review-input.txt and original-input.json. Correct all 11 findings against actual table and modules. Previous attempt created both files and passed 28/29 tests; test_comtrade_record_url_is_blocked_and_raw_bytes_remain_archived expected mirror trade but got source_url must identify the exact fetched candidate URL. Resolve validation precedence or correct the fixture while preserving both independent protections and raw archival. Do not weaken tests. Implement isolated independent monthly source adapter and unittest tests, preserve raw evidence, no invented dates or mirror-as-total, block incompatible data. Only create gemini-pilot/source_adapter.py and gemini-pilot/test_source_adapter.py. No shell, push, merge, canonical changes or old code restoration.' --allow-tool write -s --no-ask-user > /tmp/result.txt
           test -s gemini-pilot/source_adapter.py
           test -s gemini-pilot/test_source_adapter.py
           git diff --exit-code
-          python3 -m unittest discover -s gemini-pilot -v
           mkdir -p /tmp/output
           cp gemini-pilot/source_adapter.py gemini-pilot/test_source_adapter.py /tmp/result.txt /tmp/output/
+          python3 -m unittest discover -s gemini-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: copilot-corrected-adapter
           path: /tmp/output/
