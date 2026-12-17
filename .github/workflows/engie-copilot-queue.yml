@@ -2,7 +2,7 @@ name: Engie Copilot coding queue
 on:
   push:
     branches: [engie/copilot-launch-mechanism]
-    paths: ['engie-queue/approved-61.txt']
+    paths: ['engie-queue/approved-61.txt', '.github/workflows/engie-copilot-queue.yml']
 permissions:
   contents: read
 concurrency:
@@ -17,14 +17,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
       - run: npm install -g @github/copilot
       - name: Generate isolated implementation
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
         run: |
           test -n "$COPILOT_GITHUB_TOKEN"
-          cd "$(mktemp -d)"
-          copilot -p 'For issue 61, output a Python implementation and unit tests for a local task queue with unique IDs, deduplication, allowed paths and result handoff. Output code as text only. Do not use tools, network, or modify files.' -s --no-ask-user > result.txt
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0, 'Stop: no included quota or overage enabled'
+          PY
+          copilot -p 'For issue 61 implement a new dispatcher integrating gemini-pilot/auto_ingest.py with a source adapter contract, deduplication, bounded retries, artifact handoff and unit tests. Read repository files as needed. Return unified diff as text only. Do not push, merge, modify canonical data or restore deleted code.' -s --no-ask-user > result.txt
           test -s result.txt
           mkdir -p "$RUNNER_TEMP/engie-result"
           cp result.txt "$RUNNER_TEMP/engie-result/"
