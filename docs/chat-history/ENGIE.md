@@ -1,3 +1,6 @@
+## 17.12.2026 — регресія життєвого циклу
+Lifecycle run 50141531170 failed, 33/34 tests, artifact 17158195966. test_late_dispatch_receipt_cannot_overwrite_authoritative_no_run: cancelled замість blocked. Створено copilot-coordinator-receipt-repair.yml для вузького виправлення без послаблення тестів. Новий запуск не підтверджено. Production не інтегровано. Реєстр ідей 20 записів, F20 перша до розгляду, не запускати.
+
 ## 17.12.2026 — два схвалення Gemini, власний аудит життєвого циклу
 Split review 50139992931 success, artifact 17154014485, core і tests APPROVE PILOT. Енжі прочитала dispatch/reconcile/cancel/finish: cancel_intent не звільняє слот, finish вимагає прийнятого результату; reconciled_not_found не допускається до cancel; аварійний in_flight потребує доказового відновлення. Створено copilot-coordinator-lifecycle.yml для вузького виправлення з регресійними тестами. Не знімати конфліктне блокування без доказів. Реєстр майбутніх ідей не активувати. Production інтеграція ще не виконана.
 
