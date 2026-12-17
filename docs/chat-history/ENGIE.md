@@ -94,3 +94,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Створено agent-launch-preflight.yml для паралельної перевірки CLI Copilot і метаданих Gemini без генерації, commit 4949540098245e8d29dd34cb259b4f14b3c66702. Квоти та фактичне програмування не підтверджено.
 
 17.12.2026: пам’ять прочитано. Preflight 50071449997 обидва jobs success: Copilot CLI і наявність ключа, Gemini API metadata authenticated. Додано перевірку copilot billing без inference. Безкоштовні квоти ще не підтверджені.
+
+17.12.2026: пам’ять прочитано. Run 50071723488: Gemini success, Copilot CLI 1.0.128 billing command invalid. Замінено на read-only HTTP діагностику; квота невідома, генерацію не запущено.
