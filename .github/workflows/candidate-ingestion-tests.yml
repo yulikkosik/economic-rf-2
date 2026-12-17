@@ -1,0 +1,20 @@
+name: Independent candidate ingestion tests
+on:
+  push:
+    branches: [copilot/issue-58-validation]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run existing Copilot tests
+        run: python3 -m unittest discover -s gemini-pilot -p 'test_*.py' -v
+      - name: Compile candidate modules
+        run: python3 -m py_compile gemini-pilot/first_cell.py gemini-pilot/auto_ingest.py
+      - name: Verify canonical data unchanged
+        run: git diff --exit-code -- reports/block0051
