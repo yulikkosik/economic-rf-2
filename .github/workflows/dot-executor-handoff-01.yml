@@ -1,0 +1,70 @@
+name: Dot executor isolated server handoff
+on:
+  push:
+    branches: [engie/dot-core-acceptance-01]
+    paths: ['.github/workflows/dot-executor-handoff-01.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0530b7cc23f5215ca0f5862de77f01142536bd35
+          persist-credentials: false
+      - name: Validate and run fixed offline candidate
+        run: |
+          set -euo pipefail
+          cd docs/engie-exec/dot-pilot
+          test "$(git hash-object worker.py)" = 3a1f26f1eeebcd60b0ec15a7c7d63c19403ca683
+          test "$(git hash-object test_worker.py)" = 21ca41564d5c72d8ba65dfde92c47b045a45a872
+          python3 -m unittest -v 2>&1 | tee tests-server.log
+          grep -E '^Ran 6 tests' tests-server.log
+          mkdir /tmp/dot-exec-state
+          cp worker.py fixture.json /tmp/dot-exec-state/
+          cd /tmp/dot-exec-state
+          python3 worker.py < fixture.json | tee first.json
+          python3 -c 'import json; d=json.load(open("first.json")); assert d["status"]=="created" and d["result"]["value"]==1111111100'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dot-executor-state
+          path: /tmp/dot-exec-state/
+          retention-days: 7
+  reconcile:
+    needs: execute
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-executor-state
+          path: /tmp/dot-exec-state
+      - name: Verify replay on a separate runner
+        run: |
+          set -euo pipefail
+          cd /tmp/dot-exec-state
+          python3 worker.py < fixture.json | tee replay.json
+          python3 - <<'PY'
+          import json, sqlite3, hashlib
+          from worker import sha, EXPECTED
+          a=json.load(open("first.json"))["result"]
+          b=json.load(open("replay.json"))
+          assert a["request_sha256"]==sha(EXPECTED)
+          assert b["status"]=="duplicate"
+          assert a["run_id"]==b["run_id"]
+          assert a["result_sha256"]==b["result_sha256"]
+          assert sha({k:v for k,v in a.items() if k!="result_sha256"})==a["result_sha256"]
+          with sqlite3.connect("results.sqlite") as db:
+              assert db.execute("SELECT count(*) FROM result").fetchone()==(1,)
+          print("CROSS-RUNNER HANDOFF PASS: one durable result, same run ID")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dot-executor-handoff-verified
+          path: |
+            /tmp/dot-exec-state/first.json
+            /tmp/dot-exec-state/replay.json
+          retention-days: 7
