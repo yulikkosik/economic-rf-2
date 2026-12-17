@@ -1,3 +1,6 @@
+## 17.12.2026 — реєстр перспективних ідей
+За прямою командою власника створено [ENGIE-FUTURE-IDEAS.md](ENGIE-FUTURE-IDEAS.md): 19 історичних ідей для майбутнього розгляду. Це НЕ черга завдань. Не виконувати, не делегувати, не підключати сервіси й не змінювати пріоритети на підставі реєстру. Кожну нову реалізацію окремо узгодити з власником. Відхилені варіанти не відновлювати. Нові ідеї записувати до цього реєстру зі статусом ДО РОЗГЛЯДУ.
+
 ## 17.12.2026 — обмеження обсягу аудиту
 Gemini review 50138951552 failed at token guard assertion before generation; no verdict. Source was exposed. Copilot reports only tests/README changed, verifier literal True contract; 30/30 test run verified. Created review-regression-split.yml for separate core and test audits within 20000 tokens each; reconcile cross-file evidence manually. No production integration.
 
