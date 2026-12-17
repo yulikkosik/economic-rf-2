@@ -1,0 +1,6 @@
+BLOCKER: original integrated runtime rejects extended V7; updated runtime accepts both
+Historical queue / proposed gate: current Android plan: blocked -> blocked
+Historical queue / proposed gate: active Dot only: allowed -> blocked
+Historical queue / proposed gate: paused Dot only: allowed -> allowed
+Historical queue / proposed gate: active Gemini only: allowed -> blocked
+Proposed queue gate rejects malformed plan; GitHub publish/dispatch not executed

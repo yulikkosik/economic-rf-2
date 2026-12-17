@@ -1,0 +1,19 @@
+--- a/scripts/agent_queue.py
++++ b/scripts/agent_queue.py
+@@ -171,8 +171,14 @@
+         publish(db)
+         return
+     plans = json.loads(V7.read_text())["plans"]
+-    for owner in ("android", "astra"):
+-        if plans[owner] and not plans[owner]["status"].startswith("ПРИЗУПИНЕНО"):
++    if not isinstance(plans, dict):
++        raise RuntimeError("Invalid V7 plans")
++    for plan in plans.values():
++        if plan is None:
++            continue
++        if not isinstance(plan, dict) or not isinstance(plan.get("status"), str) or not plan["status"].strip():
++            raise RuntimeError("Invalid V7 slot")
++        if not plan["status"].startswith("ПРИЗУПИНЕНО"):
+             raise RuntimeError("V7 plan requires coordination")
+     blocked = conflicts()
+     if demo:
