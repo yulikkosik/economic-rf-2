@@ -1,7 +1,0 @@
-year,metric,value,unit,source,quality
-2024,wheat_planted_area,29367.1,thousand_ha,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified
-2025,wheat_planted_area,30226.3,thousand_ha,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified
-2024,wheat_yield,3248.8,kg_ha,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified
-2025,wheat_yield,3115.5,kg_ha,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified
-2024,wheat_production,95.41,million_tonnes,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified
-2025,wheat_production,94.17,million_tonnes,https://cloud.cropwatch.com.cn/web/report/detail?id=311&sectionId=7484,remote_sensing_estimate_territorial_scope_unverified

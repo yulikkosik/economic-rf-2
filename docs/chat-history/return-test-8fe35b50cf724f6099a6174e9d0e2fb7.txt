@@ -1,1 +1,0 @@
-Android SQLite OK; marker 8fe35b50cf724f6099a6174e9d0e2fb7

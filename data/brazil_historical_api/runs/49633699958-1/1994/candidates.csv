@@ -1,5 +1,0 @@
-code,period,geography,valuation,value_thousand_usd,status,core_admitted
-EXPORT,1994-Q1,Brazil partner only,FOB,83959.234,primary_partner_import_FOB_mirror,False
-EXPORT,1994-Q2,Brazil partner only,FOB,108985.471,primary_partner_import_FOB_mirror,False
-EXPORT,1994-Q3,Brazil partner only,FOB,98395.963,primary_partner_import_FOB_mirror,False
-EXPORT,1994-Q4,Brazil partner only,FOB,144902.294,primary_partner_import_FOB_mirror,False
