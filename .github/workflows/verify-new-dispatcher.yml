@@ -1,0 +1,37 @@
+name: Verify new Copilot dispatcher
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/verify-new-dispatcher.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-task-61
+          run-id: 50072183677
+          github-token: ${{ github.token }}
+          path: /tmp/copilot-result
+      - name: Inspect and validate proposed patch
+        run: |
+          cat /tmp/copilot-result/result.txt
+          sed -n '/^diff --git /,$p' /tmp/copilot-result/result.txt | sed '/^```/,$d' > /tmp/dispatcher.patch
+          test -s /tmp/dispatcher.patch
+          git apply --stat /tmp/dispatcher.patch
+          git apply --check /tmp/dispatcher.patch
+          git apply /tmp/dispatcher.patch
+          git diff --exit-code -- reports/block0051
+          python3 -m unittest discover -s gemini-pilot -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dispatcher-review
+          path: /tmp/copilot-result/result.txt
