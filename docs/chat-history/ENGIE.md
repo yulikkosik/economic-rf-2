@@ -1,3 +1,6 @@
+## 17.12.2026 — обмеження обсягу аудиту
+Gemini review 50138951552 failed at token guard assertion before generation; no verdict. Source was exposed. Copilot reports only tests/README changed, verifier literal True contract; 30/30 test run verified. Created review-regression-split.yml for separate core and test audits within 20000 tokens each; reconcile cross-file evidence manually. No production integration.
+
 ## 17.12.2026 — майбутній розвиток економічних джерел
 Власник запропонував YouTube-виступи Владислава Жуковського та Ігоря Ліпсіца як потенційне джерело числових економічних показників. Відкладено до етапу розвитку системи, не змінювати поточні пріоритети. Згодом вилучати показники, дату, період, одиницю, посилання й часову позначку відео, першоджерело; відрізняти факти, оцінки та прогнози; не допускати неперевірені або заборонені первинні джерела до канонічних даних. Перевіряти точність прогнозів і уникати подвійного обліку.
 
