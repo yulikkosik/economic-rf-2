@@ -1,0 +1,42 @@
+name: Gemini model diagnostics
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/gemini-model-diagnostics.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gemini-shared-quota
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: List models and test previously authorized model
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          base='https://generativelanguage.googleapis.com/v1beta/'
+          headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'}
+          def call(path,body=None):
+              req=urllib.request.Request(base+path,headers=headers,data=None if body is None else json.dumps(body).encode())
+              try:
+                  with urllib.request.urlopen(req,timeout=40) as r: return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print(path,'HTTP',e.code)
+                  try: print(json.loads(e.read()).get('error',{}).get('status'))
+                  except Exception: pass
+                  return {}
+          data=call('models?pageSize=1000')
+          for m in data.get('models',[]):
+              if 'generateContent' in m.get('supportedGenerationMethods',[]): print(m['name'])
+          model='gemini-3.5-flash-lite'
+          r=call('models/'+model+':generateContent',{'contents':[{'parts':[{'text':'Reply only OK'}]}],'generationConfig':{'maxOutputTokens':16}})
+          print('Generate success:',bool(r.get('candidates')))
+          if not r.get('candidates'):
+              r=call('interactions',{'model':model,'input':'Reply only OK','store':False})
+              print('Interactions status:',r.get('status','no result'))
+          PY
