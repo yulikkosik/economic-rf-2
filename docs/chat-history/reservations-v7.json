@@ -432,7 +432,7 @@
       "tinyfish",
       "gitlab"
     ],
-    "gemini_status": "authorized_pending_verified_launch",
+    "gemini_status": "historical_cli_and_edit_tests_passed_current_free_quota_unverified",
     "gemini_reactivation": "owner_authorized_2026-12-17",
     "server_workers": [
       "github",
@@ -453,7 +453,14 @@
       "input_tokens_per_minute": 200000,
       "requests_per_day": 450,
       "paid_usage": false
-    }
+    },
+    "gemini_verified_runs": [
+      49890976147,
+      49890755042
+    ],
+    "authorized_pending_quota": [
+      "gemini"
+    ]
   },
   "participant_policy_history": [
     {
