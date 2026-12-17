@@ -1,8 +1,9 @@
 # Обов'язкове правило власника — 17.12.2026
+Повторно підтверджено: читати пам'ять після кожного повідомлення, не замінювати виконання відповідями.
 Після КОЖНОГО повідомлення користувача спочатку читати актуальну пам'ять GitHub, потім діяти. Кожного разу перевіряти та повторно закріплювати це правило у GitHub, зберігаючи історію. Copilot і Gemini можуть програмувати та виправляти помилки в межах безкоштовних квот.
 
 # 2026-12-17 — Gemini reauthorized by owner
-Gemini is authorized again for independent economic research, not programming. Free API only. Shared project-wide ceilings: 10 requests/minute, 200000 input tokens/minute, 450 requests/day; reserve remaining capacity. Enforce rolling rate limits across workers, token estimation, bounded retries with Retry-After and exponential backoff on 429/503; stop on billing or daily quota exhaustion. Copilot implements code; no Astra, TinyFish, GitLab. Do not claim Gemini active until verified. No paid usage.
+Gemini is authorized for independent economic research, programming and bug fixes. Free API only. Shared project-wide ceilings: 10 requests/minute, 200000 input tokens/minute, 450 requests/day; reserve remaining capacity. Enforce rolling rate limits across workers, token estimation, bounded retries with Retry-After and exponential backoff on 429/503; stop on billing or daily quota exhaustion. Copilot and Gemini implement code; no Astra, TinyFish, GitLab. Do not claim Gemini active until verified. No paid usage.
 
 # ЕНЖІ — спільний робочий контекст, версія 1
 
