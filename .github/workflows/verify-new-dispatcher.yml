@@ -25,10 +25,10 @@ jobs:
           cat /tmp/copilot-result/result.txt
           sed -n '/^diff --git /,$p' /tmp/copilot-result/result.txt | sed '/^```/,$d' > /tmp/dispatcher.patch
           test -s /tmp/dispatcher.patch
-          git apply --stat /tmp/dispatcher.patch
-          git apply --check /tmp/dispatcher.patch
-          git apply /tmp/dispatcher.patch
-          git diff --exit-code -- reports/block0051
+          git apply --recount --stat /tmp/dispatcher.patch
+          git apply --recount --check /tmp/dispatcher.patch
+          git apply --recount /tmp/dispatcher.patch
+          test -z "$(git status --porcelain -- reports/block0051)"
           python3 -m unittest discover -s gemini-pilot -v
       - uses: actions/upload-artifact@v4
         if: always()
