@@ -124,3 +124,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Gemini diagnostics 50094458098 Generate success True on 3.5 Flash Lite; alternative API not needed. Copilot fallback review 50093860521 shows no code, write permission blocked. Resumed Gemini adapter generation with tested dispatcher context, bounded retry, no canonical writes; result pending.
 
 17.12.2026: owner approved isolated Copilot write permission. Triggered disposable workspace smoke, no checkout/canonical data, read-only GitHub token, quota guard, explicit write tool only; verify actual two file edits. CLI option syntax pending test.
+
+17.12.2026: Copilot scoped write smoke 50095097459 passed both actual file assertions, --allow-tool write verified. Gemini adapter generation 50094676888 succeeded, artifact 17136380396 pending inspection. Copilot dispatcher reliability task submitted with write permission and independent tests; no canonical writes.
