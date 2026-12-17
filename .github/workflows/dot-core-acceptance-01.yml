@@ -1,0 +1,58 @@
+name: Independent Dot core acceptance
+on:
+  push:
+    branches: [engie/dot-core-acceptance-01]
+    paths: ['.github/workflows/dot-core-acceptance-01.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8badeb196caa6bf9fbddaf150e6bfc01211914c7
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          path: fixture
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-github-adapter-contract-fixed
+          run-id: 50146118955
+          github-token: ${{ github.token }}
+          path: /tmp/acceptance/coordinator-pilot
+      - name: Independent baseline and patched tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          patch="$GITHUB_WORKSPACE/candidate/docs/core-compare/dot/core-compare.patch"
+          printf '%s  %s\n' 800893928887cf7da3c5cebc20ac5a60c3ffb981d5b64780c7b4e6b67ebbd3ee "$patch" | sha256sum -c -
+          src="$GITHUB_WORKSPACE/fixture/docs/chat-history/reservations-v7.json"
+          test "$(git -C "$GITHUB_WORKSPACE/fixture" hash-object "$src")" = 093ca0271eb434a58340dc039ada75e3640cafb9
+          mkdir -p /tmp/acceptance/docs/chat-history
+          cp "$src" /tmp/acceptance/docs/chat-history/reservations-v7.json
+          cd /tmp/acceptance
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee baseline.log
+          grep -E '^Ran 44 tests' baseline.log
+          git apply --check "$patch"
+          git apply "$patch"
+          printf '%s  %s\n' dfc09fc1988ef256cada74ce76ab885a17654a33a212d66dbff5c7663dc746fa coordinator-pilot/core.py fa1d1bc674eb97dab27f6cd669ec1d066fc16faf302ae89ee76189cf084e1a5d coordinator-pilot/test_core.py | sha256sum -c -
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee patched.log
+          grep -E '^Ran 49 tests' patched.log
+          cmp "$src" docs/chat-history/reservations-v7.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-core-independent-acceptance
+          path: |
+            /tmp/acceptance/baseline.log
+            /tmp/acceptance/patched.log
+            /tmp/acceptance/coordinator-pilot/core.py
+            /tmp/acceptance/coordinator-pilot/test_core.py
+          retention-days: 7
