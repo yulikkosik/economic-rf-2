@@ -1,0 +1,1 @@
+Verify actual Copilot patch independently: compilation, tests, integration and canonical report preservation.
