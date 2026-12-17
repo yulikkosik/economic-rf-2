@@ -1,3 +1,6 @@
+# 2026-12-17 — Gemini reauthorized by owner
+Gemini is authorized again for independent economic research, not programming. Free API only. Shared project-wide ceilings: 10 requests/minute, 200000 input tokens/minute, 450 requests/day; reserve remaining capacity. Enforce rolling rate limits across workers, token estimation, bounded retries with Retry-After and exponential backoff on 429/503; stop on billing or daily quota exhaustion. Copilot implements code; no Astra, TinyFish, GitLab. Do not claim Gemini active until verified. No paid usage.
+
 # ЕНЖІ — спільний робочий контекст, версія 1
 
 ## Команда «І» — 17.12.2026
