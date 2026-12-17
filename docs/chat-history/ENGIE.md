@@ -112,3 +112,5 @@ android, astra, gemini — ідентифікатори вузлів для ко
 17.12.2026: пам’ять прочитано. Preflight 50084078096: Copilot 70.3/200 credits, overage false; Gemini OAuth lookup credential absent. No generation. Canonical table has actual period columns (not only coverage). Started packaging tested dispatcher files for integration, no new model call.
 
 17.12.2026: пам’ять прочитано. Packaging run 50084236197 success, tested artifact 17130357507. Triggered integration into new isolated branch engie/dispatcher-tested-61 with tests before push, main/canonical untouched. Gemini project lookup still blocked.
+
+17.12.2026: пам’ять прочитано. Owner explicitly authorized Gemini launch after free-tier screenshot; key project association still not independently verified. Single generation + countTokens, max input 20000, output 8192, no retry, no canonical writes. Copilot isolated integration run 50084439426 success.
