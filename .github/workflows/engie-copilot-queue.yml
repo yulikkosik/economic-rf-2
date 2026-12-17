@@ -1,0 +1,35 @@
+name: Engie Copilot coding queue
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['engie-queue/approved-61.txt']
+permissions:
+  contents: read
+concurrency:
+  group: engie-copilot-61
+  cancel-in-progress: false
+jobs:
+  code:
+    if: github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Generate isolated implementation
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          test -n "$COPILOT_GITHUB_TOKEN"
+          cd "$(mktemp -d)"
+          copilot -p 'For issue 61, output a Python implementation and unit tests for a local task queue with unique IDs, deduplication, allowed paths and result handoff. Output code as text only. Do not use tools, network, or modify files.' -s --no-ask-user > result.txt
+          test -s result.txt
+          mkdir -p "$RUNNER_TEMP/engie-result"
+          cp result.txt "$RUNNER_TEMP/engie-result/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engie-task-61
+          path: ${{ runner.temp }}/engie-result/result.txt
+          retention-days: 7
