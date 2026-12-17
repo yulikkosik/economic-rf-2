@@ -1,0 +1,5 @@
+2026-12-17T23:04:38Z
+{"result":{"backend":"offline-deterministic-sqlite","request_id":"DOT-ENGIE-EXEC-01","request_sha256":"3b3a0960a374f5fbfe97812de5bc49095df811310cdc83ebdbdb5ef373584dbe","result_sha256":"ea073523f09a6546a6235fee5cd90703c56172ed650bef4784c60f32b19dad3e","run_id":"10b9fbea-5030-4c26-9c0b-e79ef0cd1e83","value":1111111100},"status":"created"}
+wall_seconds=0.026
+{"request_id":"DOT-ENGIE-EXEC-01","result_sha256":"ea073523f09a6546a6235fee5cd90703c56172ed650bef4784c60f32b19dad3e","run_id":"10b9fbea-5030-4c26-9c0b-e79ef0cd1e83","status":"duplicate"}
+durable_result_rows=1

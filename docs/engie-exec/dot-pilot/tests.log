@@ -1,0 +1,11 @@
+test_changed_id_or_operation_or_extra_field (test_worker.Pilot.test_changed_id_or_operation_or_extra_field) ... ok
+test_concurrent_launch_only_one_effect (test_worker.Pilot.test_concurrent_launch_only_one_effect) ... ok
+test_first_and_replay (test_worker.Pilot.test_first_and_replay) ... ok
+test_malformed_duplicate_or_oversize_input (test_worker.Pilot.test_malformed_duplicate_or_oversize_input) ... ok
+test_unknown_is_reported_and_never_overwritten (test_worker.Pilot.test_unknown_is_reported_and_never_overwritten) ... ok
+test_wrong_recipient (test_worker.Pilot.test_wrong_recipient) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.379s
+
+OK
