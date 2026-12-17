@@ -1,3 +1,6 @@
+## 17.12.2026 — адаптер 40/40, власний аудит API
+Run 50144826471 success, 40/40, artifact 17157413873, ядро і тести порівняно побайтово. Енжі прочитала github_store.py і test_github_store.py: реальний Git Data API commit tree має верхній рівень, fake використовує nested commit.tree; base64 може містити переноси; відсутній timeout; exact-head-only після неоднозначного PATCH може помилково повторити вже застосовану операцію. Створено вузький copilot-github-adapter-contract-fix.yml; не запускати реальні записи до перевірки контракту. Майбутні ідеї не активувати. Production не запущено.
+
 ## 17.12.2026 — адаптер створено, тестування відновлюється
 Adapter run 50144118930 failed before tests because ADAPTER.md missing. Artifact 17159150351 has 6 files; copy errors only ADAPTER.md, code/test files present according to log. Created test-coordinator-github-adapter.yml to test existing artifact without repeated Copilot call, verify core and tests byte-for-byte against baseline, expose adapter code and tests. Documentation pending; new run not yet confirmed. No production writes.
 
