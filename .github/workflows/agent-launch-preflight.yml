@@ -19,7 +19,8 @@ jobs:
         run: |
           test -n "$COPILOT_GITHUB_TOKEN"
           copilot --version
-          copilot --help
+          copilot billing --help
+          copilot billing
   gemini:
     runs-on: ubuntu-latest
     steps:
