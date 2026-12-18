@@ -23,7 +23,7 @@ jobs:
           blob=ae0f6578910f2b73c07a83d334dc5a9272af8697
           work="$(mktemp -d)"
           printf 'Synthetic report\n\n07:44\n' > "$work/right.txt"
-          printf 'Synthetic report without footer\n' > "$work/wrong.txt"
+          printf 'Synthetic report\nSecond line without footer\n' > "$work/wrong.txt"
           for mode in manual automatic; do
             args=(--policy "$policy" --blob "$blob" --mode "$mode" --checked-at 2026-12-18T05:40:00Z --next-check 2026-12-18T05:44:00Z)
             python3 "$root/report_gate.py" "${args[@]}" --report "$work/right.txt" | tee "$work/$mode-ok.json"
