@@ -288,3 +288,7 @@ UTC 2026-12-18T05:49:47.473Z / Kyiv 18/12/2026, 07:49:47; base blob b3415fd65c33
 
 ### DOT-SYNC06-SANDBOX-B INDEPENDENT
 UTC 2026-12-18T05:49:51.307Z / Kyiv 18/12/2026, 07:49:51.
+
+### DOT-SYNC06-SANDBOX-A VERIFIED
+UTC 2026-12-18T05:49:53.317Z / Kyiv 18/12/2026, 07:49:53; previous blob 40fb1535085e8bc2451f5fd3f92f8793e90cd868.
+Evidence: synthetic result inside the isolated memory test. Reference only, no new CI run: 50234327273 / 154931562095.
