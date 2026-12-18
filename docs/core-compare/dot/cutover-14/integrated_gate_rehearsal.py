@@ -27,7 +27,8 @@ create table gate_lab.receipt (
 );
 create table gate_lab.outbox (
  id text primary key, delivery_key text unique not null, receipt uuid not null,
- digest text not null, state text not null check(state='pending')
+ digest text not null, state text not null check(state in ('pending','delivered')),
+ receiver_receipt uuid, check ((state='pending')=(receiver_receipt is null))
 );
 create function gate_lab.approve(p_id text,p_scope text,p_action text,p_digest text)
  returns boolean language plpgsql security definer set search_path=pg_catalog,gate_lab,pg_temp as $$
@@ -55,7 +56,8 @@ begin
  receipt_id := gen_random_uuid();
  insert into gate_lab.effect values(req,session_user,p_body);
  insert into gate_lab.receipt values(req,receipt_id,session_user,chosen.reviewer,request_digest);
- insert into gate_lab.outbox values(req,chosen.scope||':'||req,receipt_id,request_digest,'pending');
+ insert into gate_lab.outbox(id,delivery_key,receipt,digest,state)
+   values(req,chosen.scope||':'||req,receipt_id,request_digest,'pending');
  return receipt_id;
 end
 $$;
@@ -65,7 +67,7 @@ grant execute on function gate_lab.approve(text,text,text,text),gate_lab.apply(t
 """
 
 
-def test(db):
+def test(db, continue_after_enqueue=None):
     def sql(statement, actor=None, **params):
         argv = ["docker", "exec", "-i"]
         if actor is not None:
@@ -125,6 +127,8 @@ def test(db):
         body=canonical.decode("utf-8"))
     assert actual == f"gate_writer:gate_reviewer:scope-a:INTEGRATED-1:{digest}:{receipt}"
     print("PASS INTEGRATED-GATE-1 approved canonical request produced one joined state/receipt/pending intent with exact actor, reviewer, key and digest", flush=True)
+    if continue_after_enqueue is not None:
+        continue_after_enqueue(db, sql)
 
 
 if __name__ == "__main__":
