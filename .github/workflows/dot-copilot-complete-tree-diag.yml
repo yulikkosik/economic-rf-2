@@ -1,0 +1,123 @@
+name: Dot complete Copilot CLI tree offline version diagnostic
+on:
+  push:
+    branches: [dot/copilot-complete-tree-diag-04]
+    paths: ['.github/workflows/dot-copilot-complete-tree-diag.yml']
+permissions: {}
+jobs:
+  offline:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download pinned image and complete npm tree, with no package scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='node:24-trixie@sha256:a9ccfa0a937cdfbe4d6ffe4ed62802b88bdb2fcaf3d4ab7ac300e6d3f006c70d'
+          docker pull "$image"
+          base="$RUNNER_TEMP/complete-tree"
+          mkdir -p "$base/tree"
+          printf '%s\n' "$image" > "$base/image"
+          docker run --rm -v "$base/tree:/opt/copilot-chain" "$image" \
+            npm install --global --prefix /opt/copilot-chain --ignore-scripts --no-audit --no-fund \
+            --registry=https://registry.npmjs.org @github/copilot@1.0.128
+          echo 'PASS COPILOT-COMPLETE-TREE-04 pinned complete global package fetched without lifecycle scripts'
+      - name: Resolve the complete frozen tree and attempt at most one offline version command
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/complete-tree"
+          image=$(cat "$base/image")
+          cat > "$base/probe.cjs" <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const {createRequire} = require('node:module');
+          const {spawnSync} = require('node:child_process');
+          function need(ok, category) { if (!ok) throw Error(category); }
+          const root = '/opt/copilot-chain';
+          const pkg = root + '/lib/node_modules/@github/copilot';
+          const platform = '@github/copilot-linux-x64';
+          function readJson(file, category) {
+            try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { throw Error(category); }
+          }
+          function contained(file, dir, category) {
+            try {
+              const real = fs.realpathSync(file);
+              if (real.startsWith(dir + '/')) return real;
+            } catch {}
+            throw Error(category);
+          }
+          function readable(file) { try { fs.accessSync(file, fs.constants.R_OK); return true; } catch { return false; } }
+          function executable(file) { try { fs.accessSync(file, fs.constants.X_OK); return true; } catch { return false; } }
+          function check() {
+            need(JSON.stringify(fs.readdirSync('/sys/class/net').sort()) === '["lo"]', 'network_namespace_unverified');
+            need(!Object.keys(process.env).some(k => /TOKEN|SECRET|CREDENTIAL|PASSWORD|AUTHORIZATION/i.test(k)), 'credential_environment_present');
+            const limits = fs.readFileSync('/proc/self/limits', 'utf8');
+            const fsize = limits.split('\n').find(l => l.startsWith('Max file size'));
+            need(fsize?.split(/\s+/)[3] === 'unlimited', 'unexpected_file_size_limit');
+            need(process.arch === 'x64' && process.platform === 'linux' && process.report.getReport().header.glibcVersionRuntime,
+                 'platform_or_libc_mismatch');
+            need(executable('/lib64/ld-linux-x86-64.so.2'), 'glibc_loader_missing');
+            need(readable('/usr/lib/x86_64-linux-gnu/libssl.so.3') && readable('/usr/lib/x86_64-linux-gnu/libcrypto.so.3'), 'openssl_runtime_missing');
+            const manifest = readJson(pkg + '/package.json', 'wrapper_manifest_missing');
+            need(manifest.name === '@github/copilot' && manifest.version === '1.0.128', 'wrapper_version_mismatch');
+            const declaredBin = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin?.copilot;
+            need(typeof declaredBin === 'string', 'wrapper_bin_declaration_missing');
+            const entry = contained(path.resolve(pkg, declaredBin), pkg, 'wrapper_entry_missing');
+            const bin = root + '/bin/copilot';
+            need(contained(bin, pkg, 'global_bin_symlink_missing') === entry && executable(entry), 'global_bin_link_mismatch');
+            const nodeRequire = createRequire(entry);
+            let detect;
+            try { detect = nodeRequire.resolve('detect-libc'); } catch { throw Error('detect_libc_resolution_missing'); }
+            contained(detect, root + '/lib/node_modules', 'detect_libc_outside_pinned_tree');
+            need(manifest.optionalDependencies?.[platform], 'platform_dependency_undeclared');
+            let platformManifest;
+            try { platformManifest = nodeRequire.resolve(platform + '/package.json'); }
+            catch { throw Error('platform_package_resolution_missing'); }
+            platformManifest = contained(platformManifest, root + '/lib/node_modules', 'platform_outside_pinned_tree');
+            const meta = readJson(platformManifest, 'platform_manifest_unreadable');
+            need(meta.name === platform && meta.version === '1.0.128', 'platform_version_mismatch');
+            const nativeDir = path.dirname(platformManifest);
+            const nativeBin = typeof meta.bin === 'string' ? meta.bin : meta.bin?.copilot;
+            const candidate = nativeBin ? [nativeBin] : ['copilot', 'bin/copilot'];
+            const exe = candidate.map(n => path.resolve(nativeDir, n)).find(n => n.startsWith(nativeDir + '/') && executable(n));
+            need(exe, 'native_executable_missing');
+            const real = contained(exe, nativeDir, 'native_executable_outside_platform');
+            const fh = fs.openSync(real, 'r');
+            const header = Buffer.alloc(20);
+            try { need(fs.readSync(fh, header, 0, 20, 0) === 20, 'native_elf_header_unreadable'); } finally { fs.closeSync(fh); }
+            need(header.subarray(0, 4).equals(Buffer.from([127,69,76,70])) && header[4] === 2 &&
+                 header[5] === 1 && header.readUInt16LE(18) === 62, 'native_elf_or_architecture_mismatch');
+            return bin;
+          }
+          let bin;
+          try { bin = check(); } catch(e) {
+            const reason = /^(?:[a-z_]{1,60})$/.test(e.message) ? e.message : 'unclassified_preflight';
+            console.log('COPILOT-COMPLETE-TREE-04 prerequisite_failed=' + reason + ' version_attempts=0');
+            process.exit(1);
+          }
+          console.log('PASS COPILOT-COMPLETE-TREE-04 global wrapper link, detect-libc, platform ELF, glibc loader, OpenSSL and no-network/no-credential preflight');
+          const home = fs.mkdtempSync('/tmp/copilot-version-');
+          const env = {HOME:home, COPILOT_HOME:home+'/.copilot', PATH:'/opt/copilot-chain/bin:/usr/local/bin:/usr/bin:/bin',
+                       CI:'true', NO_COLOR:'1', GH_TELEMETRY:'false', OTEL_SDK_DISABLED:'true'};
+          const result = spawnSync(bin, ['--version'], {cwd:home, env, timeout:15000, encoding:'utf8', maxBuffer:65536});
+          const output = String(result.stdout ?? '') + '\n' + String(result.stderr ?? '');
+          const matches = /\b1\.0\.128\b/.test(String(result.stdout ?? ''));
+          const kind = result.error?.code === 'ETIMEDOUT' ? 'timeout'
+             : result.error ? 'spawn_error'
+             : result.status === 0 ? (matches ? 'expected_version' : 'unexpected_version')
+             : /detect-libc.*(not found|missing)|(?:cannot find|ERR_MODULE_NOT_FOUND).*detect-libc/is.test(output) ? 'missing_detect_libc'
+             : /(?:cannot find|ERR_MODULE_NOT_FOUND).*copilot-linux-x64/is.test(output) ? 'missing_platform'
+             : /missing shared libraries|shared librar|GLIBC|libssl\.so|libcrypto\.so/i.test(output) ? 'dynamic_loader_or_library'
+             : /cannot find module|cannot find package|ERR_MODULE_NOT_FOUND/i.test(output) ? 'other_module_missing'
+             : /permission denied|EROFS|read-only file system/i.test(output) ? 'permission_or_read_only_boundary'
+             : 'unclassified_nonzero';
+          console.log('COPILOT-COMPLETE-TREE-04 version_attempts=1 status='+String(result.status)+' category='+kind+' model_calls=0');
+          if (kind !== 'expected_version') process.exit(1);
+          console.log('PASS COPILOT-COMPLETE-TREE-04 single offline CLI --version returned pinned 1.0.128');
+          JS
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            -v "$base/tree:/opt/copilot-chain:ro" -v "$base/probe.cjs:/probe.cjs:ro" \
+            "$image" node /probe.cjs
