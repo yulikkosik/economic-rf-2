@@ -1,3 +1,4 @@
+# The positive write control is a distinct SQL statement before assertions.
 name: Dot PostgreSQL expiry-after-lock rehearsal
 on:
   push:
