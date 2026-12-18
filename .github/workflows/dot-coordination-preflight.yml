@@ -18,21 +18,28 @@ jobs:
         run: |
           python3 - <<'PY'
           from datetime import datetime, timezone
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
           permitted = False
+          reason = "credential_absent"
           token = os.environ.get('COPILOT_GITHUB_TOKEN')
           if token:
               request = urllib.request.Request('https://api.github.com/copilot_internal/user',
-                    headers={'Authorization': 'Bearer '+token, 'Accept': 'application/json'})
+                    headers={'Authorization': 'Bearer '+token, 'Accept': 'application/json', 'User-Agent': 'Engie-preflight'})
               try:
                   with urllib.request.urlopen(request, timeout=15) as response:
                       q = json.load(response)['quota_snapshots']['chat']
                   now = datetime.now(timezone.utc)
                   stamp = datetime.fromisoformat(q['timestamp_utc'].replace('Z', '+00:00'))
-                  permitted = q['overage_permitted'] is False and q['has_quota'] is True and q['unlimited'] is False and float(q['quota_remaining']) >= 30 and abs((now-stamp).total_seconds()) < 180
+                  checks = {"overage_off": q['overage_permitted'] is False, "entitled": q['has_quota'] is True,
+                            "bounded_bucket": q['unlimited'] is False, "floor_met": float(q['quota_remaining']) >= 30,
+                            "recent": abs((now-stamp).total_seconds()) < 180}
+                  permitted = all(checks.values())
+                  reason = ",".join(k for k,v in checks.items() if not v) or "verified"
+              except urllib.error.HTTPError as e:
+                  reason = "http_" + str(e.code)
               except (KeyError, OSError, TypeError, ValueError):
-                  pass
-          print('copilot_included_only_eligible=' + str(permitted).lower())
+                  reason = "quota_unverifiable"
+          print('copilot_included_only_eligible=' + str(permitted).lower() + " reason=" + reason)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('eligible=' + str(permitted).lower() + '\n')
           PY
@@ -63,7 +70,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   gemini:
-    if: github.repository == 'yulikkosik/economic-rf-2'
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_number == 1
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -95,33 +102,31 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: engie/dispatcher-cas-sandbox-23
+          path: sealed-sandbox
+          fetch-depth: 8
+          persist-credentials: false
       - name: Verify preserved receipt and exact linear sandbox ancestry without writes
         run: |
           PYTHONPATH=docs/core-compare/dot/dispatcher_guard python3 -B - <<'PY'
-          import json, urllib.request
+          import json, subprocess
+          from pathlib import Path
           from anchored_ancestry import anchored_ancestor
-          api="https://api.github.com/repos/yulikkosik/economic-rf-2"
           base="256914d34c5498384eb8f85fff3d1166386c7880"
           seed="8c1a4841daf0694791602e316932cad2046a4177"
           expected="04225df20361e3821fbd68332b28843da2a33635"
-          def get(url):
-              with urllib.request.urlopen(url, timeout=12) as r:
-                  return json.load(r)
-          head=get(api+"/git/ref/heads/engie/dispatcher-cas-sandbox-23")["object"]["sha"]
+          def git(*args):
+              return subprocess.check_output(["git","-C","sealed-sandbox",*args],text=True).strip()
+          head=git("rev-parse","HEAD")
           assert head == expected
-          cache={}
           def parents(sha):
               assert sha != base
-              if sha not in cache:
-                  d=get(api+"/git/commits/"+sha)
-                  assert d["sha"]==sha
-                  cache[sha]=[p["sha"] for p in d["parents"]]
-              return cache[sha]
+              return git("show","-s","--format=%P",sha).split()
           assert anchored_ancestor(seed,head,base,parents)
           assert not anchored_ancestor("f"*40,head,base,parents)
-          import base64
-          raw=get(api+"/contents/coordinator-pilot/sandbox-metadata.json?ref="+head)
-          snapshot=json.loads(base64.b64decode(raw["content"]))
+          snapshot=json.loads(Path("sealed-sandbox/coordinator-pilot/sandbox-metadata.json").read_bytes())
           row,=snapshot["dispatch_intents"].values()
           assert row["state"]=="dispatched"
           assert row["run_ref"]=="sha256:fac24f1f7f44555bd659b3c6be5404cf49979e63edb58229fc7182b5af2d57d0"
