@@ -1,0 +1,64 @@
+name: Verify new Copilot dispatcher
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/verify-new-dispatcher.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-task-61
+          run-id: 50072183677
+          github-token: ${{ github.token }}
+          path: /tmp/copilot-result
+      - name: Inspect and validate proposed patch
+        run: |
+          cat /tmp/copilot-result/result.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          allowed={'gemini-pilot/dispatcher.py','gemini-pilot/test_dispatcher.py'}
+          files={}
+          current=None
+          hunk=False
+          for line in Path('/tmp/copilot-result/result.txt').read_text().splitlines():
+              if line.startswith('diff --git '):
+                  current=line.split()[-1].removeprefix('b/')
+                  assert current in allowed and current not in files
+                  files[current]=[]
+                  hunk=False
+              elif line.startswith('@@ '):
+                  hunk=True
+              elif hunk and line.startswith('+'):
+                  files[current].append(line[1:])
+              elif hunk and line.startswith((' ','-')):
+                  raise SystemExit('Unexpected old content')
+          assert set(files)==allowed and all(files.values())
+          for name,lines in files.items():
+              with Path(name).open('x') as out:
+                  out.write('\n'.join(lines)+'\n')
+          PY
+          test -z "$(git status --porcelain -- reports/block0051)"
+          python3 -m unittest discover -s gemini-pilot -v
+      - name: Package independently tested files
+        run: |
+          mkdir -p /tmp/tested-dispatcher
+          cp gemini-pilot/dispatcher.py gemini-pilot/test_dispatcher.py /tmp/tested-dispatcher/
+          sha256sum /tmp/tested-dispatcher/*.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-dispatcher
+          path: /tmp/tested-dispatcher
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dispatcher-review
+          path: /tmp/copilot-result/result.txt

@@ -1,0 +1,37 @@
+name: Copilot isolated write smoke
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-write-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Inspect CLI permission options
+        run: copilot --help
+      - name: Test scoped write
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p "$RUNNER_TEMP/copilot-write-fixture"
+          cd "$RUNNER_TEMP/copilot-write-fixture"
+          printf 'old\n' > fixture.txt
+          copilot --help > /tmp/copilot-help
+          grep -q -- '--allow-tool' /tmp/copilot-help
+          copilot -p 'Use the edit or create file tool to replace fixture.txt with exactly NEW followed by a newline and create second.txt containing exactly OK followed by a newline. Do not use shell commands or access other paths.' --allow-tool 'write' --no-ask-user -s
+          test "$(cat fixture.txt)" = NEW
+          test "$(cat second.txt)" = OK
+          echo 'Scoped write smoke passed'

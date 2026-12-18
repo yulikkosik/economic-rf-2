@@ -1,0 +1,50 @@
+name: Engie Copilot coding queue
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['engie-queue/approved-61.txt', '.github/workflows/engie-copilot-queue.yml']
+permissions:
+  contents: read
+concurrency:
+  group: engie-copilot-61
+  cancel-in-progress: false
+jobs:
+  code:
+    if: github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - run: npm install -g @github/copilot
+      - name: Generate isolated implementation
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          test -n "$COPILOT_GITHUB_TOKEN"
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0, 'Stop: no included quota or overage enabled'
+          PY
+          copilot -p 'Implement dispatcher reliability improvements for issue 61: allow alternate source after failed candidate for same cell, preserve successful deduplication, add bounded Retry-After handling and tests. Edit only gemini-pilot/dispatcher.py and gemini-pilot/test_dispatcher.py. No shell, push, merge, canonical data or source adapter implementation.' --allow-tool write -s --no-ask-user > result.txt
+          git diff --exit-code -- . ':!gemini-pilot/dispatcher.py' ':!gemini-pilot/test_dispatcher.py'
+          git diff -- gemini-pilot/dispatcher.py gemini-pilot/test_dispatcher.py > dispatcher.patch
+          test -s dispatcher.patch
+          python3 -m unittest discover -s gemini-pilot -v
+          cp dispatcher.patch "$RUNNER_TEMP/dispatcher.patch"
+          test -s result.txt
+          mkdir -p "$RUNNER_TEMP/engie-result"
+          cp result.txt "$RUNNER_TEMP/engie-result/"
+          cp "$RUNNER_TEMP/dispatcher.patch" "$RUNNER_TEMP/engie-result/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engie-task-61-reliability
+          path: ${{ runner.temp }}/engie-result/
+          retention-days: 7

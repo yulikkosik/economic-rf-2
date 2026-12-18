@@ -1,0 +1,53 @@
+name: Copilot isolated GitHub adapter
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-github-adapter.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-receipt-repaired
+          run-id: 50142686932
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md} coordinator-pilot/
+          copilot -p 'Implement first isolated GitHub adapter prototype for existing 34-test coordinator, without modifying core.py or tests. Write github_store.py and test_github_store.py and adapter README. Use stdlib injected HTTP transport and Git data API expected parent commit, create tree and commit, non-force ref update; handle conflicting ref by reread, never force push; verify exact head on ambiguous response. Only dedicated sandbox ref engie/coordinator-cas-sandbox, reject main and engie-chat-sync, separate V7 fixture and metadata paths, read a single immutable commit snapshot. No actual network calls in tests, no real credentials; test stale parent race, ambiguous update, path/ref guard, read consistency, and document that wall-clock lease precondition cannot be atomic with remote ref update; fail closed on unsupported lease-bound writes until real fencing design validated. Preserve 34 existing tests. Do not implement full dispatch or production integration yet. No shell tools, no push. Only new adapter files.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md,github_store.py,test_github_store.py,ADAPTER.md} /tmp/output/
+          cmp /tmp/pilot/core.py coordinator-pilot/core.py
+          cmp /tmp/pilot/test_core.py coordinator-pilot/test_core.py
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-github-adapter-pilot
+          path: /tmp/output/

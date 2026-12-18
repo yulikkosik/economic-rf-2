@@ -1,0 +1,1 @@
+Apply verified patch to current sync checkout, run tests, publish integrated code without changing canonical data.

@@ -1,0 +1,59 @@
+name: Reviewed adapter live validation
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/adapter-live-validation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-corrected-adapter
+          run-id: 50120259759
+          github-token: ${{ github.token }}
+          path: /tmp/adapter
+      - run: |
+          cp /tmp/adapter/source_adapter.py /tmp/adapter/test_source_adapter.py gemini-pilot/
+          python3 -m unittest discover -s gemini-pilot -v
+          mkdir -p /tmp/live-evidence
+          PYTHONPATH=gemini-pilot python3 - <<'PY'
+          from pathlib import Path
+          import json,csv,re
+          from source_adapter import UNComtradeAdapter
+          # Revalidate a populated historical period in a disposable copy only.
+          with Path('reports/block0051/table1.csv').open(encoding='utf-8-sig',newline='') as src:
+              reader=csv.DictReader(src)
+              fields=reader.fieldnames
+              rows=list(reader)
+          row=next(r for r in rows if r['code']=='EXPORT')
+          period=next(p for p in fields if re.fullmatch(r'2024-0[1-9]',p) and row.get(p))
+          print('Existing historical value for comparison:',period,row[period])
+          row[period]=''
+          isolated=Path('/tmp/live-evidence/test-table.csv')
+          with isolated.open('w',encoding='utf-8',newline='') as out:
+              writer=csv.DictWriter(out,fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(rows)
+          adapter=UNComtradeAdapter(periods=[period],table_path=isolated,evidence_dir=Path('/tmp/live-evidence'))
+          candidate=next(iter(adapter.candidates()))
+          print('Candidate:',candidate)
+          normalized=adapter.fetch(candidate.candidate_url)
+          print('Normalized isolated candidate:',normalized.decode('utf-8'))
+          Path('/tmp/live-evidence/normalized.json').write_bytes(normalized)
+          PY
+      - if: always()
+        run: git diff --exit-code -- reports/block0051
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adapter-live-evidence
+          path: /tmp/live-evidence/

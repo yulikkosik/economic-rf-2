@@ -1,0 +1,53 @@
+name: Fix GitHub adapter API contract
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-github-adapter-contract-fix.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-github-adapter-tested
+          run-id: 50144826471
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md,github_store.py,test_github_store.py} coordinator-pilot/
+          copilot -p 'Targeted adapter fix from actual source audit. GitHub GET /git/commits/{sha} returns top-level tree, not nested commit.tree (fake currently wrong); GitHub blob base64 may contain line breaks, normalize permitted ASCII whitespace before strict decode. Add faithful API response tests and bounded urllib timeout. Ambiguous ref update: if head advanced after successful update, do not falsely report ordinary conflict and blindly retry; distinguish proven descendant via ancestry or raise explicit unknown outcome, fail closed if uncertain. Restrict actual write paths to fixed sandbox paths and ref. Preserve unsupported lease precondition guard and all 40 tests, adjust fake schema not security assertions. Only github_store.py,test_github_store.py,ADAPTER.md; explicitly create ADAPTER.md. No shell, push or actual network calls. Preserve core and tests byte-for-byte.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md,github_store.py,test_github_store.py,ADAPTER.md} /tmp/output/
+          cmp /tmp/pilot/core.py coordinator-pilot/core.py
+          cmp /tmp/pilot/test_core.py coordinator-pilot/test_core.py
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-github-adapter-contract-fixed
+          path: /tmp/output/

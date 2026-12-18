@@ -1,0 +1,1 @@
+One bounded test, six requests, 600 seconds between starts, existing free-tier key only. Stop on any error; no retries or canonical changes.
