@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
 from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.error import HTTPError
@@ -14,6 +15,7 @@ from urllib.error import HTTPError
 from archive_probe import ArchivedAdapter, CODE, PERIOD, dispatch, file_hash
 from shared_probe import checked_blob, ARCHIVE_BLOB, TABLE_BLOB, CORE_SHA
 from anchored_ancestry import anchored_attempt
+from confirm_sandbox_write import confirm_write
 
 REPOSITORY = "yulikkosik/economic-rf-2"
 REF = "engie/dispatcher-cas-sandbox-24"
@@ -50,6 +52,7 @@ def open_store(runtime, dry):
     read_ref = "/git/ref/heads/" + REF
     write_ref = "/git/refs/heads/" + REF
     opener = build_opener(NoRedirect())
+    verification_deadline = None
     def transport(method, url, headers, body):
         u = urlsplit(url)
         path = unquote(u.path)
@@ -79,16 +82,47 @@ def open_store(runtime, dry):
                 raise ValueError("write outside exact sandbox ref")
         if dry:
             raise AssertionError("unexpected transport in offline guard test")
+        timeout = 20
+        if verification_deadline is not None:
+            if method != "GET":
+                raise ValueError("verification may only read")
+            timeout = min(timeout, verification_deadline - time.monotonic())
+            if timeout <= 0:
+                raise TimeoutError("sandbox verification read budget expired")
+        headers = dict(headers)
+        if method == "GET":
+            headers.update({"Cache-Control": "no-cache", "Pragma": "no-cache"})
         req = Request(url, data=body, method=method,
                       headers={**headers, "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]})
         try:
-            with opener.open(req, timeout=20) as response:
+            with opener.open(req, timeout=timeout) as response:
                 return mod.HttpResponse(response.status, response.read())
         except HTTPError as e:
             if method == "PATCH" and e.code in (409, 422):
                 print(f"sandbox nonforced CAS conflict HTTP {e.code}; verifying exact ancestry", file=sys.stderr)
             return mod.HttpResponse(e.code, e.read())
     class AnchoredSandboxStore(mod.GitHubCASStore):
+        def _verify_update_head(self, expected_head):
+            nonlocal verification_deadline
+            def read(deadline):
+                nonlocal verification_deadline
+                verification_deadline = deadline
+                return self._ref_head()
+            def prove(expected, observed, deadline):
+                nonlocal verification_deadline
+                verification_deadline = deadline
+                return self._is_ancestor(expected, observed)
+            def report(expected, observed, event):
+                print(json.dumps({"verified_candidate": expected, "observed_head": observed,
+                                  "read_status": event}), file=sys.stderr)
+            try:
+                if confirm_write(expected_head, read, prove, report,
+                                 transient=(mod.GitHubStoreError, OSError)):
+                    return True
+            finally:
+                verification_deadline = None
+            raise mod.UnknownRefUpdateOutcome("write confirmation budget expired; do not repeat the write")
+
         def _is_ancestor(self, ancestor, descendant):
             try:
                 return anchored_attempt(ancestor, descendant, BASE, self._commit_parents)
