@@ -1,0 +1,76 @@
+name: Dot verify search allowances and run one included task
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-search-quota-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  tavily:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify current plan and allow only a single covered query
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, urllib.parse
+          token=os.environ.get("TAVILY_API_KEY")
+          if not token:
+              print("tavily_quota_not_verified=missing_credential")
+              raise SystemExit(0)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def exchange(path,data=None):
+              req=urllib.request.Request("https://api.tavily.com"+path,data,
+                  {"Authorization":"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"})
+              with opener.open(req,timeout=12) as r: return json.load(r)
+          try:
+              snapshot=exchange("/usage")
+              p=snapshot["account"]; k=snapshot["key"]
+              tier_ok=str(p.get("current_plan","")).casefold().strip() in {"free","free plan","researcher","research"}
+              headroom=int(p["plan_limit"])-int(p["plan_usage"])
+              key_ok=k["limit"] is None or int(k["limit"])-int(k["usage"])>=3
+              paygo_off=type(p.get("paygo_limit")) is int and p["paygo_limit"]==0
+              eligible=tier_ok and 0<int(p["plan_limit"])<=1000 and headroom>=10 and key_ok and paygo_off
+          except urllib.error.HTTPError as e:
+              print("tavily_quota_http="+str(e.code)); raise SystemExit(0)
+          except (KeyError,TypeError,ValueError,OSError):
+              print("tavily_quota_not_verified=invalid_or_unavailable_metadata"); raise SystemExit(0)
+          print("tavily_quota_verified="+str(eligible).lower()+" free_tier="+str(tier_ok).lower()+" explicit_paygo_zero="+str(paygo_off).lower()+" included_buffer="+str(headroom>=10).lower())
+          if not eligible: raise SystemExit(0)
+          data=json.dumps({"query":"GitHub Actions documentation reusing workflows reference commit SHA schedule default branch","search_depth":"basic","max_results":3,"include_answer":False,"include_raw_content":False,"include_images":False,"include_domains":["docs.github.com"]}).encode()
+          out=exchange("/search",data)
+          urls=[r.get("url","") for r in out.get("results",[]) if urllib.parse.urlsplit(r.get("url","")).hostname=="docs.github.com"]
+          print(json.dumps({"tavily_basic_search_completed":True,"official_result_urls":urls}))
+          PY
+  firecrawl:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify remaining credit metadata without scraping
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get("FIRECRAWL_API_KEY")
+          if not token:
+              print("firecrawl_quota_not_verified=missing_credential")
+              raise SystemExit(0)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          req=urllib.request.Request("https://api.firecrawl.dev/v2/team/credit-usage", headers={"Authorization":"Bearer "+token})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(req,timeout=12) as r:
+                  obj=json.load(r)
+              d=obj["data"]
+              print("firecrawl_credit_metadata_ok="+str(obj.get("success") is True).lower()+" positive_credits="+str(int(d["remainingCredits"])>0).lower())
+              print("firecrawl_billing_mode_not_exposed_by_credit_endpoint; scrape not requested")
+          except urllib.error.HTTPError as e: print("firecrawl_quota_http="+str(e.code))
+          except (KeyError,TypeError,ValueError,OSError): print("firecrawl_quota_not_verified=invalid_or_unavailable_metadata")
+          PY
