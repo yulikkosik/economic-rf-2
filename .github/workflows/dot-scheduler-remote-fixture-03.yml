@@ -1,0 +1,23 @@
+name: Dot remote scheduler SHA fixture 03
+'on':
+  workflow_call:
+    outputs:
+      marker:
+        description: Explicit immutable fixture implementation marker
+        value: ${{ jobs.identity.outputs.marker }}
+permissions:
+  contents: read
+jobs:
+  identity:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-remote-caller-03' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      marker: ${{ steps.emit.outputs.marker }}
+    steps:
+      - id: emit
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'marker=fixture-A\n' >> "$GITHUB_OUTPUT"
+          printf 'PASS resolved remote fixture implementation A; caller=%s sha=%s\n' "$GITHUB_REF" "$GITHUB_SHA"
