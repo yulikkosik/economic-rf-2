@@ -1,0 +1,45 @@
+name: Gemini metadata and billing check without generation
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/engie-gemini-access-1603.yml']
+permissions: {}
+concurrency:
+  group: gemini-shared-quota
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect model metadata and project access
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOKEN: ${{ secrets.GOOGLE_LOOKUP_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re,urllib.request as u,urllib.parse as p,urllib.error as e
+          key,token=os.environ['KEY'],os.environ['TOKEN']
+          def get(url,headers):
+              try:
+                  with u.urlopen(u.Request(url,headers=headers),timeout=12) as r:
+                      return json.load(r),r.headers
+              except e.HTTPError as exc:
+                  print('HTTP',exc.code)
+                  raise SystemExit(1)
+              except Exception:
+                  raise SystemExit('Metadata unavailable')
+          model='gemini-3.5-flash-lite'
+          d,h=get('https://generativelanguage.googleapis.com/v1beta/models/'+model,{'x-goog-api-key':key})
+          print('Model supports generation:',d.get('name')=='models/'+model and 'generateContent' in d.get('supportedGenerationMethods',[]))
+          print('Remaining quota headers present:',any('remaining' in k.lower() for k in h.keys()))
+          if not token: raise SystemExit('BLOCKED: missing project lookup OAuth, free quota unverified')
+          auth={'Authorization':'Bearer '+token}
+          parent=get('https://apikeys.googleapis.com/v2/keys:lookupKey?'+p.urlencode({'keyString':key}),auth)[0].get('parent','')
+          m=re.fullmatch(r'projects/([0-9]+)/locations/global',parent)
+          if not m: raise SystemExit('Unknown project')
+          b=get('https://cloudbilling.googleapis.com/v1/projects/'+m[1]+'/billingInfo',auth)[0]
+          print('Billing explicitly disabled:',b.get('billingEnabled') is False)
+          print('No generation, separate quota confirmation required')
+          PY
