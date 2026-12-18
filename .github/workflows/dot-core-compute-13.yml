@@ -1,0 +1,48 @@
+name: Dot core parallel isolated recovery
+on:
+  push:
+    branches: [dot/core-auth-10]
+    paths: ['.github/workflows/dot-core-compute-13.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  stress:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-v7-dual-schema-runtime
+          run-id: 50238547040
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/current-package
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/legacy-package
+      - name: Verify packages and exercise four isolated lanes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dot/core-auth-10
+          path="$RUNNER_TEMP/compute13"
+          mkdir "$path"
+          cp "$GITHUB_WORKSPACE/docs/core-compare/dot/compute-13/stress.py" "$path/"
+          cd "$path"
+          echo "df45cd81c07d7ebffdcb9fcdbec86640c7dc0c3fef0700a6c7c5c14324d9ceee  $RUNNER_TEMP/current-package/dot-v7-runtime.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/current-package/dot-v7-runtime.zip"
+          echo "91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  $RUNNER_TEMP/legacy-package/coordinator-pilot/core.py" | sha256sum -c
+          PYTHONDONTWRITEBYTECODE=1 python3 stress.py "$GITHUB_WORKSPACE/docs/chat-history/reservations-v7.json" "$RUNNER_TEMP/legacy-package/coordinator-pilot" | tee "$path/metrics.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dot-core-compute-13-metrics
+          path: ${{ runner.temp }}/compute13/metrics.json
+          if-no-files-found: error
+          retention-days: 7
