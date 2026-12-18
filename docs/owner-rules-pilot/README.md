@@ -1,0 +1,7 @@
+# DOT-OWNER-RULES-05: validation before publication
+
+One source of truth: the exact, versioned Kyiv-time rule in docs/chat-history/ENGIE.md. At the start of a production cycle, resolve a trusted Git commit and record its ENGIE.md blob. In the same cycle pass that revision, a candidate report and the real scheduled or otherwise agreed check time (offset required) to report_gate.py. Both report paths must treat a nonzero exit as "do not publish". Send accepted text without rewriting its footer. This check does not schedule anything. Give an estimate only as an estimate, and say so in the body. If the expected check is on another day, specify that date in the body; the footer is still just HH:MM.
+
+Every check reloads the rule from disk and requires a matching Git blob. The exit record logs the rule, policy revision, mode and failure reason, not the report body. Keep these records with the server's audit logs. When the source rule changes, review the gate against the new wording and regression tests before accepting a new revision.
+
+This isolated push CI runs fresh processes in both manual and automatic modes through the same gate. It does not publish chat messages, start any agents, change a schedule, enforce ChatGPT output or verify behavior in an actual new ChatGPT conversation. A new chat must restore the project rule by reading the shared source; a new operating-system process in this test shows only that the gate restores it without relying on process memory.
