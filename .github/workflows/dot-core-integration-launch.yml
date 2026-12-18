@@ -1,61 +1,10 @@
-name: Dot core integration launch
+name: Dot core integration launch (compatible reader candidate)
 on:
   push:
-    branches: [engie-chat-sync]
+    branches: [dot/core-cutover-14]
     paths: ['.github/workflows/dot-core-integration-launch.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: cbc11beed91f090182fe9fd101aad4c78d5038fd
-          path: candidate
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
-          path: fixture
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: coordinator-github-adapter-contract-fixed
-          run-id: 50146118955
-          github-token: ${{ github.token }}
-          path: /tmp/recovery/coordinator-pilot
-      - name: Reproduce regression and actual process recovery
-        shell: bash
-        run: |
-          set -euo pipefail
-          p="$GITHUB_WORKSPACE/candidate/docs/core-compare/dot"
-          cd "$p"
-          printf '%s  %s\n' 800893928887cf7da3c5cebc20ac5a60c3ffb981d5b64780c7b4e6b67ebbd3ee core-compare.patch 12e5380aef53a24e66e27bf8ae38ee5a0f47559f18fc97571419aa047f193e97 hard-exit.patch 80f477c8889b02ddbe234d8c6aace3f1ceb225257206966fbf2a41d48f45c21c recovery-smoke.py | sha256sum -c -
-          src="$GITHUB_WORKSPACE/fixture/docs/chat-history/reservations-v7.json"
-          test "$(git -C "$GITHUB_WORKSPACE/fixture" hash-object "$src")" = 093ca0271eb434a58340dc039ada75e3640cafb9
-          mkdir -p /tmp/recovery/docs/chat-history
-          cp "$src" /tmp/recovery/docs/chat-history/reservations-v7.json
-          cd /tmp/recovery
-          git apply --check "$p/core-compare.patch"
-          git apply "$p/core-compare.patch"
-          git apply --check "$p/hard-exit.patch"
-          git apply "$p/hard-exit.patch"
-          cp "$p/recovery-smoke.py" .
-          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee tests.log
-          grep -E '^Ran 53 tests' tests.log
-          timeout 12s env PYTHONPATH=coordinator-pilot python3 recovery-smoke.py | tee recovery.log
-          grep -Fx 'LOCAL SIGKILL SMOKE PASS' recovery.log
-          cmp "$src" docs/chat-history/reservations-v7.json
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: dot-core-integrated-runtime
-          path: |
-            /tmp/recovery/tests.log
-            /tmp/recovery/recovery.log
-            /tmp/recovery/coordinator-pilot/
-            /tmp/recovery/docs/chat-history/reservations-v7.json
-          retention-days: 7
+  read:
+    uses: ./.github/workflows/economic-dispatcher.yml
