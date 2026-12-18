@@ -12,16 +12,20 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 
-def run_delivery(db, sender):
-    sender("create database synthetic_receiver;")
-
-    def receiver(statement, **params):
+def session(db, name):
+    def sql(statement, **params):
         command = ["docker", "exec", "-i", db, "psql", "-XqAt", "-U", "postgres",
-                   "-d", "synthetic_receiver", "-v", "ON_ERROR_STOP=1"]
+                   "-d", name, "-v", "ON_ERROR_STOP=1"]
         for key, value in params.items():
             command += ["-v", f"{key}={value}"]
         return subprocess.run(command, input=statement, text=True, capture_output=True,
                               timeout=12, check=True).stdout.strip()
+    return sql
+
+
+def prepare_receiver(db, sender):
+    sender("create database synthetic_receiver;")
+    receiver = session(db, "synthetic_receiver")
 
     # Reuse exactly the previously tested receiver SQL, not the loss-ACK driver.
     fixture = (HERE / "synthetic_receiver_rehearsal.sh").read_text(encoding="utf-8")
@@ -29,6 +33,10 @@ def run_delivery(db, sender):
     if fixture.count(header) != 1:
         raise ValueError("ambiguous synthetic receiver SQL block")
     receiver(fixture.split(header)[1].split("\nSQL\n", 1)[0])
+    return receiver
+
+
+def delivery_api(sender, receiver):
     row = json.loads(sender(
         "select row_to_json(q) from (select o.id,o.delivery_key,o.digest,e.canonical"
         " from gate_lab.outbox o join gate_lab.effect e using(id)"
@@ -36,7 +44,7 @@ def run_delivery(db, sender):
     assert row["id"] == "INTEGRATED-1" and row["delivery_key"] == "scope-a:INTEGRATED-1"
     assert hashlib.sha256(row["canonical"].encode("utf-8")).hexdigest() == row["digest"]
 
-    def deliver(payload):
+    def deliver(payload, before_mark=None):
         response = receiver("select coalesce(accept_delivery(:'key',:'body',:'digest')::text,'denied');",
                             key=row["delivery_key"], body=payload, digest=row["digest"])
         if response == "denied":
@@ -47,6 +55,8 @@ def run_delivery(db, sender):
             " where r.delivery_key=:'key' and r.digest=:'digest' and e.payload=:'body';",
             key=row["delivery_key"], digest=row["digest"], body=row["canonical"])
         assert verified == response
+        if before_mark is not None:
+            before_mark(response)
         marked = sender(
             "update gate_lab.outbox o set state='delivered',receiver_receipt=:'ack'::uuid"
             " where o.id=:'id' and o.delivery_key=:'key' and o.digest=:'digest'"
@@ -56,8 +66,14 @@ def run_delivery(db, sender):
             " returning receiver_receipt;",
             id=row["id"], key=row["delivery_key"], digest=row["digest"], ack=response)
         assert marked == response
-        return True
+        return response
 
+    return row, deliver
+
+
+def run_delivery(db, sender):
+    receiver = prepare_receiver(db, sender)
+    row, deliver = delivery_api(sender, receiver)
     altered = row["canonical"].replace('"amount":17', '"amount":18', 1)
     assert altered != row["canonical"]
     assert not deliver(altered)
