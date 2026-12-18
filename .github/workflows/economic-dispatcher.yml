@@ -1,0 +1,30 @@
+name: Economic dispatcher reusable (read-only cutover readiness)
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    if: >-
+      github.repository == 'yulikkosik/economic-rf-2' &&
+      ((github.ref == 'refs/heads/dot/core-cutover-14' && github.event_name == 'push') ||
+       ((github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') &&
+        github.ref_name == github.event.repository.default_branch &&
+        vars.DOT_NATIVE_PREFLIGHT_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 991092c2773a5390e670930332e9cf891fc56728
+          path: dot-cutover-fixture
+          persist-credentials: false
+      - name: Check immutable runtime and both schema variants without writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 -I docs/core-compare/dot/cutover-14/reader.py \
+            dot-cutover-fixture/docs/chat-history/reservations-v7.json
