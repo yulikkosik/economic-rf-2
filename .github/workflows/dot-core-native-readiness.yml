@@ -2,8 +2,7 @@
 name: Dot core native readiness
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 10 18 12 *'
+  # Temporary schedule removed after verified schedule run 50280909140.
 permissions:
   contents: read
 jobs:
