@@ -1,3 +1,4 @@
+# Single retry after correcting the test-only lock_timeout unit.
 name: Dot integrated lease expiry after observed lock wait
 on:
   push:
