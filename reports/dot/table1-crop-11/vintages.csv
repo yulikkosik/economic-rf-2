@@ -1,0 +1,4 @@
+target_code,harvest_year,edition_window,thousand_hectares,version,reported_scope,decision,source
+CROP_AREA,2026,January–March 2026,30140,early,winter_wheat_label,HOLD_scope_and_provenance,https://cloud.cropwatch.com.cn/web/report/detail?id=320&sectionId=7796
+CROP_AREA,2026,mid-season 2026,30200,midseason,winter_wheat_label,HOLD_scope_and_provenance,https://cloud.cropwatch.com.cn/web/report/detail?id=323&sectionId=7882
+CROP_AREA,2026,May–July 2026,30110,latest_of_checked,winter_wheat_label,HOLD_scope_and_provenance,https://cloud.cropwatch.com.cn/web/report/detail?id=325&sectionId=7947
