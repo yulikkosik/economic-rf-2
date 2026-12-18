@@ -1,0 +1,129 @@
+name: Dot isolated coordination and code review
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-coordination-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  copilot:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify current included quota without invoking a model
+        id: quota
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os, urllib.request
+          permitted = False
+          token = os.environ.get('COPILOT_GITHUB_TOKEN')
+          if token:
+              request = urllib.request.Request('https://api.github.com/copilot_internal/user',
+                    headers={'Authorization': 'Bearer '+token, 'Accept': 'application/json'})
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      q = json.load(response)['quota_snapshots']['chat']
+                  now = datetime.now(timezone.utc)
+                  stamp = datetime.fromisoformat(q['timestamp_utc'].replace('Z', '+00:00'))
+                  permitted = q['overage_permitted'] is False and q['has_quota'] is True and q['unlimited'] is False and float(q['quota_remaining']) >= 30 and abs((now-stamp).total_seconds()) < 180
+              except (KeyError, OSError, TypeError, ValueError):
+                  pass
+          print('copilot_included_only_eligible=' + str(permitted).lower())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('eligible=' + str(permitted).lower() + '\n')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.quota.outputs.eligible == 'true'
+        with:
+          node-version: '24'
+      - if: steps.quota.outputs.eligible == 'true'
+        run: npm install --global @github/copilot@1.0.128
+      - name: Request a bounded patch proposal (not applied)
+        if: steps.quota.outputs.eligible == 'true'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dot-copilot-result" "$RUNNER_TEMP/dot-empty"
+          cd "$RUNNER_TEMP/dot-empty"
+          task='Write only Python source for function classify(ancestor, descendant, reviewed_base, get_parents, limit=32), plus two inline unittest cases (same-base rewrite and candidate in descendants). A Git sandbox accepts single-parent commits only. An attempted commit ancestor has one expected parent returned by get_parents(ancestor). Trace descendant to reviewed_base with a fixed bound, checking all locks: valid SHA strings, no merges, cycles, missing ancestry. Return True only when candidate is on line and path reaches base. Return False only when expected parent, not candidate, is on current head line and path reaches base. If only common base and expected parent missing, raise ValueError (ambiguous), not False. Never use commands, network, files or tools. This is a text-only isolated patch proposal, not a deployment.'
+          timeout 80s copilot --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --deny-tool='shell,write,read' --stream=off -s -p "$task" > "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
+          test -s "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
+          echo 'Copilot provided a nonempty proposal; not applied.'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.quota.outputs.eligible == 'true'
+        with:
+          name: copilot-ancestry-proposal
+          path: ${{ runner.temp }}/dot-copilot-result/proposal.txt
+          if-no-files-found: error
+          retention-days: 3
+  gemini:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check available model metadata without generation or quota spend
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("GEMINI_API_KEY")
+          if not key:
+              print("gemini_credential_present=false")
+              raise SystemExit(0)
+          req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite",
+                                       headers={"x-goog-api-key": key})
+          try:
+              with urllib.request.urlopen(req, timeout=12) as response:
+                  d=json.load(response)
+                  print("gemini_model_metadata_ok=" + str("generateContent" in d.get("supportedGenerationMethods", [])).lower())
+          except urllib.error.HTTPError as err:
+              print("gemini_metadata_http=" + str(err.code))
+          print("gemini_current_free_allowance=unverified; generation not requested")
+          PY
+  receipt:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify preserved receipt and exact linear sandbox ancestry without writes
+        run: |
+          PYTHONPATH=docs/core-compare/dot/dispatcher_guard python3 -B - <<'PY'
+          import json, urllib.request
+          from anchored_ancestry import anchored_ancestor
+          api="https://api.github.com/repos/yulikkosik/economic-rf-2"
+          base="256914d34c5498384eb8f85fff3d1166386c7880"
+          seed="8c1a4841daf0694791602e316932cad2046a4177"
+          expected="04225df20361e3821fbd68332b28843da2a33635"
+          def get(url):
+              with urllib.request.urlopen(url, timeout=12) as r:
+                  return json.load(r)
+          head=get(api+"/git/ref/heads/engie/dispatcher-cas-sandbox-23")["object"]["sha"]
+          assert head == expected
+          cache={}
+          def parents(sha):
+              assert sha != base
+              if sha not in cache:
+                  d=get(api+"/git/commits/"+sha)
+                  assert d["sha"]==sha
+                  cache[sha]=[p["sha"] for p in d["parents"]]
+              return cache[sha]
+          assert anchored_ancestor(seed,head,base,parents)
+          assert not anchored_ancestor("f"*40,head,base,parents)
+          import base64
+          raw=get(api+"/contents/coordinator-pilot/sandbox-metadata.json?ref="+head)
+          snapshot=json.loads(base64.b64decode(raw["content"]))
+          row,=snapshot["dispatch_intents"].values()
+          assert row["state"]=="dispatched"
+          assert row["run_ref"]=="sha256:fac24f1f7f44555bd659b3c6be5404cf49979e63edb58229fc7182b5af2d57d0"
+          print("PASS current sandbox read, one existing receipt, exact ancestry; no new evaluation")
+          PY
