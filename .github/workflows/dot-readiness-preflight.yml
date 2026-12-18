@@ -1,0 +1,36 @@
+name: Dot read-only production readiness observations
+on:
+  push:
+    branches: [dot/readiness-preflight-31]
+    paths: ['.github/workflows/dot-readiness-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify resolved, missing and inaccessible caller target states in fixtures
+        run: python3 -I -B docs/core-compare/dot/cutover-14/readiness_preflight.py --self-test
+      - name: Read live caller and immutable target/baseline objects; never authorize writes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+          python3 -I -B docs/core-compare/dot/cutover-14/readiness_preflight.py | tee "$report"
+          python3 -I -B - "$report" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              r = json.load(f)
+          assert r["authorizes_write"] is False and r["verdict"] == "BLOCKED"
+          assert r["caller"].get("blob") and r["callee"].get("commit")
+          assert r["callee"]["status"] in {"http_404", "resolved_readable"}
+          assert all(x.get("baseline_match") for x in r["files"].values())
+          print("PASS READINESS-PREFLIGHT-31 actual GET-only observation; readiness verdict BLOCKED")
+          PY
