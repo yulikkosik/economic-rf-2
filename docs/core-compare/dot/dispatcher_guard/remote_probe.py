@@ -112,18 +112,20 @@ def main(a):
         if snap.revision != BASE or "dot" in snap.value["reservations_v7"]["plans"]:
             raise RuntimeError("sandbox not at reviewed start; no retries or reset")
         value = snap.value
-        initial_android = value["reservations_v7"]["plans"]["android"]
-        if initial_android["id"] != "ANDROID-0156":
-            raise AssertionError("unexpected fixture Android slot")
+        legacy_plans = dict(value["reservations_v7"]["plans"])
+        history = list(value["reservations_v7"]["history"])
+        if legacy_plans != {"android": None, "astra": None, "gemini": None}:
+            raise AssertionError("unexpected isolated seed fixture")
         value["reservations_v7"]["plans"]["dot"] = None
         value["reservations_v7"]["participant_policy"]["active"].append("dot")
         validate_v7(value["reservations_v7"])
         if not store.compare_and_swap(BASE, value):
             raise RuntimeError("stale seed; stop")
         fresh = store.load()
-        if fresh.value["reservations_v7"]["plans"]["android"] != initial_android or fresh.value["reservations_v7"]["plans"]["dot"] is not None:
+        fresh_plans = fresh.value["reservations_v7"]["plans"]
+        if fresh_plans != {**legacy_plans, "dot": None} or fresh.value["reservations_v7"]["history"] != history:
             raise AssertionError("sandbox fresh read differs")
-        print("PASS one non-forced fixture seed; preserved Android", fresh.revision)
+        print("PASS one non-forced fixture seed; preserved all pre-existing slots and history", fresh.revision)
         return
     if a.mode == "verify":
         row = snap.value["dispatch_intents"][snap.value["intent_by_reservation"][plan]]
