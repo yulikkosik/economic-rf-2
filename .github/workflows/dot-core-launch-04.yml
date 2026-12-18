@@ -1,0 +1,51 @@
+name: Dot core launch isolated pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [dot/core-launch-04]
+    paths: ['.github/workflows/dot-core-launch-04.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dot-core-launch-04-sandbox
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dot/core-launch-04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-launch-runtime
+      - name: Verify runtime and execute the single entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$GITHUB_WORKSPACE/docs/core-compare/dot"
+          root="$RUNNER_TEMP/dot-launch-runtime"
+          cd "$root"
+          printf '%s\n' \
+            '91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  coordinator-pilot/core.py' \
+            '3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a  coordinator-pilot/github_store.py' \
+            'f49f74d562c73fae3093cc282361707e96d46f1978976dd1119b571ce62b0e50  docs/chat-history/reservations-v7.json' | sha256sum -c
+          printf '%s  %s\n' 42652301615c1349b4f7688090c6391369060c7afa1a5939498a7126113b6401 "$base/v7-pilot/v7-migration.patch" | sha256sum -c
+          git apply --check "$base/v7-pilot/v7-migration.patch"
+          git apply "$base/v7-pilot/v7-migration.patch"
+          export PYTHONDONTWRITEBYTECODE=1
+          export PYTHONPATH="$root/coordinator-pilot"
+          export DOT_TEST_V7="$root/docs/chat-history/reservations-v7.json"
+          python3 -m unittest discover -s "$base/launch-pilot" -v
+          scratch="$(mktemp -d "$RUNNER_TEMP/dot-launch-state.XXXXXXXX")"
+          python3 "$base/launch-pilot/launch.py" "$DOT_TEST_V7" "$scratch" | tee "$scratch/actual.log"
+          grep -F '"outcome": "dispatched"' "$scratch/actual.log"
+          grep -F '"value": 42' "$scratch/actual.log"
+          python3 "$base/launch-pilot/launch.py" "$DOT_TEST_V7" "$scratch" | grep -F '"outcome": "already_reserved_no_new_effect"'
+          test "$(git hash-object "$DOT_TEST_V7")" = 093ca0271eb434a58340dc039ada75e3640cafb9
