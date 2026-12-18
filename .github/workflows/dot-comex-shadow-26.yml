@@ -1,0 +1,28 @@
+name: Dot archived real-source shadow read
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-comex-shadow-26.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 02a9ee6072f32fa8485934c9a1a65dc3d80b8591
+          path: archived-inputs
+          persist-credentials: false
+      - name: Replay a verified archive value, block canonical duplicate
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=archived-inputs/data/brazil_fob_0124/runs/49394313815-1
+          test "$(git hash-object "$base/summary.json")" = 42a80afed4abcf032621361a21e58dd4ee0476df
+          python3 -B docs/core-compare/dot/dispatcher_guard/trade_shadow.py "$base/raw.json" "$base/summary.json" archived-inputs/reports/block0051/table1.csv
