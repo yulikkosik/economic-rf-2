@@ -72,18 +72,33 @@ jobs:
             try { detect = nodeRequire.resolve('detect-libc'); } catch { throw Error('detect_libc_resolution_missing'); }
             contained(detect, root + '/lib/node_modules', 'detect_libc_outside_pinned_tree');
             need(manifest.optionalDependencies?.[platform], 'platform_dependency_undeclared');
-            let platformManifest;
-            try { platformManifest = nodeRequire.resolve(platform + '/package.json'); }
-            catch { throw Error('platform_package_resolution_missing'); }
-            platformManifest = contained(platformManifest, root + '/lib/node_modules', 'platform_outside_pinned_tree');
-            const meta = readJson(platformManifest, 'platform_manifest_unreadable');
-            need(meta.name === platform && meta.version === '1.0.128', 'platform_version_mismatch');
-            const nativeDir = path.dirname(platformManifest);
-            const nativeBin = typeof meta.bin === 'string' ? meta.bin : meta.bin?.copilot;
-            const candidate = nativeBin ? [nativeBin] : ['copilot', 'bin/copilot'];
-            const exe = candidate.map(n => path.resolve(nativeDir, n)).find(n => n.startsWith(nativeDir + '/') && executable(n));
-            need(exe, 'native_executable_missing');
-            const real = contained(exe, nativeDir, 'native_executable_outside_platform');
+            let packageSubpath = 'exported';
+            try { nodeRequire.resolve(platform + '/package.json'); }
+            catch(e) {
+              packageSubpath = e.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED' ? 'blocked_by_exports' : 'unresolved';
+            }
+            console.log('COPILOT-COMPLETE-TREE-04 platform_manifest_subpath=' + packageSubpath);
+            let exported;
+            for (const target of [platform + '/copilot', platform]) {
+              try { exported = nodeRequire.resolve(target); break; } catch {}
+            }
+            if (!exported) {
+              const candidates = (nodeRequire.resolve.paths(platform) ?? [])
+                .filter(dir => dir.startsWith(root + '/'))
+                .map(dir => path.join(dir, platform, 'package.json'));
+              throw Error(candidates.some(readable) ? 'platform_present_but_public_export_unresolved' : 'platform_package_absent_from_prefix');
+            }
+            const real = contained(exported, root + '/lib/node_modules', 'platform_outside_pinned_tree');
+            let nativeDir = path.dirname(real);
+            let meta;
+            for (let n = 0; n < 4 && nativeDir.startsWith(root + '/lib/node_modules/'); n++, nativeDir = path.dirname(nativeDir)) {
+              const manifestPath = path.join(nativeDir, 'package.json');
+              if (!readable(manifestPath)) continue;
+              meta = readJson(contained(manifestPath, nativeDir, 'platform_manifest_outside_package'), 'platform_manifest_unreadable');
+              break;
+            }
+            need(meta?.name === platform && meta.version === '1.0.128', 'platform_literal_manifest_mismatch');
+            need(executable(real), 'native_executable_missing');
             const fh = fs.openSync(real, 'r');
             const header = Buffer.alloc(20);
             try { need(fs.readSync(fh, header, 0, 20, 0) === 20, 'native_elf_header_unreadable'); } finally { fs.closeSync(fh); }
