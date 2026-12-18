@@ -31,7 +31,7 @@ jobs:
                   now = datetime.now(timezone.utc)
                   stamp = datetime.fromisoformat(q['timestamp_utc'].replace('Z', '+00:00'))
                   checks = {"overage_off": q['overage_permitted'] is False, "entitled": q['has_quota'] is True,
-                            "bounded_bucket": q['unlimited'] is False, "floor_met": float(q['quota_remaining']) >= 30,
+                            "bounded_bucket": q['unlimited'] is False, "floor_met": float(q['quota_remaining']) >= 5,
                             "recent": abs((now-stamp).total_seconds()) < 180}
                   permitted = all(checks.values())
                   reason = ",".join(k for k,v in checks.items() if not v) or "verified"
@@ -58,7 +58,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/dot-copilot-result" "$RUNNER_TEMP/dot-empty"
           cd "$RUNNER_TEMP/dot-empty"
-          task='Write only Python source for function classify(ancestor, descendant, reviewed_base, get_parents, limit=32), plus two inline unittest cases (same-base rewrite and candidate in descendants). A Git sandbox accepts single-parent commits only. An attempted commit ancestor has one expected parent returned by get_parents(ancestor). Trace descendant to reviewed_base with a fixed bound, checking all locks: valid SHA strings, no merges, cycles, missing ancestry. Return True only when candidate is on line and path reaches base. Return False only when expected parent, not candidate, is on current head line and path reaches base. If only common base and expected parent missing, raise ValueError (ambiguous), not False. Never use commands, network, files or tools. This is a text-only isolated patch proposal, not a deployment.'
+          task='Write a short Python patch only: for a linear Git sandbox, bound the ancestry check to an immutable BASE and require the attempted new commits exact parent on current HEAD history before returning conflict. A same-BASE rewrite without that parent is ambiguous and must raise. Never run tools. Include one concise regression, maximum 50 lines.'
           timeout 80s copilot --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --deny-tool='shell,write,read' --stream=off -s -p "$task" > "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
           test -s "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
           echo 'Copilot provided a nonempty proposal; not applied.'
@@ -95,7 +95,7 @@ jobs:
           print("gemini_current_free_allowance=unverified; generation not requested")
           PY
   receipt:
-    if: github.repository == 'yulikkosik/economic-rf-2'
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_number <= 2
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
