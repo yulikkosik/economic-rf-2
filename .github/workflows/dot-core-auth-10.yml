@@ -1,0 +1,47 @@
+name: Dot isolated server authentication probe
+on:
+  push:
+    branches: [dot/core-auth-10]
+    paths: ['.github/workflows/dot-core-auth-10.yml']
+permissions: {}
+concurrency:
+  group: dot-auth62-fixed-sandbox
+  cancel-in-progress: false
+jobs:
+  authentication-probe:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-v7-dual-schema-runtime
+          run-id: 50238547040
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-auth-package
+      - name: Verify immutable runtime and offline guard checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dot-auth-package"
+          echo 'df45cd81c07d7ebffdcb9fcdbec86640c7dc0c3fef0700a6c7c5c14324d9ceee  dot-v7-runtime.zip' | sha256sum -c
+          mkdir "$RUNNER_TEMP/dot-auth-runtime"
+          unzip -q dot-v7-runtime.zip -d "$RUNNER_TEMP/dot-auth-runtime"
+          cd "$RUNNER_TEMP/dot-auth-runtime"
+          printf '%s\n' \
+            '680624d3c95104e941d8e5e2f34aa3cb0d9b1c63e9676d77926f03958d6472ac  core.py' \
+            '3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a  github_store.py' | sha256sum -c
+          PYTHONPATH="$RUNNER_TEMP/dot-auth-runtime" python3 "$GITHUB_WORKSPACE/docs/core-compare/dot/auth-10/probe.py" --offline
+      - name: Read, atomically update and reread the dedicated sandbox
+        shell: bash
+        env:
+          DOT_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$RUNNER_TEMP/dot-auth-runtime" python3 "$GITHUB_WORKSPACE/docs/core-compare/dot/auth-10/probe.py"
