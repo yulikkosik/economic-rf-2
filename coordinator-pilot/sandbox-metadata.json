@@ -1,1 +1,1 @@
-{"checkpoints":{},"dispatch_intents":{},"intent_by_reservation":{},"leases":{},"project_index":{},"reservation_origins":{"DOT-0001":"test","DOT-CORE-AUTH-10":"isolated GitHub Actions token probe"},"results":{}}
+{"checkpoints":{},"dispatch_intents":{},"intent_by_reservation":{},"leases":{},"project_index":{},"reservation_origins":{"DOT-0001":"test","DOT-CORE-AUTH-10":"isolated GitHub Actions token probe","DOT-REMOTE-92ec357d43affabba4269e25ad76d66c0069085915d67b86f914856add29816b":"92ec357d43affabba4269e25ad76d66c0069085915d67b86f914856add29816b"},"results":{}}
