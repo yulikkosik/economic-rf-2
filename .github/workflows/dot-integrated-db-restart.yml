@@ -2,7 +2,7 @@ name: Dot integrated database crash recovery rehearsal
 on:
   push:
     branches: [dot/core-integrated-gate-01]
-    paths: ['.github/workflows/dot-integrated-db-restart.yml']
+    paths: ['.github/workflows/dot-integrated-db-restart.yml'] # retries require a deliberate workflow commit
 permissions:
   contents: read
 jobs:
