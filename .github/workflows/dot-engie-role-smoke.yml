@@ -1,0 +1,63 @@
+name: Dot isolated Engie role coordinator smoke
+on:
+  push:
+    branches: [dot/engie-role-smoke-02]
+    paths: ['.github/workflows/dot-engie-role-smoke.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  engie:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ba9b2378c123830c1732c1baba69432fe2032df
+          path: pinned-engie-policy
+          persist-credentials: false
+          sparse-checkout: docs/chat-history/ENGIE.md
+          sparse-checkout-cone-mode: false
+      - name: Reject unsupported structured requests without any run evidence or token
+        run: |
+          python3 -I -B - <<'PY'
+          import json, subprocess, sys
+          command = [sys.executable, "-I", "-B", "docs/engie-exec/dot-role-smoke/role_worker.py"]
+          base = dict(task_id="DOT-ENGIE-ROLE-SMOKE-02", role="engie", action="review_archival_dispatch",
+                      evidence_run_id=50282157512, evidence_job_id=155090895538, scope="read_only")
+          bad = [json.dumps(dict(base, action="execute")),
+                 json.dumps(dict(base, shell="forbidden")),
+                 json.dumps(dict(base, evidence_job_id=1)),
+                 '{"role":"engie",'+json.dumps(base)[1:]]
+          for raw in bad:
+              r = subprocess.run(command, input=raw, text=True, capture_output=True, timeout=5)
+              assert (r.returncode, r.stdout, json.loads(r.stderr)) == (2, "", {"decision":"denied","writes":0})
+          print("PASS ENGIE-ROLE-02 disallowed action, extra command, wrong evidence and duplicate key all denied")
+          PY
+      - name: Start Engie role process for one allowlisted non-arithmetic task
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          receipt=$(mktemp)
+          trap 'rm -f "$receipt"' EXIT
+          python3 -I -B docs/engie-exec/dot-role-smoke/role_worker.py >"$receipt" <<'JSON'
+          {"task_id":"DOT-ENGIE-ROLE-SMOKE-02","role":"engie","action":"review_archival_dispatch","evidence_run_id":50282157512,"evidence_job_id":155090895538,"scope":"read_only"}
+          JSON
+          python3 -I -B - "$receipt" <<'PY'
+          import json, re, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              d = json.load(f)
+          assert d["task_id"] == "DOT-ENGIE-ROLE-SMOKE-02"
+          assert d["role"] == "engie" and d["engine"] == "rule-only" and d["writes"] == 0
+          assert d["decision"] == "accept_isolated_evidence_keep_production_blocked"
+          assert d["evidence_job_id"] == 155090895538 and d["new_canonical_cells"] == 0
+          assert all(re.fullmatch(r"[0-9a-f]{64}", d[key]) for key in (
+              "policy_sha256", "task_sha256", "reviewed_evidence_sha256"))
+          print(json.dumps(d, sort_keys=True))
+          print("PASS ENGIE-ROLE-02 GitHub launched Engie rule-only process with pinned policy and verified native job evidence")
+          PY
