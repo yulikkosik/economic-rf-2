@@ -8,6 +8,7 @@ import os
 import tempfile
 import time
 import urllib.error
+from itertools import islice
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Protocol
@@ -23,6 +24,7 @@ from auto_ingest import (
 
 MAX_RETRIES = 5
 MAX_RETRY_DELAY_SECONDS = 30.0
+MAX_CANDIDATES = 64
 
 
 @dataclass(frozen=True)
@@ -95,9 +97,38 @@ def _write_artifact(path: Path, report: dict) -> None:
             os.link(temp_path, path)
         except FileExistsError as error:
             raise IngestionError(f"refusing to overwrite existing artifact: {path}") from error
+        fd_dir = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd_dir)
+        finally:
+            os.close(fd_dir)
     finally:
         if temp_path.exists():
             temp_path.unlink()
+
+
+def _reserve_result(path: Path) -> None:
+    # A known or unrecognized previous result is never blindly retried.
+    if os.path.lexists(path):
+        raise IngestionError(f"refusing to overwrite existing artifact: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    intent = path.with_name(path.name + ".intent")
+    try:
+        fd = os.open(intent, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as error:
+        raise IngestionError("result intent already exists; reconcile without retry") from error
+    with os.fdopen(fd, "wb") as marker:
+        marker.write(b"dispatcher-intent-v1\n")
+        marker.flush()
+        os.fsync(marker.fileno())
+    dir_fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(dir_fd)
+    finally:
+        os.close(dir_fd)
+    # Keep the intent on success or failure: deleting it would reopen the crash gap.
+    if os.path.lexists(path):
+        raise IngestionError(f"refusing to overwrite existing artifact: {path}")
 
 
 def dispatch(
@@ -109,6 +140,7 @@ def dispatch(
     lineage_path: Path = DEFAULT_LINEAGE,
     evidence_dir: Path = DEFAULT_EVIDENCE_DIR,
     max_retries: int = 2,
+    max_candidates: int = 16,
     retry_delay_seconds: float = 1.0,
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict:
@@ -122,11 +154,18 @@ def dispatch(
             f"retry_delay_seconds must be between 0 and {MAX_RETRY_DELAY_SECONDS}"
         )
 
+    if type(max_candidates) is not int or not 1 <= max_candidates <= MAX_CANDIDATES:
+        raise ValueError(f"max_candidates must be between 1 and {MAX_CANDIDATES}")
+    _reserve_result(artifact_path)
+    requests = list(islice(adapter.candidates(), max_candidates + 1))
+    if len(requests) > max_candidates:
+        raise IngestionError("candidate budget exceeded; no source was fetched")
+    if any(not isinstance(request, CandidateRequest) for request in requests):
+        raise TypeError("source adapter candidates must be CandidateRequest instances")
+
     entries = []
     seen: dict[tuple[str, str], int] = {}
-    for request in adapter.candidates():
-        if not isinstance(request, CandidateRequest):
-            raise TypeError("source adapter candidates must be CandidateRequest instances")
+    for request in requests:
         code = request.code.strip()
         period = request.period.strip()
         key = (code, period)
