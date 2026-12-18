@@ -1,0 +1,109 @@
+name: Dot core isolated durable handoff
+on:
+  push:
+    branches: [dot/core-auth-10]
+    paths: ['.github/workflows/dot-core-durable-12.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dot-isolated-durable-handoff
+  cancel-in-progress: false
+jobs:
+  persist:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f595a889f4e6d433fc4a356d0a3a3106cb53649f
+          path: pinned-launch
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-v7-dual-schema-runtime
+          run-id: 50238547040
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-durable-package
+      - name: Execute fixed fixture and bind persisted state to this run
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dot/core-auth-10
+          src="$GITHUB_WORKSPACE/pinned-launch/docs/core-compare/dot/launch-pilot/launch.py"
+          fixture="$GITHUB_WORKSPACE/docs/chat-history/reservations-v7.json"
+          test "$(git hash-object "$src")" = 4ad6aec0a657cc66d8ba0939c81d3fc17e548338
+          test "$(git hash-object "$fixture")" = 093ca0271eb434a58340dc039ada75e3640cafb9
+          runtime="$RUNNER_TEMP/dot-durable-runtime"
+          mkdir "$runtime"
+          cd "$RUNNER_TEMP/dot-durable-package"
+          echo 'df45cd81c07d7ebffdcb9fcdbec86640c7dc0c3fef0700a6c7c5c14324d9ceee  dot-v7-runtime.zip' | sha256sum -c
+          unzip -q dot-v7-runtime.zip -d "$runtime"
+          sed 's|^BRANCH = "refs/heads/dot/core-launch-04"$|BRANCH = "refs/heads/dot/core-auth-10"|' "$src" > "$runtime/launch.py"
+          export PYTHONPATH="$runtime" PYTHONDONTWRITEBYTECODE=1
+          work="$(mktemp -d "$RUNNER_TEMP/dot-durable-first.XXXXXXXX")"
+          python3 "$runtime/launch.py" "$fixture" "$work" | tee "$work/result.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["value"]==42 and d["outcome"]=="dispatched"' "$work/result.json"
+          out="$RUNNER_TEMP/dot-durable-export"
+          install -d -m 0700 "$out"
+          install -m 0600 "$work/v7-state.json" "$work/receipt.json" "$out/"
+          cd "$out"
+          printf '%s\n' "$GITHUB_RUN_ID:$GITHUB_SHA" > identity.txt
+          sha256sum v7-state.json receipt.json identity.txt > SHA256SUMS
+          echo 'PASS first job: one effect and a persisted queue/receipt'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dot-isolated-durable-state
+          path: ${{ runner.temp }}/dot-durable-export/
+          if-no-files-found: error
+          retention-days: 5
+  recover:
+    needs: persist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f595a889f4e6d433fc4a356d0a3a3106cb53649f
+          path: pinned-launch
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-v7-dual-schema-runtime
+          run-id: 50238547040
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-durable-package
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-isolated-durable-state
+          path: ${{ runner.temp }}/dot-durable-restored
+      - name: Restore the other job's queue and reject duplicated effect
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dot/core-auth-10
+          src="$GITHUB_WORKSPACE/pinned-launch/docs/core-compare/dot/launch-pilot/launch.py"
+          fixture="$GITHUB_WORKSPACE/docs/chat-history/reservations-v7.json"
+          test "$(git hash-object "$src")" = 4ad6aec0a657cc66d8ba0939c81d3fc17e548338
+          test "$(git hash-object "$fixture")" = 093ca0271eb434a58340dc039ada75e3640cafb9
+          runtime="$RUNNER_TEMP/dot-durable-runtime"
+          mkdir "$runtime"
+          cd "$RUNNER_TEMP/dot-durable-package"
+          echo 'df45cd81c07d7ebffdcb9fcdbec86640c7dc0c3fef0700a6c7c5c14324d9ceee  dot-v7-runtime.zip' | sha256sum -c
+          unzip -q dot-v7-runtime.zip -d "$runtime"
+          sed 's|^BRANCH = "refs/heads/dot/core-launch-04"$|BRANCH = "refs/heads/dot/core-auth-10"|' "$src" > "$runtime/launch.py"
+          export PYTHONPATH="$runtime" PYTHONDONTWRITEBYTECODE=1
+          cd "$RUNNER_TEMP/dot-durable-restored"
+          test "$(cat identity.txt)" = "$GITHUB_RUN_ID:$GITHUB_SHA"
+          sha256sum -c SHA256SUMS
+          python3 "$runtime/launch.py" "$fixture" "$PWD" | tee "$RUNNER_TEMP/dot-durable-replay.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["outcome"]=="already_reserved_no_new_effect"' "$RUNNER_TEMP/dot-durable-replay.json"
+          sha256sum -c SHA256SUMS
+          echo 'PASS separate job: restored state and same receipt, no second effect'
