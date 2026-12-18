@@ -160,31 +160,83 @@ def offline():
     check(len(calls) == 1, "unapproved origin, ref and force rejected before transport")
 
 
+
+def offline_roundtrip():
+    import base64
+    fixture = {"history": [], "participant_policy": {"active": [], "excluded": []},
+               "participant_policy_history": [], "plans": {"android": None, "astra": None,
+               "gemini": None}, "version": 1}
+    md = dict(checkpoints={}, dispatch_intents={}, intent_by_reservation={}, leases={},
+              project_index={}, reservation_origins={"DOT-0001": "test"}, results={})
+    blob = canonical(md)
+    head, tree0, tree1, commit1 = BASE, "1" * 40, "2" * 40, "3" * 40
+    blobs = {FIXTURE_BLOB: canonical(fixture), digest_blob(blob): blob}
+    metadata_at = {tree0: digest_blob(blob)}
+    def response(status, data):
+        return HttpResponse(status, canonical(data))
+    def fake(method, url, headers, body):
+        nonlocal head
+        if headers.get("Authorization") != "Bearer mock":
+            raise RuntimeError("credential absent")
+        path = url[len(ORIGIN):]
+        if method == "GET":
+            if path.startswith("/git/ref/"):
+                return response(200, {"object": {"sha": head}})
+            if path.startswith("/git/commits/"):
+                sh = path.rsplit("/", 1)[1]
+                return response(200, {"sha": sh, "tree": {"sha": tree0 if sh == BASE else tree1}})
+            if path.startswith("/git/trees/"):
+                sh = path.rsplit("/", 1)[1].split("?")[0]
+                return response(200, {"sha": sh, "truncated": False, "tree": [
+                    {"path": FIXTURE, "type": "blob", "sha": FIXTURE_BLOB},
+                    {"path": METADATA, "type": "blob", "sha": metadata_at[sh]}]})
+            sh = path.rsplit("/", 1)[1]
+            return response(200, {"sha": sh, "encoding": "base64",
+                                 "content": base64.b64encode(blobs[sh]).decode()})
+        p = json.loads(body)
+        if path == "/git/trees":
+            if len(p["tree"]) != 1 or p["tree"][0]["path"] != METADATA:
+                raise RuntimeError("fixture sent as mutation")
+            new = p["tree"][0]["content"].encode()
+            b = digest_blob(new)
+            blobs[b] = new
+            metadata_at[tree1] = b
+            return response(201, {"sha": tree1})
+        if path == "/git/commits":
+            return response(201, {"sha": commit1})
+        head = p["sha"]
+        return response(200, {"object": {"sha": head}})
+    check(digest_blob(canonical(fixture)) == FIXTURE_BLOB, "fixture bytes match pinned blob")
+    run_roundtrip(Transport("mock", fake))
+
 def live():
     if (os.getenv("GITHUB_REPOSITORY") != REPO or os.getenv("GITHUB_REF") != "refs/heads/dot/core-auth-10"
             or os.getenv("GITHUB_EVENT_NAME") != "push" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
         raise RuntimeError("not the approved first isolated push")
-    t = Transport(os.environ.pop("DOT_ACTIONS_TOKEN", ""))
+    run_roundtrip(Transport(os.environ.pop("DOT_ACTIONS_TOKEN", "")))
+
+
+def run_roundtrip(t):
     store = GitHubCASStore(*REPO.split("/"), t)
     before = store.load()
     check(before.revision == BASE, "authenticated sandbox GET at pinned base")
-    check(digest_blob(canonical(before.state["reservations_v7"])) == FIXTURE_BLOB,
+    check(digest_blob(canonical(before.value["reservations_v7"])) == FIXTURE_BLOB,
           "read-only test fixture matches its immutable blob")
     try:
-        store.compare_and_swap(BASE, before.state, precondition=lambda state: None)
+        store.compare_and_swap(BASE, before.value, precondition=lambda state: None)
     except UnsupportedLeaseBoundWrite:
         pass
     else:
         raise RuntimeError("lease-bound write unexpectedly permitted")
 
-    proposed = copy.deepcopy(before.state)
+    proposed = copy.deepcopy(before.value)
     if MARKER in proposed["reservation_origins"]:
         raise RuntimeError("marker already present")
     proposed["reservation_origins"][MARKER] = VALUE
     t.metadata_bytes = canonical({k: v for k, v in proposed.items() if k != "reservations_v7"})
     check(store.compare_and_swap(BASE, proposed), "authenticated bounded CAS")
     after = store.load()
-    check(after.revision == t.write_commit and after.state == proposed and t.get_after_patch >= 2,
+    check(after.revision == t.write_commit and after.value == proposed and t.get_after_patch >= 2,
           "fresh authenticated ref and immutable blob GET match written content")
     check(not store.compare_and_swap(BASE, proposed) and t.patch_attempts == 1
           and t.tree_attempts == 1 and t.commit_attempts == 1,
@@ -195,6 +247,9 @@ def live():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--offline"]:
         offline()
+        print("BEGIN MOCK ROUNDTRIP (no network)", flush=True)
+        offline_roundtrip()
+        print("END MOCK ROUNDTRIP", flush=True)
     elif sys.argv[1:]:
         sys.exit(2)
     else:
