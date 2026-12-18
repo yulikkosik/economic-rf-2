@@ -1,0 +1,47 @@
+name: Dot scheduler contract preview regression
+'on':
+  push:
+    branches: [dot/scheduler-contract-preview-02]
+    paths: ['.github/workflows/dot-scheduler-contract-preview.yml']
+permissions:
+  contents: read
+jobs:
+  allowed:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-contract-preview-02'
+    uses: ./.github/workflows/dot-scheduler-contract-preview-reusable.yml
+    with:
+      command: /audit
+      scope: synthetic
+      manifest_sha: ${{ github.sha }}
+  blocked:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-contract-preview-02'
+    uses: ./.github/workflows/dot-scheduler-contract-preview-reusable.yml
+    with:
+      command: /collect all
+      scope: production
+      manifest_sha: ${{ github.sha }}
+  verify:
+    needs: [allowed, blocked]
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-contract-preview-02'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify exact allowed audit evidence and empty blocked result
+        env:
+          ALLOWED_ROUTE: ${{ needs.allowed.outputs.route }}
+          ALLOWED_RESULT: ${{ needs.allowed.outputs.result }}
+          BLOCKED_ROUTE: ${{ needs.blocked.outputs.route }}
+          BLOCKED_RESULT: ${{ needs.blocked.outputs.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import hashlib, json, os
+          literal = b'{"scope":"synthetic","records":[{"id":"preview-A","value":17},{"id":"preview-B","value":23}]}\n'
+          expected = {"commit": os.environ["GITHUB_SHA"], "count": 2,
+                      "manifest_sha256": hashlib.sha256(literal).hexdigest(), "scope": "synthetic"}
+          assert os.environ["ALLOWED_ROUTE"] == "audit"
+          assert json.loads(os.environ["ALLOWED_RESULT"]) == expected
+          assert os.environ["BLOCKED_ROUTE"] == "blocked" and os.environ["BLOCKED_RESULT"] == ""
+          print("PASS caller verified SHA-pinned result for two synthetic records; production collection was blocked and returned no work result")
+          PY
