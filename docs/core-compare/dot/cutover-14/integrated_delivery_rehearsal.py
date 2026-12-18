@@ -38,13 +38,13 @@ def prepare_receiver(db, sender):
 
 def delivery_api(sender, receiver):
     row = json.loads(sender(
-        "select row_to_json(q) from (select o.id,o.delivery_key,o.digest,e.canonical"
+        "select row_to_json(q) from (select o.id,o.delivery_key,o.digest,o.receipt as local_receipt,e.canonical"
         " from gate_lab.outbox o join gate_lab.effect e using(id)"
         " where o.state='pending' and o.receiver_receipt is null) q;"))
     assert row["id"] == "INTEGRATED-1" and row["delivery_key"] == "scope-a:INTEGRATED-1"
     assert hashlib.sha256(row["canonical"].encode("utf-8")).hexdigest() == row["digest"]
 
-    def deliver(payload, before_mark=None):
+    def deliver(payload, before_mark=None, after_mark=None):
         response = receiver("select coalesce(accept_delivery(:'key',:'body',:'digest')::text,'denied');",
                             key=row["delivery_key"], body=payload, digest=row["digest"])
         if response == "denied":
@@ -60,12 +60,30 @@ def delivery_api(sender, receiver):
         marked = sender(
             "update gate_lab.outbox o set state='delivered',receiver_receipt=:'ack'::uuid"
             " where o.id=:'id' and o.delivery_key=:'key' and o.digest=:'digest'"
-            " and o.state='pending' and o.receiver_receipt is null"
+            " and o.state='pending' and o.receiver_receipt is null and o.receipt=:'local_receipt'::uuid"
             " and exists(select 1 from gate_lab.effect e where e.id=o.id and"
             " encode(sha256(convert_to(e.canonical,'UTF8')),'hex')=o.digest)"
             " returning receiver_receipt;",
-            id=row["id"], key=row["delivery_key"], digest=row["digest"], ack=response)
-        assert marked == response
+            id=row["id"], key=row["delivery_key"], digest=row["digest"], ack=response,
+            local_receipt=row["local_receipt"])
+        if marked == response:
+            outcome = "marked"
+        elif not marked:
+            reread = sender(
+                "select o.receiver_receipt from gate_lab.outbox o join gate_lab.effect e using(id)"
+                " join gate_lab.receipt r using(id)"
+                " where o.id=:'id' and o.delivery_key=:'key' and o.digest=:'digest'"
+                " and o.receipt=:'local_receipt'::uuid and r.receipt=o.receipt and r.digest=o.digest"
+                " and o.state='delivered' and encode(sha256(convert_to(e.canonical,'UTF8')),'hex')=o.digest;",
+                id=row["id"], key=row["delivery_key"], digest=row["digest"],
+                local_receipt=row["local_receipt"])
+            if reread != response:
+                raise AssertionError("sender mark missing without an exact already-delivered match")
+            outcome = "already_marked_same_receipt"
+        else:
+            raise AssertionError("unexpected sender-mark receipt")
+        if after_mark is not None:
+            after_mark(outcome)
         return response
 
     return row, deliver
