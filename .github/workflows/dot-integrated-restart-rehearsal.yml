@@ -1,0 +1,18 @@
+name: Dot integrated delivery worker interruption rehearsal
+on:
+  push:
+    branches: [dot/core-integrated-gate-01]
+    paths: ['.github/workflows/dot-integrated-restart-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  restart:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Kill the delivery worker after receiver commit, then resume the actual pending intent
+        run: python3 -I -B docs/core-compare/dot/cutover-14/integrated_restart_rehearsal.py
