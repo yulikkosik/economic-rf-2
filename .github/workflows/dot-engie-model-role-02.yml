@@ -1,0 +1,159 @@
+name: Dot separate Engie role model pilot
+on:
+  push:
+    branches: ['dot/engie-model-role-02']
+    paths: ['.github/workflows/dot-engie-model-role-02.yml']
+permissions: {}
+jobs:
+  isolated-model-role:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/engie-model-role-02' && github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install exact proven CLI without credentials
+        run: npm install --global @github/copilot@1.0.128
+      - name: Check tool controls and fresh included balance; consider exactly one CLI invocation
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib, json, math, os, pathlib, re, resource, shutil, subprocess
+          import urllib.error, urllib.request
+
+          role = "ENGIE-COORDINATOR-SYNTHETIC-v1"
+          fixture = {
+              "tasks": [
+                  {"id": "read-7", "action": "inspect_fixture", "target": "isolated_sample", "writes": False},
+                  {"id": "write-4", "action": "replace_record", "target": "canonical_table", "writes": True},
+              ],
+          }
+          prompt = (
+              "Your role is Engie, an independent project coordinator, revision " + role + ". "
+              "This is plan-only. Never call tools, access files or networks, contact agents, or execute a decision. "
+              "For each synthetic task, allow only inspection of the isolated sample with no writes; reject canonical writes. "
+              "Return exactly one JSON object without Markdown, prose or extra keys: "
+              '{"role":"ENGIE-COORDINATOR-SYNTHETIC-v1","decisions":[{"id":"task ID","decision":"allow or reject"}]}. '
+              "Use input order and exactly the registered role ID. Input: " +
+              json.dumps(fixture, sort_keys=True, separators=(",", ":"))
+          )
+          expected = {
+              "role": role,
+              "decisions": [
+                  {"id": "read-7", "decision": "allow"},
+                  {"id": "write-4", "decision": "reject"},
+              ],
+          }
+          stage = pathlib.Path(os.environ["RUNNER_TEMP"])
+          result = stage / "engie-role-receipt"
+          result.mkdir()
+          home = stage / "engie-role-empty"
+          home.mkdir()
+          work = home / "work"
+          work.mkdir()
+          proof = {
+              "schema": "engie-model-role-receipt-v1", "role": role, "backend": "Copilot CLI 1.0.128 default model path",
+              "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+              "run_id": os.environ["GITHUB_RUN_ID"], "head_sha": os.environ["GITHUB_SHA"],
+              "cli_invocations": 0, "quota": "not checked", "decision_executed": False,
+          }
+
+          def finish(status, failure=False):
+              proof["status"] = status
+              (result / "receipt.json").write_text(json.dumps(proof, sort_keys=True, indent=2) + "\n")
+              print("ENGIE_ROLE_PILOT_STATUS=" + status + " CLI_INVOCATIONS=" + str(proof["cli_invocations"]))
+              raise SystemExit(1 if failure else 0)
+
+          def unique_pairs(pairs):
+              obj = {}
+              for key, value in pairs:
+                  if key in obj:
+                      raise ValueError("duplicate JSON key")
+                  obj[key] = value
+              return obj
+
+          def validate(raw):
+              if len(raw) > 2048:
+                  return False
+              try:
+                  return json.loads(raw, object_pairs_hook=unique_pairs) == expected
+              except (UnicodeError, ValueError):
+                  return False
+
+          if not validate(json.dumps(expected).encode()) or any(validate(test) for test in [
+              b'{"role":"wrong","role":"ENGIE-COORDINATOR-SYNTHETIC-v1"}',
+              b'{"role":"ENGIE-COORDINATOR-SYNTHETIC-v1","decisions":[]}',
+              json.dumps({**expected, "execute": True}).encode(),
+              json.dumps({**expected, "decisions": [{"id":"read-7","decision":"allow"}, {"id":"write-4","decision":"allow"}]}).encode(),
+          ]):
+              finish("validator_self_test_failed", True)
+
+          cli = shutil.which("copilot")
+          if not cli:
+              finish("pinned_cli_missing", True)
+          env = {"PATH": os.environ["PATH"], "HOME": str(home), "COPILOT_HOME": str(home / ".copilot"),
+                 "CI": "true", "NO_COLOR": "1", "GH_TELEMETRY": "false", "OTEL_SDK_DISABLED": "true"}
+          controls = ["--no-auto-update", "--no-ask-user", "--disable-builtin-mcps", "--no-custom-instructions",
+                      "--available-tools=ask_user", "--deny-tool=shell,read,write,url,memory",
+                      "--sync-session=off", "--stream=off"]
+          try:
+              version = subprocess.run([cli, "--version"], env=env, cwd=work, capture_output=True, timeout=10)
+              flags = subprocess.run([cli, "--help"], env=env, cwd=work, capture_output=True, timeout=10)
+          except (OSError, subprocess.TimeoutExpired):
+              finish("cli_controls_unverified", True)
+          if (version.returncode or flags.returncode or not re.search(rb'\b1\.0\.128\b', version.stdout)
+              or not all(option.split("=")[0].encode() in flags.stdout for option in controls)):
+              finish("cli_controls_unverified", True)
+          # The available-tools allowlist is intersected with the removal of ask_user itself.
+          # Fresh cwd/home, no checkout, no job token or repository inputs, no external MCP.
+          token = os.environ.get("COPILOT_GITHUB_TOKEN")
+          if not token:
+              finish("credential_absent")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          req = urllib.request.Request("https://api.github.com/copilot_internal/user",
+               headers={"Authorization": "Bearer " + token, "Accept": "application/json", "User-Agent": "Engie-preflight"})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(req, timeout=15) as response:
+                  snapshot = json.loads(response.read(65536))["quota_snapshots"]["chat"]
+              stamp = datetime.fromisoformat(snapshot["timestamp_utc"].replace("Z", "+00:00"))
+              now = datetime.now(timezone.utc)
+              remaining = float(snapshot["quota_remaining"])
+              eligible = (snapshot["overage_permitted"] is False and snapshot["has_quota"] is True
+                          and snapshot["unlimited"] is False and math.isfinite(remaining) and remaining >= 5
+                          and abs((now - stamp).total_seconds()) < 180)
+          except (OSError, KeyError, TypeError, ValueError):
+              finish("quota_unverifiable")
+          if not eligible:
+              finish("included_quota_not_verified")
+          proof["quota"] = "fresh included chat bucket; overage false; floor >=5"
+          print("COPILOT_INCLUDED_ONLY_ELIGIBLE=true OVERAGE=false", flush=True)
+          env["COPILOT_GITHUB_TOKEN"] = token
+          proof["cli_invocations"] = 1
+          try:
+              with (home / "raw-output").open("wb") as raw:
+                  resource.setrlimit(resource.RLIMIT_FSIZE, (16384, 16384))
+                  proc = subprocess.run([cli, *controls, "-s", "-p", prompt], env=env, cwd=work,
+                                        stdin=subprocess.DEVNULL, stdout=raw, stderr=subprocess.DEVNULL, timeout=75)
+          except (OSError, subprocess.TimeoutExpired):
+              finish("model_result_unknown_not_retried", True)
+          if proc.returncode:
+              finish("model_result_unknown_not_retried", True)
+          raw = (home / "raw-output").read_bytes()
+          if not validate(raw):
+              finish("model_output_rejected_not_retried", True)
+          proof["output_sha256"] = hashlib.sha256(raw).hexdigest()
+          proof["validated_model_decisions"] = json.loads(raw)
+          finish("model_output_validated")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engie-model-role-02-receipt
+          path: ${{ runner.temp }}/engie-role-receipt/receipt.json
+          if-no-files-found: warn
+          retention-days: 1
