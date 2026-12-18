@@ -1,3 +1,4 @@
+# Restart after fixture validation failed before any sandbox write.
 name: Dot isolated shared GitHub dispatcher CAS
 on:
   push:
