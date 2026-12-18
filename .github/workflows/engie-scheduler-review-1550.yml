@@ -1,0 +1,32 @@
+name: Engie isolated scheduler review 1550
+on:
+  push:
+    branches: [engie-chat-sync]
+    paths: ['.github/workflows/engie-scheduler-review-1550.yml']
+permissions: {}
+jobs:
+  review:
+    if: github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot@1.0.128 && copilot --version
+      - name: Check included balance and ask once
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          r=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN']})
+          with urllib.request.urlopen(r,timeout=15) as response:
+              q=json.load(response)['quota_snapshots']
+          if not (q['chat']['has_quota'] and q['chat']['quota_remaining']>=5 and all(v['overage_permitted'] is False for v in q.values())):
+              raise SystemExit('Blocked by quota')
+          PY
+          task='Independent review, no tools. GitHub Actions caller failed before jobs: missing economic-dispatcher.yml@engie-chat-sync. Isolated same-commit local reusable workflow passed push and rejected missing file and absent workflow_call. No cron tested. In Ukrainian under 180 words give a narrow recommendation for validating the actual remote ref before enabling schedule. Include regression test cases for missing target and absent workflow_call and one uncovered edge case. No implementation or reruns.'
+          timeout 90s copilot --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --deny-tool='shell,write,read' --stream=off -s -p "$task" > "$RUNNER_TEMP/review.txt"
+          test -s "$RUNNER_TEMP/review.txt"
+          sed 's/^/Review | /' "$RUNNER_TEMP/review.txt"
