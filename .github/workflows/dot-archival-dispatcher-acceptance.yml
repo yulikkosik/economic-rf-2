@@ -1,0 +1,21 @@
+name: Dot reusable dispatcher acceptance 27
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-archival-dispatcher-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  comex:
+    uses: ./.github/workflows/dot-archival-dispatcher-reusable.yml
+    with:
+      recipe: comex-mirror-shadow
+  incomplete_fuel:
+    uses: ./.github/workflows/dot-archival-dispatcher-reusable.yml
+    with:
+      recipe: fuel-archive-review
+  reject_unapproved:
+    uses: ./.github/workflows/dot-archival-dispatcher-reusable.yml
+    with:
+      recipe: unapproved-recipe
+      expect_rejection: true
