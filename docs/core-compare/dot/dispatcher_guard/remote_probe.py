@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 
 from archive_probe import ArchivedAdapter, CODE, PERIOD, dispatch, file_hash
 from shared_probe import checked_blob, ARCHIVE_BLOB, TABLE_BLOB, CORE_SHA
-from anchored_ancestry import anchored_ancestor
+from anchored_ancestry import anchored_attempt
 
 REPOSITORY = "yulikkosik/economic-rf-2"
 REF = "engie/dispatcher-cas-sandbox-23"
@@ -89,7 +89,7 @@ def open_store(runtime, dry):
     class AnchoredSandboxStore(mod.GitHubCASStore):
         def _is_ancestor(self, ancestor, descendant):
             try:
-                return anchored_ancestor(ancestor, descendant, BASE, self._commit_parents)
+                return anchored_attempt(ancestor, descendant, BASE, self._commit_parents)
             except ValueError as err:
                 raise mod.GitHubAPIError("sandbox ancestry not proven; refusing to retry") from err
 
