@@ -15,7 +15,7 @@ delivery = prior.delivery
 
 
 def docker(*args):
-    result = subprocess.run(["docker", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    result = subprocess.run(["docker", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT if args[0] == "logs" else None,
                             text=True, check=True, timeout=90 if args[0] == "run" else 25)
     return result.stdout.strip()
 
