@@ -1,1 +1,1 @@
-{"synthetic":true,"task_id":"GIT-SERIAL-30-TEST","state":"claimed","actor":"dot-synthetic","scope":"coordinator-pilot/git-serial-30","request_sha256":"bb2242e2fcf3343fa96e05807ec063ff422719a68dec737f79de46709040441c","revision":1}
+{"synthetic":true,"task_id":"GIT-SERIAL-30-TEST","state":"completed","actor":"dot-synthetic","scope":"coordinator-pilot/git-serial-30","request_sha256":"bb2242e2fcf3343fa96e05807ec063ff422719a68dec737f79de46709040441c","revision":2,"receipt_id":"GIT-SERIAL-30-TEST:2:bb2242e2fcf3343f"}
