@@ -801,3 +801,7 @@ SHARED-25 run 50279965640, усі 4 jobs success, незалежно прочи�
 
 ### 18.12.2026 — уточнена діагностика CLI
 Перечитано спільну пам'ять після «Дальше». Actual 50289567503/job 155116008591 and 50289703614/job 155116471731 failure. Both regular file cap probes reproduced EFBIG with 16 KiB cap, unrestricted 32 KiB success. Latest --version failed both uncapped module_missing and capped file_limit. Це два відтворені симптоми, не доказ root cause первинного model call. Напрям виправлення з окремим offline test зафіксовано 6916d5d88ed4a232d9a121536b4efacb12366224; no inference retry. CANON-BIND-1 ще без actual run. Production blocked, live V7/main/table unchanged.
+
+
+### 18.12.2026 — CANON-BIND-1 прийнято
+Після команди «Роби» перечитано GitHub пам'ять. Actual 50289990857/job 155117441164 success, exact Python/SQL 551c44eadb0c1d3373eda99273ba498e649b094b, three PASS: strict canonical bytes and SQL hash, changed body/scope/action denied zero effects/receipts, equivalent NFC/key order returns original, 1 effect/receipt. Narrow synthetic schema with SET ROLE not integrated SCRAM auth, no production schema. Next OUTBOX-IDEMP-1 recorded 25fd333780bdd9dab410e1d6167a4a4e6c6d7055: isolated durable idempotent receiver, loss of ACK and replay. Model CLI latest offline 50289703614 remains failure, no new confirmed model call. Main/live V7/table unchanged; production not started.
