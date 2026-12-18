@@ -1,0 +1,38 @@
+name: Dot reversible cutover rehearsal
+on:
+  push:
+    branches: [dot/core-cutover-14]
+    paths: ['.github/workflows/dot-cutover-pause-rehearsal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shadow:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 55cc46be5bd8041be9726e6fd4d3765194f27927
+          path: immutable-backup
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: old-run-runtime
+      - name: Verify exact runtime bytes and reversible shadow plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  old-run-runtime/coordinator-pilot/core.py' | sha256sum -c
+          echo '680624d3c95104e941d8e5e2f34aa3cb0d9b1c63e9676d77926f03958d6472ac  docs/core-compare/dot/cutover-14/runtime/core.py' | sha256sum -c
+          python3 -B docs/core-compare/dot/cutover-14/verify_pause_shadow.py \
+            immutable-backup/docs/chat-history/reservations-v7.json \
+            docs/core-compare/dot/cutover-14/runtime/core.py docs/core-compare/dot/cutover-14/gate.py \
+            --old-core old-run-runtime/coordinator-pilot/core.py
