@@ -61,7 +61,7 @@ jobs:
               assert.equal(bytes, 32768);
           }
           console.log('regular_file_diagnostic=complete');
-          const cli = '/candidate/.bin/copilot';
+          const cli = '/work/node_modules/.bin/copilot';
           const controls = ['--no-auto-update', '--no-ask-user', '--disable-builtin-mcps',
               '--no-custom-instructions', '--available-tools=ask_user', '--deny-tool=shell,read,write,url,memory',
               '--sync-session=off', '--stream=off'];
@@ -104,6 +104,6 @@ jobs:
           for cap in 0 16384; do
             options=()
             if [ "$cap" -ne 0 ]; then options+=(--ulimit "fsize=$cap:$cap"); fi
-            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges               --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777               -v "$base/node_modules:/candidate:ro" -v "$base/probe.cjs:/probe.cjs:ro"               "${options[@]}" "$image" node /probe.cjs "$cap" || all_ok=1
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges               --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777               -v "$base/node_modules:/work/node_modules:ro" -v "$base/probe.cjs:/probe.cjs:ro"               "${options[@]}" "$image" node /probe.cjs "$cap" || all_ok=1
           done
           exit "$all_ok"
