@@ -1,0 +1,71 @@
+name: Dot Copilot no-op CAS proposal
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-copilot-noop-proposal.yml']
+permissions:
+  contents: read
+jobs:
+  copilot:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify current included quota without invoking a model
+        id: quota
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os, urllib.request, urllib.error
+          permitted = False
+          reason = "credential_absent"
+          token = os.environ.get('COPILOT_GITHUB_TOKEN')
+          if token:
+              request = urllib.request.Request('https://api.github.com/copilot_internal/user',
+                    headers={'Authorization': 'Bearer '+token, 'Accept': 'application/json', 'User-Agent': 'Engie-preflight'})
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      q = json.load(response)['quota_snapshots']['chat']
+                  now = datetime.now(timezone.utc)
+                  stamp = datetime.fromisoformat(q['timestamp_utc'].replace('Z', '+00:00'))
+                  checks = {"overage_off": q['overage_permitted'] is False, "entitled": q['has_quota'] is True,
+                            "bounded_bucket": q['unlimited'] is False, "floor_met": float(q['quota_remaining']) >= 5,
+                            "recent": abs((now-stamp).total_seconds()) < 180}
+                  permitted = all(checks.values())
+                  reason = ",".join(k for k,v in checks.items() if not v) or "verified"
+              except urllib.error.HTTPError as e:
+                  reason = "http_" + str(e.code)
+              except (KeyError, OSError, TypeError, ValueError):
+                  reason = "quota_unverifiable"
+          print('copilot_included_only_eligible=' + str(permitted).lower() + " reason=" + reason)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('eligible=' + str(permitted).lower() + '\n')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.quota.outputs.eligible == 'true'
+        with:
+          node-version: '24'
+      - if: steps.quota.outputs.eligible == 'true'
+        run: npm install --global @github/copilot@1.0.128
+      - name: Request a bounded patch proposal (not applied)
+        if: steps.quota.outputs.eligible == 'true'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dot-copilot-result" "$RUNNER_TEMP/dot-empty"
+          cd "$RUNNER_TEMP/dot-empty"
+          task='Write at most 45 lines of Python tests or pseudocode for avoiding redundant Git commits in the no-op path of a CAS coordinator. A no-op means candidate is exactly snapshot.value. Local linearizable reads and remote eventually consistent GET must not be treated as equivalent. Show a safe read fence or clearly state when no-op CAS must be retained. Include one regression with intervening revision changes or stale GET. No tools, internet, repository reads or writes; text only.'
+          timeout 80s copilot --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --deny-tool='shell,write,read' --stream=off -s -p "$task" > "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
+          test -s "$RUNNER_TEMP/dot-copilot-result/proposal.txt"
+          echo 'Copilot provided a nonempty proposal; not applied.'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.quota.outputs.eligible == 'true'
+        with:
+          name: copilot-noop-cas-proposal
+          path: ${{ runner.temp }}/dot-copilot-result/proposal.txt
+          if-no-files-found: error
+          retention-days: 3
