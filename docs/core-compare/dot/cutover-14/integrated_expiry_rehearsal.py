@@ -73,7 +73,7 @@ def test(db):
             observe("select count(*) from pg_stat_activity where application_name='integrated-expiry-holder' and wait_event='PgSleep';")
             waiter, log = start("writer", """
             set application_name='integrated-expiry-writer';
-            set lock_timeout='20 seconds';
+            set lock_timeout='20s';
             select 'authenticated='||session_user;
             select 'result='||coalesce(gate_lab.apply(:'body',10)::text,'denied');
             """, "waiter", body=canonical.decode())
