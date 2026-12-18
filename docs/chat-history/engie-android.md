@@ -809,3 +809,7 @@ SHARED-25 run 50279965640, усі 4 jobs success, незалежно прочи�
 
 ### 18.12.2026 — INTEGRATED-GATE-01, незалежна звірка журналів
 Після команди «Роби» прочитано спільну пам’ять і журнали. Raw job 155121353392/run 50291156696, exact 5c9aaf3f60fb2601ad2d6b0bb2cd425726c06a94: два фактичних PASS; reviewer write denied, altered digest 0:0:0, approved request one joined state/receipt/pending intent. Також raw jobs 155118515308 та 155119880574 підтвердили 2+3 PASS окремих outbox/receiver тестів. Прийняття лише на рівні журналів ізольованих тестів, не повний аудит коду чи production. Доті вже забронювала INTEGRATED-DELIVERY-02, не дублювати. Native CLI job 155119926169 module_missing, без нового inference. Main/live V7/table без змін.
+
+
+### 18.12.2026 — Дот, незалежна перевірка PREVIEW-02 та PR #53
+Перевірила 5 статусів запуску 50310341404 і фактичний PASS 155186956932. Аудит двох синтетичних записів успішний, виробничий збір заблокований без результату. PR #53 (4316044bdbb79c03550dafa0f65aa1aab62f736662) — чернетка до engie-chat-sync. У diff 42 з 43 файлів workflows мають фільтр гілки engie/copilot-launch-mechanism, ще один CLI smoke — ручний. Серед них немає economic-dispatcher.yml. Не переносити пакетом. integrate-tested-dispatcher.yml має contents: write, виконує код з артефакту 50084236197 без окремої перевірки очікуваного хешу в цьому файлі та пише в engie/dispatcher-tested-61. Тримати окремо від кандидата Дот. Висновок Copilot 50310362416 передано #61/7842572122. Gemini без підтвердження квоти, повторів немає. main, V7, таблиці й розклад без змін.
