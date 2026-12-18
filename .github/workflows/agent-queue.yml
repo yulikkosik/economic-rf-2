@@ -1,0 +1,54 @@
+name: Agent queue
+on:
+  push:
+    branches: [astra/queue-43, engie-chat-sync]
+    paths: ['ops/agent-queue.json', 'scripts/agent_queue.py', 'tests/test_agent_queue.py', '.github/workflows/agent-queue.yml', 'docs/agent-queue.md']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: agent-queue-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  demo:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest tests.test_agent_queue -v
+      - name: Exercise Git pushes against a disposable local remote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --bare . "$RUNNER_TEMP/queue.git"
+          git clone "$RUNNER_TEMP/queue.git" "$RUNNER_TEMP/demo"
+          cd "$RUNNER_TEMP/demo"
+          git config user.name queue-demo
+          git config user.email queue-demo@example.invalid
+          python scripts/agent_queue.py --demo --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+          git log -3 --oneline
+  dispatch:
+    if: github.repository == 'yulikkosik/economic-rf-2' && (github.event_name == 'schedule' || github.ref == 'refs/heads/engie-chat-sync')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+      - name: One bounded tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          python scripts/agent_queue.py --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
