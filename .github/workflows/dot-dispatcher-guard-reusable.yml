@@ -1,0 +1,79 @@
+name: Isolated economic dispatcher guard
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      receipt_sha: ${{ steps.check.outputs.receipt_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: archive-snapshot
+          persist-credentials: false
+      - name: Test dispatcher offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd gemini-pilot && python3 -B -m unittest -v)
+          python3 -B docs/core-compare/dot/dispatcher_guard/dispatcher_acceptance.py --pilot gemini-pilot
+      - name: Run the pinned archived package in isolation
+        shell: bash
+        id: check
+        run: |
+          set -euo pipefail
+          archive=archive-snapshot/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json
+          table=archive-snapshot/reports/block0051/table1.csv
+          test "$(git hash-object "$archive")" = 9634cec924d8ed6d19d38c1d4dc76a0ec45f8bca
+          test "$(git hash-object "$table")" = 82c2148ccdb1528a6587ee73a0831d33444026b5
+          python3 -B docs/core-compare/dot/dispatcher_guard/archive_probe.py prepare "$archive" "$table" state
+          printf 'receipt_sha=%s\n' "$(sha256sum state/dispatch.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dispatcher-guard-receipt
+          path: |
+            state/dispatch.json
+            state/dispatch.json.intent
+          if-no-files-found: error
+          retention-days: 3
+  replay:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: archive-snapshot
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dispatcher-guard-receipt
+          path: state
+      - name: Verify transferred receipt before replay
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.prepare.outputs.receipt_sha }}
+        run: |
+          set -euo pipefail
+          test -f state/dispatch.json.intent
+          test "$(sha256sum state/dispatch.json | cut -d' ' -f1)" = "$EXPECTED"
+      - name: Repeat the same archive request without effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=archive-snapshot/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json
+          table=archive-snapshot/reports/block0051/table1.csv
+          test "$(git hash-object "$archive")" = 9634cec924d8ed6d19d38c1d4dc76a0ec45f8bca
+          test "$(git hash-object "$table")" = 82c2148ccdb1528a6587ee73a0831d33444026b5
+          python3 -B docs/core-compare/dot/dispatcher_guard/archive_probe.py replay "$archive" "$table" state
