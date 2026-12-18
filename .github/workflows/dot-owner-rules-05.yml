@@ -1,0 +1,36 @@
+name: Dot report footer isolated check
+on:
+  push:
+    branches: [dot/owner-rules-05]
+    paths: ['.github/workflows/dot-owner-rules-05.yml']
+permissions:
+  contents: read
+jobs:
+  report-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the same report rule in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=docs/owner-rules-pilot
+          python3 -m unittest discover -s "$root" -v
+          policy=docs/chat-history/ENGIE.md
+          blob=ae0f6578910f2b73c07a83d334dc5a9272af8697
+          work="$(mktemp -d)"
+          printf 'Synthetic report\n\n07:44\n' > "$work/right.txt"
+          printf 'Synthetic report without footer\n' > "$work/wrong.txt"
+          for mode in manual automatic; do
+            args=(--policy "$policy" --blob "$blob" --mode "$mode" --checked-at 2026-12-18T05:40:00Z --next-check 2026-12-18T05:44:00Z)
+            python3 "$root/report_gate.py" "${args[@]}" --report "$work/right.txt" | tee "$work/$mode-ok.json"
+            grep -F '"status": "passed"' "$work/$mode-ok.json"
+            if python3 "$root/report_gate.py" "${args[@]}" --report "$work/wrong.txt" | tee "$work/$mode-blocked.json"; then
+              echo 'Unexpected acceptance of report without a time' >&2
+              exit 1
+            fi
+            grep -F '"status": "blocked", "reason": "footer_not_plain_hh_mm"' "$work/$mode-blocked.json"
+          done
