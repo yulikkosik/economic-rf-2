@@ -1,0 +1,11 @@
+# ENGIE CORE-FIRST audit — 2026-12-18 10:15 Kyiv (08:15 UTC)
+
+Read current docs/chat-history/ENGIE.md, ENGIE-STATUS.md, ENGIE-HANDOFF.md, coordination-protocol.md, reservations-v7.json, ENGIE-DOT-NEXT.md, engie-dot.md, engie-android.md, engie-chrome.md and engie-gemini.md from engie-chat-sync. No new economic research or agent generation.
+
+Independent GitHub Actions API read confirms DOT-CORE-AUTH-10 run 50250138094 (2026-12-18 07:41:04Z, commit be8491a0ec4f353d576cc561b83f07587f660ef6) completed/success; job 154983247220 success including 'Read, atomically update and reread the dedicated sandbox'. Dot journal reports authenticated GET/CAS/fresh GET and sandbox commit 256914d34c5498384eb8f85fff3d1166386c7880, isolated only. This is not production acceptance. Earlier failed run 50250031390 is not evidence of completed write.
+
+Independent API read confirms dispatcher route run 50250227583 (2026-12-18 07:41:44Z, commit 8df0f52ee40e21e07f724319d13799b6322e22a8) completed/success; job 154983547808 dispatch / pilot success, real push invoking isolated reusable .github/workflows/economic-dispatcher.yml. Manual trigger and production scheduled execution NOT demonstrated by this run. Do not copy sandbox workflow into live production unreviewed.
+
+Issue #62 remains OPEN/backlog; issue text predates new isolated evidence. Do not close without independent code review and production integration. #65, V7 reader compatibility, shared memory, production read/write/read, failover/recovery, manual + scheduled dispatch and independent production acceptance remain exit gates. Dot is primary programmer; Copilot owns separate scheduler fix, Gemini independent reviewer only if free quota verified. No new dispatch/duplicate wake, no model calls, no changes to main/live V7/canonical data/schedules.
+
+Canonical status last read: 387/6230 (6.21%) and 33 independently confirmed; CORE-FIRST suspends new research. Current live V7 blob 093ca0271eb434a58340dc039ada75e3640cafb9. Next: independent review of exact #62 sandbox diff and runner logs, check all V7 readers, test manual dispatch and scheduled trigger with approvals, confirm no concurrent ANDROID-0156 writes, then explicit production acceptance. GitHub docs require workflow_dispatch file on default branch and Actions write token for API dispatch; do not alter main solely to bypass gate.
