@@ -1,0 +1,58 @@
+name: Dot dual-schema runtime package
+on:
+  push:
+    branches: [dot/runtime-pack-08]
+    paths: ['.github/workflows/dot-runtime-pack-08.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-v7-isolated
+      - name: Build and verify packaged runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/docs/core-compare/dot/v7-pilot"
+          test "$GITHUB_REF" = refs/heads/dot/runtime-pack-08
+          cd "$RUNNER_TEMP/dot-v7-isolated"
+          export PYTHONDONTWRITEBYTECODE=1
+          find coordinator-pilot -name __pycache__ -exec rm -r {} +
+          printf '%s\n' \
+            '91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  coordinator-pilot/core.py' \
+            '3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a  coordinator-pilot/github_store.py' \
+            '839f6bdcd2fd913fa3ad4c42215790e184c350e64a4dc0ee89189c7766096685  coordinator-pilot/test_core.py' \
+            '6eb48729d275d006cdbdaddcef6cbba95bc0d07b47b91d6cac51874dc403d6c2  coordinator-pilot/test_github_store.py' \
+            'f49f74d562c73fae3093cc282361707e96d46f1978976dd1119b571ce62b0e50  docs/chat-history/reservations-v7.json' | sha256sum -c
+          printf '%s  %s\n' 42652301615c1349b4f7688090c6391369060c7afa1a5939498a7126113b6401 "$p/v7-migration.patch" | sha256sum -c
+          git apply --check "$p/v7-migration.patch"
+          git apply "$p/v7-migration.patch"
+          p="$GITHUB_WORKSPACE/docs/core-compare/dot/runtime-pack"
+          dest="$RUNNER_TEMP/candidate-package"
+          qa="$(mktemp -d)"
+          mkdir "$dest" "$qa/unpacked"
+          python3 "$p/pack.py" coordinator-pilot "$dest/dot-v7-runtime.zip"
+          python3 "$p/pack.py" coordinator-pilot "$qa/rebuilt.zip"
+          cmp "$dest/dot-v7-runtime.zip" "$qa/rebuilt.zip"
+          unzip -q "$dest/dot-v7-runtime.zip" -d "$qa/unpacked"
+          PYTHONPATH="$qa/unpacked" python3 "$p/verify.py" "$qa/unpacked" docs/chat-history/reservations-v7.json "$qa"
+          test "$(git hash-object docs/chat-history/reservations-v7.json)" = 093ca0271eb434a58340dc039ada75e3640cafb9
+          (cd "$dest" && sha256sum dot-v7-runtime.zip | tee SHA256SUMS)
+      - name: Publish isolated candidate bytes and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dot-v7-dual-schema-runtime
+          path: ${{ runner.temp }}/candidate-package/
+          if-no-files-found: error
+          retention-days: 14
