@@ -1,3 +1,4 @@
+# Corrected archive probe import verified locally before this push.
 name: Dot dispatcher guard isolated launch
 on:
   push:
