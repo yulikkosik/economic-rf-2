@@ -76,12 +76,14 @@ cat "$work/waiter.log"
 grep -qx 'lease_valid_before_wait=true' "$work/waiter.log"
 grep -qx 'expired_write=false' "$work/waiter.log"
 sql <<'SQL'
-do $$
+do $
+declare accepted boolean;
 begin
   if (select revision<>1 or state<>'original' from rehearsal_scope where id=1)
      or exists(select 1 from rehearsal_receipt where id=1)
   then raise exception 'expired waiter produced an effect'; end if;
-  if not rehearsal_write(2,1,9)
+  accepted := rehearsal_write(2,1,9);
+  if accepted is not true
      or not exists(select 1 from rehearsal_receipt where id=2)
      or (select revision<>2 or state<>'changed' from rehearsal_scope where id=2)
   then raise exception 'positive control failed'; end if;
