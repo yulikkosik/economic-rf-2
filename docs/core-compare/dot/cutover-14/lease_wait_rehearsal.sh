@@ -76,7 +76,7 @@ cat "$work/waiter.log"
 grep -qx 'lease_valid_before_wait=true' "$work/waiter.log"
 grep -qx 'expired_write=false' "$work/waiter.log"
 sql <<'SQL'
-do $
+do $rehearsal$
 declare accepted boolean;
 begin
   if (select revision<>1 or state<>'original' from rehearsal_scope where id=1)
@@ -88,7 +88,7 @@ begin
      or (select revision<>2 or state<>'changed' from rehearsal_scope where id=2)
   then raise exception 'positive control failed'; end if;
 end
-$$;
+$rehearsal$;
 SQL
 echo 'PASS lock wait observed; lease valid before wait, expired before UPDATE; zero state/receipt change for expired task'
 echo 'PASS positive control with current lease changed state and recorded a receipt in the same transaction'
