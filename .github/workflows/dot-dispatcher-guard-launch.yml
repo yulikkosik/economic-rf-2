@@ -1,0 +1,10 @@
+name: Dot dispatcher guard isolated launch
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-dispatcher-guard-launch.yml']
+permissions:
+  contents: read
+jobs:
+  dispatcher:
+    uses: ./.github/workflows/dot-dispatcher-guard-reusable.yml
