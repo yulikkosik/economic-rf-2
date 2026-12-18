@@ -1,0 +1,28 @@
+name: Dot Engie provider eligibility routing dry run
+on:
+  push:
+    branches: [dot/engie-copilot-bridge-01]
+    paths: ['.github/workflows/dot-provider-route-dry-run.yml']
+permissions:
+  contents: read
+jobs:
+  routing:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ba9b2378c123830c1732c1baba69432fe2032df
+          path: pinned-engie-policy
+          persist-credentials: false
+          sparse-checkout: docs/chat-history/ENGIE.md
+          sparse-checkout-cone-mode: false
+      - name: Route one pinned task without provider clients or credentials
+        run: |
+          env -i PATH="/usr/bin:/bin" /usr/bin/python3 -I -B \
+            docs/engie-exec/dot-role-smoke/provider_route_dry_run.py \
+            pinned-engie-policy/docs/chat-history/ENGIE.md
