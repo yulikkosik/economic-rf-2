@@ -1,0 +1,104 @@
+name: Dot Engie model offline diagnosis
+on:
+  push:
+    branches: ['dot/engie-model-offline-diag-03']
+    paths: ['.github/workflows/dot-engie-model-offline-diag-03.yml']
+permissions: {}
+jobs:
+  offline:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/engie-model-offline-diag-03' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Prepare no-secret pinned package and container
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/engie-diag"
+          mkdir -p "$base"
+          docker pull node:24-bookworm-slim
+          image=$(docker image inspect --format '{{.Id}}' node:24-bookworm-slim)
+          printf '%s\n' "$image" > "$base/image"
+          echo "container_image_id=$image"
+          docker run --rm -v "$base:/prepared" "$image" npm install --ignore-scripts --no-audit --no-fund --prefix /prepared @github/copilot@1.0.128
+      - name: Isolated pinned CLI parser and file size diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/engie-diag"
+          image=$(cat "$base/image")
+          cat > "$base/probe.cjs" <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const cp = require('node:child_process');
+          const path = require('node:path');
+          const fileCap = Number(process.argv[2]);
+          assert.deepEqual(fs.readdirSync('/sys/class/net').sort(), ['lo']);
+          const limits = fs.readFileSync('/proc/self/limits', 'utf8');
+          const sizeLine = limits.split('\n').find(line => line.startsWith('Max file size'));
+          assert(sizeLine);
+          const measuredLimit = sizeLine.split(/\s+/)[3];
+          assert.equal(measuredLimit, fileCap ? String(fileCap) : 'unlimited');
+          const envKeys = Object.keys(process.env).filter(k => /TOKEN|SECRET|CREDENTIAL|PASSWORD|AUTHORIZATION/i.test(k));
+          assert.deepEqual(envKeys, []);
+          console.log('preconditions=loopback_only,no_credential_environment,read_only_container file_limit=' + measuredLimit);
+          const home = '/tmp/fresh-home';
+          fs.mkdirSync(home);
+          fs.mkdirSync(home + '/work');
+          const env = {PATH: process.env.PATH, HOME: home, COPILOT_HOME: home + '/.copilot',
+                       CI: 'true', NO_COLOR: '1', GH_TELEMETRY: 'false', OTEL_SDK_DISABLED: 'true'};
+          const cli = '/candidate/.bin/copilot';
+          const controls = ['--no-auto-update', '--no-ask-user', '--disable-builtin-mcps',
+              '--no-custom-instructions', '--available-tools=ask_user', '--deny-tool=shell,read,write,url,memory',
+              '--sync-session=off', '--stream=off'];
+          function run(name, args) {
+              const result = cp.spawnSync(cli, args, {cwd: home + '/work', env, encoding: 'utf8', timeout: 12000, maxBuffer: 65536});
+              const output = String(result.stderr ?? '') + '\n' + String(result.stdout ?? '');
+              const kind = result.error?.code === 'ETIMEDOUT' ? 'timeout'
+                  : result.error ? 'spawn_failed'
+                  : /unknown (option|argument|flag)|invalid (option|argument|value)|too many arguments|not a valid option/i.test(output) ? 'parser_error'
+                  : /authenticat|not logged in|login to|no token|required token/i.test(output) && result.status !== 0 ? 'auth_message'
+                  : /network|ENETUNREACH|EAI_AGAIN|ENOTFOUND|ECONNREFUSED/i.test(output) && result.status !== 0 ? 'network_message'
+                  : result.signal === 'SIGXFSZ' || /EFBIG|file too large/i.test(output) ? 'file_limit'
+                  : result.status === 0 ? 'exit_zero' : 'other_nonzero';
+              console.log('cli_probe=' + name + ' status=' + String(result.status) + ' signal=' + String(result.signal) + ' category=' + kind);
+              return {result, output, kind};
+          }
+          const ver = run('pinned_version', ['--version']);
+          assert.equal(ver.result.status, 0);
+          assert(/\b1\.0\.128\b/.test(ver.output));
+          if (!fileCap) {
+              const h = run('list_supported_flags', ['--help']);
+              const missing = controls.filter(flag => !h.output.includes(flag.split('=')[0]));
+              console.log('flag_help_coverage=' + (controls.length - missing.length) + '/' + controls.length);
+              assert.equal(h.result.status, 0);
+              assert.deepEqual(missing, []);
+          }
+          // A fake flag is a negative control for detecting argument parsing in the actual CLI.
+          const unmatched = run('unsupported_flag_negative_control', ['--dot-diag-unsupported-option']);
+          assert.equal(unmatched.kind, 'parser_error');
+          const parsed = run('exact_controls_help', [...controls, '--help']);
+          assert.equal(parsed.result.status, 0);
+          // The next launch cannot perform inference: no credentials, no browser, no external interface.
+          const startup = run('exact_controls_offline_startup', [...controls, '-s', '-p', 'Offline startup probe. No model service is available.']);
+          assert(startup.result.status !== 0, 'unexpected successful prompt in no-network container');
+          const target = '/tmp/synthetic-regular-file';
+          // Explicitly try a 32 KiB session-like disk write within this exact worker container.
+          const write = cp.spawnSync(process.execPath, ['-e',
+            "try { require('node:fs').writeFileSync(process.argv[1], Buffer.alloc(32768, 65)); } catch (e) { if (e.code === 'EFBIG') process.exit(27); process.exit(28); }", target],
+            {env, encoding: 'utf8', timeout: 5000});
+          const bytes = fs.existsSync(target) ? fs.statSync(target).size : 0;
+          console.log('regular_file_probe requested=32768 bytes=' + bytes + ' status=' + String(write.status) + ' signal=' + String(write.signal));
+          if (fileCap) {
+              assert(bytes <= fileCap && (write.status === 27 || write.signal === 'SIGXFSZ'));
+          } else {
+              assert.equal(write.status, 0);
+              assert.equal(bytes, 32768);
+          }
+          console.log('offline_diagnostic=complete');
+          JS
+          for cap in 0 16384; do
+            options=()
+            if [ "$cap" -ne 0 ]; then options+=(--ulimit "fsize=$cap:$cap"); fi
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges               --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777               -v "$base/node_modules:/candidate:ro" -v "$base/probe.cjs:/probe.cjs:ro"               "${options[@]}" "$image" node /probe.cjs "$cap"
+          done
