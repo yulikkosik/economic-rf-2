@@ -1,0 +1,35 @@
+name: Dot dispatcher shared V7 integration test
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-dispatcher-shared-v7.yml']
+permissions:
+  contents: read
+jobs:
+  shared:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8edfaf1446aac90c56e993c5facff5d9e81d8acb
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: pinned-inputs
+          persist-credentials: false
+      - name: Archive dispatch through shared temporary V7 state
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B docs/core-compare/dot/dispatcher_guard/shared_probe.py \
+            pinned-runtime/docs/core-compare/dot/cutover-14/runtime \
+            pinned-inputs/docs/chat-history/reservations-v7.json \
+            pinned-inputs/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json \
+            pinned-inputs/reports/block0051/table1.csv
