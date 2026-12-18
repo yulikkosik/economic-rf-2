@@ -19,5 +19,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf 'marker=fixture-A\n' >> "$GITHUB_OUTPUT"
-          printf 'PASS resolved remote fixture implementation A; caller=%s sha=%s\n' "$GITHUB_REF" "$GITHUB_SHA"
+          printf 'marker=fixture-B\n' >> "$GITHUB_OUTPUT"
+          printf 'PASS resolved remote fixture implementation B; caller=%s sha=%s\n' "$GITHUB_REF" "$GITHUB_SHA"
