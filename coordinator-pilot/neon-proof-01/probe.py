@@ -21,6 +21,7 @@ SELECT session_user = :'principal' AND current_user = :'principal' AS authorized
 """
 WRITER = IDENTITY + r"""
 BEGIN;
+SET LOCAL synchronous_commit = on;
 INSERT INTO neon_proof_01.receipt (nonce, payload_digest)
 VALUES (:'nonce', :'digest')
 RETURNING 'STAGED:' || pg_catalog.encode(pg_catalog.sha256(
