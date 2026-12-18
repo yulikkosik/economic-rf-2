@@ -1,0 +1,106 @@
+name: Dot isolated shared GitHub dispatcher CAS
+on:
+  push:
+    branches: [dot/dispatcher-guard-22]
+    paths: ['.github/workflows/dot-dispatcher-remote-v7.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dot-dispatcher-sandbox-23-once
+  cancel-in-progress: false
+jobs:
+  seed:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8edfaf1446aac90c56e993c5facff5d9e81d8acb
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: pinned-inputs
+          persist-credentials: false
+      - name: Bounded sandbox seed
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/core-compare/dot/dispatcher_guard/remote_probe.py seed \
+            pinned-runtime/docs/core-compare/dot/cutover-14/runtime \
+            pinned-inputs/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json \
+            pinned-inputs/reports/block0051/table1.csv \
+            "$RUNNER_TEMP/dispatcher-synthetic-effect"
+  workers:
+    needs: seed
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [first, second]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8edfaf1446aac90c56e993c5facff5d9e81d8acb
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: pinned-inputs
+          persist-credentials: false
+      - name: Bounded sandbox worker
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/core-compare/dot/dispatcher_guard/remote_probe.py worker \
+            pinned-runtime/docs/core-compare/dot/cutover-14/runtime \
+            pinned-inputs/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json \
+            pinned-inputs/reports/block0051/table1.csv \
+            "$RUNNER_TEMP/dispatcher-synthetic-effect"
+  verify:
+    needs: workers
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8edfaf1446aac90c56e993c5facff5d9e81d8acb
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c5847260892d615ce91538360fbd4367acd20e17
+          path: pinned-inputs
+          persist-credentials: false
+      - name: Bounded sandbox verify
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -B docs/core-compare/dot/dispatcher_guard/remote_probe.py verify \
+            pinned-runtime/docs/core-compare/dot/cutover-14/runtime \
+            pinned-inputs/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json \
+            pinned-inputs/reports/block0051/table1.csv \
+            "$RUNNER_TEMP/dispatcher-synthetic-effect"
