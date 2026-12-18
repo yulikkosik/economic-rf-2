@@ -1,0 +1,12 @@
+# Uninstalled read-only canary. Do not install on the active default branch without approval.
+name: Dot core native readiness
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+jobs:
+  readiness:
+    if: github.repository == 'yulikkosik/economic-rf-2' && vars.DOT_NATIVE_PREFLIGHT_ENABLED == 'true'
+    uses: ./.github/workflows/economic-dispatcher.yml
