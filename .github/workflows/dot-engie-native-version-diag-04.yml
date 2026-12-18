@@ -1,0 +1,68 @@
+name: Dot Engie native Copilot version only
+on:
+  push:
+    branches: ['dot/engie-native-version-diag-04']
+    paths: ['.github/workflows/dot-engie-native-version-diag-04.yml']
+permissions: {}
+jobs:
+  offline-native-version:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/engie-native-version-diag-04' && github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify first-party native release SHA256 and extract only official executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/engie-native"
+          mkdir "$root"
+          curl --fail --silent --show-error --location --max-time 85 --proto '=https' --proto-redir '=https' \
+            https://github.com/github/copilot-cli/releases/download/v1.0.128/copilot-linux-x64.tar.gz -o "$root/release.tgz"
+          printf '%s  %s\n' 9447e637f62009e9147de6708f147a90104d61bbc1fc8a1ace9de5bea32922db "$root/release.tgz" | sha256sum --check --strict
+          python3 - "$root" <<'PY'
+          import os, pathlib, shutil, sys, tarfile
+          root = pathlib.Path(sys.argv[1])
+          with tarfile.open(root / "release.tgz", "r:gz") as archive:
+              candidates = [m for m in archive.getmembers() if m.isfile() and pathlib.PurePosixPath(m.name).name == "copilot"]
+              assert len(candidates) == 1
+              candidate = candidates[0]
+              path = pathlib.PurePosixPath(candidate.name)
+              assert not path.is_absolute() and ".." not in path.parts and candidate.mode & 0o111
+              with archive.extractfile(candidate) as source, (root / "copilot").open("xb") as target:
+                  shutil.copyfileobj(source, target)
+          os.chmod(root / "copilot", 0o555)
+          print("OFFICIAL_RELEASE_ARCHIVE_SHA256_MATCH=true EXACTLY_ONE_NATIVE_ELF_EXTRACTED=true")
+          PY
+          test "$(head -c 4 "$root/copilot" | od -An -tx1 | tr -d ' \n')" = 7f454c46
+      - name: Invoke native --version exactly once with no credentials or network
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/engie-native"
+          docker pull node:24-trixie
+          image="$(docker image inspect --format '{{.Id}}' node:24-trixie)"
+          echo "PROBE_CONTAINER_IMAGE_ID=$image"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --user 1000:1000 --workdir /tmp --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            -v "$root/copilot:/probe/copilot:ro" "$image" \
+            env -i PATH=/usr/bin:/bin HOME=/tmp/fresh-home LANG=C sh -eu -c '
+              [ "$(ls /sys/class/net)" = lo ]
+              [ ! -e "$HOME" ]
+              mkdir -m 700 "$HOME"
+              printf "%s\n" "PRECONDITIONS=loopback_only,no_credentials,empty_home,no_repo_mount,readonly_root_and_binary"
+              set +e
+              timeout 25s /probe/copilot --version > /tmp/native-version.stdout 2> /tmp/native-version.stderr
+              status=$?
+              set -e
+              printf "NATIVE_VERSION_INVOCATIONS=1 EXIT_STATUS=%s\n" "$status"
+              if [ "$status" -eq 0 ] && grep -Eq "(^|[^0-9.])1\.0\.128([^0-9.]|$)" /tmp/native-version.stdout; then
+                printf "%s\n" "OFFICIAL_NATIVE_VERSION_MATCH=1.0.128"
+              else
+                cause=unclassified
+                grep -Eqi "shared libraries|libssl|libcrypto|GLIBC" /tmp/native-version.stderr && cause=loader_or_openssl || true
+                grep -Eqi "cannot find module|cannot find package" /tmp/native-version.stderr && cause=module_missing || true
+                [ "$status" -eq 124 ] && cause=timeout || true
+                printf "NATIVE_VERSION_FAILURE_CLASS=%s\n" "$cause"
+                exit 1
+              fi
+            '
