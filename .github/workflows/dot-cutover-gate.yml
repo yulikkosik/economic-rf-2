@@ -1,0 +1,26 @@
+name: Dot cutover safety gate verification
+on:
+  push:
+    branches: [dot/core-cutover-14]
+    paths: ['.github/workflows/dot-cutover-gate.yml']
+permissions:
+  contents: read
+jobs:
+  guard:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/core-cutover-14'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test denial and inspect the protected V7 fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd docs/core-compare/dot/cutover-14
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_gate.py
+          rc=0
+          python3 gate.py "$GITHUB_WORKSPACE/docs/chat-history/reservations-v7.json" 093ca0271eb434a58340dc039ada75e3640cafb9 > "$RUNNER_TEMP/dot-gate.json" || rc=$?
+          test "$rc" -eq 3
+          python3 -c 'import json, sys; r=json.load(open(sys.argv[1])); assert r["verdict"]=="blocked" and "ANDROID-0156" in r["active_slots"] and not r["authorizes_write"]; print(json.dumps(r, sort_keys=True))' "$RUNNER_TEMP/dot-gate.json"
