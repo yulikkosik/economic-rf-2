@@ -805,3 +805,7 @@ SHARED-25 run 50279965640, усі 4 jobs success, незалежно прочи�
 
 ### 18.12.2026 — CANON-BIND-1 прийнято
 Після команди «Роби» перечитано GitHub пам'ять. Actual 50289990857/job 155117441164 success, exact Python/SQL 551c44eadb0c1d3373eda99273ba498e649b094b, three PASS: strict canonical bytes and SQL hash, changed body/scope/action denied zero effects/receipts, equivalent NFC/key order returns original, 1 effect/receipt. Narrow synthetic schema with SET ROLE not integrated SCRAM auth, no production schema. Next OUTBOX-IDEMP-1 recorded 25fd333780bdd9dab410e1d6167a4a4e6c6d7055: isolated durable idempotent receiver, loss of ACK and replay. Model CLI latest offline 50289703614 remains failure, no new confirmed model call. Main/live V7/table unchanged; production not started.
+
+
+### 18.12.2026 — INTEGRATED-GATE-01, незалежна звірка журналів
+Після команди «Роби» прочитано спільну пам’ять і журнали. Raw job 155121353392/run 50291156696, exact 5c9aaf3f60fb2601ad2d6b0bb2cd425726c06a94: два фактичних PASS; reviewer write denied, altered digest 0:0:0, approved request one joined state/receipt/pending intent. Також raw jobs 155118515308 та 155119880574 підтвердили 2+3 PASS окремих outbox/receiver тестів. Прийняття лише на рівні журналів ізольованих тестів, не повний аудит коду чи production. Доті вже забронювала INTEGRATED-DELIVERY-02, не дублювати. Native CLI job 155119926169 module_missing, без нового inference. Main/live V7/table без змін.
