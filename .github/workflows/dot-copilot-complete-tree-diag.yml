@@ -1,7 +1,7 @@
-name: Dot complete Copilot CLI tree offline version diagnostic
+name: Dot Copilot offline missing module trace
 on:
   push:
-    branches: [dot/copilot-complete-tree-diag-04]
+    branches: [dot/copilot-module-trace-06]
     paths: ['.github/workflows/dot-copilot-complete-tree-diag.yml']
 permissions: {}
 jobs:
@@ -34,6 +34,7 @@ jobs:
           const path = require('node:path');
           const {createRequire} = require('node:module');
           const {spawnSync} = require('node:child_process');
+          const {createHash} = require('node:crypto');
           function need(ok, category) { if (!ok) throw Error(category); }
           const root = '/opt/copilot-chain';
           const pkg = root + '/lib/node_modules/@github/copilot';
@@ -129,6 +130,33 @@ jobs:
              : /permission denied|EROFS|read-only file system/i.test(output) ? 'permission_or_read_only_boundary'
              : 'unclassified_nonzero';
           console.log('COPILOT-COMPLETE-TREE-04 version_attempts=1 status='+String(result.status)+' category='+kind+' model_calls=0');
+          if (kind.endsWith('_missing') || /ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND/.test(output)) {
+            // Raw exception stays in this process; only a constrained identifier/digest is emitted.
+            const matched = /Cannot find (?:module|package) ['"]([^'"\r\n]{1,256})['"]/i.exec(output);
+            const identifier = matched?.[1] ?? '';
+            const token = /^(?:@[a-z0-9][a-z0-9._-]{0,29}\/)?[a-z0-9][a-z0-9._-]{0,49}$/;
+            const credentialLike = /(?:gh[pousr]_|github_pat|xox[bap]|sk[-_]|jwt|bearer|token|passwd|secret)|[0-9a-f]{24,}/i;
+            const allowedBasenames = new Set(['index.js', 'index.cjs', 'launcher.js', 'launcher.cjs',
+                                              'loader.js', 'loader.cjs', 'copilot.js', 'copilot.cjs']);
+            const wrapper = root + '/lib/node_modules/@github/copilot/';
+            const native = root + '/lib/node_modules/@github/copilot-linux-x64/';
+            const official = identifier.startsWith(wrapper) || identifier.startsWith(native);
+            const base = path.basename(identifier);
+            let missing = 'unparsed_exception';
+            if (token.test(identifier) && !credentialLike.test(identifier)) missing = 'npm:' + identifier;
+            else if (official && allowedBasenames.has(base)) missing = 'present_layout_basename:' + base;
+            else if (identifier) {
+              const shape = official ? 'official_tree_path' : identifier.startsWith('/') ? 'absolute_path'
+                : identifier.startsWith('.') ? 'relative_module' : 'non_npm_identifier';
+              missing = shape + ':sha256:' + createHash('sha256').update(identifier).digest('hex');
+            }
+            const frames = output.split('\n').slice(0, 60).filter(l => /^\s+at |^\s*- |imported from /i.test(l));
+            const wrapperFrame = frames.some(l => l.includes(wrapper));
+            const nativeFrame = frames.some(l => l.includes(native) || l.includes('/snapshot/'));
+            const origin = wrapperFrame && !nativeFrame ? 'wrapper_stack' :
+              nativeFrame && !wrapperFrame ? 'native_or_embedded_stack' : 'ambiguous_or_missing_stack';
+            console.log('COPILOT-MODULE-TRACE-06 missing=' + missing + ' origin=' + origin + ' raw_output_emitted=false');
+          }
           if (kind !== 'expected_version') process.exit(1);
           console.log('PASS COPILOT-COMPLETE-TREE-04 single offline CLI --version returned pinned 1.0.128');
           JS
