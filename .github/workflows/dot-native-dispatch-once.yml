@@ -1,0 +1,25 @@
+name: One-time native readiness dispatch (owner approved)
+on:
+  push:
+    branches: ['engie/native-readiness-dispatch-20261218']
+    paths: ['.github/workflows/dot-native-dispatch-once.yml']
+permissions: {}
+jobs:
+  dispatch:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.actor == 'yulikkosik' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the exact read-only workflow once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(date -u +%Y-%m-%d)" = 2026-12-18
+          h="$(date -u +%H)"
+          test "$h" = 10 || test "$h" = 11
+          gh api --method POST repos/yulikkosik/economic-rf-2/actions/workflows/dot-core-native-readiness.yml/dispatches -f ref=main
+          echo "Native workflow_dispatch request accepted"
