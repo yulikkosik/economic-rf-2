@@ -1,0 +1,121 @@
+name: Dot isolated launch, journal and report
+on:
+  workflow_dispatch:
+  push:
+    branches: [dot/memory-integration-07]
+    paths: ['.github/workflows/dot-memory-integration-07.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dot-core-launch-04-sandbox
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dot/memory-integration-07'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read pinned report validator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 901df368043f7b5745abe4837fd1d8ee7e0ce12c
+          path: rule-verifier
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dot-core-integrated-runtime
+          run-id: 50181394679
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dot-launch-runtime
+      - name: Verify runtime and execute the single entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$GITHUB_WORKSPACE/docs/core-compare/dot"
+          root="$RUNNER_TEMP/dot-launch-runtime"
+          cd "$root"
+          printf '%s\n' \
+            '91d3057ffc54655a3746be227ea9eb90b3aeb7e983c25b0becb36027da6696f4  coordinator-pilot/core.py' \
+            '3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a  coordinator-pilot/github_store.py' \
+            'f49f74d562c73fae3093cc282361707e96d46f1978976dd1119b571ce62b0e50  docs/chat-history/reservations-v7.json' | sha256sum -c
+          printf '%s  %s\n' 42652301615c1349b4f7688090c6391369060c7afa1a5939498a7126113b6401 "$base/v7-pilot/v7-migration.patch" | sha256sum -c
+          git apply --check "$base/v7-pilot/v7-migration.patch"
+          git apply "$base/v7-pilot/v7-migration.patch"
+          export PYTHONDONTWRITEBYTECODE=1
+          export PYTHONPATH="$root/coordinator-pilot"
+          export DOT_TEST_V7="$root/docs/chat-history/reservations-v7.json"
+          python3 -m unittest discover -s "$base/launch-pilot" -v
+          scratch="$(mktemp -d "$RUNNER_TEMP/dot-launch-state.XXXXXXXX")"
+          journal="$scratch/journal.git"
+          mem="$base/launch-pilot/memory_gate.py"
+          python3 "$mem" "$journal" init
+          python3 "$mem" "$journal" start --mode automatic
+          python3 "$mem" "$journal" stale-test
+          python3 "$base/launch-pilot/launch.py" "$DOT_TEST_V7" "$scratch" | tee "$scratch/actual.log"
+          grep -F '"outcome": "dispatched"' "$scratch/actual.log"
+          grep -F '"value": 42' "$scratch/actual.log"
+          python3 "$base/launch-pilot/launch.py" "$DOT_TEST_V7" "$scratch" | grep -F '"outcome": "already_reserved_no_new_effect"'
+          test "$(git hash-object "$DOT_TEST_V7")" = 093ca0271eb434a58340dc039ada75e3640cafb9
+          gates="$GITHUB_WORKSPACE/rule-verifier"
+          policy="$gates/docs/chat-history/ENGIE.md"
+          blob=ae0f6578910f2b73c07a83d334dc5a9272af8697
+          manual="$(mktemp -d "$RUNNER_TEMP/dot-launch-manual.XXXXXXXX")"
+          python3 "$mem" "$journal" start --mode manual
+          PYTHONPATH="$base/launch-pilot:$PYTHONPATH" python3 - "$manual" <<'PY'
+          from pathlib import Path
+          import sys
+          from test_launch import event, FIXTURE
+          from launch import launch
+          result = launch(*event("workflow_dispatch"), FIXTURE, Path(sys.argv[1]))
+          assert result["outcome"] == "dispatched" and result["value"] == 42
+          PY
+          # Local sink stands in for a publisher. It may be reached only after
+          # verifying the report from the exact receipt. No message is sent.
+          mkdir "$scratch/accepted"
+          for mode in automatic manual; do
+            if [[ "$mode" == automatic ]]; then receipt="$scratch/receipt.json"; else receipt="$manual/receipt.json"; fi
+            if python3 "$mem" "$journal" verify --mode "$mode" --receipt "$receipt"; then
+              echo "Report released before a result was recorded" >&2
+              exit 1
+            fi
+            test ! -e "$scratch/accepted/$mode.txt"
+            if [[ "$mode" == automatic ]]; then
+              rc=0
+              python3 "$mem" "$journal" record --mode "$mode" --receipt "$receipt" --lose-ack || rc=$?
+              test "$rc" = 75
+            else
+              python3 "$mem" "$journal" record --mode "$mode" --receipt "$receipt"
+            fi
+            # A fresh process recovers and verifies exactly this receipt.
+            proof="$(python3 "$mem" "$journal" verify --mode "$mode" --receipt "$receipt")"
+            python3 "$mem" "$journal" record --mode "$mode" --receipt "$receipt"
+            test "$(python3 "$mem" "$journal" verify --mode "$mode" --receipt "$receipt")" = "$proof"
+            echo "VERIFIED JOURNAL: $mode $proof"
+            python3 - "$receipt" "$mode" "$proof" > "$scratch/body-$mode.txt" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          receipt = json.loads(Path(sys.argv[1]).read_bytes())
+          assert receipt["event"] == {"automatic": "push", "manual": "workflow_dispatch"}[sys.argv[2]]
+          assert receipt["value"] == 42
+          print("Тестовий результат: 42")
+          print("План і намір: " + receipt["plan"] + ", " + receipt["intent"])
+          print("Перечитана версія журналу: " + sys.argv[3])
+          PY
+            args=(--policy "$policy" --blob "$blob" --mode "$mode" --checked-at 2026-12-18T06:10:00Z --next-check 2026-12-18T06:15:00Z)
+            if python3 "$gates/docs/owner-rules-pilot/report_gate.py" "${args[@]}" --report "$scratch/body-$mode.txt" | tee "$scratch/rejected-$mode.log"; then
+              echo "A report without a check time reached the gate as valid" >&2
+              exit 1
+            fi
+            grep -F '"status": "blocked", "reason": "footer_not_plain_hh_mm"' "$scratch/rejected-$mode.log"
+            test ! -e "$scratch/accepted/$mode.txt"
+            printf '\n08:15\n' >> "$scratch/body-$mode.txt"
+            python3 "$gates/docs/owner-rules-pilot/report_gate.py" "${args[@]}" --report "$scratch/body-$mode.txt"
+            mv "$scratch/body-$mode.txt" "$scratch/accepted/$mode.txt"
+            test "$(tail -1 "$scratch/accepted/$mode.txt")" = 08:15
+            echo "INTEGRATED REPORT PASS: $mode"
+          done
