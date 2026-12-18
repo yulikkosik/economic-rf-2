@@ -1,0 +1,28 @@
+name: Dot scheduler shadow receipt
+'on':
+  workflow_call:
+    outputs:
+      receipt:
+        description: Deterministic isolated receipt for this exact caller ref and SHA
+        value: ${{ jobs.prove.outputs.receipt }}
+permissions:
+  contents: read
+jobs:
+  prove:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-callee-shadow-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      receipt: ${{ steps.emit.outputs.receipt }}
+    steps:
+      - id: emit
+        name: Emit read-only proof from the reusable workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/dot/scheduler-callee-shadow-01 ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          output="$(printf '%s\n' "SCHEDULER-CALLEE-SHADOW-01:$GITHUB_REF:$GITHUB_SHA" | sha256sum)"
+          receipt="${output%% *}"
+          printf 'receipt=%s\n' "$receipt" >> "$GITHUB_OUTPUT"
+          printf 'PASS reusable callee executed at %s:%s; receipt=%s\n' "$GITHUB_REF" "$GITHUB_SHA" "$receipt"
