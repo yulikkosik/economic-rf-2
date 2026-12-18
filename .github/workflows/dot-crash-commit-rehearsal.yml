@@ -1,0 +1,18 @@
+name: Dot PostgreSQL crash and commit boundary rehearsal
+on:
+  push:
+    branches: [dot/core-cutover-14]
+    paths: ['.github/workflows/dot-crash-commit-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  crash-commit:
+    if: github.repository == 'yulikkosik/economic-rf-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Crash the isolated logged PostgreSQL server and verify the original receipt after recovery
+        run: bash docs/core-compare/dot/cutover-14/crash_commit_rehearsal.sh
