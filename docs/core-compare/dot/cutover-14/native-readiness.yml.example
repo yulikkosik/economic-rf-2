@@ -1,4 +1,4 @@
-# Uninstalled read-only canary. Do not install on the active default branch without approval.
+# Review-only template; it is not installed. Leave the flag unset until separately approved.
 name: Dot core native readiness
 on:
   workflow_dispatch:
@@ -8,5 +8,8 @@ permissions:
   contents: read
 jobs:
   readiness:
-    if: github.repository == 'yulikkosik/economic-rf-2' && vars.DOT_NATIVE_PREFLIGHT_ENABLED == 'true'
-    uses: ./.github/workflows/economic-dispatcher.yml
+    if: >-
+      github.repository == 'yulikkosik/economic-rf-2' &&
+      github.ref_name == github.event.repository.default_branch &&
+      vars.DOT_NATIVE_PREFLIGHT_ENABLED == 'true'
+    uses: yulikkosik/economic-rf-2/.github/workflows/dot-core-readiness-reusable.yml@e1e03cdf1aa27fc67b2a5ca541cbae14e4432b18
