@@ -1,0 +1,14 @@
+{
+  "migration_commit": "5e60213ad9a01881e47569dbac04843af0ddaf10",
+  "migration_sha256": "42652301615c1349b4f7688090c6391369060c7afa1a5939498a7126113b6401",
+  "sha256": {
+    "core.py": "680624d3c95104e941d8e5e2f34aa3cb0d9b1c63e9676d77926f03958d6472ac",
+    "github_store.py": "3ca7a7ac69ad87fb7e34bf412bc2902d004541112b708ff42e0c1cce65b7840a"
+  },
+  "source_run": 50181394679,
+  "status": "isolated-candidate",
+  "supported_v7": [
+    "legacy",
+    "dot-slot"
+  ]
+}
