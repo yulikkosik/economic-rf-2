@@ -1,0 +1,56 @@
+name: Dot archival dispatcher candidate
+on:
+  workflow_call:
+    inputs:
+      recipe:
+        required: true
+        type: string
+      expect_rejection:
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/dispatcher-guard-22' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 02a9ee6072f32fa8485934c9a1a65dc3d80b8591
+          path: archived-inputs
+          persist-credentials: false
+      - name: Route an allowed archive or reject before effects
+        shell: bash
+        env:
+          RECIPE: ${{ inputs.recipe }}
+          EXPECT_REJECTION: ${{ inputs.expect_rejection }}
+        run: |
+          set -euo pipefail
+          table=archived-inputs/reports/block0051/table1.csv
+          work="$RUNNER_TEMP/archive-fuel-receipt"
+          case "$RECIPE" in
+            comex-mirror-shadow)
+              test "$EXPECT_REJECTION" = false
+              dir=archived-inputs/data/brazil_fob_0124/runs/49394313815-1
+              test "$(git hash-object "$dir/summary.json")" = 42a80afed4abcf032621361a21e58dd4ee0476df
+              python3 -B docs/core-compare/dot/dispatcher_guard/trade_shadow.py "$dir/raw.json" "$dir/summary.json" "$table"
+              ;;
+            fuel-archive-review)
+              test "$EXPECT_REJECTION" = false
+              source=archived-inputs/data/dispatcher/productive_runs/fuel_quote_coverage_v1/candidates.json
+              test "$(git hash-object "$source")" = 9634cec924d8ed6d19d38c1d4dc76a0ec45f8bca
+              test "$(git hash-object "$table")" = 82c2148ccdb1528a6587ee73a0831d33444026b5
+              python3 -B docs/core-compare/dot/dispatcher_guard/archive_probe.py prepare "$source" "$table" "$work"
+              ;;
+            *)
+              test "$EXPECT_REJECTION" = true
+              test ! -e "$work"
+              echo 'PASS unknown recipe blocked without running a dispatcher'
+              ;;
+          esac
