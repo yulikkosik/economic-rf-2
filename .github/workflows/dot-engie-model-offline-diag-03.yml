@@ -16,11 +16,11 @@ jobs:
           set -euo pipefail
           base="$RUNNER_TEMP/engie-diag"
           mkdir -p "$base"
-          docker pull node:24-bookworm-slim
-          image=$(docker image inspect --format '{{.Id}}' node:24-bookworm-slim)
+          docker pull node:24-trixie
+          image=$(docker image inspect --format '{{.Id}}' node:24-trixie)
           printf '%s\n' "$image" > "$base/image"
           echo "container_image_id=$image"
-          docker run --rm -v "$base:/prepared" "$image" npm install --ignore-scripts --no-audit --no-fund --prefix /prepared @github/copilot@1.0.128
+          docker run --rm -v "$base:/prepared" "$image" npm install --no-audit --no-fund --prefix /prepared @github/copilot@1.0.128
       - name: Isolated pinned CLI parser and file size diagnostics
         shell: bash
         run: |
@@ -47,6 +47,20 @@ jobs:
           fs.mkdirSync(home + '/work');
           const env = {PATH: process.env.PATH, HOME: home, COPILOT_HOME: home + '/.copilot',
                        CI: 'true', NO_COLOR: '1', GH_TELEMETRY: 'false', OTEL_SDK_DISABLED: 'true'};
+          const target = '/tmp/synthetic-regular-file';
+          // Explicitly try a 32 KiB session-like disk write within this exact worker container.
+          const write = cp.spawnSync(process.execPath, ['-e',
+            "try { require('node:fs').writeFileSync(process.argv[1], Buffer.alloc(32768, 65)); } catch (e) { if (e.code === 'EFBIG') process.exit(27); process.exit(28); }", target],
+            {env, encoding: 'utf8', timeout: 5000});
+          const bytes = fs.existsSync(target) ? fs.statSync(target).size : 0;
+          console.log('regular_file_probe requested=32768 bytes=' + bytes + ' status=' + String(write.status) + ' signal=' + String(write.signal));
+          if (fileCap) {
+              assert(bytes <= fileCap && (write.status === 27 || write.signal === 'SIGXFSZ'));
+          } else {
+              assert.equal(write.status, 0);
+              assert.equal(bytes, 32768);
+          }
+          console.log('regular_file_diagnostic=complete');
           const cli = '/candidate/.bin/copilot';
           const controls = ['--no-auto-update', '--no-ask-user', '--disable-builtin-mcps',
               '--no-custom-instructions', '--available-tools=ask_user', '--deny-tool=shell,read,write,url,memory',
@@ -56,10 +70,12 @@ jobs:
               const output = String(result.stderr ?? '') + '\n' + String(result.stdout ?? '');
               const kind = result.error?.code === 'ETIMEDOUT' ? 'timeout'
                   : result.error ? 'spawn_failed'
-                  : /unknown (option|argument|flag)|invalid (option|argument|value)|too many arguments|not a valid option/i.test(output) ? 'parser_error'
+                  : /unknown (option|argument|flag)|invalid (option|argument|value)|too many arguments|not a valid option|cannot combine|mutually exclusive/i.test(output) ? 'parser_error'
                   : /authenticat|not logged in|login to|no token|required token/i.test(output) && result.status !== 0 ? 'auth_message'
                   : /network|ENETUNREACH|EAI_AGAIN|ENOTFOUND|ECONNREFUSED/i.test(output) && result.status !== 0 ? 'network_message'
                   : result.signal === 'SIGXFSZ' || /EFBIG|file too large/i.test(output) ? 'file_limit'
+                  : /cannot find module|cannot find package|ERR_MODULE_NOT_FOUND/i.test(output) ? 'module_missing'
+                  : /not found|cannot execute|permission denied|glibc|GLIBCXX|shared libraries/i.test(output) ? 'runtime_or_loader'
                   : result.status === 0 ? 'exit_zero' : 'other_nonzero';
               console.log('cli_probe=' + name + ' status=' + String(result.status) + ' signal=' + String(result.signal) + ' category=' + kind);
               return {result, output, kind};
@@ -82,23 +98,12 @@ jobs:
           // The next launch cannot perform inference: no credentials, no browser, no external interface.
           const startup = run('exact_controls_offline_startup', [...controls, '-s', '-p', 'Offline startup probe. No model service is available.']);
           assert(startup.result.status !== 0, 'unexpected successful prompt in no-network container');
-          const target = '/tmp/synthetic-regular-file';
-          // Explicitly try a 32 KiB session-like disk write within this exact worker container.
-          const write = cp.spawnSync(process.execPath, ['-e',
-            "try { require('node:fs').writeFileSync(process.argv[1], Buffer.alloc(32768, 65)); } catch (e) { if (e.code === 'EFBIG') process.exit(27); process.exit(28); }", target],
-            {env, encoding: 'utf8', timeout: 5000});
-          const bytes = fs.existsSync(target) ? fs.statSync(target).size : 0;
-          console.log('regular_file_probe requested=32768 bytes=' + bytes + ' status=' + String(write.status) + ' signal=' + String(write.signal));
-          if (fileCap) {
-              assert(bytes <= fileCap && (write.status === 27 || write.signal === 'SIGXFSZ'));
-          } else {
-              assert.equal(write.status, 0);
-              assert.equal(bytes, 32768);
-          }
           console.log('offline_diagnostic=complete');
           JS
+          all_ok=0
           for cap in 0 16384; do
             options=()
             if [ "$cap" -ne 0 ]; then options+=(--ulimit "fsize=$cap:$cap"); fi
-            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges               --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777               -v "$base/node_modules:/candidate:ro" -v "$base/probe.cjs:/probe.cjs:ro"               "${options[@]}" "$image" node /probe.cjs "$cap"
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges               --user 1000:1000 --tmpfs /tmp:rw,nosuid,nodev,mode=1777               -v "$base/node_modules:/candidate:ro" -v "$base/probe.cjs:/probe.cjs:ro"               "${options[@]}" "$image" node /probe.cjs "$cap" || all_ok=1
           done
+          exit "$all_ok"
