@@ -1,4 +1,4 @@
-name: Dot isolated server authentication probe
+name: Dot isolated server authentication probe (corrected Snapshot adapter)
 on:
   push:
     branches: [dot/core-auth-10]
