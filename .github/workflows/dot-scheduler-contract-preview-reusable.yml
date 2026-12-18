@@ -1,0 +1,93 @@
+name: Dot preview reusable scheduler routing contract
+'on':
+  workflow_call:
+    inputs:
+      command:
+        required: true
+        type: string
+      scope:
+        required: true
+        type: string
+      manifest_sha:
+        required: true
+        type: string
+    outputs:
+      route:
+        description: Audited route or blocked
+        value: ${{ jobs.route.outputs.verdict }}
+      result:
+        description: Canonical bounded audit evidence (absent for blocked routes)
+        value: ${{ jobs.audit.outputs.result }}
+permissions:
+  contents: read
+jobs:
+  route:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-contract-preview-02'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      verdict: ${{ steps.route.outputs.verdict }}
+    steps:
+      - id: route
+        name: Evaluate exact allowed command, scope and manifest commit
+        env:
+          REQUEST: ${{ inputs.command }}
+          SCOPE: ${{ inputs.scope }}
+          MANIFEST_SHA: ${{ inputs.manifest_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          verdict=blocked
+          if [[ "$REQUEST" == "/audit" && "$SCOPE" == synthetic && "$MANIFEST_SHA" =~ ^[a-f0-9]{40}$ && "$MANIFEST_SHA" == "$GITHUB_SHA" ]]; then
+            verdict=audit
+          fi
+          printf 'verdict=%s\n' "$verdict" >> "$GITHUB_OUTPUT"
+          printf 'PASS bounded scheduler route=%s\n' "$verdict"
+  audit:
+    needs: route
+    if: needs.route.outputs.verdict == 'audit' && github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/scheduler-contract-preview-02'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      result: ${{ steps.audit.outputs.result }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.manifest_sha }}
+      - id: audit
+        name: Audit one bounded synthetic manifest without effects
+        env:
+          MANIFEST_SHA: ${{ inputs.manifest_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$MANIFEST_SHA" && "$MANIFEST_SHA" == "$GITHUB_SHA" ]]
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          path = Path("coordinator-pilot/scheduler-contract-preview-02/audit-manifest.json")
+          with path.open("rb") as f:
+              raw = f.read(513)
+          assert 0 < len(raw) <= 512
+          def unique_pairs(items):
+              result = {}
+              for k, v in items:
+                  assert k not in result
+                  result[k] = v
+              return result
+          manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
+          assert set(manifest) == {"scope", "records"} and manifest["scope"] == "synthetic"
+          rows = manifest["records"]
+          assert type(rows) is list and 0 < len(rows) <= 5
+          for row in rows:
+              assert set(row) == {"id", "value"} and re.fullmatch("preview-[A-Z]", row["id"])
+              assert type(row["value"]) is int and 0 <= row["value"] <= 100
+          assert len({row["id"] for row in rows}) == len(rows)
+          evidence = {"commit": os.environ["MANIFEST_SHA"], "count": len(rows),
+                      "manifest_sha256": hashlib.sha256(raw).hexdigest(), "scope": "synthetic"}
+          report = json.dumps(evidence, sort_keys=True, separators=(",", ":"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("result=" + report + "\n")
+          print("PASS read-only /audit returned " + report)
+          PY
