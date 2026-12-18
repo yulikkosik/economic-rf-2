@@ -8,7 +8,7 @@ from pathlib import Path
 
 from core import Coordinator, LocalFileBackend, ReservationConflict, migrate_v7_for_dot_pilot
 
-BRANCH = "refs/heads/dot/launch-report-pilot"
+BRANCH = "refs/heads/dot/memory-integration-07"
 REPO = "yulikkosik/economic-rf-2"
 PLAN = "DOT-CORE-LAUNCH-04-SMOKE"
 SCOPE = "docs/core-compare/dot/launch-pilot"
