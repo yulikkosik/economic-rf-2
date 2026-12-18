@@ -1,0 +1,14 @@
+name: Dot isolated dispatcher route verification
+on:
+  push:
+    branches: [dot/core-auth-10]
+    paths: ['.github/workflows/dot-core-dispatcher-route.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dot-isolated-dispatcher-route
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    uses: ./.github/workflows/economic-dispatcher.yml
