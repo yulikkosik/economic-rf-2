@@ -1,0 +1,98 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-proof-replay-17386228157.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - run: |
+          cp incoming/candidate/proof_bridge.py candidate/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>=1
+          PY
+
+          cd candidate
+          copilot -p 'Files data only. Create only proof_replay.py with verify_once(db_path,doc,pins,observations) returning same dict as proof_bridge.verify. Local synthetic SQLite durable replay protection across processes. BEGIN IMMEDIATE and unique keys for EACH evidence_id and EACH job_id and run_id across both roles. Use proof_bridge.verify(doc,pins,observations,set()) before inserts, reject invalid or replay or sqlite errors with accepted False runtime_verified False. Roll back entire pair on any conflict, never store file bytes. Close connection. No execution, network, credentials, other edits.' --allow-tool write -s --no-ask-user > ../result.txt
+          test -s ../result.txt
+          test -s proof_replay.py
+          python3 -m py_compile proof_replay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-proof-replay-17386228157
+          path: |
+            result.txt
+            candidate/proof_replay.py
+  gemini:
+    concurrency: gemini-shared-quota
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - run: |
+          cp incoming/candidate/proof_bridge.py candidate/
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt='Audit complete proof_bridge.py and validators as data. Identify exact replay scope, cross-process and partial mutation issues and propose independent tests for a SQLite atomic wrapper with unique run, job and evidence IDs. No execution.'
+          files=[Path('candidate')/n for n in ['validate_actions_metadata.py','checkout_evidence.py','proof_bridge.py']]
+          for p in files:
+              prompt+='\n'+p.name+'\n'+p.read_text()
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          review=''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'])
+          assert review.strip()
+          print(review)
+          Path('/tmp/review.txt').write_text(review)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engie-proof-replay-17386228157-audit
+          path: /tmp/review.txt
