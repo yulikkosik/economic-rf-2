@@ -1,0 +1,73 @@
+name: Engie isolated regression 20261220 1727
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-verify-50644778230-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  isolated-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-github-adapter-contract-fixed
+          run-id: 50146118955
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-copilot-17372528955-selfcontained1
+          run-id: 50644229380
+          github-token: ${{ github.token }}
+          path: regression
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-cas-race-17373850296-v1
+          run-id: 50644778230
+          github-token: ${{ github.token }}
+          path: revised
+      - name: Inspect and run tests without credentials
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONNOUSERSITE: '1'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import ast
+          paths=list(Path('candidate').rglob('*.py'))+list(Path('regression').rglob('*.py'))
+          assert paths
+          for p in paths: ast.parse(p.read_text(),filename=str(p))
+          print('PARSE_PASS',len(paths))
+          PY
+          find regression -type f -maxdepth 4 -print
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python3 -m pip install --disable-pip-version-check pytest
+          python3 - <<'PY'
+          import ast, pathlib
+          for method in ast.walk(ast.parse(next(pathlib.Path('candidate').rglob('github_store.py')).read_text())):
+              if isinstance(method,ast.FunctionDef) and method.name in ('compare_and_swap','_verify_update_head'):
+                  print('METHOD',repr(ast.unparse(method)))
+          def cases(folder):
+              m=ast.parse(next(pathlib.Path(folder).rglob('test_unknown_outcome.py')).read_text())
+              return {n.name:{ast.dump(a) for a in ast.walk(n) if isinstance(a,ast.Call) and isinstance(a.func,ast.Attribute) and a.func.attr.startswith('assert')} for n in ast.walk(m) if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')}
+          old,new=cases('regression'),cases('revised')
+          assert len(old)==5 and len(new)>5 and all(v<=new.get(k,set()) for k,v in old.items())
+          for f in ast.walk(ast.parse(next(pathlib.Path('revised').rglob('test_unknown_outcome.py')).read_text())):
+              if isinstance(f,ast.FunctionDef) and f.name in new.keys()-old.keys():
+                  print('NEW TEST',repr(ast.unparse(f)))
+          print('cases',sorted(new),'retained assertions',all(v<=new.get(k,set()) for k,v in old.items()))
+          PY
+          cp "$(find revised -name test_unknown_outcome.py -print -quit)" candidate/test_unknown_outcome.py
+          cd candidate
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" python3 -m pytest -v test_unknown_outcome.py > ../test-results.txt 2>&1 || { cat ../test-results.txt; exit 1; }
+          cat ../test-results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-verify-50644778230-v1
+          path: test-results.txt
