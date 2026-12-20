@@ -1,0 +1,32 @@
+name: Neon proof reviewer separation diagnostic
+on:
+  push:
+    branches: [dot/neon-proof-actor-audit-01]
+    paths: [.github/workflows/dot-neon-proof-actor-audit.yml]
+permissions: {}
+jobs:
+  identity:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      INITIATOR_ID: ${{ github.actor_id }}
+      REPO_ID: ${{ github.repository_id }}
+      REF_NAME: ${{ github.ref }}
+      TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+    steps:
+      - name: Compare initiating actor to the intended reviewer
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REPO_ID" == 1493642304 ]]
+          [[ "$REF_NAME" == refs/heads/dot/neon-proof-actor-audit-01 ]]
+          [[ "$INITIATOR_ID" =~ ^[1-9][0-9]*$ ]]
+          sender_id="$(jq -r '.sender.id // empty' "$GITHUB_EVENT_PATH")"
+          [[ "$sender_id" == "$INITIATOR_ID" ]]
+          if [[ "$INITIATOR_ID" == 368142780 || "$TRIGGERING_ACTOR" == yulikkosik ]]; then
+            echo 'reviewer_distinct=false (owner is workflow initiator)'
+          else
+            echo 'reviewer_distinct=true (separate initiator ID in this diagnostic)'
+          fi
+          echo 'No protected environment referenced; no secrets or Neon access.'
