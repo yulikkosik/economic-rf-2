@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 MAX_BYTES = 4096
-SHARED = {"run_id", "conclusion", "source_sha", "backend", "nonce_sha256", "receipt_sha256"}
+TARGET_IDS = ("neon_project_id", "neon_branch_id", "neon_database_id")
+SHARED = {"run_id", "conclusion", "source_sha", "backend", "nonce_sha256", "receipt_sha256"} | set(TARGET_IDS)
 REVIEWED_SOURCE = "6380ed8393bd31b981fa17051c931941bf249c5a"
 
 
@@ -32,7 +33,12 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def validate(writer, verifier):
+def validate(writer, verifier, expected_target):
+    require(type(expected_target) is dict and set(expected_target) == set(TARGET_IDS), "expected_target_schema")
+    for field in TARGET_IDS:
+        value = expected_target[field]
+        require(type(value) is str and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,127}", value),
+                "expected_target_format")
     require(type(writer) is dict and set(writer) == SHARED | {"role", "committed"}, "writer_schema")
     require(type(verifier) is dict and
             set(verifier) == SHARED | {"role", "denied_sqlstate", "rows_before", "rows_after",
@@ -41,6 +47,8 @@ def validate(writer, verifier):
     require(writer["conclusion"] == "success" and writer["committed"] is True, "writer_not_committed")
     require(verifier["conclusion"] == "success", "verifier_not_successful")
     for row in (writer, verifier):
+        for field in TARGET_IDS:
+            require(row[field] == expected_target[field], field + "_unexpected_target")
         for field, pattern in {
             "run_id": r"[1-9][0-9]{0,19}", "source_sha": r"[a-f0-9]{40}",
             "backend": r"[a-z0-9][a-z0-9_-]{0,63}", "nonce_sha256": r"[a-f0-9]{64}",
@@ -62,9 +70,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("writer")
     cli.add_argument("verifier")
+    cli.add_argument("--expected-target", required=True,
+                     help="Independent reviewed JSON: neon_project_id, neon_branch_id, neon_database_id")
     args = cli.parse_args()
     try:
-        validate(read(args.writer), read(args.verifier))
+        validate(read(args.writer), read(args.verifier), read(args.expected_target))
     except (OSError, ValueError, RecursionError):
         print('{"result":"denied","runtime_verified":false}', file=sys.stderr)
         return 2
