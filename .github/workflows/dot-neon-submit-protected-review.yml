@@ -1,0 +1,27 @@
+name: Submit protected review preflight
+on:
+  push:
+    branches: [dot/neon-proof-bot-dispatch-audit-01]
+    paths: [.github/workflows/dot-neon-submit-protected-review.yml]
+permissions: {}
+jobs:
+  request:
+    if: github.repository_id == '1493642304' && github.ref == 'refs/heads/dot/neon-proof-bot-dispatch-audit-01' && github.run_attempt == 1
+    permissions:
+      actions: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify exact scratch head and dispatch once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api='https://api.github.com/repos/yulikkosik/economic-rf-2'
+          head="$(curl --fail --silent --show-error --max-time 12 -H "Authorization: Bearer $GH_TOKEN" "$api/git/ref/heads/dot/neon-proof-run-01" | jq -er '.object.sha')"
+          [[ "$head" == '50fd0b23dd0e2a621f9820ec98092413d186925d' ]]
+          code="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' --request POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' --data '{"ref":"dot/neon-proof-run-01"}' "$api/actions/workflows/dot-core-native-readiness.yml/dispatches")"
+          printf 'dispatch_http=%s\n' "$code"
+          [[ "$code" == 204 || "$code" == 200 ]]
