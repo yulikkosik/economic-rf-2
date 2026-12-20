@@ -26,6 +26,7 @@ def bind_pair(gh, pins, checkouts, snippets, sidecars, digest_pins, target, used
             if (type(side) is not dict or type(snippet) is not bytes or not (0 < len(snippet) <= 4096)
                     or any(checkout[k] != job[v] for k,v in (
                            ("run_id","run_id"),("job_id","job_id"),("attempt","run_attempt")))
+                    or checkout["evidence_id"] != pins[role].get("evidence_id")
                     or side.get("run_id") != str(job["run_id"])
                     or side.get("source_sha") != checkout["checkout_sha"]):
                 return denied
