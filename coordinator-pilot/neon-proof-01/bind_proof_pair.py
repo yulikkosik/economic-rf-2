@@ -23,6 +23,9 @@ def bind_pair(gh, pins, checkouts, snippets, sidecars, digest_pins, target, used
         verifier_writer = None
         for role in ROLES:
             job, checkout, side, snippet = good[role], by_role[role], sidecars[role], snippets[role]
+            if (any(pins[role] is item for item in checkouts)
+                    or pins[role].get("role", role) != role):
+                return denied
             if (type(side) is not dict or type(snippet) is not bytes or not (0 < len(snippet) <= 4096)
                     or any(checkout[k] != job[v] for k,v in (
                            ("run_id","run_id"),("job_id","job_id"),("attempt","run_attempt")))
@@ -44,3 +47,34 @@ def bind_pair(gh, pins, checkouts, snippets, sidecars, digest_pins, target, used
         return denied
     used.update(draft)
     return {"accepted": True, "runtime_verified": False}
+
+
+def bind_registered_pair(gh, pins, checkouts, snippets, sidecars, digest_pins,
+                         target, used, *, trusted_ids):
+    """Caller supplies an independent, preverified (role, run, attempt, job) registry.
+    Never construct this registry from observations. No runtime attestation here.
+    """
+    denied = {"accepted": False, "runtime_verified": False}
+    if type(trusted_ids) is not dict or type(pins) is not dict or set(pins) != set(ROLES):
+        return denied
+    for entry in trusted_ids:
+        if (type(entry) is not tuple or len(entry) != 4 or entry[0] not in ROLES
+                or not all(type(n) is int and n > 0 for n in entry[1:])):
+            return denied
+    bound = {}
+    try:
+        jobs = verify_actions(gh)
+        for role in ROLES:
+            job = jobs[role]
+            key = (role, job["run_id"], job["run_attempt"], job["job_id"])
+            evidence = trusted_ids[key]
+            pin = pins[role]
+            if (not hex_exact(evidence, 64) or type(pin) is not dict
+                    or type(checkouts) not in (list, tuple)
+                    or any(pin is item for item in checkouts)
+                    or pin.get("evidence_id", evidence) != evidence):
+                return denied
+            bound[role] = dict(pin, evidence_id=evidence)
+    except (TypeError, ValueError, KeyError, AttributeError, OverflowError, RecursionError):
+        return denied
+    return bind_pair(gh, bound, checkouts, snippets, sidecars, digest_pins, target, used)
