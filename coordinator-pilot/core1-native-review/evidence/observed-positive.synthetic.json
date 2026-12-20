@@ -1,0 +1,146 @@
+{
+  "checkout": [
+    {
+      "attempt": 1,
+      "checkout_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "evidence_id": "e710ead6632a9678a85d3bc0ad883ccff1daf32ebb6adcc550bbb017da912042",
+      "file_bytes_b64": "Y3VyYXRlZCBzeW50aGV0aWMgZmlsZQ==",
+      "job_id": 50,
+      "path": "coordinator-pilot/neon-proof-01/probe.py",
+      "role": "writer",
+      "run_id": 10
+    },
+    {
+      "attempt": 1,
+      "checkout_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "evidence_id": "a60cca14c4e0470ec75aed7984fd0ad18c58128874c69f0751c58d3887a38bc7",
+      "file_bytes_b64": "Y3VyYXRlZCBzeW50aGV0aWMgZmlsZQ==",
+      "job_id": 51,
+      "path": "coordinator-pilot/neon-proof-01/probe.py",
+      "role": "verifier",
+      "run_id": 11
+    }
+  ],
+  "github": {
+    "verifier": {
+      "attempt_job_source": {
+        "repository": "yulikkosik/economic-rf-2",
+        "run_attempt": 1,
+        "run_id": 11
+      },
+      "job": {
+        "conclusion": "success",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "id": 51,
+        "name": "verifier",
+        "run_id": 11,
+        "run_url": "https://api.github.com/repos/yulikkosik/economic-rf-2/actions/runs/11",
+        "status": "completed"
+      },
+      "run": {
+        "conclusion": "success",
+        "event": "push",
+        "head_branch": "dot/neon-proof-run-01",
+        "head_repository": "yulikkosik/economic-rf-2",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "id": 11,
+        "path": ".github/workflows/neon-proof-verifier-01.yml",
+        "repository": "yulikkosik/economic-rf-2",
+        "run_attempt": 1,
+        "status": "completed"
+      }
+    },
+    "writer": {
+      "attempt_job_source": {
+        "repository": "yulikkosik/economic-rf-2",
+        "run_attempt": 1,
+        "run_id": 10
+      },
+      "job": {
+        "conclusion": "success",
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "id": 50,
+        "name": "writer",
+        "run_id": 10,
+        "run_url": "https://api.github.com/repos/yulikkosik/economic-rf-2/actions/runs/10",
+        "status": "completed"
+      },
+      "run": {
+        "conclusion": "success",
+        "event": "push",
+        "head_branch": "dot/neon-proof-run-01",
+        "head_repository": "yulikkosik/economic-rf-2",
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "id": 10,
+        "path": ".github/workflows/neon-proof-writer-01.yml",
+        "repository": "yulikkosik/economic-rf-2",
+        "run_attempt": 1,
+        "status": "completed"
+      }
+    }
+  },
+  "native_witnesses": {
+    "verifier": {
+      "attempt": 1,
+      "current_user": "neon_proof_verifier",
+      "excerpt_sha256": "682d295c8e42b22b25a3c6c52d7690208a4eda90df6fff056e5742c3d6864f53",
+      "job_id": 51,
+      "kind": "native_db_probe",
+      "nonce_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "probe_rows_after": 0,
+      "probe_rows_before": 0,
+      "read_write": true,
+      "receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "role": "verifier",
+      "rollback_observed": true,
+      "rows_after": 1,
+      "rows_before": 1,
+      "run_id": 11,
+      "session_user": "neon_proof_verifier",
+      "sqlstate": "42501"
+    },
+    "writer": {
+      "attempt": 1,
+      "committed": true,
+      "current_user": "neon_proof_writer",
+      "excerpt_sha256": "6f35157366b055ea617810437dd3e4cf895e5ca83142674f8d8d6775477807d8",
+      "job_id": 50,
+      "kind": "native_db_probe",
+      "nonce_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "role": "writer",
+      "run_id": 10,
+      "session_user": "neon_proof_writer"
+    }
+  },
+  "sidecars": {
+    "verifier": {
+      "backend": "fixture",
+      "conclusion": "success",
+      "neon_branch_id": "test-target",
+      "neon_database_id": "test-target",
+      "neon_project_id": "test-target",
+      "role": "neon_proof_verifier",
+      "run_id": "11",
+      "source_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "step_excerpt_sha256": "682d295c8e42b22b25a3c6c52d7690208a4eda90df6fff056e5742c3d6864f53"
+    },
+    "writer": {
+      "backend": "fixture",
+      "conclusion": "success",
+      "neon_branch_id": "test-target",
+      "neon_database_id": "test-target",
+      "neon_project_id": "test-target",
+      "role": "neon_proof_writer",
+      "run_id": "10",
+      "source_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "step_excerpt_sha256": "6f35157366b055ea617810437dd3e4cf895e5ca83142674f8d8d6775477807d8"
+    }
+  },
+  "snippets": {
+    "verifier": "{\"probe\": \"NEON-PROOF-01\", \"role\": \"neon_proof_verifier\", \"nonce_sha256\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"receipt_sha256\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"rows_before\": 1, \"rows_after\": 1, \"probe_rows_before\": 0, \"probe_rows_after\": 0, \"denied_sqlstate\": \"42501\"}\nIndependent verifier run=11; approved writer control run=10\n",
+    "writer": "{\"probe\": \"NEON-PROOF-01\", \"role\": \"neon_proof_writer\", \"nonce_sha256\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"receipt_sha256\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"committed\": true}\nWriter control run=10\n"
+  }
+}

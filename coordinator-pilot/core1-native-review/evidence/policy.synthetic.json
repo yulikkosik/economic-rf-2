@@ -1,0 +1,52 @@
+{
+  "checkout_pins": {
+    "verifier": {
+      "attempt": 1,
+      "checkout_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "evidence_id": "a60cca14c4e0470ec75aed7984fd0ad18c58128874c69f0751c58d3887a38bc7",
+      "file_sha256": "024b9fe3443985c18c2cbbd5afd6e129cfb8f4fd0392e425444f24d346fe69ac",
+      "job_id": 51,
+      "path": "coordinator-pilot/neon-proof-01/probe.py",
+      "role": "verifier",
+      "run_id": 11
+    },
+    "writer": {
+      "attempt": 1,
+      "checkout_sha": "6380ed8393bd31b981fa17051c931941bf249c5a",
+      "evidence_id": "e710ead6632a9678a85d3bc0ad883ccff1daf32ebb6adcc550bbb017da912042",
+      "file_sha256": "024b9fe3443985c18c2cbbd5afd6e129cfb8f4fd0392e425444f24d346fe69ac",
+      "job_id": 50,
+      "path": "coordinator-pilot/neon-proof-01/probe.py",
+      "role": "writer",
+      "run_id": 10
+    }
+  },
+  "current": {
+    "nonce_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "receipt_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "excerpt_pins": {
+    "verifier": "682d295c8e42b22b25a3c6c52d7690208a4eda90df6fff056e5742c3d6864f53",
+    "writer": "6f35157366b055ea617810437dd3e4cf895e5ca83142674f8d8d6775477807d8"
+  },
+  "github": {
+    "verifier": {
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "job_id": 51,
+      "run_attempt": 1,
+      "run_id": 11
+    },
+    "writer": {
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "job_id": 50,
+      "run_attempt": 1,
+      "run_id": 10
+    }
+  },
+  "target": {
+    "neon_branch_id": "test-target",
+    "neon_database_id": "test-target",
+    "neon_project_id": "test-target"
+  }
+}

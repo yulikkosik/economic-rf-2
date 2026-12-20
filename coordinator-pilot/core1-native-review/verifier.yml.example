@@ -1,0 +1,107 @@
+# Inert draft: do not install before protected environment and approved exact SHA checks.
+name: Neon isolated receipt proof verifier 01
+'on':
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verifier:
+    if: github.repository_id == '1493642304' && github.ref == 'refs/heads/dot/neon-proof-run-01' && github.actor == 'github-actions[bot]' && github.actor_id == '41898282' && github.triggering_actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && github.workflow_sha == github.sha
+    environment: neon-proof-verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      PROOF_NONCE: ${{ vars.NEON_PROOF_NONCE }}
+      PROOF_ENVIRONMENT_TAG: ${{ vars.NEON_PROOF_ENVIRONMENT_TAG }}
+      EXPECTED_WORKFLOW_SHA: ${{ vars.NEON_PROOF_EXPECTED_WORKFLOW_SHA }}
+      EXPECTED_RECEIPT_HASH: ${{ vars.NEON_PROOF_EXPECTED_RECEIPT_HASH }}
+      WRITER_RUN_ID: ${{ vars.NEON_PROOF_WRITER_RUN_ID }}
+      APPROVED_WRITER_WORKFLOW_SHA: ${{ vars.NEON_PROOF_WRITER_WORKFLOW_SHA }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6380ed8393bd31b981fa17051c931941bf249c5a
+          persist-credentials: false
+      - name: Check exact reviewed source and protected environment controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_WORKFLOW_SHA" =~ ^[a-f0-9]{40}$ && "$EXPECTED_WORKFLOW_SHA" == "$GITHUB_WORKFLOW_SHA" && "$GITHUB_WORKFLOW_SHA" == "$GITHUB_SHA" ]]
+          command -v psql >/dev/null
+          [[ "$(git rev-parse HEAD)" == 6380ed8393bd31b981fa17051c931941bf249c5a ]]
+          [[ "$PROOF_ENVIRONMENT_TAG" == neon-proof-verifier-reviewed-01 ]]
+          [[ "$PROOF_NONCE" =~ ^[a-f0-9]{32}$ && "$PROOF_NONCE" != 00000000000000000000000000000000 ]]
+          [[ "$EXPECTED_RECEIPT_HASH" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$WRITER_RUN_ID" =~ ^[1-9][0-9]+$ && "$WRITER_RUN_ID" != "$GITHUB_RUN_ID" ]]
+          [[ "$APPROVED_WRITER_WORKFLOW_SHA" =~ ^[a-f0-9]{40}$ && "$APPROVED_WRITER_WORKFLOW_SHA" != "$GITHUB_WORKFLOW_SHA" ]]
+      - name: Verify completed writer run in GitHub
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY_GATE'
+          import json
+          import os
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          base = 'https://api.github.com/repos/yulikkosik/economic-rf-2/actions/runs/'
+          run_id = os.environ['WRITER_RUN_ID']
+          sha = os.environ['APPROVED_WRITER_WORKFLOW_SHA']
+          opener = build_opener(NoRedirect())
+          def read(path):
+              req = Request(base + path, headers={
+                  'Authorization': 'Bearer ' + os.environ['GH_READ_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2026-03-10'})
+              with opener.open(req, timeout=8) as response:
+                  raw = response.read(131073)
+              if len(raw) > 131072:
+                  raise ValueError()
+              return json.loads(raw)
+          def yes(ok):
+              if not ok:
+                  raise ValueError()
+          try:
+              run = read(run_id)
+              expected = {
+                  'id': int(run_id), 'head_sha': sha, 'head_branch': 'dot/neon-proof-run-01',
+                  'path': '.github/workflows/dot-core-native-readiness.yml',
+                  'event': 'workflow_dispatch', 'run_attempt': 1, 'status': 'completed',
+                  'conclusion': 'success',
+              }
+              yes(all(run.get(k) == v for k, v in expected.items()))
+              for key in ('repository', 'head_repository'):
+                  yes(run[key]['id'] == 1493642304)
+              for key in ('actor', 'triggering_actor'):
+                  yes(run[key]['id'] == 41898282 and run[key]['login'] == 'github-actions[bot]')
+              jobs = read(run_id + '/attempts/1/jobs?per_page=2')
+              yes(jobs['total_count'] == len(jobs['jobs']) == 1)
+              job, = jobs['jobs']
+              yes(job['name'] == 'writer' and job['run_id'] == int(run_id) and
+                  job['head_sha'] == sha and job['conclusion'] == 'success')
+              yes(any(s['name'] == 'Commit one isolated Neon receipt' and
+                      s['conclusion'] == 'success' for s in job['steps']))
+          except (OSError, ValueError, KeyError, TypeError, AttributeError):
+              raise SystemExit('Writer provenance not verified; no verifier DB connection opened.')
+          print('Approved writer run and job passed metadata checks.')
+          PY_GATE
+      - name: Read direct Neon receipt and prove INSERT denied
+        shell: bash
+        env:
+          NEON_PROOF_HOST: ${{ secrets.NEON_PROOF_HOST }}
+          NEON_PROOF_DB: ${{ secrets.NEON_PROOF_DB }}
+          NEON_PROOF_PASSWORD: ${{ secrets.NEON_PROOF_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${NEON_PROOF_HOST:-}" || -z "${NEON_PROOF_DB:-}" || -z "${NEON_PROOF_PASSWORD:-}" ]]; then
+            printf '%s\n' 'Missing a required protected Neon setting; proof not started.' >&2
+            exit 1
+          fi
+          python3 -I -B coordinator-pilot/neon-proof-01/probe.py verifier --nonce "$PROOF_NONCE" --expected-receipt-hash "$EXPECTED_RECEIPT_HASH"
+          printf 'Independent verifier run=%s; approved writer control run=%s\n' "$GITHUB_RUN_ID" "$WRITER_RUN_ID"
