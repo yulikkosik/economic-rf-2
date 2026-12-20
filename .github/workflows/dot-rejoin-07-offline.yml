@@ -1,0 +1,19 @@
+name: Dot REJOIN 07 offline checkout evidence
+on:
+  push:
+    branches: [dot/rejoin-07-distinct-checkout]
+    paths: [.github/workflows/dot-rejoin-07-offline.yml]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c968a7e7b38a37aea199a9ee4e742813e79a4b36
+          persist-credentials: false
+      - name: Check offline suite pinned to the reviewed candidate
+        working-directory: coordinator-pilot/neon-proof-01
+        run: python3 -E -B test_checkout_evidence.py
