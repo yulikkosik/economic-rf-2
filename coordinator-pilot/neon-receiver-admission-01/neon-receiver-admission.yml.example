@@ -1,0 +1,74 @@
+name: Neon receiver admission fixture 01
+'on':
+  workflow_dispatch:
+    inputs:
+      task_id:
+        required: true
+        type: string
+      task_sha256:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  check-historical-fixture:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4e84613532e5db321d7935cb9edca50432b44a1f
+          persist-credentials: false
+      - name: Verify fixture binding only (no authorization or launch)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 4e84613532e5db321d7935cb9edca50432b44a1f
+          python3 -I -B - <<'PY'
+          import json, os, subprocess, sys
+
+          def unique(pairs):
+              result = {}
+              for key, value in pairs:
+                  if key in result:
+                      raise ValueError('duplicate event key')
+                  result[key] = value
+              return result
+
+          try:
+              if (os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_REF'),
+                  os.environ.get('GITHUB_EVENT_NAME')) != (
+                      'yulikkosik/economic-rf-2', 'refs/heads/main', 'workflow_dispatch'):
+                  raise ValueError('wrong event context')
+              with open(os.environ['GITHUB_EVENT_PATH'], 'rb') as stream:
+                  event = stream.read(65537)
+              if len(event) > 65536:
+                  raise ValueError('event too large')
+              data = json.loads(event.decode('utf-8'), object_pairs_hook=unique)['inputs']
+              if type(data) is not dict or set(data) != {'task_id', 'task_sha256'}:
+                  raise ValueError('unexpected inputs')
+              if any(type(value) is not str or len(value) > 64 for value in data.values()):
+                  raise ValueError('invalid input value')
+              raw = json.dumps(data, sort_keys=True, separators=(',', ':')).encode()
+              fixture = b'{"task_id":"DOT-ENGIE-ROLE-SMOKE-02","task_sha256":"0383dec2d446cbf3fab0d0765a83ddfc20c0cdf1d73cd2994abd16f14e7d42e9"}\n'
+              pin = '19ac0873171abc9892c7693543de007f66714af8cc0df45a64ab8ce619fb4ab0'
+              fd = os.memfd_create('historical-fixture')
+              try:
+                  os.write(fd, fixture)
+                  os.lseek(fd, 0, os.SEEK_SET)
+                  child = subprocess.run([
+                      sys.executable, '-I', '-B',
+                      'coordinator-pilot/neon-receiver-admission-01/receiver_admission.py',
+                      f'/proc/self/fd/{fd}', pin,
+                  ], input=raw, capture_output=True, pass_fds=(fd,), timeout=5)
+              finally:
+                  os.close(fd)
+              expected = {'result': 'fixture_binding_only', 'identity_verified': False,
+                          'durable_claim': False, 'launch_authorized': False}
+              if child.returncode or child.stderr or json.loads(child.stdout) != expected:
+                  raise ValueError('fixture not verified')
+          except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.SubprocessError):
+              sys.exit('DENIED: isolated receiver fixture binding')
+          print('PASS historical fixture binding only; identity_verified=false durable_claim=false launch_authorized=false')
+          PY
