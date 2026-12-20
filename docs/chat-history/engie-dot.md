@@ -978,3 +978,6 @@ CORE point 1 at 23:05 Kyiv: independent Neon connector sessions to same existing
 
 ### CORE-POINT-1 · 23:33 Київ · обидва середовища GitHub налаштовані
 Власник увійшов у браузері Дот. Я прочитала збережений neon-proof-writer та створила neon-proof-verifier. Для обох перевірено: Required reviewers `yulikkosik`, Prevent self-review enabled, admin bypass disabled, рівно одна дозволена гілка `dot/neon-proof-run-01`, 0 тегів; verifier відобразив підтвердження збереження правила. Обидва без секретів, жодного rollout. Залишилось забезпечити дозволеного ініціатора, відмінного від рецензента (поточний connector запускає як власник), і два захищено внесені різні облікові доступи Neon. Лише після цього один writer і один окремий verifier, без main або робочих даних. Налаштування середовищ не є двома запусками.
+
+### DOT-REJOIN-09 — прийнято
+23:42 Київ, PR #63 comment `7895104929`, delivery `35d35750-fcbe-11f1-81cb-3976d9c60cea`; погоджена черга `ce54f718b10edab7f74b10f0909e04f1cd169ace`. Лише синтетичний локальний модуль звірки схвалень; Runtime/дозволи/секрети не чіпаю.
