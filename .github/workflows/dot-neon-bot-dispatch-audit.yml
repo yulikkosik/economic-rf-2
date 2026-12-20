@@ -1,0 +1,26 @@
+name: Core proof bot dispatch audit
+on:
+  push:
+    branches: [dot/neon-proof-bot-dispatch-audit-01]
+    paths: [.github/workflows/dot-neon-bot-dispatch-audit.yml]
+permissions: {}
+jobs:
+  dispatch:
+    if: github.repository_id == '1493642304' && github.ref == 'refs/heads/dot/neon-proof-bot-dispatch-audit-01' && github.run_attempt == 1
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Submit only the one fixed scratch workflow
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          result="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' --request POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' \
+            --data '{"ref":"dot/neon-proof-bot-dispatch-audit-01"}' \
+            'https://api.github.com/repos/yulikkosik/economic-rf-2/actions/workflows/dot-core-native-readiness.yml/dispatches')"
+          printf 'dispatch_http=%s\n' "$result"
+          [[ "$result" == 204 || "$result" == 200 ]]
