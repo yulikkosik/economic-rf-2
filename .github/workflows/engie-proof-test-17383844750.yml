@@ -1,0 +1,36 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-proof-test-17383844750.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 884d3ad27edd017bc8c8ba96a137f653ed8c74a3
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-types-884d3ad2
+          run-id: 50673098840
+          github-token: ${{ github.token }}
+          path: incoming
+      - run: |
+          cp incoming/candidate/test_types.py candidate/
+          cd candidate
+          python3 -I -B test_proof_metadata.py
+          diff -u test_adapt_probe_evidence.py test_types.py || true
+          python3 -I -B test_types.py | tee /tmp/results
+          grep '^PASS 19 probe' /tmp/results
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-types-results
+          path: /tmp/results
