@@ -21,6 +21,7 @@ def verify_pair(expected, observations, used):
     if type(used) is not set:
         return denied
     roles, keys, evidence_ids = set(), set(), set()
+    run_ids, job_ids = set(), set()
     for e in observations:
         if type(e) is not dict or type(e.get("role")) is not str:
             return denied
@@ -33,7 +34,9 @@ def verify_pair(expected, observations, used):
         fields = ("run_id", "attempt", "job_id")
         key = tuple(e.get(f) for f in fields)
         want = tuple(pin.get(f) for f in fields)
-        if not all(positive(x) for x in (*key, *want)) or key != want or key in keys or ("job", *key) in used:
+        if (not all(positive(x) for x in (*key, *want)) or key != want
+                or key[1] != 1 or want[1] != 1
+                or key[0] in run_ids or key[2] in job_ids or ("job", *key) in used):
             return denied
         evidence = e.get("evidence_id")
         if not hex_exact(evidence, 64) or evidence in evidence_ids or ("evidence", evidence) in used:
@@ -47,6 +50,8 @@ def verify_pair(expected, observations, used):
                 or not raw or len(raw) > 1048576 or sha256(raw).hexdigest() != digest):
             return denied
         roles.add(role)
+        run_ids.add(key[0])
+        job_ids.add(key[2])
         keys.add(key)
         evidence_ids.add(evidence)
     used.update(("job", *k) for k in keys)
