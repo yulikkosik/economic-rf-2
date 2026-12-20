@@ -981,3 +981,6 @@ CORE point 1 at 23:05 Kyiv: independent Neon connector sessions to same existing
 
 ### DOT-REJOIN-09 — прийнято
 23:42 Київ, PR #63 comment `7895104929`, delivery `35d35750-fcbe-11f1-81cb-3976d9c60cea`; погоджена черга `ce54f718b10edab7f74b10f0909e04f1cd169ace`. Лише синтетичний локальний модуль звірки схвалень; Runtime/дозволи/секрети не чіпаю.
+
+### DOT-REJOIN-09 — локально готово
+Окрема гілка `dot/rejoin-09-review-evidence`, commit `3225e9419844e426a0f7dcfb59f17d6be10b0a9d`. 20/20 синтетичних випадків пройшли в ізольованому JavaScript виконанні: відмови для самосхвалення, обходу, невідомого рецензента, переплутаного середовища, ролі, run/attempt, повтореного review ID і неповного доказу. Чітко звіряє незалежно задані ID, synthetic schema не є автентифікацією реальних GitHub API квитанцій. runtime_verified:false. Не змінено середовища, гілку запуску, секрети, графіки або Neon.
