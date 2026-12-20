@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {canonicalSlot, inspectDelivery, readPriorEngie} from "./neon_slot_adapter.mjs";
+const s="2026-12-20T22:10:00", e={projectId:"test",branchId:"test",functionSlug:"engiewake63",path:"/",triggerId:"trigger-00000000-0000-0000-0000-000000000001",triggerName:"engie-wake63-10m",repositoryId:1,pr:63,authorId:2};
+const body={version:1, invocation_id:"abc", trigger:{type:"schedule",id:e.triggerId,name:e.triggerName},data:{scheduled_at:s+"Z"}};
+const arg={hostBoundary:"verified_neon_context",header:"abc",body,scope:e,expected:e};
+for(const x of [s+"Z",s+".000Z"]) assert.equal(canonicalSlot(x),s+".000Z");
+for(const x of [s+"Z\n",s+".100Z","2026-02-30T10:00:00Z","2026-12-20T22:11:00Z","2026-12-20T22:10:00+00:00","2026-12-20T22:10:01Z"]) assert.equal(canonicalSlot(x),null);
+const valid=inspectDelivery(arg);
+assert.equal(valid.scheduledAt,s+".000Z");
+assert.equal(valid.launchAuthorized,false);
+for(const a of [{...arg,hostBoundary:"local"},{...arg,header:"abc,abc"},{...arg,header:"xyz"},{...arg,scope:{...e,path:"/other"}},{...arg,body:{...body,trigger:{...body.trigger,name:"another"}}}]) assert.equal(inspectDelivery(a).kind,"hold");
+const m={...e,event:"created",topLevel:true};
+assert.equal(readPriorEngie("ENGIE-WAKE NEON63 "+s+"Z",m,e),s+".000Z");
+for(const t of ["DOT-WAKE NEON63 "+s+"Z","ENGIE-WAKE NEON63 "+s+"Z\n", "ENGIE-WAKE NEON63 "+s+"Z later"]) assert.equal(readPriorEngie(t,m,e),null);
+assert.equal(readPriorEngie("ENGIE-WAKE NEON63 "+s+"Z",{...m,authorId:50},e),null);
+assert.equal(readPriorEngie("ENGIE-WAKE NEON63 "+s+"Z",{event:"created",topLevel:true}),null);
+console.log("21 offline adapter assertions passed");
