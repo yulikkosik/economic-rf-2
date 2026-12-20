@@ -966,3 +966,6 @@ CORE point 1 at 23:05 Kyiv: independent Neon connector sessions to same existing
 
 ### DOT-REJOIN-07 — локальний результат
 Виправлення `c968a7e7b38a37aea199a9ee4e742813e79a4b36`: окрема пара run_id і job_id, attempt строго ціле 1, відмова не змінює used. 36/36 локально, proof_bridge.py не змінено, runtime_verified:false. Перевірка GitHub Actions без Neon-ключів на ізольованій гілці, commit `8632819b64955cb0e0307141a1bb40bdef2b0fdd`; нових виробничих підключень чи зовнішніх записів не запускали. Захищені writer/verifier середовища залишаються непідтвердженими.
+
+### DOT-REJOIN-08 — прийнято
+23:21 Київ, PR #63 `7894789580`, delivery `4ad1840e-fcbb-11f1-9573-d6ee72ce1845`; погоджена черга `f2a420caad3cf474d799a78d06f44699cb99ae8c`. Лише зв’язок синтетичних доказів на окремій гілці, без промислового виконання.
