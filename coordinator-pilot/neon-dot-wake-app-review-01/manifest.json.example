@@ -1,0 +1,16 @@
+{
+  "name": "dot-wake-dedicated-review-placeholder",
+  "url": "https://dot-wake-review.invalid/",
+  "description": "Review-only template for a dedicated DOT-WAKE notifier. No active webhook.",
+  "public": false,
+  "hook_attributes": {
+    "url": "https://dot-wake-review.invalid/webhook-disabled",
+    "active": false
+  },
+  "default_events": [],
+  "default_permissions": {
+    "pull_requests": "write"
+  },
+  "request_oauth_on_install": false,
+  "setup_on_update": false
+}
