@@ -1,0 +1,17 @@
+{
+  "status": "unprovisioned_review_only",
+  "enabled": false,
+  "expected_repository": "yulikkosik/economic-rf-2",
+  "expected_repository_id": null,
+  "expected_pull_request_number": 63,
+  "expected_installation_repository_selection": "selected",
+  "expected_app_id": null,
+  "expected_installation_id": null,
+  "expected_bot_actor_id": null,
+  "service": {
+    "origin": "https://api.github.com",
+    "method": "POST",
+    "path": "/repos/yulikkosik/economic-rf-2/issues/63/comments",
+    "marker_prefix": "DOT-WAKE "
+  }
+}
