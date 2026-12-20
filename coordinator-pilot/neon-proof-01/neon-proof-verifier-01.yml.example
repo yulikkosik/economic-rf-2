@@ -34,10 +34,14 @@ jobs:
       - name: Read direct Neon receipt and prove INSERT denied
         shell: bash
         env:
-          NEON_PROOF_HOST: ${{ vars.NEON_PROOF_HOST }}
-          NEON_PROOF_DB: ${{ vars.NEON_PROOF_DB }}
+          NEON_PROOF_HOST: ${{ secrets.NEON_PROOF_HOST }}
+          NEON_PROOF_DB: ${{ secrets.NEON_PROOF_DB }}
           NEON_PROOF_PASSWORD: ${{ secrets.NEON_PROOF_PASSWORD }}
         run: |
           set -euo pipefail
+          if [[ -z "${NEON_PROOF_HOST:-}" || -z "${NEON_PROOF_DB:-}" || -z "${NEON_PROOF_PASSWORD:-}" ]]; then
+            printf '%s\n' 'Missing a required protected Neon setting; proof not started.' >&2
+            exit 1
+          fi
           python3 -I -B coordinator-pilot/neon-proof-01/probe.py verifier --nonce "$PROOF_NONCE" --expected-receipt-hash "$EXPECTED_RECEIPT_HASH"
           printf 'Independent verifier run=%s; approved writer control run=%s\n' "$GITHUB_RUN_ID" "$WRITER_RUN_ID"
