@@ -1,0 +1,67 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-bridge-test-50677320939.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - run: |
+          cp incoming/candidate/proof_bridge.py candidate/
+          cd candidate
+          sed '/^cases = /,$d' test_actions_metadata.py > fixtures.py
+          python3 -B - <<'PY' | tee /tmp/results
+          from fixtures import expected,shape
+          from proof_bridge import verify
+          from checkout_evidence import PATH
+          from hashlib import sha256
+          from copy import deepcopy
+          raw=b"test"
+          pins={r:dict(checkout_sha="c"*40,path=PATH,file_sha256=sha256(raw).hexdigest()) for r in expected}
+          def check(mode):
+              e=deepcopy(expected)
+              p=deepcopy(pins)
+              if mode=="run": e["writer"]["run_id"]=10002
+              if mode=="job": e["writer"]["job_id"]=20002
+              doc=dict(expected=e,github={r:shape(r,v) for r,v in e.items()})
+              obs=[dict(role=r,run_id=v["run_id"],attempt=1,job_id=v["job_id"],checkout_sha="c"*40,path=PATH,file_bytes=raw,evidence_id=str(i)*64) for i,(r,v) in enumerate(e.items(),1)]
+              if mode=="pin": p["writer"]["job_id"]=20001
+              if mode=="bytes": obs[1]["file_bytes"]=b"wrong"
+              if mode=="head": obs[0]["head_sha"]=obs[0].pop("checkout_sha")
+              if mode=="attempt": obs[0]["attempt"]=2
+              if mode=="missing": doc=None
+              if mode=="bool": obs[0]["attempt"]=True
+              if mode=="swap": obs.reverse()
+              used=set()
+              ok=mode in ("valid","swap","repeat")
+              if mode=="repeat":
+                  assert verify(doc,p,obs,used)["accepted"] is True
+                  ok=False
+              before=used.copy()
+              assert verify(doc,p,obs,used)==dict(accepted=ok,runtime_verified=False),mode
+              assert (used!=before)==ok,mode
+              print("PASS",mode)
+          for m in "valid swap repeat run job pin bytes head attempt missing bool".split(): check(m)
+          print("PASS 11 integrated checks")
+          PY
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridge-results
+          path: /tmp/results
