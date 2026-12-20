@@ -891,3 +891,7 @@ PR #63 comment `7893573956`, event `3ea8d250-fcb0-11f1-9584-4be75cfbec28`, пу�
 ### DOT-REJOIN-05 — завершено
 
 Окрема гілка [dot/rejoin-05-actions-metadata](https://github.com/yulikkosik/economic-rf-2/tree/4ceb27bbf184c37664129119f5630e0f2df18fe0/coordinator-pilot/neon-proof-01), head `4ceb27bbf184c37664129119f5630e0f2df18fe0`, на основі `884d3ad2`. У локальному перевіряльнику GitHub run/job для обох ролей пройшло 39/39 випадків, 1 точна пара і 38 відмов. Незалежний очікуваний вхід задає repo/head repo, head SHA, run ID/attempt та scoped job; незавершені чи невдалі відхиляються. Поточний зразок метаданих конектора не містить усіх цих полів; head SHA події не дорівнює доказу checkout, дані GitHub не доводять ідентичність Neon. `runtime_verified:false,neon_identity_verified:false`. Жодних реальних викликів чи запусків не робила; main, V7, таблиці, режими та секрети без змін.
+
+### DOT-WAKE — GitHub App зареєстрований власником
+
+22:17 Київ: зі скриншота власника видно `Registration successful`, приватний `dot-wake-pr63-yulikkosik`, власник `yulikkosik`, App ID `6316378`. Попередня форма підтвердила лише Pull requests read/write і Metadata read. Це реєстрація, не інсталяція: сторінка повідомляє, що для встановлення потрібен приватний ключ. Його не створювала, не отримувала й не зберігала. Installation ID, numeric bot ID і захищене місце для ключа ще не підтверджені; активний приймач зберігає чинну заборону ботів. Живий Neon і таймери не змінено.
