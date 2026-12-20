@@ -1,0 +1,99 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-crash-test-50679375463.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-replay-17386228157
+          run-id: 50678346315
+          github-token: ${{ github.token }}
+          path: replay
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-crash-17387491027
+          run-id: 50679375463
+          github-token: ${{ github.token }}
+          path: hook
+      - run: |
+          cp hook/candidate/crash_hook.py candidate/
+          cp replay/candidate/proof_replay.py candidate/
+          cp incoming/candidate/proof_bridge.py candidate/
+          cd candidate
+          sed '/^cases = /,$d' test_actions_metadata.py > fixtures.py
+          python3 -B - <<'PY' | tee /tmp/results
+          from fixtures import expected,shape
+          from proof_replay import verify_once
+          from checkout_evidence import PATH
+          from hashlib import sha256
+          from copy import deepcopy
+          raw=b"test"
+          pins={r:dict(checkout_sha="c"*40,path=PATH,file_sha256=sha256(raw).hexdigest()) for r in expected}
+          import multiprocessing as mp, tempfile
+          db=tempfile.mkdtemp()+"/ledger.db"
+          def attempt(args):
+              ids,jobs,receipts,invalid=args
+              e=deepcopy(expected)
+              obs=[]
+              for i,(role,v) in enumerate(e.items()):
+                  v.update(run_id=ids[i],job_id=jobs[i])
+                  obs.append(dict(role=role,run_id=ids[i],attempt=1,job_id=jobs[i],checkout_sha="c"*40,path=PATH,file_bytes=raw,evidence_id=f"{receipts[i]:064x}"))
+              if invalid: obs[1]["file_bytes"]=b"bad"
+              doc=dict(expected=e,github={r:shape(r,v) for r,v in e.items()})
+              result=verify_once(db,doc,pins,obs)
+              assert result["runtime_verified"] is False and type(result["accepted"]) is bool
+              return result["accepted"]
+          pair=((11,12),(21,22),(31,32),False)
+          ctx=mp.get_context("fork")
+          import sqlite3,os
+          def crash():
+              import crash_hook
+              crash_hook.install()
+              attempt(pair)
+          def committed():
+              if attempt(pair): os._exit(78)
+          def child(target,code):
+              p=ctx.Process(target=target)
+              p.start()
+              p.join(15)
+              if p.is_alive(): p.kill(); p.join()
+              assert p.exitcode==code,p.exitcode
+          old=((15,16),(25,26),(35,36),False)
+          assert attempt(old)
+          child(crash,77)
+          print("PASS child interrupted before commit")
+          with sqlite3.connect(db) as c:
+              assert c.execute("pragma integrity_check").fetchall()==[("ok",)]
+          assert not attempt(old)
+          print("PASS integrity and earlier pair retained")
+          child(committed,78)
+          print("PASS interrupted pair recovered")
+          assert not attempt(pair)
+          print("PASS committed pair denied after abrupt exit")
+          for db in [":memory:",""]:
+              print("PROBE ephemeral",repr(db),attempt(pair),attempt(pair))
+          PY
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-crash-tests
+          path: /tmp/results
