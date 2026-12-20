@@ -1,0 +1,19 @@
+period,basis,indicator,source,article_date,earlier_bn,rounding_step_bn,october_edition_bn,delta_bn,comparison,article_url
+2025-03,ytd,balance,ng0,2025-06-16,-2200,100,-1959.976,240.024,розбіжність,https://novayagazeta.ru/articles/2025/06/16/gotov-dengi-letom
+2025-04,ytd,spending,ng1,2025-06-04,15500,100,15210.253,-289.747,розбіжність,https://novayagazeta.ru/articles/2025/06/04/napravo-poidesh-poteriaesh-a-nalevo-idti-nelzia
+2025-04,ytd,balance,ng1,2025-06-04,-3200,100,-2930.780,269.220,розбіжність,https://novayagazeta.ru/articles/2025/06/04/napravo-poidesh-poteriaesh-a-nalevo-idti-nelzia
+2025-07,ytd,spending,ng2,2025-08-18,25200,100,24949.170,-250.830,розбіжність,https://novayagazeta.ru/articles/2025/08/18/defitsit-biudzheta-infliatsiia-chetyrekhdnevka-tsifro-kartochnaia-sistema
+2025-07,ytd,balance,ng2,2025-08-18,-4900,100,-4621.593,278.407,розбіжність,https://novayagazeta.ru/articles/2025/08/18/defitsit-biudzheta-infliatsiia-chetyrekhdnevka-tsifro-kartochnaia-sistema
+2025-07,month,balance,ng2,2025-08-18,-1186,1,-1235.040,-49.040,розбіжність,https://novayagazeta.ru/articles/2025/08/18/defitsit-biudzheta-infliatsiia-chetyrekhdnevka-tsifro-kartochnaia-sistema
+2025-08,ytd,revenue,ng3,2025-09-11,23727,1,23739.490,12.490,розбіжність,https://novayagazeta.ru/articles/2025/09/11/skinutsia-na-trillion
+2025-08,ytd,spending,ng3,2025-09-11,27920,1,27659.819,-260.181,розбіжність,https://novayagazeta.ru/articles/2025/09/11/skinutsia-na-trillion
+2025-08,ytd,balance,ng3,2025-09-11,-4193,1,-3920.328,272.672,розбіжність,https://novayagazeta.ru/articles/2025/09/11/skinutsia-na-trillion
+2025-12,ytd,revenue,ng4,2026-01-21,37284,1,37283.772,-0.228,у межах округлення,https://novayagazeta.ru/articles/2026/01/21/spetsialnaia-biudzhetnaia-operatsiia
+2025-12,ytd,spending,ng4,2026-01-21,42900,100,42910.312,10.312,у межах округлення,https://novayagazeta.ru/articles/2026/01/21/spetsialnaia-biudzhetnaia-operatsiia
+2025-12,ytd,balance,ng4,2026-01-21,-5644,1,-5626.540,17.460,розбіжність,https://novayagazeta.ru/articles/2026/01/21/spetsialnaia-biudzhetnaia-operatsiia
+2026-01,ytd,balance,ng5,2026-02-27,-1720,10,-1628.934,91.066,розбіжність,https://novayagazeta.ru/articles/2026/02/27/v-rezhime-ekstremalnoi-ekonomii
+2026-02,ytd,balance,ng6,2026-03-31,-3450,10,-3324.414,125.586,розбіжність,https://novayagazeta.ru/articles/2026/03/31/gosdolg-rossii-vyros-do-351-trln-rublei-defitsit-zafiksirovali-v-bolshinstve-regionov-news
+2026-04,ytd,revenue,ng7,2026-05-29,11700,100,11726.962,26.962,у межах округлення,https://novayagazeta.ru/articles/2026/05/29/neistoshchimyi-zapas-vsiakikh-podatnykh-vznosov
+2026-04,ytd,spending,ng7,2026-05-29,17600,100,17523.116,-76.884,розбіжність,https://novayagazeta.ru/articles/2026/05/29/neistoshchimyi-zapas-vsiakikh-podatnykh-vznosov
+2026-04,ytd,balance,ng7,2026-05-29,-5877,1,-5796.154,80.846,розбіжність,https://novayagazeta.ru/articles/2026/05/29/neistoshchimyi-zapas-vsiakikh-podatnykh-vznosov
+2026-06,ytd,balance,ng8,2026-10-13,-5700,100,-5748.665,-48.665,у межах округлення,https://novayagazeta.ru/articles/2026/10/13/novaia-filosofiia-biudzheta
