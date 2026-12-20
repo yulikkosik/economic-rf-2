@@ -1,9 +1,10 @@
 """Native, disposable PostgreSQL exercise of exact SQL; no project DB or sender."""
 from pathlib import Path
+import re
 import subprocess
 import time
 
-IMAGE = "postgres:16.16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811"
+IMAGE = "docker.io/library/postgres:18.7"
 HERE = Path(__file__).resolve().parent
 A = "00000000-0000-4000-8000-000000000001"
 B = "00000000-0000-4000-8000-000000000002"
@@ -75,14 +76,14 @@ def test(db):
         time.sleep(0.5)
     else:
         raise RuntimeError("disposable database not ready")
-    assert run_sql(db, "SHOW server_version;").startswith("16.16")
+    assert run_sql(db, "SHOW server_version;").startswith("18.7")
     run_sql(db, (HERE / "claim_fixture.sql").read_text(encoding="utf-8"))
     run_sql(db, """
         CREATE ROLE fixture_claim_a LOGIN IN ROLE dwf_claim_api;
         CREATE ROLE fixture_claim_b LOGIN IN ROLE dwf_claim_api;
         CREATE ROLE fixture_receipt LOGIN IN ROLE dwf_receipt_api;
     """)
-    print("PASS exact SQL created in PostgreSQL 16.16; isolated network none and distinct test logins", flush=True)
+    print("PASS exact SQL created in PostgreSQL 18.7; isolated network none and distinct test logins", flush=True)
 
     processes = []
     try:
@@ -134,8 +135,14 @@ def test(db):
 
 
 if __name__ == "__main__":
-    result = subprocess.run(["docker", "run", "--detach", "--network", "none",
-                             "-e", "POSTGRES_HOST_AUTH_METHOD=trust", IMAGE],
+    subprocess.run(["docker", "pull", IMAGE], text=True, check=True, timeout=90)
+    digests = dock("image", "inspect", "--format", "{{range .RepoDigests}}{{println .}}{{end}}", IMAGE)
+    approved = [line for line in digests.splitlines()
+                if re.fullmatch(r"(?:docker\.io/library/)?postgres@sha256:[a-f0-9]{64}", line)]
+    assert len(approved) == 1, "official image digest missing or ambiguous"
+    print("PASS resolved official PostgreSQL 18.7 image " + approved[0], flush=True)
+    result = subprocess.run(["docker", "run", "--pull=never", "--detach", "--network", "none",
+                             "-e", "POSTGRES_HOST_AUTH_METHOD=trust", approved[0]],
                             text=True, stdout=subprocess.PIPE, check=True, timeout=90)
     db = result.stdout.strip()
     try:
