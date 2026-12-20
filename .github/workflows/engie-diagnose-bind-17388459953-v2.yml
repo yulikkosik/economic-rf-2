@@ -1,0 +1,64 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-diagnose-bind-17388459953-v2.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 40e4e99620a00eb42d102c3f2f7fdb114340acb6
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: replay
+      - run: |
+          cp replay/candidate/proof_replay.py candidate/
+          cp incoming/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-once-40e4e996-17388154068
+          run-id: 50683686666
+          github-token: ${{ github.token }}
+          path: once
+      - run: cp once/candidate/bind_once.py candidate/
+      - run: |
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import sys,tempfile,os,ast
+          from fixtures import fixture
+          from bind_once import bind_once
+          from bind_proof_pair import bind_pair
+          for file in ('bind_once.py','proof_replay.py','proof_bridge.py'):
+              for node in ast.walk(ast.parse(open(file).read())):
+                  if isinstance(node,ast.FunctionDef): print('signature',node.name,ast.unparse(node.args))
+                  if file=='bind_once.py' and isinstance(node,(ast.Assign,ast.If,ast.Return)): print('logic',ast.unparse(node).splitlines()[0][:200])
+          def trace(f,event,arg):
+              if f.f_code.co_filename.endswith('.py') and '/candidate/' in f.f_code.co_filename:
+                  if event=='exception': print('exception',f.f_code.co_name,f.f_lineno,arg[0].__name__)
+                  if event=='return': print('exitfn',f.f_code.co_name,f.f_lineno,type(arg).__name__)
+              return trace
+          with tempfile.TemporaryDirectory() as d:
+              print('baseline',bind_pair(*fixture(0),set()))
+              sys.settrace(trace)
+              print('valid',bind_once(os.path.join(d,'x.db'),*fixture(0)))
+              sys.settrace(None)
+          PY
