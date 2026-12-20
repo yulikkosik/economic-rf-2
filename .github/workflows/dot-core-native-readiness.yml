@@ -1,46 +1,27 @@
-# Owner-approved, time-bounded, read-only native test. No live data access.
+# Scratch-branch diagnostic only; main copy is unchanged.
 name: Dot core native readiness
-on:
-  workflow_dispatch:
-  # Temporary schedule removed after verified schedule run 50280909140.
-permissions:
-  contents: read
+on: workflow_dispatch
+permissions: {}
 jobs:
-  readiness:
-    if: >-
-      github.repository == 'yulikkosik/economic-rf-2' &&
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+  observe:
+    if: github.repository_id == '1493642304' && github.ref == 'refs/heads/dot/neon-proof-bot-dispatch-audit-01' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
+    env:
+      ACTOR: ${{ github.actor }}
+      ACTOR_ID: ${{ github.actor_id }}
+      TRIGGERING_ACTOR: ${{ github.triggering_actor }}
     steps:
-      - name: Confirm owner-approved temporary test window
+      - name: Record whether this dispatcher is distinct from the owner
         shell: bash
         run: |
           set -euo pipefail
-          test "$(date -u +%Y-%m-%d)" = 2026-12-18
-          h="$(date -u +%H)"
-          test "$h" = 10 || test "$h" = 11
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: yulikkosik/economic-rf-2
-          ref: 8edfaf1446aac90c56e993c5facff5d9e81d8acb
-          path: dot-readiness-runtime
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: yulikkosik/economic-rf-2
-          ref: 991092c2773a5390e670930332e9cf891fc56728
-          path: dot-readiness-fixture
-          persist-credentials: false
-      - name: Verify pinned reader and fixture without writes
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git -C dot-readiness-runtime rev-parse HEAD)" = "8edfaf1446aac90c56e993c5facff5d9e81d8acb"
-          test "$(git -C dot-readiness-fixture rev-parse HEAD)" = "991092c2773a5390e670930332e9cf891fc56728"
-          PYTHONDONTWRITEBYTECODE=1 python3 -I dot-readiness-runtime/docs/core-compare/dot/cutover-14/reader.py \
-            dot-readiness-fixture/docs/chat-history/reservations-v7.json
-      - name: Identify the actual caller event
-        shell: bash
-        run: printf 'readiness event=%s run=%s attempt=%s\n' "$GITHUB_EVENT_NAME" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          [[ "$ACTOR_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ACTOR_ID" == "$(jq -r '.sender.id // empty' "$GITHUB_EVENT_PATH")" ]]
+          if [[ "$ACTOR_ID" != 368142780 && "$ACTOR" != yulikkosik && "$TRIGGERING_ACTOR" != yulikkosik ]]; then
+            echo 'reviewer_distinct=true'
+          else
+            echo 'reviewer_distinct=false'
+          fi
+          printf 'initiator=%s; trigger=%s\n' "$ACTOR" "$TRIGGERING_ACTOR"
+          echo 'No protected environment, Neon, or data access.'
