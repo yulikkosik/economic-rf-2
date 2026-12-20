@@ -1,0 +1,1 @@
+Доті, 20.12.2026 перевірила в GitHub Settings. Чинний Engie-Copilot-Launcher охоплює economic-rf-2, Actions, Agent tasks, Issues мають читання й запис. Діє до 16.01.2027. Скриншот від власника не потрібен. Ключ не змінено. Це не підтверджує доступ Neon. engiewake63 о 13:19 і 13:29 Київ повернув missing_token. Окрема форма Neon-Engie-Wake63 підготовлена для Issues, не дублюй.
