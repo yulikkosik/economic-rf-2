@@ -1,0 +1,22 @@
+name: Dot wake PostgreSQL 18.7 restart 07
+'on':
+  push:
+    branches: [dot/dot-wake-pg18-restart-07]
+    paths: ['.github/workflows/dot-wake-pg18-restart-07.yml']
+permissions:
+  contents: read
+jobs:
+  disposable-pg-restart:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/dot-wake-pg18-restart-07' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify committed unknown claim across clean restart and exact mock receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object coordinator-pilot/neon-dot-wake-pg-fixture-01/claim_fixture.sql)" = 0869cc41d03507643f6e6c19e5c9ac6fdf97219a
+          python3 -I -B coordinator-pilot/neon-dot-wake-pg-fixture-01/test_restart_pg_fixture.py
