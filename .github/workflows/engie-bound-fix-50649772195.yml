@@ -1,0 +1,53 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-bound-fix-50649772195.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-github-adapter-contract-fixed
+          run-id: 50146118955
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bound-17374508310
+          run-id: 50649772195
+          github-token: ${{ github.token }}
+          path: regression
+      - run: cp regression/candidate/test_unknown_outcome.py candidate/test_unknown_outcome.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>=1
+          PY
+
+          cd candidate
+          copilot -p 'Fix ONLY the SyntheticCoordinatorStore always-conflict simulation in test_unknown_outcome.py. test_coordinator_conflicts_exhaust_bound_without_partial_state failed with revision-0 four times instead of 0,1,2,3. Ensure each simulated competing CAS advances the durable revision returned by load while rejecting candidate without partial state changes. Never fabricate observed counts or revisions, preserve all 14 test method bodies exactly, preserve real core unchanged. Do not run code, use network or credentials.' --allow-tool write -s --no-ask-user > ../result.txt
+          test -s ../result.txt
+          ! cmp -s test_unknown_outcome.py ../regression/candidate/test_unknown_outcome.py
+          test -s test_unknown_outcome.py
+          python3 -m py_compile test_unknown_outcome.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-bound-fix-50649772195
+          path: |
+            result.txt
+            candidate/test_unknown_outcome.py
