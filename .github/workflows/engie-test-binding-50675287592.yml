@@ -1,0 +1,35 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-test-binding-50675287592.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4ceb27bbf184c37664129119f5630e0f2df18fe0
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-actions-binding-4ceb27bb
+          run-id: 50675287592
+          github-token: ${{ github.token }}
+          path: incoming
+      - run: |
+          cp incoming/candidate/test_binding.py candidate/
+          cd candidate
+          diff -u test_actions_metadata.py test_binding.py || true
+          python3 -I -B test_binding.py | tee /tmp/results
+          grep '^PASS 43 exact' /tmp/results
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binding-results
+          path: /tmp/results
