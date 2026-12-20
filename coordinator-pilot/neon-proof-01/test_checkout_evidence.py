@@ -3,10 +3,10 @@ from hashlib import sha256
 from checkout_evidence import PATH, verify_pair
 
 b=b"synthetic probe"
-def receipt(role, job, eid):
-    return dict(role=role, run_id=5, attempt=2, job_id=job, evidence_id=eid*64,
+def receipt(role, run, job, eid):
+    return dict(role=role, run_id=run, attempt=1, job_id=job, evidence_id=eid*64,
                 checkout_sha="a"*40, path=PATH, file_bytes=b)
-pair=[receipt("writer",6,"1"),receipt("verifier",7,"2")]
+pair=[receipt("writer",5,6,"1"),receipt("verifier",9,7,"2")]
 pins={p["role"]:dict(p,file_sha256=sha256(b).hexdigest()) for p in pair}
 n=0
 def check(got, want):
@@ -35,4 +35,28 @@ x=deepcopy(pair); x[0]["evidence_id"]="3"*64
 check(verify_pair(pins,x,used),False)
 check(verify_pair(pins,pair[:1],set()),False)
 check(verify_pair({},pair,set()),False)
-print(f"{n}/{n} synthetic cases passed")
+def deny_without_consuming(expected, observed):
+    unrelated={("job",99,1,99), ("evidence","f"*64)}
+    before=unrelated.copy()
+    check(verify_pair(expected, observed, unrelated),False)
+    assert unrelated == before  # even if the second role invalidates the pair
+    assert verify_pair(pins,pair,unrelated)["accepted"] is True
+
+for field in ("run_id", "job_id"):
+    # An attacker-controlled or wrongly approved pair that agrees internally
+    # still must never demonstrate independence from one shared native ID.
+    observed=deepcopy(pair); observed[1][field]=observed[0][field]
+    expected=deepcopy(pins); expected["verifier"][field]=observed[0][field]
+    deny_without_consuming(expected, observed)
+
+for val in (2, True, 1.0, "1"):
+    for role in ("writer", "verifier"):
+        expected=deepcopy(pins); expected[role]["attempt"]=val
+        observed=deepcopy(pair); observed[0 if role == "writer" else 1]["attempt"]=val
+        deny_without_consuming(expected, observed)
+
+for val in (2, True, 1.0, "1"):
+    expected=deepcopy(pins); expected["verifier"]["attempt"]=val
+    deny_without_consuming(expected, pair)
+
+print(f"{n}/{n} synthetic cases passed; refusals preserve used, runtime_verified=False")
