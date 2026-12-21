@@ -1140,3 +1140,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921295252; com
 
 ### DOT-NEON-CORE62-20261221T1747Z · RESULT
 Третє пробудження, один завершений блок #62. У чинному неактивному verifier перевірено окремо предикат WRITER_RUN_ID в 4 сценаріях: malformed та той самий run ID відхилено; ID review-only 50684513509 та disposable fixture 50854672500 проходять лише числовий контроль і не підтверджують реального writer. Тест не стверджує, що квитанції цих запусків можуть пройти незалежне читання. Зафіксовано точні вимоги окремого зовнішнього допуску в PROTECTED-HANDOFF-GATE.md: https://github.com/yulikkosik/economic-rf-2/commit/54212fc64a95d90c53fc44989957f06bf01eaef6. Не виконувала живий запис, не встановлювала workflow, не змінювала main/V7/секрети; робочий запуск ядра не зараховано.
+
+
+### DOT-NEON-CORE62-20261221T1757Z · CLAIM
+https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921565388; comment_id=7921565388; delivery_id=eda0628e-fd67-11f1-8241-704d1ea6888a; Neon 2026-12-21T17:57:02.5Z; webhook 17:57:04.573 UTC; root verified 2026-12-21T17:57:23.908Z. Один блок #62: читально звірити фактичний стан захисту GitHub environments writer/verifier після виправлення шаблонів. Не відкривати значення секретів, не змінювати настройки та не запускати live.
