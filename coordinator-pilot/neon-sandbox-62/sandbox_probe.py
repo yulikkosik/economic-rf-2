@@ -52,9 +52,10 @@ SELECT 'DENIAL:' || :'denied_state';
 def invoke(host, role, pwd, script):
     env = {k: os.environ[k] for k in ("PATH","HOME") if k in os.environ}
     pg = dict(PGHOST=host, PGUSER=role, PGDATABASE="neondb", PGPASSWORD=pwd,
-              PGCONNECT_TIMEOUT="6", PGSSLMODE="verify-full", PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt",
+              PGCONNECT_TIMEOUT="6", PGSSLMODE="verify-full", PGSSLROOTCERT="/run/sandbox-ca.crt",
               PGOPTIONS="-c statement_timeout=8000 -c lock_timeout=3000 -c search_path=pg_catalog", LC_ALL="C")
-    argv = ["docker","run","--rm","--pull=never","-i"]
+    argv = ["docker","run","--rm","--pull=never","-i","--mount",
+            "type=bind,source=/etc/ssl/certs/ca-certificates.crt,target=/run/sandbox-ca.crt,readonly"]
     for k in pg:
         argv += ["-e",k]
     argv += [IMG, "psql", "-XqAtw", "-v", "ON_ERROR_STOP=1", "-v",f"role={role}",
@@ -77,6 +78,7 @@ def run():
     reader="dot_sbx62_reader_1221"
     if invoke(host,reader,r,PREFLIGHT)!=b"SANDBOX:false\n":
         raise RuntimeError("sandbox identity and fresh synthetic inputs not proven")
+    print("PASS TLS and sandbox identity preflight; fixed nonce unused",flush=True)
     x=invoke(host,"dot_sbx62_writer_1221",w,WRITER)
     m=re.fullmatch(rb"STAGED:([a-f0-9]{64})\nCOMMITTED\n",x)
     if not m:
