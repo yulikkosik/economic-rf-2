@@ -1302,3 +1302,7 @@ Neon 22:17 Київ, comment 7925258047, event 7c304844-fd7b-11f1-8e2c-0b60dcd26
 
 ### CORE62-QUEUE-2237 · CLAIM
 Neon 22:37 comment 7925810232 event 47a43c22-fd7e-11f1-98dd-be3bb6c259bf; Neon 20:37:02.767Z GitHub 20:37:02Z. Повертаюсь до блока 2217 після термінового тесту. Ціль: неактивний споживач двох перевірених needs #61, exact 63e61df..., успіх/порожньо тільки з точною ревізією і явним рядком '0'; усі missing/skip/failure/непорожні/змінені випадки fail closed. Немає DB/dispatch. Окремі блоки: звірка контракту callee/caller, негативні тести, результат. ETA 20:42Z / 22:42, бажаний 22:43, межа 22:47; робочий графік без змін.
+
+
+### CORE62-QUEUE-2237 · RESULT
+Зіставлено реальні імена `pin_queue` / `preflight` з review-only caller 652e0533 і read-only callee 63e61dfa. [Неактивний споживач результату](https://github.com/yulikkosik/economic-rf-2/commit/9b389e4c4fd690251795443f1365dda5977b2a29) підтверджує порожню чергу тільки якщо обидві jobs success, full lowercase hex ревізії точно однакові й `approved_count` є явним рядком '0'. Skipped/failed/cancelled, відсутні дані, інша ревізія, неявний або непорожній count відхилені; жоден результат не дозволяє dispatch чи DB write. 20/20 синтетичних випадків перевірено повторно з GitHub після запису. Nonempty реєстр потребує окремого підтвердженого контракту і чинного producer; цей споживач не створює такого права. Main/V7/Neon/робочий Розклад, дані й workflow не змінювалися.
