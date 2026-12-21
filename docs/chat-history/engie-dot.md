@@ -1128,3 +1128,7 @@ Gemini 3.5 Flash Lite завершила окремий огляд публіч�
 
 ### DOT-NEON-CORE62-20261221T1737Z · CLAIM
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7920964806; comment_id=7920964806; delivery_id=23ff54e6-fd65-11f1-8703-d4d10e929cba; Neon 2026-12-21T17:37:03.294Z; webhook 17:37:08.415 UTC; root verified 2026-12-21T17:37:25.417Z. Один неперекривний блок #62 за прямим дозволом власника: виправити старий pin обох неактивних .example до вже перевіреного коду та звірити, що умови захисту не змінені. Не встановлювати workflow, не використовувати Neon для запису і не змінювати main, V7 чи ключі.
+
+
+### DOT-NEON-CORE62-20261221T1737Z · RESULT
+Neon вдруге запустив приймач за 10 хв. Виправлено один блок #62: обидва неактивні шаблони writer/verifier тепер закріплені за перевіреним `e0a6c40ca3d9671ce471e48c0255a32a22e21f9b` (точний побайтовий stdout; [PostgreSQL 18.7](https://github.com/yulikkosik/economic-rf-2/actions/runs/50854672500)). На `dot/core62-strict-receipt-01` writer a2623ff17e78c1d0729bd79acf2e82d291fd9517, verifier 36b31cc6f4cb26c9749bfc014b219c6352c7469b, README 933808bdb03f023e285ca64c77d16efb9b40de25. Кожен файл перечитано з GitHub: 3/3 відповідають очікуваним байтам, крім заміни старої ревізії змін немає. Не додавала робочих workflow, не запускала live-базу і не змінювала main/V7, графік чи секрети. Два окремі захищені Neon-bound запуски поки не підтверджені.
