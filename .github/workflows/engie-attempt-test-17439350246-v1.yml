@@ -1,0 +1,61 @@
+name: engie-attempt-test-17439350246-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-attempt-test-17439350246-v1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-receipt-jobs-50fd0b23-v1
+          run-id: 50799622435
+          github-token: ${{ github.token }}
+          path: check
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-attempt-17436562992-v1
+          run-id: 50802947409
+          github-token: ${{ github.token }}
+          path: wrapper
+      - run: |
+          mkdir candidate
+          cp wrapper/candidate/attempt_check.py check/candidate/contract_check.py candidate/
+          cd candidate
+          sudo unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env -i PATH="$PATH" python3 -B - <<'PY'
+          from attempt_check import verify
+          from concurrent.futures import ThreadPoolExecutor
+          import copy
+          run=50684513509
+          sha='50fd0b23dd0e2a621f9820ec98092413d186925d'
+          roles=['writer','verifier']
+          ids=[156397404339,156397404043]
+          jobs=[dict(id=i,run_id=run,name=r+'-proof',status='completed',conclusion='success') for i,r in zip(ids,roles)]
+          rec=[dict(job_id=i,role=r,run_id=run,sha=sha,snapshot='f'*64) for i,r in zip(ids,roles)]
+          for row in jobs+rec: row.update(head_sha=sha,run_attempt=1)
+          cases=[(jobs,rec[::-1],1,True),(jobs,rec,1,True)]
+          for val in [True,1.0,2,None,'1',0]:
+              cases.append((jobs,rec,val,False))
+          for side in [0,1]:
+              for key,val in [('run_attempt',True),('run_attempt',1.0),('run_attempt',2),('run_attempt',None),('head_sha','b'*40),('head_sha',None),('run_id',3)]:
+                  both=copy.deepcopy([jobs,rec])
+                  if val is None: del both[side][1][key]
+                  else: both[side][1][key]=val
+                  cases.append((*both,1,False))
+          cases.append(([dict(j,name=j['name'].replace('proof','review')) for j in jobs],rec,1,False))
+          cases.append((jobs,[dict(rec[0],snapshot='1'*64),rec[1]],1,False))
+          def test(item):
+              i,(j,r,a,ok)=item
+              x,y=copy.deepcopy((j,r))
+              result=verify(x,y,run,sha,a)
+              if result is not ok or (x,y)!=(j,r): print('case failed',i)
+              return result is ok and (x,y)==(j,r)
+          with ThreadPoolExecutor(10) as pool: results=list(pool.map(test,enumerate(cases)))
+          print(f'{sum(results)}/{len(results)} checks')
+          assert all(results)
+          PY
