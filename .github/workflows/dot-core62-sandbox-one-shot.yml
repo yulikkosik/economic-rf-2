@@ -14,15 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b8ac10121116189aee65e929c5207cefb73c8afc
+          ref: acd5807b7a5b5eee481cf5a55573fb4544e5569f
           persist-credentials: false
       - name: Verify exact sandbox source and pull fixed PostgreSQL client image
         shell: bash
         run: |
           set -euo pipefail
           [[ "$(date -u +%s)" -lt 1797888360 ]]
-          [[ "$(git rev-parse HEAD)" == b8ac10121116189aee65e929c5207cefb73c8afc ]]
-          [[ "$(git hash-object 'coordinator-pilot/neon-sandbox-62/sandbox_probe.py')" == 2534eddce3c18b345752a1a1b6bef2c689b685fd ]]
+          [[ "$(git rev-parse HEAD)" == acd5807b7a5b5eee481cf5a55573fb4544e5569f ]]
+          [[ "$(git hash-object 'coordinator-pilot/neon-sandbox-62/sandbox_probe.py')" == 32fcf9cc33b3d197a6e64c4e5a269047ea22fcef ]]
+          test -s /etc/ssl/certs/ca-certificates.crt
           docker pull docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
       - name: One synthetic record then independent read and denied write
         shell: bash
