@@ -1,0 +1,1 @@
+{"body":{"format":"local-first-backup/v1","journal":[[1,"SYNTHETIC-CORE62-LOCAL-FIRST","engie","claim"],[2,"SYNTHETIC-CORE62-LOCAL-FIRST","engie","complete"]],"scope":"synthetic_only","tasks":[["SYNTHETIC-CORE62-LOCAL-FIRST","engie",2,"accepted-fixture-only"]]},"sha256":"75573b93ca66a0985c7a64657f3ba4e632605969b184f7f1b4450a99d00ce626"}
