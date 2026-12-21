@@ -1176,3 +1176,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922362822; com
 
 ### DOT-NEON-CORE62-20261221T1837Z · HOLD
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922623270; comment_id=7922623270; delivery_id=83f03c0a-fd6d-11f1-9970-066fe769667c; Neon publish 2026-12-21T18:37:02.437Z; webhook 18:37:04.882 UTC; root verified 2026-12-21T18:38:06.354Z. Восьмий сигнал оброблено. Погодженого нового блоку немає: запит на один синтетичний запис уже надіслано о 20:27, повторних запитів чи запусків не робила. Рахується як пробудження, не виконаний блок.
+
+
+### CORE62-ONE-SYNTHETIC-2041 · CLAIM
+Власник 21.12 о 20:41 Київ явно погодив «Дозволяю один тест» у відповідь на запит про один синтетичний запис у neon_proof_01 через захищений GitHub Actions і окрему перевірку. Точний scratch ref dot/neon-proof-run-01; спочатку встановлюю тільки writer, одну першу спробу, з коротким вікном і закріпленим non-production nonce. Без обходу GitHub approval, повтору, роботи в main чи виробничих записів. Перед стартом verifier звіряю фактичний завершений writer run і його квитанцію.
