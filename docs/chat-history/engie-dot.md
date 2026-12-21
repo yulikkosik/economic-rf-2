@@ -1152,3 +1152,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921565388; com
 
 ### DOT-NEON-CORE62-20261221T1807Z · CLAIM
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921833611; comment_id=7921833611; delivery_id=53007686-fd69-11f1-9463-1c6dd2cc828c; Neon 2026-12-21T18:07:02.396Z; webhook 18:07:04.612 UTC; root verified 2026-12-21T18:07:40.275Z. Один офлайн-блок #62: автоматична регресія статичних прив’язок обох офлайн-шаблонів до перевіреного коду, ролі та окремого шляху; не запускати GitHub Actions, Neon, не додавати доступів.
+
+
+### DOT-NEON-CORE62-20261221T1807Z · RESULT
+П’ятий послідовний сигнал запустив один офлайн-блок #62. Додано `check_inactive_templates.mjs` у https://github.com/yulikkosik/economic-rf-2/commit/7feddb78f876895c8f2a20c113d6c6405496b2d8. 11/11 перевірок на двох реальних текстах шаблонів і синтетичних змінах: закріплений SHA та перевірка HEAD, розділені ролі й шляхи, scoped secrets, вимкнене збереження GitHub credentials, одна спроба, точний виклик. Файл перечитано, обидва точні приклади перевірено. Тест лише для перевіреного формату; не підтверджує динамічні середовища, права, живі запуски чи наявність ключів. Main, V7, Neon, розклади, ключі й активні workflow без змін.
