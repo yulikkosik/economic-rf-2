@@ -1,0 +1,63 @@
+name: Dot synthetic psql boundary proof
+on:
+  push:
+    branches: [dot/core62-psql-native-01]
+    paths: [.github/workflows/dot-core62-psql-native-01.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Exercise real psql with disposable local PostgreSQL only
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f d62psqlfixture >/dev/null 2>&1 || true' EXIT
+          docker run --rm -d --network none --name d62psqlfixture -e POSTGRES_HOST_AUTH_METHOD=trust docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+          for i in {1..30}; do
+            if docker exec d62psqlfixture pg_isready -h 127.0.0.1 -U postgres -d postgres >/dev/null; then break; fi
+            sleep 1
+          done
+          docker exec d62psqlfixture pg_isready -h 127.0.0.1 -U postgres -d postgres >/dev/null
+          node --input-type=module <<'NODE'
+          import { spawn } from 'node:child_process';
+          import assert from 'node:assert/strict';
+          import { classifyChildResult, selfTest } from './coordinator-pilot/neon-proof-01/dispatcher_psql_boundary_candidate.mjs';
+          const expected = {requestId:'NATIVE-62',payloadDigest:'a'.repeat(64)};
+          const receiptId = '22222222-2222-4222-8222-222222222222';
+          const psql = script => new Promise((resolve, reject) => {
+            let stdout = '', stderr = '', timedOut = false, truncated = false;
+            const p = spawn('docker',['exec','-i','d62psqlfixture','psql','-XAt','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1']);
+            const timer = setTimeout(() => { timedOut = true; p.kill(); }, 10000);
+            p.stdout.on('data', bytes => { stdout += bytes; if(stdout.length > 256) {truncated = true; p.kill();} });
+            p.stderr.on('data', bytes => { stderr += bytes; if(stderr.length > 256) {truncated = true; p.kill();} });
+            p.on('error', reject);
+            p.stdin.on('error', reject);
+            p.on('close',(exitCode,signal)=>{clearTimeout(timer);resolve({closed:true,timedOut,truncated,exitCode,signal,stdout,stderr});});
+            p.stdin.end(script);
+          });
+          assert.equal(selfTest(), 20);
+          assert.equal((await psql('CREATE TABLE d62_fixture (id text primary key);\n')).exitCode, 0);
+          const quietBegin = '\\set QUIET on\nBEGIN;\n';
+          const statusTag = '\\set QUIET off\n';
+          const frame = (state, value) => "SELECT 'D62/1|"+state+"|"+expected.requestId+"|"+expected.payloadDigest+"|"+value+"';\n";
+          const ok = await psql(quietBegin+"INSERT INTO d62_fixture VALUES ('committed');\n"+frame('receipt',receiptId)+statusTag+'COMMIT;\n');
+          assert.equal(classifyChildResult(expected,ok).status,'committed_receipt');
+          console.log('PASS native psql: exact receipt and confirmed COMMIT accepted, no dispatch');
+          const denied = await psql(quietBegin+"INSERT INTO d62_fixture SELECT 'denied' WHERE false;\n"+frame('denied','-')+statusTag+'COMMIT;\n');
+          assert.equal(classifyChildResult(expected,denied).status,'not_admitted');
+          console.log('PASS native psql: explicit synthetic no-write classified as not admitted');
+          const rolledBack = await psql(quietBegin+"INSERT INTO d62_fixture VALUES ('rollback');\n"+frame('receipt',receiptId)+statusTag+'ROLLBACK;\n');
+          assert.equal(classifyChildResult(expected,rolledBack).status,'reconcile_read_only');
+          const failed = await psql(quietBegin+"INSERT INTO d62_fixture VALUES ('error');\n"+frame('receipt',receiptId)+'SELECT 1/0;\n'+statusTag+'COMMIT;\n');
+          assert.equal(classifyChildResult(expected,failed).status,'reconcile_read_only');
+          const rows = await psql('SELECT id FROM d62_fixture ORDER BY id;\n');
+          assert.equal(rows.stdout,'committed\n');
+          console.log('PASS native psql: rollback and SQL error held; exactly one fixture row persisted');
+          NODE
