@@ -1,0 +1,10 @@
+# Neon wake: reversible replacement without overwriting deployment 2
+
+No live action was taken. Preserve engiewake63 and its deployment 2 as-is. Neon [Update a trigger](https://neon.com/docs/reference/api/functions/update-project-branch-trigger) supports replacing function_slug on an existing trigger. Use that as the rollback boundary rather than replacing a bundle that cannot be recovered. Do not create a second active trigger, send historical slots, or change any ChatGPT subscription.
+
+- Prepare a separate function with no trigger. Before it may publish, prove hosted schedule ingress, an exact occurrence identity, a single durable claim for a slot, top-level canonical ENGIE-WAKE evidence and a currently authorized credential. Verify safe handling of an uncertain GitHub response. Existing write-only deployment credentials must not be assumed readable or portable. Do not paste a private token into a chat, store it in GitHub, or use an exposed token.
+- Run no-send shadow verification, including the three exact-slot replays. It cannot prove a ChatGPT run or expand capacity.
+- Once the authenticated, credentialed candidate and rollback are independently checked, read the exact current trigger name, ID, target, path, version, enabled flag, cron and next occurrence. Compare again immediately before any live change and abort on drift or in-flight uncertainty. Keep one trigger and the identical ten-minute cron; change its target only. Confirm the returned exact target, schedule and enabled flag.
+- Verify the next eligible live slot from Neon log through GitHub comment to Engie run. If the candidate reports any authentication/claim failure, publishes the wrong slot, or has an uncertain send, retarget the same trigger to engiewake63 after verifying ownership and state; do not reissue the affected slot. Never describe a single successful tick as sustained operation.
+
+Current blocker: the candidate has no independently verified live ingress, durable ledger or correctly scoped GitHub credential for a replacement deployment. The live function and trigger were left unchanged.
