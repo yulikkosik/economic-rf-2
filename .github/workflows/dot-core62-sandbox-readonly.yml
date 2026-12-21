@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pull fixed PostgreSQL client
-        run: docker pull docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+        run: |
+          test -s /etc/ssl/certs/ca-certificates.crt
+          docker pull docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
       - name: Confirm reader connectivity with SELECT only
         env:
           SANDBOX_BUNDLE: ${{ secrets.SANDBOX_NEON_TEST_CONNECTIONS }}
@@ -41,10 +43,11 @@ jobs:
           print("SAFE-SANDBOX-STATUS scoped secret verified",flush=True)
           env={k:os.environ[k] for k in ("PATH","HOME") if k in os.environ}
           pg=dict(PGHOST=h,PGDATABASE="neondb",PGUSER="dot_sbx62_reader_1221",PGPASSWORD=b["r"],
-                  PGSSLMODE="verify-full",PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt",
+                  PGSSLMODE="verify-full",PGSSLROOTCERT="/run/sandbox-ca.crt",
                   PGCONNECT_TIMEOUT="8",PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=7000",
                   LC_ALL="C")
-          cmd=["docker","run","--rm","--pull=never","--entrypoint","psql","-i"]
+          cmd=["docker","run","--rm","--pull=never","--entrypoint","psql","-i","--mount",
+               "type=bind,source=/etc/ssl/certs/ca-certificates.crt,target=/run/sandbox-ca.crt,readonly"]
           for k in pg:
               cmd+=["-e",k]
           cmd+=["docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
@@ -58,7 +61,7 @@ jobs:
               fail("CLIENT_START")
           if out.returncode:
               e=out.stderr.lower()
-              for pattern,label in [(b'certificate','TLS_CERTIFICATE'),(b'could not translate host','DNS'),(b'connection refused','TCP_REFUSED'),(b'timeout','TCP_TIMEOUT'),(b'password authentication failed','AUTH'),(b'permission denied','ACL'),(b'125','CONTAINER')]:
+              for pattern,label in [(b'root certificate file','TLS_ROOT_FILE'),(b'certificate verify failed','TLS_VERIFY'),(b'certificate','TLS_CERTIFICATE'),(b'could not translate host','DNS'),(b'connection refused','TCP_REFUSED'),(b'timeout','TCP_TIMEOUT'),(b'password authentication failed','AUTH'),(b'permission denied','ACL'),(b'125','CONTAINER')]:
                   if pattern in e: fail(label)
               fail("CLIENT_NONZERO_"+str(out.returncode))
           if out.stdout!=b'true:0'+bytes([10]):
