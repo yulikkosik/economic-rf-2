@@ -1,0 +1,67 @@
+name: Core 62 sandbox read-only diagnostic
+'on':
+  push:
+    branches: [dot/core62-sandbox-20261221]
+    paths: ['.github/workflows/dot-core62-sandbox-readonly.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/core62-sandbox-20261221' && github.run_attempt == 1
+    environment: core62-sandbox-20261221
+    timeout-minutes: 4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull fixed PostgreSQL client
+        run: docker pull docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+      - name: Confirm reader connectivity with SELECT only
+        env:
+          SANDBOX_BUNDLE: ${{ secrets.SANDBOX_NEON_TEST_CONNECTIONS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib,json,os,re,subprocess
+          def fail(s):
+              print("SAFE-SANDBOX-STATUS",s,flush=True)
+              raise SystemExit(1)
+          try:
+              b=json.loads(os.environ.pop("SANDBOX_BUNDLE"))
+          except Exception:
+              fail("SECRET_NOT_JSON")
+          if not isinstance(b,dict) or set(b)!={"host","db","r","w"}:
+              fail("SECRET_SHAPE")
+          h=b.get("host")
+          if not isinstance(h,str) or not re.fullmatch(r"ep-[a-z0-9-]+\.[a-z0-9.-]+\.neon\.tech",h):
+              fail("HOST_FORMAT")
+          if hashlib.sha256(h.encode("ascii")).hexdigest()!="218c813035140173da3a457bad43e50ade6acfbf1396d8035f793e295fa0fb58":
+              fail("HOST_BINDING")
+          if b.get("db")!="neondb" or not isinstance(b.get("r"),str) or not b["r"]:
+              fail("DB_OR_READER_FIELD")
+          print("SAFE-SANDBOX-STATUS scoped secret verified",flush=True)
+          env={k:os.environ[k] for k in ("PATH","HOME") if k in os.environ}
+          pg=dict(PGHOST=h,PGDATABASE="neondb",PGUSER="dot_sbx62_reader_1221",PGPASSWORD=b["r"],
+                  PGSSLMODE="verify-full",PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt",
+                  PGCONNECT_TIMEOUT="8",PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=7000",
+                  LC_ALL="C")
+          cmd=["docker","run","--rm","--pull=never","--entrypoint","psql","-i"]
+          for k in pg:
+              cmd+=["-e",k]
+          cmd+=["docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+                "-XqAtw","-v","ON_ERROR_STOP=1","-v","VERBOSITY=verbose"]
+          sql=b"SELECT (session_user='dot_sbx62_reader_1221' AND current_user=session_user AND current_setting('transaction_read_only')='on' AND EXISTS (SELECT 1 FROM dot_sandbox_62.sandbox_identity WHERE marker='core62-sandbox-20261221'))::text || ':' || (SELECT count(*) FROM dot_sandbox_62.receipt);"+bytes([10])
+          try:
+              out=subprocess.run(cmd,input=sql,env={**env,**pg},capture_output=True,timeout=25)
+          except subprocess.TimeoutExpired:
+              fail("CLIENT_TIMEOUT")
+          except OSError:
+              fail("CLIENT_START")
+          if out.returncode:
+              e=out.stderr.lower()
+              for pattern,label in [(b'certificate','TLS_CERTIFICATE'),(b'could not translate host','DNS'),(b'connection refused','TCP_REFUSED'),(b'timeout','TCP_TIMEOUT'),(b'password authentication failed','AUTH'),(b'permission denied','ACL'),(b'125','CONTAINER')]:
+                  if pattern in e: fail(label)
+              fail("CLIENT_NONZERO_"+str(out.returncode))
+          if out.stdout!=b'true:0'+bytes([10]):
+              fail("UNEXPECTED_SAFE_READ")
+          print("PASS sandbox read-only session; correct role, marker and zero rows")
+          PY
