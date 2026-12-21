@@ -6,7 +6,7 @@ import {createEngieGitHubTransport} from "./engie_github_transport.mjs";
 import {makeWakeFunction} from "./engie_wake_function.mjs";
 
 const endpoint = "https://br-aged-resonance-bh3em6gx.storage.c-10.eu-central-1.aws.neon.tech";
-const verifyOccurrence = makeEngieHostedIngress({parseTriggerDelivery});
+const verifyOccurrence = makeEngieHostedIngress({parseTriggerDelivery, onReject:reason=>console.log("ENGIE_INGRESS_REJECT "+reason)});
 const makeResponse = (body, status) => Response.json(body, {status,headers:{"cache-control":"no-store"}});
 let client;
 function putObject(input) {
