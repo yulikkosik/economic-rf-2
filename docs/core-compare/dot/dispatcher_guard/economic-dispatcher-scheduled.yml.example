@@ -36,12 +36,22 @@ jobs:
           import sys
           from pathlib import Path
 
-          record = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          obj = record.get("object", {})
+          def unique(pairs):
+              result = {}
+              for key, value in pairs:
+                  if key in result:
+                      raise ValueError("duplicate GitHub response key")
+                  result[key] = value
+              return result
+
+          record = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"), object_pairs_hook=unique)
+          if not isinstance(record, dict) or not isinstance(record.get("object"), dict):
+              raise ValueError("invalid GitHub ref response")
+          obj = record["object"]
           sha = obj.get("sha", "")
           if record.get("ref") != "refs/heads/engie-chat-sync" or obj.get("type") != "commit":
               raise ValueError("unexpected queue ref")
-          if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None:
+          if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None or sha == "0" * 40:
               raise ValueError("expected an immutable queue commit")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"queue_revision={sha}\n")
