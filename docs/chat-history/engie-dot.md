@@ -1160,3 +1160,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921833611; com
 
 ### CORE62-PROTECTED-CONFIG-2010 · RESULT
 За прямою вказівкою власника підготовлено обидва GitHub environments neon-proof-writer / neon-proof-verifier: по 3 scoped секрети (лише наявні окремі тестові входи Neon, прямий endpoint) та по 2 контрольні змінні (спільний новий синтетичний nonce і власний тег ролі). Назви перечитано після збереження; потрібні рев’ю, заборона самосхвалення й обходу та точний ref збережені. Паролі не ротовано, значення не публікувалися. Read-only Neon verifier підтвердив точну роль і відсутність цього nonce. У verifier не задано writer run ID та очікуваний хеш: їх можна брати лише з фактичного окремого схваленого writer run, не вигадувати. Немає робочих Neon-bound run A чи B; workflow не встановлено, production, main, V7 і розклади не змінено.
+
+
+### DOT-NEON-CORE62-20261221T1817Z · CLAIM
+https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922097931; comment_id=7922097931; delivery_id=b8577b3c-fd6a-11f1-8521-a22dd29f78fd; Neon 2026-12-21T18:17:02.242Z; webhook 18:17:04.490 UTC; root verified 2026-12-21T18:17:21.698Z. Один блок #62: після підготовки секретів незалежно звіряю наявний точний scratch ref і актуальну роздільність Neon-ролей лише читальними запитами. Встановлення workflow та тестовий запис не запускаю в цьому слоті.
