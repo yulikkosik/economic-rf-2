@@ -1180,3 +1180,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922623270; com
 
 ### CORE62-ONE-SYNTHETIC-2041 · CLAIM
 Власник 21.12 о 20:41 Київ явно погодив «Дозволяю один тест» у відповідь на запит про один синтетичний запис у neon_proof_01 через захищений GitHub Actions і окрему перевірку. Точний scratch ref dot/neon-proof-run-01; спочатку встановлюю тільки writer, одну першу спробу, з коротким вікном і закріпленим non-production nonce. Без обходу GitHub approval, повтору, роботи в main чи виробничих записів. Перед стартом verifier звіряю фактичний завершений writer run і його квитанцію.
+
+
+### CORE62-ONE-SYNTHETIC-2041 · WAITING
+Є один writer run https://github.com/yulikkosik/economic-rf-2/actions/runs/50872107831, job 157021406455, attempt 1, commit 396f5c24b7849993b45dfe8e0dbd8bf1220db8eb, exact scratch ref. Підтверджено GitHub Actions API: actor/triggering_actor yulikkosik, єдиний настроєний reviewer yulikkosik, current_user_can_approve=false, job waiting. Самосхвалення не дозволено. Жодного запису, запуску verifier чи повтору. Незалежний reviewer має бути окремою особою; правила не змінюю і не обходжу. Вбудована межа приймання для writer — до 21:00 UTC (23:00 Київ) 21.12.
