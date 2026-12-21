@@ -1,0 +1,79 @@
+name: Dot read-only dispatcher admission
+on:
+  workflow_call:
+    inputs:
+      queue_revision:
+        required: true
+        type: string
+    outputs:
+      approved_count:
+        value: ${{ jobs.inspect.outputs.approved_count }}
+      queue_revision:
+        value: ${{ jobs.inspect.outputs.queue_revision }}
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: >-
+      github.repository == 'yulikkosik/economic-rf-2' &&
+      github.ref == 'refs/heads/main' &&
+      github.workflow_ref == 'yulikkosik/economic-rf-2/.github/workflows/economic-dispatcher-scheduled.yml@refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      approved_count: ${{ steps.inspect.outputs.approved_count }}
+      queue_revision: ${{ steps.inspect.outputs.queue_revision }}
+    steps:
+      - name: Reject a mutable revision before checkout
+        env:
+          QUEUE_REVISION: ${{ inputs.queue_revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$QUEUE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yulikkosik/economic-rf-2
+          ref: ${{ inputs.queue_revision }}
+          persist-credentials: false
+          sparse-checkout: data/admission_queue
+      - id: inspect
+        name: Read the exact admission registry without running repository code
+        env:
+          QUEUE_REVISION: ${{ inputs.queue_revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$QUEUE_REVISION"
+          python3 -I -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def unique(pairs):
+              obj = {}
+              for key, value in pairs:
+                  if key in obj:
+                      raise ValueError("duplicate JSON key")
+                  obj[key] = value
+              return obj
+
+          path = Path("data/admission_queue/registry.json")
+          if path.resolve() != (Path.cwd().resolve() / path):
+              raise ValueError("unexpected registry path")
+          with path.open("rb") as source:
+              raw = source.read(1048577)
+          if not 0 < len(raw) <= 1048576:
+              raise ValueError("registry size outside bounds")
+          registry = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+          if not isinstance(registry, dict) or type(registry.get("version")) is not int or registry["version"] != 1:
+              raise ValueError("unsupported admission registry")
+          approved = registry.get("approved")
+          if not isinstance(approved, list):
+              raise ValueError("missing approved list")
+          revision = os.environ["QUEUE_REVISION"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"approved_count={len(approved)}\nqueue_revision={revision}\n")
+          print(f"Read-only admission: revision={revision}; approved={len(approved)}; dispatches=0")
+          PY
