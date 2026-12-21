@@ -1188,3 +1188,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922623270; com
 
 ### DOT-NEON-CORE62-20261221T1847Z · HOLD
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922882553; comment_id=7922882553; delivery_id=ea6fdfc0-fd6e-11f1-9e40-1ed790c7a8ad; Neon 2026-12-21T18:47:04.017Z; webhook 18:47:05.753 UTC; root verified 2026-12-21T18:47:26.279Z. Дев’ятий 10-хвилинний сигнал підтверджено. Ціль поточної хвилі — отримати одну синтетичну квитанцію та окремо звірити її. Паралельно звірено джерело сигналу, чергу/V7 та стан точного job 157021406455, який усе ще waiting. Не запускаю повторно або іншу хвилю з тим самим результатом; не рахую ці перевірки як функціональний запис. Незалежний reviewer не визначений; правила не змінювала.
+
+
+### CORE62-WRITER-PROVENANCE-2053 · RESULT
+На пряме «Перевіряй і виправляй код» виправлено неактивний verifier-кандидат #62: до доступу до Neon вимагає окремий успішний перший writer run з тотожним repo/head_repository, workflow, scratch branch, погодженим SHA, push, одним writer job та успішним кроком запису. Валідація GitHub metadata read-only, валідатор закріплений за точним Git blob; не замінює фактичну квитанцію чи незалежне читання. 16/16 перевірок, включно з реальним writer у waiting, review-only, іншою гілкою, чужим SHA, rerun, skip та дублікатами. Кандидат 4fd2f262390b08c274deee57c5861892131fc469, пояснення cf5e334fbc9a0523e356a6f1651adef0d116cf6b. Лише dot/core62-strict-receipt-01; робочий writer, активні workflow, секрети, Neon, main і V7 не чіпалися. Новий verifier не розгорнуто.
