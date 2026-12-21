@@ -58,15 +58,15 @@ jobs:
                            'PGOPTIONS=' + env['PGOPTIONS'],cid,'psql','-U',
                            env['PGUSER'],'-d','postgres',*argv[1:]], **kwargs)
           
-          def invoke(mode, expected=None):
+          def invoke(mode, expected=None, runner=run_fixture, n=nonce):
               out = io.StringIO()
               with contextlib.redirect_stdout(out), patch.dict(os.environ, {
                   'NEON_PROOF_HOST': 'ep-local.example.neon.tech',
                   'NEON_PROOF_DB': 'postgres', 'NEON_PROOF_PASSWORD': 'fixture-only',
               }), patch.object(probe.shutil, 'which', return_value='fixture-psql'), patch.object(
-                  probe.subprocess, 'run', side_effect=run_fixture,
+                  probe.subprocess, 'run', side_effect=runner,
               ):
-                  probe.run(argparse.Namespace(mode=mode, nonce=nonce, expected_receipt_hash=expected))
+                  probe.run(argparse.Namespace(mode=mode, nonce=n, expected_receipt_hash=expected))
               return json.loads(out.getvalue())
           
           def query(sql):
@@ -92,5 +92,38 @@ jobs:
                   raise AssertionError(mode + ' wrongly accepted')
           assert query('SELECT count(*) FROM neon_proof_01.receipt;')==b'1'
           print('PASS wrong receipt and duplicate write rejected; only original row persists')
+          # Commit really reaches the disposable DB. Inject loss only at the
+          # client-result seam: a framing/regression test, not actual wire fault.
+          unknown_nonce = '2' + '0' * 31
+          attempts = []
+          def drop_ack(args, **kwargs):
+              attempts.append(1)
+              actual = run_fixture(args, **kwargs)
+              assert actual.returncode == 0 and actual.stdout.endswith(b'COMMITTED\\n')
+              return subprocess.CompletedProcess(actual.args, 2, actual.stdout.splitlines(keepends=True)[0], b'')
+          try:
+              invoke('writer', runner=drop_ack, n=unknown_nonce)
+          except RuntimeError as exc:
+              assert 'no automatic retry' in str(exc)
+          else:
+              raise AssertionError('missing acknowledgement incorrectly reported success')
+          assert len(attempts) == 1
+          unknown_count = query("SELECT count(*) FROM neon_proof_01.receipt WHERE nonce='" + unknown_nonce + "';")
+          assert unknown_count == b'1'
+          print('PASS real commit with injected acknowledgement loss: one attempt and one persisted row')
+          
+          # When verifier unexpectedly has insert permission it must reject,
+          # and the attempted write must not survive its rollback.
+          assert query('GRANT INSERT (nonce,payload_digest) ON neon_proof_01.receipt TO neon_proof_verifier;') == b'GRANT'
+          try:
+              invoke('verifier', h)
+          except RuntimeError as exc:
+              assert 'verifier proof incomplete' in str(exc)
+          else:
+              raise AssertionError('verifier accepted a probe that was not denied')
+          probe_nonce = '1' + '0' * 30 + '1'
+          assert query("SELECT count(*) FROM neon_proof_01.receipt WHERE nonce='" + probe_nonce + "';") == b'0'
+          assert query('SELECT count(*) FROM neon_proof_01.receipt;') == b'2'
+          print('PASS overly permissive verifier fails closed and its probe row was rolled back')
           print('Isolated native psql 18.7 fixture complete; no Neon connection or credentials.')
           PY
