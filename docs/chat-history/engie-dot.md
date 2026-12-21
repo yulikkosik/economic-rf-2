@@ -1369,3 +1369,6 @@ V7 blob 093ca0271eb434a58340dc039ada75e3640cafb9: ANDROID-0156 / SANCTION_ADD м
 
 ### DOT-NEON-CORE62-2337 · HOLD
 Фактичне штатне пробудження: comment 7927398873, event a920249a-fd86-11f1-8b8d-e0c021d4ed61, GitHub 21:37:02Z, Neon function publish 21:37:02.516Z; це чинний фіксований розклад, не адаптивний. Прямий запит власника вже опрацьовано в V7-LEGACY-DRAIN-2336 щойно перед завершенням цієї хвилі: робочого запуску старого виконавця не підтверджено, але це не доказ його вимкнення; ANDROID-0156 без звіреної квитанції. Нового окремого захищеного writer/verifier або дозволу на зміну робочої межі немає. Не відкривала другу хвилю на той самий блокер, нічого не запускала і не перемикала.
+
+### V7-LEGACY-DISPATCHER-OFF-2340 · RESULT
+За прямою згодою власника вимкнено лише [старий GitHub Actions workflow](https://github.com/yulikkosik/economic-rf-2/actions/workflows/economic-dispatcher-scheduled.yml) через штатне Disable workflow. GitHub показав «This workflow was disabled manually.» та Enable workflow. Файл main залишився на blob 326441314c79d1e351952a629d528981e60f10be, V7 на 093ca0271eb434a58340dc039ada75e3640cafb9; права, бронювання та Neon не змінювалися. Це вимкнення одного старого маршруту, не доказ відсутності інших авторів і не перемикання робочого запису V7.
