@@ -77,22 +77,22 @@ def run(args):
     result = subprocess.run(
         [psql, "-XqAtw", "-v", "ON_ERROR_STOP=1", "-v", f"principal={user}",
          "-v", f"nonce={args.nonce}", "-v", f"probe_nonce={probe_nonce}", "-v", f"digest={PAYLOAD}"],
-        input=WRITER if args.mode == "writer" else VERIFIER, env=env, text=True,
+        input=(WRITER if args.mode == "writer" else VERIFIER).encode("ascii"), env=env,
         capture_output=True, check=False, timeout=25)
     # Never print raw stdout/stderr: it may include connection diagnostics.
     if result.returncode != 0:
         raise RuntimeError("database proof failed; no conclusion and no automatic retry")
-    got = result.stdout.splitlines()
+    # psql on the protected Linux runner emits LF; do not normalize other framing.
     evidence = {"probe": "NEON-PROOF-01", "role": user,
                 "nonce_sha256": hashlib.sha256(args.nonce.encode("ascii")).hexdigest()}
     if args.mode == "writer":
-        if (len(got) != 2 or got[1] != "COMMITTED" or not got[0].startswith("STAGED:")
-                or not HEX64.fullmatch(got[0][7:])):
+        receipt = re.fullmatch(rb"STAGED:([0-9a-f]{64})\nCOMMITTED\n", result.stdout)
+        if receipt is None:
             raise RuntimeError("writer commit evidence incomplete; reconcile, do not retry")
-        evidence.update(receipt_sha256=got[0][7:], committed=True)
+        evidence.update(receipt_sha256=receipt[1].decode("ascii"), committed=True)
     else:
-        expected = "OBSERVED:1:" + args.expected_receipt_hash + ":0"
-        if got != [expected, "DENIAL:42501", expected]:
+        expected = b"OBSERVED:1:" + args.expected_receipt_hash.encode("ascii") + b":0\n"
+        if result.stdout != expected + b"DENIAL:42501\n" + expected:
             raise RuntimeError("verifier proof incomplete: exact receipt or permission denial unproven")
         evidence.update(receipt_sha256=args.expected_receipt_hash, rows_before=1, rows_after=1,
                         probe_rows_before=0, probe_rows_after=0, denied_sqlstate="42501")
