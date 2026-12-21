@@ -11,7 +11,8 @@ async function authorize(req){
  const v=r?.invocation;
  if(!r.ok||v?.type!=='schedule'||v.trigger.name!==expectedName)return null;
  const raw=v.data.scheduledAt, slot=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00Z$/.test(raw)?raw.slice(0,-1)+'.000Z':raw;
- if(slot!==process.env.DOT_CANARY_SLOT)return null;
+ const slots=process.env.DOT_CANARY_SLOTS?.split(",")??[process.env.DOT_CANARY_SLOT];
+ if(slots.length<1||slots.length>3||new Set(slots).size!==slots.length||!slots.includes(slot))return null;
  return {allowed:true,triggerId:v.trigger.id,scheduledAt:slot};
 }
 async function claim(key){
