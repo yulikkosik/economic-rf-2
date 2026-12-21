@@ -99,7 +99,7 @@ jobs:
           def drop_ack(args, **kwargs):
               attempts.append(1)
               actual = run_fixture(args, **kwargs)
-              assert actual.returncode == 0 and actual.stdout.endswith(b'COMMITTED\\n')
+              assert actual.returncode == 0 and actual.stdout.endswith(b'COMMITTED' + bytes([10]))
               return subprocess.CompletedProcess(actual.args, 2, actual.stdout.splitlines(keepends=True)[0], b'')
           try:
               invoke('writer', runner=drop_ack, n=unknown_nonce)
