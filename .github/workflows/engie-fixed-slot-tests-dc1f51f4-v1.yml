@@ -1,0 +1,48 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-fixed-slot-tests-dc1f51f4-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dc1f51f482c983d68cf40dd320be134ac093860f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-wake-slot-fixture-01
+      - run: cp -r coordinator-pilot/neon-wake-slot-fixture-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-fixed-slot-dc1f51f4-cron10
+          run-id: 50709146914
+          github-token: ${{ github.token }}
+          path: result
+      - run: |
+          cp result/candidate/fixed_slot.py candidate/
+          cd candidate
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          from fixed_slot import check_fixed
+          from check_marker_lanes import classify_lane
+          E,D='ENGIE-WAKE','DOT-WAKE'
+          ok='distinct_slot_fixture_only'
+          def slot(time,s='test'): return dict(schedule_id=s,scheduled_at='2026-12-21T'+time+'Z')
+          a=slot('01:40:00.000')
+          def proof(x): return dict(kind=E,occurrence=x)
+          for x in [slot('01:41:00.000'),slot('01:40:01.000'),slot('01:40:00.001'),slot('01:40:00.000','other')]:
+              assert classify_lane(E,x,proof(x),'allowed',[])==ok
+              assert check_fixed('test',x,proof(x),'allowed',[])=='inconsistent_evidence'
+          print('4/4 reproduced and rejected')
+          for m in range(0,60,10):
+              x=slot(f'01:{m:02}:00.000')
+              assert check_fixed('test',x,proof(x),'allowed',[])==ok
+          print('6/6 valid slots')
+          for rate,hist,expect in [('capped',[],'legitimate_rate_cap'),('unknown',[],'unknown_rate_hold'),('allowed',[dict(kind=E,occurrence=a,state='sent')],'exact_duplicate'),('allowed',[dict(kind=E,occurrence=a,state='outcome_unknown')],'unknown_prior_hold'),('allowed',[dict(kind=D,occurrence=slot('01:39:55.000'),state='sent')],ok)]:
+              assert check_fixed('test',a,proof(a),rate,hist)==expect
+          print('5/5 holds and marker isolation')
+          PY
