@@ -1,0 +1,56 @@
+# Review-only candidate. Do not rename or install until the caller switch is separately approved.
+name: Economic RF read-only dispatcher admission
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pin_queue:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      queue_revision: ${{ steps.resolve.outputs.queue_revision }}
+    steps:
+      - id: resolve
+        name: Resolve trusted queue branch to an immutable commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/yulikkosik/economic-rf-2/git/ref/heads/engie-chat-sync" \
+            --output "$response"
+          python3 -I -B - "$response" <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          record = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          obj = record.get("object", {})
+          sha = obj.get("sha", "")
+          if record.get("ref") != "refs/heads/engie-chat-sync" or obj.get("type") != "commit":
+              raise ValueError("unexpected queue ref")
+          if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None:
+              raise ValueError("expected an immutable queue commit")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"queue_revision={sha}\n")
+          PY
+  preflight:
+    needs: pin_queue
+    if: needs.pin_queue.result == 'success' && needs.pin_queue.outputs.queue_revision != ''
+    permissions:
+      contents: read
+    uses: yulikkosik/economic-rf-2/.github/workflows/dot-dispatch-queue-readonly.yml@e79f6737a1b4f012baee3ab07ced709c51bc55f0
+    with:
+      queue_revision: ${{ needs.pin_queue.outputs.queue_revision }}
