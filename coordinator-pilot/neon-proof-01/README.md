@@ -11,6 +11,13 @@ This directory is not a workflow. No credentials, deployed database objects, or 
 
 The sandbox result does not clear the GitHub review gate and does not authorize production writes. Protected proof remains incomplete until a separately authorized writer and verifier succeed on the same approved synthetic target in distinct protected run IDs. Production cutover remains a separate decision, including atomic lease/fence enforcement at actual write admission and a validated scheduler caller. Do not rerun the sandbox or weaken the existing environments to fill either gap.
 
+### Decision-time lease evidence (disposable PostgreSQL only)
+
+- [Expiry while waiting for a row lock, job 155157401532](https://github.com/yulikkosik/economic-rf-2/actions/runs/50301799322/job/155157401532): the authenticated writer began waiting with a valid lease and the same current fence. The lease expired before the row lock was released. The database rejected the operation, with zero state writes, receipts, or outbox entries.
+- [Superseded fence, job 155153589474](https://github.com/yulikkosik/economic-rf-2/actions/runs/50300671770/job/155153589474): the same authenticated writer and approved payload were rejected with the old fence after lease replacement. With the current fence, exactly one state/receipt/pending-intent triple was committed in the disposable database.
+- Contract shown: the locked **admission decision** uses the server clock, the authenticated holder and the current fence before mutating. This does not show that COMMIT always precedes the lease deadline. If completion by expiry is required, decide that separately before cutover; do not claim these tests prove it.
+- Wiring is still unverified: the current default-branch dispatcher references `economic-dispatcher.yml@engie-chat-sync`, absent when checked. Do not add a substitute behind the existing write-capable caller. A separate candidate must call the guarded write path, not infer it from a read-only job or the Neon receipt-only sandbox.
+
 ## One-time admin setup, after separate access approval only
 
 - Review `bootstrap.sql`. It creates a dedicated schema, table and two NOLOGIN roles; the isolated test database/schema must be clean. It deliberately fails if the roles or schema already exist. The administrator owns the table; neither proof role can administer, delegate or inherit privileged membership. The admin must check neither role owns a database nor can write outside this proof schema, including privileges inherited from PUBLIC. Use a dedicated database where no PUBLIC writable schema or functions provide unintended writes; if this cannot be shown, stop. No membership between the two roles.
