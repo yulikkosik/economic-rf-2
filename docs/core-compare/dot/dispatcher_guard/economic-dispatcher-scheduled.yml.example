@@ -51,6 +51,6 @@ jobs:
     if: needs.pin_queue.result == 'success' && needs.pin_queue.outputs.queue_revision != ''
     permissions:
       contents: read
-    uses: yulikkosik/economic-rf-2/.github/workflows/dot-dispatch-queue-readonly.yml@e79f6737a1b4f012baee3ab07ced709c51bc55f0
+    uses: yulikkosik/economic-rf-2/.github/workflows/dot-dispatch-queue-readonly.yml@63e61dfade60aead51032c8f1e6950c6ca608098
     with:
       queue_revision: ${{ needs.pin_queue.outputs.queue_revision }}
