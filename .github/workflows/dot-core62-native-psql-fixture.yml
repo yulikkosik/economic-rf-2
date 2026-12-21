@@ -1,0 +1,96 @@
+name: Receipt proof through native psql 18.7
+'on':
+  push:
+    branches: [dot/core62-strict-receipt-01]
+    paths: ['.github/workflows/dot-core62-native-psql-fixture.yml']
+permissions:
+  contents: read
+jobs:
+  isolated-native-psql:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/core62-strict-receipt-01' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run the unchanged receipt probe in a disposable database
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd coordinator-pilot/neon-proof-01
+          test "$(git hash-object probe.py)" = 7f35b7e42fa83df5b963ade17d2445382b1ab6d9
+          test "$(git hash-object bootstrap.sql)" = 77ac1666fda780a1fcf789e163b6b47e86c92443
+          image='docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579'
+          docker pull "$image"
+          cid=$(docker run -d --pull=never --network none -e POSTGRES_HOST_AUTH_METHOD=trust "$image" -c listen_addresses='')
+          trap 'docker rm -fv "$cid" >/dev/null' EXIT
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$cid")" = none
+          for i in {1..30}; do
+            if [[ "$(docker exec "$cid" sh -c 'cat /proc/1/comm')" == postgres ]] &&
+               docker exec "$cid" pg_isready -q -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec "$cid" psql --version | grep -F '18.7'
+          docker exec -i "$cid" psql -XqAtw -U postgres -v ON_ERROR_STOP=1 < bootstrap.sql
+          docker exec "$cid" psql -XqAtw -U postgres -v ON_ERROR_STOP=1 -c 'ALTER ROLE neon_proof_writer LOGIN; ALTER ROLE neon_proof_verifier LOGIN;'
+          python3 - "$cid" <<'PY'
+          import argparse
+          import contextlib
+          import hashlib
+          import io
+          import json
+          import os
+          import subprocess
+          import sys
+          from unittest.mock import patch
+          import probe
+          
+          cid = sys.argv[1]
+          real = subprocess.run
+          nonce = '1' + '0' * 31
+          
+          def run_fixture(argv, **kwargs):
+              env = kwargs.pop('env')
+              assert argv[0] == 'fixture-psql' and env['PGSSLMODE'] == 'verify-full'
+              assert env['PGUSER'] in probe.USERS.values()
+              return real(['docker','exec','-i','-e','LC_ALL=C','-e',
+                           'PGOPTIONS=' + env['PGOPTIONS'],cid,'psql','-U',
+                           env['PGUSER'],'-d','postgres',*argv[1:]], **kwargs)
+          
+          def invoke(mode, expected=None):
+              out = io.StringIO()
+              with contextlib.redirect_stdout(out), patch.dict(os.environ, {
+                  'NEON_PROOF_HOST': 'ep-local.example.neon.tech',
+                  'NEON_PROOF_DB': 'postgres', 'NEON_PROOF_PASSWORD': 'fixture-only',
+              }), patch.object(probe.shutil, 'which', return_value='fixture-psql'), patch.object(
+                  probe.subprocess, 'run', side_effect=run_fixture,
+              ):
+                  probe.run(argparse.Namespace(mode=mode, nonce=nonce, expected_receipt_hash=expected))
+              return json.loads(out.getvalue())
+          
+          def query(sql):
+              return real(['docker','exec',cid,'psql','-XqAtw','-U','postgres','-c',sql],
+                          capture_output=True,check=True,timeout=15).stdout.strip()
+          
+          row = invoke('writer')
+          h = row['receipt_sha256']
+          assert row['committed'] and hashlib.sha256(query(
+              'SELECT receipt::text FROM neon_proof_01.receipt;')).hexdigest() == h
+          print('PASS exact writer bytes and independently verified committed receipt')
+          v = invoke('verifier',h)
+          assert v['denied_sqlstate']=='42501' and v['rows_before']==v['rows_after']==1
+          assert v['probe_rows_before']==v['probe_rows_after']==0
+          print('PASS exact verifier bytes from separate login and native SQLSTATE 42501')
+          for mode, value, error in [('verifier','0'*64,'verifier proof incomplete'),
+                                     ('writer',None,'no automatic retry')]:
+              try:
+                  invoke(mode,value)
+              except RuntimeError as exc:
+                  assert error in str(exc), (mode, str(exc))
+              else:
+                  raise AssertionError(mode + ' wrongly accepted')
+          assert query('SELECT count(*) FROM neon_proof_01.receipt;')==b'1'
+          print('PASS wrong receipt and duplicate write rejected; only original row persists')
+          print('Isolated native psql 18.7 fixture complete; no Neon connection or credentials.')
+          PY
