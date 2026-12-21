@@ -48,6 +48,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$QUEUE_REVISION"
           python3 -I -B - <<'PY'
           import json
+          import math
           import os
           from pathlib import Path
 
@@ -66,12 +67,24 @@ jobs:
               raw = source.read(1048577)
           if not 0 < len(raw) <= 1048576:
               raise ValueError("registry size outside bounds")
-          registry = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+          def reject_constant(token):
+              raise ValueError("nonstandard JSON number")
+
+          def finite_float(token):
+              num = float(token)
+              if not math.isfinite(num):
+                  raise ValueError("non-finite JSON number")
+              return num
+
+          registry = json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                                parse_constant=reject_constant, parse_float=finite_float)
           if not isinstance(registry, dict) or type(registry.get("version")) is not int or registry["version"] != 1:
               raise ValueError("unsupported admission registry")
           approved = registry.get("approved")
           if not isinstance(approved, list):
               raise ValueError("missing approved list")
+          if approved:
+              raise ValueError("nonempty admission requires an independently verified registry contract")
           revision = os.environ["QUEUE_REVISION"]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"approved_count={len(approved)}\nqueue_revision={revision}\n")
