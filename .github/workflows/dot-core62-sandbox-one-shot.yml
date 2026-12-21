@@ -1,0 +1,34 @@
+name: Core 62 isolated Neon one-shot sandbox
+'on':
+  push:
+    branches: [dot/core62-sandbox-20261221]
+    paths: ['.github/workflows/dot-core62-sandbox-one-shot.yml']
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/core62-sandbox-20261221' && github.event_name == 'push' && github.run_attempt == 1
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    environment: core62-sandbox-20261221
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b8ac10121116189aee65e929c5207cefb73c8afc
+          persist-credentials: false
+      - name: Verify exact sandbox source and pull fixed PostgreSQL client image
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(date -u +%s)" -lt 1797888360 ]]
+          [[ "$(git rev-parse HEAD)" == b8ac10121116189aee65e929c5207cefb73c8afc ]]
+          [[ "$(git hash-object 'coordinator-pilot/neon-sandbox-62/sandbox_probe.py')" == 2534eddce3c18b345752a1a1b6bef2c689b685fd ]]
+          docker pull docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+      - name: One synthetic record then independent read and denied write
+        shell: bash
+        env:
+          SANDBOX_BUNDLE: ${{ secrets.SANDBOX_NEON_TEST_CONNECTIONS }}
+        run: |
+          set -euo pipefail
+          [[ "$(date -u +%s)" -lt 1797888360 ]]
+          python3 -I -B 'coordinator-pilot/neon-sandbox-62/sandbox_probe.py'
