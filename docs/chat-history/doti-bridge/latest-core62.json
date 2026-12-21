@@ -1,0 +1,21 @@
+{
+  "schema": "doti-bridge/v1",
+  "artifact": "core62-local-test-summary",
+  "verified_at_utc": "2026-12-21T20:29:52Z",
+  "postgresql_version": "18.7",
+  "javascript_passed": 48,
+  "test_database": "disposable-local-single-user",
+  "results": {
+    "stale_denied": true,
+    "expired_denied": true,
+    "current_admitted": true,
+    "duplicate_denied": true,
+    "receipt_persisted": true
+  },
+  "public_fixture_commits": [
+    "f40744218cb25fdf6270a92ff184ca0343844e96",
+    "4f0a4b5767518ee8d053c5d576da11962b9df74e"
+  ],
+  "production_ready": false,
+  "release_scope": "synthetic-test-summary-only"
+}
