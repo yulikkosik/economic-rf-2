@@ -1,0 +1,55 @@
+name: engie-dot-probe-63e61dfa-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-dot-probe-63e61dfa-v1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 652e053332e4c163814453ac49b0cfc7cb01e140
+          persist-credentials: false
+          path: caller
+          sparse-checkout: docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 63e61dfade60aead51032c8f1e6950c6ca608098
+          persist-credentials: false
+          path: callee
+          sparse-checkout: .github/workflows/dot-dispatch-queue-readonly.yml
+          sparse-checkout-cone-mode: false
+      - run: |
+          mkdir candidate
+          cp caller/docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example candidate/caller.yml
+          cp callee/.github/workflows/dot-dispatch-queue-readonly.yml candidate/callee.yml
+      - run: |
+          cd candidate
+          env -i PATH="$PATH" python3 -I -B - <<'PY'
+          import concurrent.futures,subprocess,sys,tempfile,textwrap,json
+          from pathlib import Path
+          script=textwrap.dedent(Path('callee.yml').read_text().split("<<'PY'\n")[1].rsplit('\n          PY',1)[0])
+          assert 'dot-dispatch-queue-readonly.yml@63e61dfade60aead51032c8f1e6950c6ca608098' in Path('caller.yml').read_text()
+          cases=['[]','[null]','[false]','[{}]','[1,1]','[NaN]','[Infinity]','[""]','[{"x":1,"x":2}]','{}','null','[true]']
+          def probe(item):
+              i,v=item
+              with tempfile.TemporaryDirectory() as d:
+                  p=Path(d)/'data/admission_queue/registry.json'
+                  p.parent.mkdir(parents=True)
+                  p.write_text('{"version":1,"approved":'+v+'}')
+                  o=Path(d)/'output'
+                  r=subprocess.run([sys.executable,'-I','-B','-c',script],cwd=d,env={'QUEUE_REVISION':'a'*40,'GITHUB_OUTPUT':str(o)},capture_output=True,timeout=10)
+                  count=o.read_text().splitlines()[0] if o.exists() else 'reject'
+                  print('probe',i,count)
+                  if i==0: assert r.returncode==0 and o.read_text().splitlines()==['approved_count=0','queue_revision='+'a'*40]
+                  else: assert r.returncode and not o.exists()
+                  if not r.returncode: assert b'dispatches=0' in r.stdout
+          with concurrent.futures.ThreadPoolExecutor(12) as pool: list(pool.map(probe,enumerate(cases)))
+          print('12/12 probes executed')
+          PY
