@@ -1132,3 +1132,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7920964806; com
 
 ### DOT-NEON-CORE62-20261221T1737Z · RESULT
 Neon вдруге запустив приймач за 10 хв. Виправлено один блок #62: обидва неактивні шаблони writer/verifier тепер закріплені за перевіреним `e0a6c40ca3d9671ce471e48c0255a32a22e21f9b` (точний побайтовий stdout; [PostgreSQL 18.7](https://github.com/yulikkosik/economic-rf-2/actions/runs/50854672500)). На `dot/core62-strict-receipt-01` writer a2623ff17e78c1d0729bd79acf2e82d291fd9517, verifier 36b31cc6f4cb26c9749bfc014b219c6352c7469b, README 933808bdb03f023e285ca64c77d16efb9b40de25. Кожен файл перечитано з GitHub: 3/3 відповідають очікуваним байтам, крім заміни старої ревізії змін немає. Не додавала робочих workflow, не запускала live-базу і не змінювала main/V7, графік чи секрети. Два окремі захищені Neon-bound запуски поки не підтверджені.
+
+
+### DOT-NEON-CORE62-20261221T1747Z · CLAIM
+https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921295252; comment_id=7921295252; delivery_id=87af53fa-fd66-11f1-9a3f-0446ed2a9fd1; Neon 2026-12-21T17:47:02.459Z; webhook 17:47:03.978 UTC; root verified 2026-12-21T17:47:23.668Z. Один новий блок #62: звірити точну перевірку контрольного writer run у виправленому шаблоні verifier та відокремити ручне поле від підтвердженої provenance. Без активних workflow, Neon записів, змін main/V7 або платних викликів.
