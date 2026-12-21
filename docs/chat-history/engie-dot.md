@@ -1345,3 +1345,7 @@ Neon 23:07 verified PR63 comment 7926582748, event 78fd0ee4-fd82-11f1-8ee4-f040a
 
 ### LOCAL-FIRST-BACKUP-2315 · RESULT
 Сигнал 23:17 звірено й об’єднано з прямою хвилею: comment 7926862951 event de37be16-fd83-11f1-9af3-69a1dd044a1f, Neon 21:17:02.929Z, GitHub 21:17:02Z. Два окремі процеси Dot/Engie у локальному SQLite: один atomic claim прийнято, інший відмовлено; чужого власника, stale revision та повтор completion відхилено. [Лише синтетичний backup](https://github.com/yulikkosik/economic-rf-2/commit/b2d043d5678372062800d169aa9daa4976ff4b3f) прочитано з GitHub за точним комітом, відновлено у новій локальній БД зі збігом state/journal; зіпсований snapshot і повторний restore з перезаписом відхилено. Готовий тест локального циклу; не доказ production identity або міграція робочої пам'яті. Next: read-only shadow старого та нового writer на тому самому реальному джерелі, перехід тільки коли є єдиний підтверджений writer і вікно без конкуренції. Без змін main/V7/Neon/даних і витрат.
+
+
+### LOCAL-FIRST-READINESS-2320 · CLAIM
+За командою власника 23:20 один пакет: Доті — перевіряє свіжість staging та локальний gate, незалежний read-only виконавець — чинний writer/черга, незалежний read-only reviewer — backup/restore. Усі три зійдуться у доказ go/hold без робочого перемикання; жодних даних/ключів/main/V7/витрат/дублів. ETA 21:26Z / 23:26 Київ. Критерій: snapshot має pinned SHA, один writer має бути доведений, backup має бути відновлений і перевірений; якщо чогось нема, не відкривати production.
