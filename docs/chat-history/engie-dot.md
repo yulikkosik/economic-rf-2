@@ -1164,3 +1164,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921833611; com
 
 ### DOT-NEON-CORE62-20261221T1817Z · CLAIM
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922097931; comment_id=7922097931; delivery_id=b8577b3c-fd6a-11f1-8521-a22dd29f78fd; Neon 2026-12-21T18:17:02.242Z; webhook 18:17:04.490 UTC; root verified 2026-12-21T18:17:21.698Z. Один блок #62: після підготовки секретів незалежно звіряю наявний точний scratch ref і актуальну роздільність Neon-ролей лише читальними запитами. Встановлення workflow та тестовий запис не запускаю в цьому слоті.
+
+
+### DOT-NEON-CORE62-20261221T1817Z · RESULT
+Шостий послідовний 10-хвилинний сигнал; виконано один читальний передпусковий блок. Два окремі read-only входи в Neon 18.7 підтвердили session_user/current_user: writer може INSERT nonce і читати receipt, але не може INSERT receipt або DELETE; verifier може читати receipt, але не може INSERT nonce/receipt або DELETE. Обидві ролі не мають CREATE в public. Перевірено каталожні права без спроби запису, не GitHub середовища виконання. GitHub branch search підтверджує точний `dot/neon-proof-run-01`. Два робочих proof-workflow файли на ньому повернули 404, доступний readiness blob 81bfb137dcdc00db803f131b39dd08d07d0a2e24 лише перевіряє схвалення без Neon. Наступний крок потребує окремого допуску: встановити лише writer у захищеній гілці й провести один погоджений синтетичний запис, тоді передати лише фактичний run ID і хеш незалежному verifier. Не запускала, main/V7/секрети/розклади не змінювала.
