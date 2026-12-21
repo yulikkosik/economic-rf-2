@@ -1144,3 +1144,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921295252; com
 
 ### DOT-NEON-CORE62-20261221T1757Z · CLAIM
 https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921565388; comment_id=7921565388; delivery_id=eda0628e-fd67-11f1-8241-704d1ea6888a; Neon 2026-12-21T17:57:02.5Z; webhook 17:57:04.573 UTC; root verified 2026-12-21T17:57:23.908Z. Один блок #62: читально звірити фактичний стан захисту GitHub environments writer/verifier після виправлення шаблонів. Не відкривати значення секретів, не змінювати настройки та не запускати live.
+
+
+### DOT-NEON-CORE62-20261221T1757Z · RESULT
+Четвертий послідовний сигнал отримано; виконано читальний аудит налаштувань у чинній GitHub-сесії. У neon-proof-writer та neon-proof-verifier увімкнено Required reviewers і Prevent self-review; admin bypass вимкнено. Обидва дозволяють лише dot/neon-proof-run-01 (1 branch, 0 tags). GitHub показує «This environment has no secrets» і «This environment has no variables» в обох. Значення ключів не читалися. Отже, захисні обмеження підготовлено, але обидва захищені запуски не мають scoped Neon secrets і власних перевірених контрольних змінних, тому робочого запуску або запису не було. Не змінила параметри, main, V7, ключі або інші розклади.
