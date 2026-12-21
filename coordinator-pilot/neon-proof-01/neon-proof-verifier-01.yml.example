@@ -20,13 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 6380ed8393bd31b981fa17051c931941bf249c5a
+          ref: e0a6c40ca3d9671ce471e48c0255a32a22e21f9b
           persist-credentials: false
       - name: Check exact reviewed source and protected environment controls
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$(git rev-parse HEAD)" == 6380ed8393bd31b981fa17051c931941bf249c5a ]]
+          [[ "$(git rev-parse HEAD)" == e0a6c40ca3d9671ce471e48c0255a32a22e21f9b ]]
           [[ "$PROOF_ENVIRONMENT_TAG" == neon-proof-verifier-reviewed-01 ]]
           [[ "$PROOF_NONCE" =~ ^[a-f0-9]{32}$ && "$PROOF_NONCE" != 00000000000000000000000000000000 ]]
           [[ "$EXPECTED_RECEIPT_HASH" =~ ^[a-f0-9]{64}$ ]]
