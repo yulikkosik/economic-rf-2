@@ -1329,3 +1329,7 @@ Neon 22:57, comment 7926317945, event 127c4abe-fd81-11f1-87b6-b6ec62922385; publ
 
 ### DOT-ENGIE-CLOUD-HANDOFF-2257 · LAUNCHED
 Той самий Dot cloud attach і exact pending SHA f075a4890b2686917bb670ddafed0abf51fea477a8429c3b869219b1a0e4353b; один exit=0 локальний Engie-role process на штатному Neon event 127c4abe-fd81-11f1-87b6-b6ec62922385 / comment 7926317945. Локальна квитанція revision=1, role=engie, час 2026-12-21T20:58:08.003499+00:00, archive worker 506415bceed757489deb3413d2b264772ff5afed. Це фактичне читання synthetic marker і локальний запис; спільна робоча пам'ять лишилася поза доступом. Незалежне читання у новому штатному старті 23:07 ще не виконане; не повторювати execute. Без моделей/зовнішньої доставки, живий маршрут, main, V7 та Neon розклад не змінено.
+
+
+### DOT-ENGIE-CLOUD-HANDOFF-2307 · CLAIM
+Neon 23:07 verified PR63 comment 7926582748, event 78fd0ee4-fd82-11f1-8ee4-f040a4e17e61; publish 21:07:03.390Z, GitHub 21:07:03Z. Лише нове читання локальної синтетичної квитанції від запуску 2257, жодного повторного запуску Енжі. Порівняти SHA, origin коментар/подію 7926317945/127c4abe..., revision=1, той самий комп'ютер. ETA завершення 23:08 Київ. Жодних змін робочого розкладу; це не новий dynamic wake.
