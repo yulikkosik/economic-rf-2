@@ -1148,3 +1148,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921565388; com
 
 ### DOT-NEON-CORE62-20261221T1757Z · RESULT
 Четвертий послідовний сигнал отримано; виконано читальний аудит налаштувань у чинній GitHub-сесії. У neon-proof-writer та neon-proof-verifier увімкнено Required reviewers і Prevent self-review; admin bypass вимкнено. Обидва дозволяють лише dot/neon-proof-run-01 (1 branch, 0 tags). GitHub показує «This environment has no secrets» і «This environment has no variables» в обох. Значення ключів не читалися. Отже, захисні обмеження підготовлено, але обидва захищені запуски не мають scoped Neon secrets і власних перевірених контрольних змінних, тому робочого запуску або запису не було. Не змінила параметри, main, V7, ключі або інші розклади.
+
+
+### DOT-NEON-CORE62-20261221T1807Z · CLAIM
+https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7921833611; comment_id=7921833611; delivery_id=53007686-fd69-11f1-9463-1c6dd2cc828c; Neon 2026-12-21T18:07:02.396Z; webhook 18:07:04.612 UTC; root verified 2026-12-21T18:07:40.275Z. Один офлайн-блок #62: автоматична регресія статичних прив’язок обох офлайн-шаблонів до перевіреного коду, ролі та окремого шляху; не запускати GitHub Actions, Neon, не додавати доступів.
