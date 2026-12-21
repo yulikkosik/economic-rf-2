@@ -1259,3 +1259,7 @@ Neon 21:47, comment 7924402211, event 4b5aeec6-fd77-11f1-99a2-78a8be8558d2; publ
 
 ### CORE62-CLOUD-2204 · RESULT
 На хмарному комп'ютері Dot виконано справжні дочірні процеси Node, без GitHub Actions. 10/10: успіх, явна відмова, ненульовий exit, stderr, переповнення обох потоків, дедлайн після вже надрукованого COMMIT, SIGTERM, зіпсований UTF-8, відсутня програма. Невизначені результати fail closed: без повторного запису чи доставки. [Точний файл після читання перевірено](https://github.com/yulikkosik/economic-rf-2/commit/4ecf6ea5fafe3dd61ece08a8422785ce61f2147f). Зміни тільки на кандидатній гілці, без workflow, Neon/робочих даних, main/V7 і моделей. На комп'ютері немає локальних psql/docker у PATH; перевірку реального DB guard планувати окремо.
+
+
+### CORE62-REAL-GATE-2207 · CLAIM
+Neon 22:07, comment 7924978113, event 1675cbba-fd7a-11f1-9bce-3d0361db7847; publish 20:07:02.546Z, GitHub 20:07:02Z. Хвиля #62: одноразово під'єднати bounded Node process capture і psql до раніше перевіреного PostgreSQL gate_lab.apply у disposable no-network runner. Блоки: звірка і точна збірка gate fixture; auth/permissions і тест old / expired / current; незалежний SQL count та matching receipt. Acceptance: old та expired не породжують записів; current рівно одна трійка state/receipt/outbox і збіг квитанції. ETA 20:13Z (22:13 Київ); бажаний наступний сигнал 20:14Z, межа 20:17Z, не змінюю чинний графік. Окрема гілка з одноразовим workflow в публічному репозиторії, без Neon, main/V7, оплати й моделей.
