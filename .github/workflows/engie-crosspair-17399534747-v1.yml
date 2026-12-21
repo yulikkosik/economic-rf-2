@@ -1,0 +1,113 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-crosspair-17399534747-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-reviewed-once-17400525081-17390465995
+          run-id: 50711388487
+          github-token: ${{ github.token }}
+          path: combined
+      - run: |
+          cp combined/candidate/reviewed_once.py candidate/
+          cp snap/candidate/registry_snapshot.py candidate/
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=[dict(role=r,run_id=10+i,attempt=1,job_id=50+i,evidence_id=sha256(('0:'+r).encode()).hexdigest()) for i,r in enumerate(['writer','verifier'])]
+          import json
+          from registry_snapshot import load_snapshot
+          from reviewed_once import reviewed_once
+          roles=['writer','verifier']
+          raw=json.dumps(rows).encode()
+          pins={r:dict(environment_id=101+i,run_id=10+i,attempt=1,initiator_id=301,reviewer_id=401) for i,r in enumerate(roles)}
+          ev={r:dict(**pins[r],role=r,environment_name='neon-proof-'+r,review_id=501+i,decision='approved',bypassed=False,prevent_self_review=True,admin_bypass_allowed=False) for i,r in enumerate(roles)}
+          good=dict(expected=pins,evidence=ev,review_ids=dict(writer=501,verifier=502),raw=raw,expected_sha256=sha256(raw).hexdigest())
+          def attempt(db,k,ids):
+              kw=copy.deepcopy(good)
+              rr=copy.deepcopy(rows)
+              for i,r in enumerate(roles):
+                  kw['expected'][r]['run_id']=kw['evidence'][r]['run_id']=10+i+k
+                  kw['review_ids'][r]=kw['evidence'][r]['review_id']=ids[i]
+                  rr[i].update(run_id=10+i+k,job_id=50+i+k,evidence_id=sha256((str(k)+':'+r).encode()).hexdigest())
+              kw['raw']=json.dumps(rr).encode()
+              kw['expected_sha256']=sha256(kw['raw']).hexdigest()
+              out=reviewed_once(db,*fixture(k),**kw)
+              assert out['runtime_verified'] is False
+              return out['accepted']
+          for ids in [(601,602),(501,502),(501,602),(601,502),(502,501)]:
+              with tempfile.TemporaryDirectory() as d:
+                  db=os.path.join(d,'receipt.db')
+                  assert attempt(db,0,(501,502)) is True
+                  ok=attempt(db,100,ids)
+                  print('case',ids,'accepted',ok)
+                  assert ok is True
+          PY
