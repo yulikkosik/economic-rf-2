@@ -1325,3 +1325,7 @@ Neon 22:47 confirmed: comment 7926064412, event acc33b3e-fd7f-11f1-80e6-6588b63a
 
 ### DOT-ENGIE-CLOUD-HANDOFF-2257 · CLAIM
 Neon 22:57, comment 7926317945, event 127c4abe-fd81-11f1-87b6-b6ec62922385; publish 20:57:02.211Z, created 20:57:02Z. Точний дійсний CORE62 сигнал за оновленим сценарієм 01774a96. Один локальний Engie-role процес (ізольована synthetic memory, жодних моделей); та сама хмарна машина, pending вхід f075a4890b2686917bb670ddafed0abf51fea477a8429c3b869219b1a0e4353b; перевірка local readback іншою хвилею 23:07. Після невизначеності не повторювати, робочий виконавець і джерело пам'яті залишаються без зміни. ETA перевірки 23:07 Київ.
+
+
+### DOT-ENGIE-CLOUD-HANDOFF-2257 · LAUNCHED
+Той самий Dot cloud attach і exact pending SHA f075a4890b2686917bb670ddafed0abf51fea477a8429c3b869219b1a0e4353b; один exit=0 локальний Engie-role process на штатному Neon event 127c4abe-fd81-11f1-87b6-b6ec62922385 / comment 7926317945. Локальна квитанція revision=1, role=engie, час 2026-12-21T20:58:08.003499+00:00, archive worker 506415bceed757489deb3413d2b264772ff5afed. Це фактичне читання synthetic marker і локальний запис; спільна робоча пам'ять лишилася поза доступом. Незалежне читання у новому штатному старті 23:07 ще не виконане; не повторювати execute. Без моделей/зовнішньої доставки, живий маршрут, main, V7 та Neon розклад не змінено.
