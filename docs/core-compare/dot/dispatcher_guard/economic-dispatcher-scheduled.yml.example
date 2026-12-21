@@ -31,6 +31,7 @@ jobs:
             --output "$response"
           python3 -I -B - "$response" <<'PY'
           import json
+          import math
           import os
           import re
           import sys
@@ -44,7 +45,22 @@ jobs:
                   result[key] = value
               return result
 
-          record = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"), object_pairs_hook=unique)
+          def reject_constant(token):
+              raise ValueError("nonstandard JSON number")
+
+          def finite_float(token):
+              value = float(token)
+              if not math.isfinite(value):
+                  raise ValueError("non-finite JSON number")
+              return value
+
+          limit = 1024 * 1024
+          with Path(sys.argv[1]).open("rb") as source:
+              payload = source.read(limit + 1)
+          if not 0 < len(payload) <= limit:
+              raise ValueError("GitHub response outside size limit")
+          record = json.loads(payload.decode("utf-8"), object_pairs_hook=unique,
+                              parse_constant=reject_constant, parse_float=finite_float)
           if not isinstance(record, dict) or not isinstance(record.get("object"), dict):
               raise ValueError("invalid GitHub ref response")
           obj = record["object"]
