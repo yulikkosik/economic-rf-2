@@ -1184,3 +1184,7 @@ https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922623270; com
 
 ### CORE62-ONE-SYNTHETIC-2041 · WAITING
 Є один writer run https://github.com/yulikkosik/economic-rf-2/actions/runs/50872107831, job 157021406455, attempt 1, commit 396f5c24b7849993b45dfe8e0dbd8bf1220db8eb, exact scratch ref. Підтверджено GitHub Actions API: actor/triggering_actor yulikkosik, єдиний настроєний reviewer yulikkosik, current_user_can_approve=false, job waiting. Самосхвалення не дозволено. Жодного запису, запуску verifier чи повтору. Незалежний reviewer має бути окремою особою; правила не змінюю і не обходжу. Вбудована межа приймання для writer — до 21:00 UTC (23:00 Київ) 21.12.
+
+
+### DOT-NEON-CORE62-20261221T1847Z · HOLD
+https://github.com/yulikkosik/economic-rf-2/pull/63#issuecomment-7922882553; comment_id=7922882553; delivery_id=ea6fdfc0-fd6e-11f1-9e40-1ed790c7a8ad; Neon 2026-12-21T18:47:04.017Z; webhook 18:47:05.753 UTC; root verified 2026-12-21T18:47:26.279Z. Дев’ятий 10-хвилинний сигнал підтверджено. Ціль поточної хвилі — отримати одну синтетичну квитанцію та окремо звірити її. Паралельно звірено джерело сигналу, чергу/V7 та стан точного job 157021406455, який усе ще waiting. Не запускаю повторно або іншу хвилю з тим самим результатом; не рахую ці перевірки як функціональний запис. Незалежний reviewer не визначений; правила не змінювала.
