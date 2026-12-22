@@ -74,4 +74,4 @@ jobs:
               else:
                   print('CPU POOL STATIC PASS; actual six-CPU check not supported by standard runner:',len(avail))
           print('VNEO RESOURCE AUDIT PASSED; no production, no model, no network calls from test')
-                    PY
+          PY
