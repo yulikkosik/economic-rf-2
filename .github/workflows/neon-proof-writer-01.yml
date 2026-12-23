@@ -1,4 +1,4 @@
-# Owner approved on 2026-12-21 at 20:41 Kyiv: exactly one synthetic test; expires 21:00 UTC.
+# REVIEW CANDIDATE only; not authorized or installed. Fresh approval and environment verification required.
 name: Neon isolated receipt proof writer 01
 'on':
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   writer:
-    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/neon-proof-run-01' && github.event_name == 'push' && github.run_attempt == 1
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/neon-proof-run-01' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'economic-rf2-id07-runner[bot]' && github.triggering_actor == 'economic-rf2-id07-runner[bot]' && github.event.sender.login == 'economic-rf2-id07-runner[bot]'
     environment: neon-proof-writer
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -24,10 +24,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$GITHUB_ACTOR" == 'economic-rf2-id07-runner[bot]' && "$GITHUB_TRIGGERING_ACTOR" == 'economic-rf2-id07-runner[bot]' ]]
           [[ "$(git rev-parse HEAD)" == e0a6c40ca3d9671ce471e48c0255a32a22e21f9b ]]
+          [[ "$(git hash-object coordinator-pilot/neon-proof-01/probe.py)" == 7f35b7e42fa83df5b963ade17d2445382b1ab6d9 ]]
+          printf 'Checkout source=%s probe_sha256=%s\n' "$(git rev-parse HEAD)" "$(sha256sum coordinator-pilot/neon-proof-01/probe.py | cut -d' ' -f1)"
           [[ "$PROOF_ENVIRONMENT_TAG" == neon-proof-writer-reviewed-01 ]]
-          [[ "$PROOF_NONCE" == 4a5c73fb748ce410442cc5b5bc1b3508 ]]
-          [[ "$(date -u +%s)" -lt 1797886800 ]]
+          [[ "$PROOF_NONCE" == b6a027440ca53686a7c6cd074df6c13d ]]
+          [[ "$(date -u +%s)" -lt 1798052230 ]]
           command -v psql >/dev/null
           [[ "$PROOF_NONCE" =~ ^[a-f0-9]{32}$ && "$PROOF_NONCE" != 00000000000000000000000000000000 ]]
       - name: Commit one isolated Neon receipt
@@ -42,5 +45,7 @@ jobs:
             printf '%s\n' 'Missing a required protected Neon setting; proof not started.' >&2
             exit 1
           fi
+          [[ "$(date -u +%s)" -lt 1798052230 ]]
+          [[ "$(printf '%s\n%s\n' "$NEON_PROOF_HOST" "$NEON_PROOF_DB" | sha256sum | cut -d' ' -f1)" == 135832e926be7b1e632939e473abe60ed3f69431726cda7413a4432d3e363671 ]]
           python3 -I -B coordinator-pilot/neon-proof-01/probe.py writer --nonce "$PROOF_NONCE"
           printf 'Writer control run=%s\n' "$GITHUB_RUN_ID"
