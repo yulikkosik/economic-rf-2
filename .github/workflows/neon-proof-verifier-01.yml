@@ -1,0 +1,57 @@
+# REVIEW CANDIDATE: HOLD; writer proof and fresh authorization required. Do not install as-is.
+name: Neon isolated receipt proof verifier 01
+'on':
+  push:
+    branches: [dot/neon-proof-run-01]
+    paths: ['.github/workflows/neon-proof-verifier-01.yml']
+permissions:
+  contents: read
+jobs:
+  verifier:
+    if: github.repository == 'yulikkosik/economic-rf-2' && github.ref == 'refs/heads/dot/neon-proof-run-01' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'economic-rf2-id07-runner[bot]' && github.triggering_actor == 'economic-rf2-id07-runner[bot]' && github.event.sender.login == 'economic-rf2-id07-runner[bot]'
+    environment: neon-proof-verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      PROOF_NONCE: ${{ vars.NEON_PROOF_NONCE }}
+      PROOF_ENVIRONMENT_TAG: ${{ vars.NEON_PROOF_ENVIRONMENT_TAG }}
+      EXPECTED_RECEIPT_HASH: ${{ vars.NEON_PROOF_EXPECTED_RECEIPT_HASH }}
+      WRITER_RUN_ID: ${{ vars.NEON_PROOF_WRITER_RUN_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e0a6c40ca3d9671ce471e48c0255a32a22e21f9b
+          persist-credentials: false
+      - name: Check exact reviewed source and protected environment controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_ACTOR" == 'economic-rf2-id07-runner[bot]' && "$GITHUB_TRIGGERING_ACTOR" == 'economic-rf2-id07-runner[bot]' ]]
+          [[ "$(git rev-parse HEAD)" == e0a6c40ca3d9671ce471e48c0255a32a22e21f9b ]]
+          [[ "$(git hash-object coordinator-pilot/neon-proof-01/probe.py)" == 7f35b7e42fa83df5b963ade17d2445382b1ab6d9 ]]
+          printf 'Checkout source=%s probe_sha256=%s\n' "$(git rev-parse HEAD)" "$(sha256sum coordinator-pilot/neon-proof-01/probe.py | cut -d' ' -f1)"
+          [[ "$PROOF_ENVIRONMENT_TAG" == neon-proof-verifier-reviewed-01 ]]
+          [[ "$PROOF_NONCE" == b6a027440ca53686a7c6cd074df6c13d ]]
+          [[ "$(date -u +%s)" -lt 1798052230 ]]
+          command -v psql >/dev/null
+          [[ "$PROOF_NONCE" =~ ^[a-f0-9]{32}$ && "$PROOF_NONCE" != 00000000000000000000000000000000 ]]
+          [[ "$EXPECTED_RECEIPT_HASH" == a6f93e88b883d6b3e676252bde8da7ca84888f82dc1ac95bbf3a58e116a4c058 ]]
+          [[ "$WRITER_RUN_ID" == 51403962278 ]]
+          [[ "$EXPECTED_RECEIPT_HASH" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$WRITER_RUN_ID" =~ ^[1-9][0-9]+$ && "$WRITER_RUN_ID" != "$GITHUB_RUN_ID" ]]
+      - name: Read direct Neon receipt and prove INSERT denied
+        shell: bash
+        env:
+          NEON_PROOF_HOST: ${{ secrets.NEON_PROOF_HOST }}
+          NEON_PROOF_DB: ${{ secrets.NEON_PROOF_DB }}
+          NEON_PROOF_PASSWORD: ${{ secrets.NEON_PROOF_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${NEON_PROOF_HOST:-}" || -z "${NEON_PROOF_DB:-}" || -z "${NEON_PROOF_PASSWORD:-}" ]]; then
+            printf '%s\n' 'Missing a required protected Neon setting; proof not started.' >&2
+            exit 1
+          fi
+          [[ "$(date -u +%s)" -lt 1798052230 ]]
+          [[ "$(printf '%s\n%s\n' "$NEON_PROOF_HOST" "$NEON_PROOF_DB" | sha256sum | cut -d' ' -f1)" == 135832e926be7b1e632939e473abe60ed3f69431726cda7413a4432d3e363671 ]]
+          python3 -I -B coordinator-pilot/neon-proof-01/probe.py verifier --nonce "$PROOF_NONCE" --expected-receipt-hash "$EXPECTED_RECEIPT_HASH"
+          printf 'Independent verifier run=%s; approved writer control run=%s\n' "$GITHUB_RUN_ID" "$WRITER_RUN_ID"
