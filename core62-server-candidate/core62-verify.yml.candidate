@@ -1,0 +1,87 @@
+name: CORE62 archived PostgreSQL fixture (candidate)
+"on":
+  workflow_dispatch:
+    inputs:
+      pg_source_sha256:
+        description: Independently reviewed SHA-256 of the official PostgreSQL 18.7 tar.bz2
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ARCHIVE_SHA: e73219f0e2df64acf47e40b5e384b33edda20291
+      PG_SOURCE_SHA256: ${{ inputs.pg_source_sha256 }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public archive without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = yulikkosik/economic-rf-2
+          [[ "$PG_SOURCE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          mkdir -m 700 "$RUNNER_TEMP/core62"
+          cd "$RUNNER_TEMP/core62"
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          git init -q src
+          git -C src fetch -q --no-tags --depth=1 https://github.com/yulikkosik/economic-rf-2.git "$ARCHIVE_SHA"
+          test "$(git -C src rev-parse FETCH_HEAD)" = "$ARCHIVE_SHA"
+          git -C src archive "$ARCHIVE_SHA" core62-pg-local | tar -x
+      - name: Verify exact fixture inventory and digests
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/core62/core62-pg-local"
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          manifest = Path("manifest.json")
+          assert manifest.is_file() and not manifest.is_symlink()
+          m = json.loads(manifest.read_text())
+          items = m["files"]
+          assert len(items) == 17 and {p.name for p in Path(".").iterdir()} == set(items) | {"manifest.json"}
+          assert m["runtime_verified"] is False and m["activate_authorized"] is False
+          for name, meta in items.items():
+              p = Path(name)
+              assert p.name == name and p.is_file() and not p.is_symlink(), name
+              raw = p.read_bytes()
+              assert len(raw) == meta["bytes"] and hashlib.sha256(raw).hexdigest() == meta["sha256"], name
+          print("17 manifest entries verified; 18 archive files including manifest")
+          PY
+      - name: Stage PostgreSQL 18.7 from independently pinned source
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/core62/pg18-local"
+          stage="$root/setup.18.7"
+          prefix="$stage/runtime/usr/lib/postgresql/18"
+          mkdir -p "$prefix" "$stage/runtime/usr/lib/x86_64-linux-gnu" "$stage/build"
+          cd "$stage/build"
+          curl --fail --silent --show-error --proto '=https' --max-time 180 \
+            https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2 -o pg.tar.bz2
+          printf '%s  pg.tar.bz2\n' "$PG_SOURCE_SHA256" | sha256sum -c -
+          tar -xjf pg.tar.bz2 --no-same-owner
+          cd postgresql-18.7
+          ./configure --prefix="$prefix" --without-icu --without-readline --without-zlib
+          make -s -j2
+          make -s install
+          "$prefix/bin/postgres" --version | grep -Fx 'postgres (PostgreSQL) 18.7'
+          printf '%s\n' "$stage" > "$root/latest-setup"
+      - name: Run unmodified fixture suite, require all 25 tests
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/core62/core62-pg-local"
+          test "$(id -u)" != 0
+          env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP" \
+            CORE62_TEST_STAGE="$RUNNER_TEMP/core62/pg18-local" PYTHONDONTWRITEBYTECODE=1 \
+            python3 - <<'PY'
+          import sys, unittest
+          suite = unittest.defaultTestLoader.discover(".")
+          assert suite.countTestCases() == 25, "unexpected test inventory"
+          r = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not (r.wasSuccessful() and r.testsRun == 25 and not r.skipped and not r.expectedFailures):
+              sys.exit(1)
+          print("25/25 hosted offline-fixture tests; separate server sessions NOT verified; activation=false")
+          PY
