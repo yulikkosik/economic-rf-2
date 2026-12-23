@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = yulikkosik/economic-rf-2
-          [[ "$PG_SOURCE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test "$PG_SOURCE_SHA256" = "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"
           mkdir -m 700 "$RUNNER_TEMP/core62"
           cd "$RUNNER_TEMP/core62"
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
@@ -36,19 +36,23 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/core62/core62-pg-local"
           python3 - <<'PY'
-          import hashlib, json
+          import hashlib, json, sys
           from pathlib import Path
+          def require(ok, reason):
+              if not ok:
+                  raise SystemExit(reason)
+          require(sys.flags.optimize == 0, "Python assertions must not be disabled")
           manifest = Path("manifest.json")
-          assert manifest.is_file() and not manifest.is_symlink()
+          require(manifest.is_file() and not manifest.is_symlink(), "manifest missing or symlink")
           m = json.loads(manifest.read_text())
           items = m["files"]
-          assert len(items) == 17 and {p.name for p in Path(".").iterdir()} == set(items) | {"manifest.json"}
-          assert m["runtime_verified"] is False and m["activate_authorized"] is False
+          require(len(items) == 17 and {p.name for p in Path(".").iterdir()} == set(items) | {"manifest.json"}, "inventory mismatch")
+          require(m["runtime_verified"] is False and m["activate_authorized"] is False, "unexpected activation/runtime flags")
           for name, meta in items.items():
               p = Path(name)
-              assert p.name == name and p.is_file() and not p.is_symlink(), name
+              require(p.name == name and p.is_file() and not p.is_symlink(), "invalid path: " + name)
               raw = p.read_bytes()
-              assert len(raw) == meta["bytes"] and hashlib.sha256(raw).hexdigest() == meta["sha256"], name
+              require(len(raw) == meta["bytes"] and hashlib.sha256(raw).hexdigest() == meta["sha256"], "digest mismatch: " + name)
           print("17 manifest entries verified; 18 archive files including manifest")
           PY
       - name: Stage PostgreSQL 18.7 from independently pinned source
@@ -79,7 +83,8 @@ jobs:
             python3 - <<'PY'
           import sys, unittest
           suite = unittest.defaultTestLoader.discover(".")
-          assert suite.countTestCases() == 25, "unexpected test inventory"
+          if sys.flags.optimize != 0 or suite.countTestCases() != 25:
+              sys.exit("Python assertions disabled or unexpected test inventory")
           r = unittest.TextTestRunner(verbosity=2).run(suite)
           if not (r.wasSuccessful() and r.testsRun == 25 and not r.skipped and not r.expectedFailures):
               sys.exit(1)
