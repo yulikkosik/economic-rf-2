@@ -1,5 +1,0 @@
-reporter,partner,year,reporter_import_billion_eur,reporter_export_billion_eur,source_date,source_url,precision,aggregation_note
-DE,RU,2021,33.1,26.6,2025-06-11,https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/06/PD25_N032_51.html,rounded,member_of_EU
-DE,RU,2024,1.8,7.6,2025-06-11,https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/06/PD25_N032_51.html,rounded,member_of_EU
-EU,RU,2021,163.6,89.2,2025-06-11,https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/06/PD25_N032_51.html,rounded,includes_DE_do_not_sum
-EU,RU,2024,36,31.6,2025-06-11,https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/06/PD25_N032_51.html,rounded,includes_DE_do_not_sum

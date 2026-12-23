@@ -1,7 +1,0 @@
-indicator,source,decision,reason
-RETAIL_REAL,https://sberindex.ru/api/files/download/c5a5b8c5-5df3-4295-9e53-846bee6bb33f#page=12,exclude_real_index,Source explicitly uses Rosstat CPI; bank panel not independent real retail measure
-EMP_RATE,https://www.hse.ru/rlms/spss,candidate_only,Annual survey microdata; age weighted employment rate not extracted; no quarterly inference
-REAL_INCOME,https://publications.hse.ru/chapters/1228874230,candidate_only,Annual household growth; deflator and per capita after-tax definition not established
-FED_REVENUE,https://www.tandfonline.com/doi/full/10.1080/15387216.2023.2218872,exclude_as_independent_observation,Paper uses Russian input-output tables; indirect revenues modeled not direct cash receipts
-FED_REVENUE,https://energyandcleanair.org/financing-putins-war/,auxiliary_only,Shipment-price export earnings not federal cash revenues
-RETAIL_REAL,https://www.levada.ru/indikatory/sotsialno-ekonomicheskie-indikatory/,auxiliary_only,Survey sentiment not real spending or employment

@@ -1,9 +1,0 @@
-{
-  "task": "snapshot_2020",
-  "url": "https://www.legislation.gov.uk/eur/2014/269/pdfs/eur_20140269_2020-10-01_en.pdf",
-  "retrieved_utc": "2026-12-15T21:23:43.824049+00:00",
-  "status": "blocked",
-  "core_admissions": 0,
-  "scope": "Official archived EU law; name-level review needed; no zero inferred",
-  "reason": "HTTP Error 404: Not Found"
-}

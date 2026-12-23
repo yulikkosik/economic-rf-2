@@ -1,7 +1,0 @@
-{
-  "status": "failed",
-  "error": "ValueError('national date range not explicit')",
-  "task": "fuel_4",
-  "core_admissions": 0,
-  "files": {}
-}

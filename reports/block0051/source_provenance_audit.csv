@@ -1,6 +1,0 @@
-source_id,affected_scope,upstream_status,evidence_url,decision
-IISI_2002,2001-2002 monthly estimates,mixed_including_Russian_state_source,https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2002.pdf#page=112,research_only_no_independent_admission
-IISI_2003,2003 monthly estimates,mixed_including_Russian_state_source,https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-2003.pdf#page=114,research_only_no_independent_admission
-USDA_grain,grain and wheat estimate snapshots,Russian_official_inputs_documented_for_2025_wheat,https://apps.fas.usda.gov/PSDOnline/Circulars/2025/12/production.pdf#page=4,exclude_as_independent_ground_truth
-CropWatch,2024-2025 wheat area and production,satellite_with_possible_external_baseline_and_fallback,https://www.mdpi.com/2072-4292/7/4/3907,research_only_until_cell_method_and_border_audited
-EU_269,listing decisions and dated stocks,foreign_primary_legal_issuer,https://eur-lex.europa.eu/eli/reg/2014/269/oj,admit_scoped_series_not_all_regimes
