@@ -1,0 +1,21 @@
+name: Review Copilot adapter fallback
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/review-adapter-fallback.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-task-58-fallback
+          run-id: 50087529985
+          github-token: ${{ github.token }}
+          path: /tmp/result
+      - run: |
+          wc -c /tmp/result/result.txt
+          cat /tmp/result/result.txt

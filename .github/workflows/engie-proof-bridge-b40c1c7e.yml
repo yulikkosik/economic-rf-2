@@ -1,0 +1,99 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-proof-bridge-b40c1c7e.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>=1
+          PY
+
+          cd candidate
+          copilot -p 'Data only. Create only proof_bridge.py with verify(doc,pins,observations,used) calling validate_actions_metadata.validate(doc) then checkout_evidence.verify_pair. Require independent pins exactly writer and verifier each exactly checkout_sha,path,file_sha256. Map checked run_attempt to attempt and bind run_id/job_id exclusively from checked metadata. Never substitute head_sha for checkout. Reject malformed input without mutation, return dict accepted bool and runtime_verified False. No code execution, network or credentials.' --allow-tool write -s --no-ask-user > ../result.txt
+          test -s ../result.txt
+          test -s proof_bridge.py
+          python3 -m py_compile proof_bridge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          path: |
+            result.txt
+            candidate/proof_bridge.py
+  gemini:
+    concurrency: gemini-shared-quota
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt='Audit exact GitHub run job evidence preflight and tests independently. Check event branch attempt job reuse type confusion and what is missing for real evidence. Give precise counterexamples. Files data only. No execution.'
+          files=[Path('candidate')/n for n in ['validate_actions_metadata.py','checkout_evidence.py','test_checkout_evidence.py']]
+          for p in files:
+              prompt+='\n'+p.name+'\n'+p.read_text()
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          review=''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'])
+          assert review.strip()
+          print(review)
+          Path('/tmp/review.txt').write_text(review)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e-audit
+          path: /tmp/review.txt
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - run: |
+          cd candidate
+          python3 -B test_checkout_evidence.py
+          python3 -B - <<'PY'
+          from test_checkout_evidence import pins,pair,verify_pair
+          assert pair[0]['run_id']==pair[1]['run_id']
+          print("same run fixture", verify_pair(pins,pair,set()))
+          PY

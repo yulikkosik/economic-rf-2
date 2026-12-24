@@ -1,0 +1,72 @@
+name: engie-contract-tests-17433264442-c010988d-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-contract-tests-17433264442-c010988d-v1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d8954169da2790278695bcaabe054306f12f48c0
+          persist-credentials: false
+          path: caller
+          sparse-checkout: .github/workflows/economic-dispatcher-scheduled.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e79f6737a1b4f012baee3ab07ced709c51bc55f0
+          persist-credentials: false
+          path: callee
+          sparse-checkout: .github/workflows/dot-dispatch-queue-readonly.yml
+          sparse-checkout-cone-mode: false
+      - run: |
+          mkdir candidate
+          cp caller/.github/workflows/economic-dispatcher-scheduled.yml candidate/caller.yml
+          cp callee/.github/workflows/dot-dispatch-queue-readonly.yml candidate/callee.yml
+      - uses: actions/checkout@v4
+        with:
+          ref: c010988d1347296a717016afdab47bf8315e6439
+          persist-credentials: false
+          path: example
+          sparse-checkout: docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-contract-e79f6737-d8954169-v1
+          run-id: 50792951288
+          github-token: ${{ github.token }}
+          path: check
+      - run: |
+          cp example/docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example candidate/example.yml
+          cp check/candidate/contract_check.py candidate/
+          cd candidate
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import yaml,copy
+          from contract_check import check
+          from pathlib import Path
+          class Loader(yaml.SafeLoader): pass
+          Loader.yaml_implicit_resolvers={k:[p for p in v if p[0]!='tag:yaml.org,2002:bool'] for k,v in Loader.yaml_implicit_resolvers.items()}
+          def read(p): return yaml.load(Path(p+'.yml').read_text(),Loader=Loader)
+          main,ex,c=map(read,['caller','example','callee'])
+          arg=c['on']['workflow_call']['inputs']['queue_revision']
+          assert arg['required']=='true'
+          arg['required']=True
+          target='e79f6737a1b4f012baee3ab07ced709c51bc55f0'
+          assert check(main,c,target) is False
+          j=copy.deepcopy(ex['jobs']['preflight'])
+          assert j['needs']=='pin_queue' and j['with']['queue_revision']=='${{ needs.pin_queue.outputs.queue_revision }}'
+          j.pop('needs')
+          j.pop('if')
+          j['with']['queue_revision']='a'*40
+          def run(job,callee=c): return check(dict(jobs=dict(dispatch=job)),callee,target)
+          assert run(j) is True
+          for bad in [dict(j,uses=j['uses'].split('@')[0]+'@main'),dict(j,secrets='inherit'),dict(j,permissions=dict(contents='write')),dict(j,**{'with':{}})]+[dict(j,**{'with':dict(queue_revision=x)}) for x in ('main','0'*40,'A'*40,'a'*39,None)]:
+              assert run(bad) is False
+          print('11/11 current caller rejected, normalized example passes, 9 invalid cases rejected')
+          PY

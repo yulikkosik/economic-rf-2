@@ -1,0 +1,51 @@
+name: Copilot coordinator regression repair
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-test-repair.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-hardened-pilot
+          run-id: 50135622822
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md} coordinator-pilot/
+          copilot -p 'Fix five failing tests in hardened pilot, run 50135622822. Inspect test failure trace and actual core/test code. Preserve fail-closed evidence verifier, commit-time lease guard and receipt conflict safety. Update obsolete positive-test fixture evidence to match trusted verifier when appropriate, never bypass security or weaken assertions. Preserve all 30 tests and add regression if actual code defect. Only edit core.py,test_core.py,README.md. No shell tools, no push, no production changes. Read /tmp/pilot/tests.txt for failure traces.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md} /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-regression-repaired
+          path: /tmp/output/

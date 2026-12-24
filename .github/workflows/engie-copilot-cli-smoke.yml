@@ -1,0 +1,29 @@
+name: Engie Copilot CLI smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      quota_confirmed:
+        description: 'Included Copilot quota verified; no paid overage'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: inputs.quota_confirmed == true && github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Single isolated prompt
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          test -n "$COPILOT_GITHUB_TOKEN"
+          cd "$(mktemp -d)"
+          copilot -p 'Reply only with ENGIE_COPILOT_OK. Do not use tools.' -s --no-ask-user > result.txt
+          grep -Fx ENGIE_COPILOT_OK result.txt

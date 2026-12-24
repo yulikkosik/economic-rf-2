@@ -1,0 +1,96 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-history-inspect-17401786331-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-reviewed-once-17400525081-17390465995
+          run-id: 50711388487
+          github-token: ${{ github.token }}
+          path: combined
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-atomic-reviews-17399534747-e8dc0cb9
+          run-id: 50712707469
+          github-token: ${{ github.token }}
+          path: atomic
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-history-guard-17400842558-v1
+          run-id: 50713684016
+          github-token: ${{ github.token }}
+          path: guard
+      - run: |
+          cp guard/candidate/history_guard.py candidate/
+          cp atomic/candidate/atomic_reviews.py candidate/
+          cp combined/candidate/reviewed_once.py candidate/
+          cp snap/candidate/registry_snapshot.py candidate/
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import pathlib
+          for l in pathlib.Path('history_guard.py').read_text().splitlines(): print('src',l)
+          PY

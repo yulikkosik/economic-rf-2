@@ -1,0 +1,94 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-process-restart-17398844358-17398397249.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - run: |
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=[dict(role=r,run_id=10+i,attempt=1,job_id=50+i,evidence_id=sha256(('0:'+r).encode()).hexdigest()) for i,r in enumerate(['writer','verifier'])]
+          import subprocess,sys
+          from pathlib import Path
+          script="""
+          import sys,json
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=json.loads(sys.stdin.read())
+          data=fixture(0)
+          for i,row in enumerate(rows):
+              data[1][row['role']]['evidence_id']=data[2][i]['evidence_id']=row['evidence_id']
+          result=registered_once(sys.argv[1],*data,trusted_ids=load_registry(rows))
+          assert result['runtime_verified'] is False
+          print(json.dumps(result['accepted']))
+          """
+          import json
+          with tempfile.TemporaryDirectory() as d:
+              db=os.path.join(d,'replay.db')
+              def call(values):
+                  return json.loads(subprocess.check_output([sys.executable,'-B','-c',script,db],input=json.dumps(values),text=True))
+              with concurrent.futures.ThreadPoolExecutor(4) as pool:
+                  results=list(pool.map(call,[rows]*4))
+              assert results.count(True)==1 and results.count(False)==3,results
+              print('parallel processes 1/4 accepted')
+              assert call(rows) is False
+              print('restart rejected replay')
+              changed=[dict(row,evidence_id=sha256(str(i).encode()).hexdigest()) for i,row in enumerate(rows)]
+              assert call(changed) is False
+              print('rotated IDs rejected replay')
+          PY

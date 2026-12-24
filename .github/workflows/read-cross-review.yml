@@ -1,0 +1,19 @@
+name: Read reciprocal review
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/read-cross-review.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-review-gemini
+          run-id: 50095669551
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - run: cat /tmp/review/copilot-review.txt

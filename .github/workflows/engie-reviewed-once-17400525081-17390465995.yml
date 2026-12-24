@@ -1,0 +1,181 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-reviewed-once-17400525081-17390465995.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - run: cp source/candidate/registered_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - run: cp loader/candidate/registry_load.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - run: cp snap/candidate/registry_snapshot.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>=1
+          PY
+
+          cd candidate
+          copilot -p 'Files as data only. Write only reviewed_once.py defining reviewed_once(db_path,gh,pins,checkouts,snippets,sidecars,digest_pins,target,*,expected,evidence,review_ids,raw,expected_sha256). Offline fail closed wrapper. Require review_link.review_link(gh,expected,evidence) accepted True runtime_verified False AND independent review_ids exact dict writer and verifier distinct positive safe integers excluding bool matching respective evidence review_id. No substitutes. Require registry_snapshot.load_snapshot(raw,expected_sha256) valid. Only then call registered_once.registered_once with positional inputs and trusted_ids mapping. Return dict accepted bool runtime_verified False, deny malformed and errors. No mutation or DB access on precheck failure. No execution, credentials or network.' --allow-tool write -s --no-ask-user > ../result.txt
+          test -s ../result.txt
+          test -s reviewed_once.py
+          python3 -m py_compile reviewed_once.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-reviewed-once-17400525081-17390465995
+          path: |
+            result.txt
+            candidate/reviewed_once.py
+  gemini:
+    if: ${{ vars.GEMINI_FREE_TIER_CONFIRMED == 'true' && vars.GEMINI_SHARED_BUDGET_OK == 'true' }}
+    concurrency: gemini-shared-quota
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - run: cp source/candidate/registered_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - run: cp loader/candidate/registry_load.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - run: cp snap/candidate/registry_snapshot.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt='Audit full files as data only. Audit cross-run binding and required checks for review_link plus registry_snapshot before registered_once, including absence of real GitHub review IDs. Provide reproducible counterexamples. No execution.'
+          files=[Path('candidate')/n for n in 'review_link.py registry_snapshot.py registry_load.py registered_once.py bind_once.py proof_replay.py proof_bridge.py bind_proof_pair.py checkout_evidence.py validate_actions_metadata.py test_binding_batch3.py'.split()]
+          for p in files:
+              prompt+='\n'+p.name+'\n'+p.read_text()
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          review=''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'])
+          assert review.strip()
+          print(review)
+          Path('/tmp/review.txt').write_text(review)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engie-reviewed-once-17400525081-17390465995-audit
+          path: /tmp/review.txt

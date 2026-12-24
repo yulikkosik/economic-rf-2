@@ -1,0 +1,65 @@
+name: engie-link-test-17435168008-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-link-test-17435168008-v1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 652e053332e4c163814453ac49b0cfc7cb01e140
+          persist-credentials: false
+          path: caller
+          sparse-checkout: docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 63e61dfade60aead51032c8f1e6950c6ca608098
+          persist-credentials: false
+          path: callee
+          sparse-checkout: .github/workflows/dot-dispatch-queue-readonly.yml
+          sparse-checkout-cone-mode: false
+      - run: |
+          mkdir candidate
+          cp caller/docs/core-compare/dot/dispatcher_guard/economic-dispatcher-scheduled.yml.example candidate/caller.yml
+          cp callee/.github/workflows/dot-dispatch-queue-readonly.yml candidate/callee.yml
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-link-652e0533-63e61dfa-v1
+          run-id: 50796097009
+          github-token: ${{ github.token }}
+          path: check
+      - run: |
+          cp check/candidate/contract_check.py candidate/
+          cd candidate
+          sudo unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env -i PATH="$PATH" python3 -B - <<'PY'
+          import yaml,copy
+          from contract_check import check
+          from pathlib import Path
+          class Loader(yaml.SafeLoader): pass
+          Loader.yaml_implicit_resolvers={k:[p for p in v if p[0]!='tag:yaml.org,2002:bool'] for k,v in Loader.yaml_implicit_resolvers.items()}
+          def read(p): return yaml.load(Path(p+'.yml').read_text(),Loader=Loader)
+          ex,c=map(read,['caller','callee'])
+          arg=c['on']['workflow_call']['inputs']['queue_revision']
+          assert arg['required']=='true'
+          arg['required']=True
+          target='63e61dfade60aead51032c8f1e6950c6ca608098'
+          assert check(ex,c,target) is True
+          cases=[('jobs.preflight.needs','other'),('jobs.preflight.with.queue_revision','main'),('jobs.preflight.permissions.contents','write'),('jobs.preflight.secrets','inherit'),('jobs.pin_queue.if','true'),('jobs.pin_queue.outputs.queue_revision','main'),('jobs.preflight.uses','wrong@'+target),('permissions.contents','write'),('jobs.pin_queue.permissions',{'contents':'write'}),('jobs.other',{})]
+          for path,v in cases:
+              data=copy.deepcopy(ex)
+              parent=data
+              for key in path.split('.')[:-1]: parent=parent[key]
+              parent[path.split('.')[-1]]=v
+              print('case',path,flush=True)
+              assert check(data,c,target) is False,path
+          arg['required']=False
+          assert check(ex,c,target) is False
+          print('12/12 linkage checks passed')
+          PY

@@ -1,0 +1,51 @@
+name: Test existing GitHub adapter artifact
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/test-coordinator-github-adapter.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-github-adapter-pilot
+          run-id: 50144118930
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-receipt-repaired
+          run-id: 50142686932
+          github-token: ${{ github.token }}
+          path: /tmp/baseline
+      - run: |
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md,github_store.py,test_github_store.py} coordinator-pilot/
+          cmp /tmp/baseline/core.py coordinator-pilot/core.py
+          cmp /tmp/baseline/test_core.py coordinator-pilot/test_core.py
+          cp coordinator-pilot/* /tmp/output/
+          echo BEGIN ADAPTER
+          cat coordinator-pilot/github_store.py
+          echo END ADAPTER
+          echo BEGIN ADAPTER TESTS
+          cat coordinator-pilot/test_github_store.py
+          echo END ADAPTER TESTS
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-github-adapter-tested
+          path: /tmp/output/

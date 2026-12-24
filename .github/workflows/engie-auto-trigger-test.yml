@@ -1,0 +1,15 @@
+name: Engie automatic trigger test
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths:
+      - '.github/workflows/engie-auto-trigger-test.yml'
+      - 'engie-queue/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo ENGIE_AUTO_TRIGGER_OK

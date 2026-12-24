@@ -1,0 +1,1 @@
+Iteration 4: owner authorizes isolated file edits and tests. Produce actual patch and test results; protect canonical data. Implement shared free Gemini quota limiter. No paid overage.

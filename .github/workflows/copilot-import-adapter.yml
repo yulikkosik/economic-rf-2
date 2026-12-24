@@ -1,0 +1,52 @@
+name: Copilot empty indicator adapter
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-import-adapter.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: copilot-adapter-fallback
+  cancel-in-progress: false
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-corrected-adapter
+          run-id: 50120259759
+          github-token: ${{ github.token }}
+          path: /tmp/adapter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          cp /tmp/adapter/source_adapter.py /tmp/adapter/test_source_adapter.py gemini-pilot/
+          copilot -p 'Implement new isolated adapter for empty IMPORT indicator using Brazil reporter exports to Russia (partner mirror only, never total Russian imports). Inspect actual table and existing adapter. Explicitly establish compatible geography, valuation FOB, USD thousands and monthly period; if table definition ambiguous block canonical admission and generate evidence only. Require reported FOB field and source semantics, no invented values. Also identify why prior EXPORT primaryValue 861298.934 differs from historical FOB 758219.123 for 2024-01; do not overwrite. Only create gemini-pilot/import_adapter.py and gemini-pilot/test_import_adapter.py. Tests must cover actual schema, wrong geography, valuation, raw archival, no overwrite. No shell, push, merge or canonical edits.' --allow-tool write -s --no-ask-user > /tmp/result.txt
+          mkdir -p /tmp/output
+          cp /tmp/result.txt /tmp/output/
+          cp gemini-pilot/import_adapter.py gemini-pilot/test_import_adapter.py /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s gemini-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copilot-import-adapter
+          path: /tmp/output/

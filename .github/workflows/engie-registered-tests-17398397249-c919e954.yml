@@ -1,0 +1,86 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-registered-tests-17398397249-c919e954.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - run: |
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          def check(i):
+              with tempfile.TemporaryDirectory() as d:
+                  db=os.path.join(d,'test.db')
+                  keys=[('writer',10,1,50),('verifier',11,1,51)]
+                  ids={k:sha256(('0:'+k[0]).encode()).hexdigest() for k in keys}
+                  def call(a,reg):
+                      before=copy.deepcopy((a,reg))
+                      r=registered_once(db,*a,trusted_ids=reg)
+                      assert (a,reg)==before and r['runtime_verified'] is False and type(r['accepted']) is bool
+                      return r['accepted']
+                  a=fixture(0)
+                  reg=ids.copy()
+                  k=keys[i%2]
+                  if i<2: a[1][k[0]]['evidence_id']=a[2][i]['evidence_id']='f'*64
+                  elif i<4: del reg[k]
+                  elif i<6: reg[(*k[:3],999)]=reg.pop(k)
+                  elif i<8: reg[k]=ids[keys[1-i%2]]
+                  elif i==8: reg=None
+                  else:
+                      with concurrent.futures.ThreadPoolExecutor(4) as pool:
+                          assert sum(pool.map(lambda _:call(fixture(0),ids),range(4)))==1
+                      return
+                  assert not call(a,reg)
+                  clean=fixture(0)
+                  del clean[1][k[0]]['evidence_id']
+                  assert call(clean,ids) and not call(fixture(0),ids)
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+              jobs=[pool.submit(check,i) for i in range(10)]
+              for i,j in enumerate(jobs): print("case",i,"passed" if j.exception() is None else "failed")
+              for j in jobs: j.result()
+          PY

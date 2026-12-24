@@ -1,0 +1,29 @@
+name: engie-job-fields-50684513509-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-job-fields-50684513509-v1.yml']
+permissions:
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/yulikkosik/economic-rf-2/actions/runs/50684513509/attempts/1/jobs --jq '[.jobs[] | {id,name,run_id,run_attempt,head_sha,status,conclusion}]' > fields.json
+          python3 -I - <<'PY'
+          import json
+          rows=json.load(open('fields.json'))
+          assert {j['id'] for j in rows}=={156397404339,156397404043}
+          for j in rows:
+              print('probe',j['id'],j['run_attempt'],j['head_sha'],flush=True)
+              assert j['run_attempt']==1 and j['head_sha']=='50fd0b23dd0e2a621f9820ec98092413d186925d'
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: job-fields-50684513509
+          path: fields.json

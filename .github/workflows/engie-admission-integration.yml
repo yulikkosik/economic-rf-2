@@ -1,0 +1,38 @@
+name: Engie admission integration
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: [engie-queue/admission-integration.txt]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cell-repair
+          run-id: 50049036334
+          github-token: ${{ github.token }}
+          path: repair
+      - run: |
+          git apply --check repair/repair.patch
+          git apply repair/repair.patch
+          python3 -m unittest discover -s tests -v
+          git diff --exit-code -- reports/block0051
+          git add -N scripts/admission_queue tests
+          git diff -- scripts/admission_queue tests > integrated.patch
+          test -s integrated.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-admission
+          path: |
+            integrated.patch
+            scripts/admission_queue
+            tests

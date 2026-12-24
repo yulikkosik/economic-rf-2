@@ -1,0 +1,82 @@
+name: Reciprocal agent review
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/cross-review-agents.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-adapter-proposal
+          run-id: 50094676888
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          cp /tmp/review/gemini-result.json ./review-input.json
+          copilot -p 'Independently review Gemini proposal in review-input.json against actual dispatcher, auto_ingest and table header. Identify bugs including invented date, reporter aggregation, frequency, units, code, raw bytes and normalization. Do not execute proposal or edit files. Return actionable findings.' -s --no-ask-user > /tmp/copilot-review.txt
+          test -s /tmp/copilot-review.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copilot-review-gemini
+          path: /tmp/copilot-review.txt
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: gemini-shared-quota
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-task-61-reliability
+          run-id: 50095235369
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt='Independently review Copilot dispatcher patch against original code. Identify correctness and retry/dedup bugs, missing tests. Do not execute or edit.\n'+Path('/tmp/review/dispatcher.patch').read_text()+'\n'+Path('gemini-pilot/dispatcher.py').read_text()
+          assert len(prompt.encode())<40000
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'},data=json.dumps(body).encode())
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          assert result.get('candidates')
+          Path('/tmp/gemini-review.json').write_text(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-review-copilot
+          path: /tmp/gemini-review.json

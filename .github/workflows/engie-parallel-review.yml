@@ -1,0 +1,38 @@
+name: Engie parallel repair review
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: [engie-queue/parallel-review.txt]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [schema, tests, integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cell-repair
+          run-id: 50049036334
+          github-token: ${{ github.token }}
+          path: repair
+      - name: Independent local verification
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          git apply --check repair/repair.patch
+          git apply repair/repair.patch
+          case "$TASK" in
+            schema) python3 -m compileall -q scripts/admission_queue ;;
+            tests) python3 -m unittest discover -s tests -v ;;
+            integration) git diff --check; python3 -m unittest discover -s tests -v; git diff --exit-code -- reports/block0051 ;;
+          esac

@@ -1,0 +1,36 @@
+name: Engie evidence readiness
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: [engie-queue/evidence-review.txt]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [registry, gaps, interface]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-admission
+          run-id: 50057810805
+          github-token: ${{ github.token }}
+          path: integrated
+      - name: Inspect readiness
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          case "$TASK" in
+            registry) python3 -m json.tool data/admission_queue/registry.json ;;
+            gaps) head -c 12000 reports/block0051/gaps.csv; cat reports/block0051/summary.json ;;
+            interface) find integrated/scripts -type f; grep -nE 'def |argparse|__main__' integrated/scripts/admission_queue/*.py ;;
+          esac

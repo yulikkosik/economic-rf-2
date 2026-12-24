@@ -1,0 +1,33 @@
+name: Inspect dispatcher review and adapter
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/inspect-dispatcher-review.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-review-copilot
+          run-id: 50095669551
+          github-token: ${{ github.token }}
+          path: /tmp/dispatcher-review
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-corrected-adapter
+          run-id: 50120259759
+          github-token: ${{ github.token }}
+          path: /tmp/adapter
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/dispatcher-review/gemini-review.json').read_text())
+          print('DISPATCHER REVIEW:', ''.join(p.get('text','') for p in r['candidates'][0]['content']['parts']))
+          for n in ['source_adapter.py','test_source_adapter.py','result.txt']:
+              print(n, Path('/tmp/adapter',n).read_text()[:45000])
+          PY

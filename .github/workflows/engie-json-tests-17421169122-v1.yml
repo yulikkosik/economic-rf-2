@@ -1,0 +1,240 @@
+name: Synthetic JSON tests 21 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-json-tests-17421169122-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-reviewed-once-17400525081-17390465995
+          run-id: 50711388487
+          github-token: ${{ github.token }}
+          path: combined
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-atomic-reviews-17399534747-e8dc0cb9
+          run-id: 50712707469
+          github-token: ${{ github.token }}
+          path: atomic
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-history-fix-17401786331-v1
+          run-id: 50714047345
+          github-token: ${{ github.token }}
+          path: guard
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-protected-once-17402201217-17400854485
+          run-id: 50716017771
+          github-token: ${{ github.token }}
+          path: protected
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-environment-pair-17400854485-v1
+          run-id: 50714877597
+          github-token: ${{ github.token }}
+          path: settings
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-settings-snapshot-17401798278-v1
+          run-id: 50741032961
+          github-token: ${{ github.token }}
+          path: snapguard
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-manifest-17411973985-v1
+          run-id: 50742299265
+          github-token: ${{ github.token }}
+          path: manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-source-pin-17412149983-v1
+          run-id: 50744984232
+          github-token: ${{ github.token }}
+          path: pincheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-git-tree-17413963929-v1
+          run-id: 50746341186
+          github-token: ${{ github.token }}
+          path: treecheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-git-bundle-17414471805-v1
+          run-id: 50748553106
+          github-token: ${{ github.token }}
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-dispatch-bundle-17415367231-v1
+          run-id: 50755218544
+          github-token: ${{ github.token }}
+          path: bridgecheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-dispatch-json-17418660321-v1
+          run-id: 50764450425
+          github-token: ${{ github.token }}
+          path: jsoncheck
+      - run: |
+          cp jsoncheck/candidate/dispatch_json.py candidate/
+          cp bridgecheck/candidate/dispatch_bundle.py candidate/
+          cp bundle/candidate/git_bundle.py candidate/
+          cp treecheck/candidate/git_tree.py candidate/
+          cp pincheck/candidate/source_pin.py candidate/
+          cp manifest/candidate/manifest_pair.py candidate/
+          cp snapguard/candidate/settings_snapshot.py candidate/
+          cp protected/candidate/protected_once.py settings/candidate/environment_pair.py candidate/
+          cp guard/candidate/history_fixed.py candidate/
+          cp atomic/candidate/atomic_reviews.py candidate/
+          cp combined/candidate/reviewed_once.py candidate/
+          cp snap/candidate/registry_snapshot.py candidate/
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=[dict(role=r,run_id=10+i,attempt=1,job_id=50+i,evidence_id=sha256(('0:'+r).encode()).hexdigest()) for i,r in enumerate(['writer','verifier'])]
+          import json
+          from registry_snapshot import load_snapshot
+          from atomic_reviews import reviewed_once
+          roles=['writer','verifier']
+          raw=json.dumps(rows).encode()
+          pins={r:dict(environment_id=101+i,run_id=10+i,attempt=1,initiator_id=301,reviewer_id=401) for i,r in enumerate(roles)}
+          ev={r:dict(**pins[r],role=r,environment_name='neon-proof-'+r,review_id=501+i,decision='approved',bypassed=False,prevent_self_review=True,admin_bypass_allowed=False) for i,r in enumerate(roles)}
+          good=dict(expected=pins,evidence=ev,review_ids=dict(writer=501,verifier=502),raw=raw,expected_sha256=sha256(raw).hexdigest())
+          from history_fixed import history_once
+          good['histories']={r:dict(run_id=10+i,attempt=1,reviews=[dict(review_id=501+i,state='approved',user=dict(id=401),environments=[dict(id=101+i,name='neon-proof-'+r)])]) for i,r in enumerate(roles)}
+          env={r:dict(id=101+i,name='neon-proof-'+r,can_admins_bypass=False,protection_rules=[dict(type='required_reviewers',prevent_self_review=True,reviewers=[dict(type='User',reviewer=dict(id=401))])],deployment_branch_policy=dict(custom_branch_policies=True,protected_branches=False)) for i,r in enumerate(roles)}
+          pol={r:dict(total_count=1,branch_policies=[dict(type='branch',name='dot/neon-proof-run-01')]) for r in roles}
+          good.update(environments=env,policies=pol)
+          from protected_once import protected_once
+          from settings_snapshot import snapshot_once
+          obj={k:good.pop(k) for k in ('environments','policies','histories')}
+          obj['histories']['writer']['reviews'][0]['comment']='ok'
+          b=json.dumps(obj).encode()
+          from manifest_pair import manifest_once
+          import threading
+          good.pop('expected_sha256')
+          def digest(x): return sha256(x).hexdigest()
+          def encode(v): return json.dumps(v,sort_keys=True,separators=(',',':')).encode()
+          def pair(s,r): return dict(version=1,settings_sha256=digest(s),registry_sha256=digest(r))
+          m=pair(b,raw)
+          good.update(manifest=encode(m),manifest_sha256=digest(encode(m)),settings_bytes=b)
+          from source_pin import source_once
+          import subprocess
+          def gitblob(x): return subprocess.check_output(['git','hash-object','--stdin'],input=x).decode().strip()
+          payload=good.pop('manifest')
+          loc=dict(repository='yulikkosik/economic-rf-2',commit='a'*40,path='coordinator-pilot/neon-proof-01/manifest.json')
+          good['source']=dict(loc,content=payload)
+          good['pin']=dict(loc,blob_sha=gitblob(payload),manifest_sha256=good.pop('manifest_sha256'))
+          from git_bundle import bundle_once
+          good.pop('raw')
+          good.pop('settings_bytes')
+          from pathlib import Path
+          good.pop('source')
+          def check(i):
+              with tempfile.TemporaryDirectory() as d:
+                  repo=Path(d)/'repo'
+                  db=Path(d)/'db'
+                  db.mkdir()
+                  repo.mkdir()
+                  def git(*a):
+                      return subprocess.check_output(['git','-c','user.name=test','-c','user.email=t@example.invalid',*a],cwd=repo).decode().strip()
+                  git('init','-q')
+                  path=repo/loc['path']
+                  path.parent.mkdir(parents=True)
+                  def commit():
+                      git('add','-A')
+                      git('commit','-qm','fixture','--allow-empty')
+                      return git('rev-parse','HEAD')
+                  path.write_bytes(payload)
+                  files=[path.parent/'registry.json',path.parent/'settings.json']
+                  data=[raw,b]
+                  for p,x in zip(files,data): p.write_bytes(x)
+                  from dispatch_json import json_once
+                  valid=commit()
+                  rid='a'*64
+                  kw=copy.deepcopy(good)
+                  kw['pin']['commit']=valid
+                  req=dict(request_id=rid,approved=True,commit=valid)
+                  def call(q):
+                      out=json_once(str(db/'state.db'),*fixture(0),repo_dir=str(repo),body=q,expected_id=rid,**kw)
+                      assert out['runtime_verified'] is False
+                      if out['accepted'] is True:
+                          assert out['receipt']==dict(request_id=rid,commit=valid)
+                          return 1
+                      assert out['accepted'] is False and out['receipt'] is None
+                      return 0
+                  body=encode(req)
+                  invalid=[b'',body.ljust(4097),body.decode().encode('utf-16'),b'\xef\xbb\xbf'+body,body+b'\xff',body+body,b'['*1500+b']'*1500,body.replace(b'true',b'1'),body.replace(b'true',b'NaN'),body.replace(b'true',b'false'),b'{"extra":true,'+body[1:],b'{"approved":true,'+body[1:],b'{"approved":false,"\\u0061pproved":true,'+body.split(b',',1)[1],b'{"request_id":"bad",'+body[1:],body.decode(),bytearray(body),body.replace(rid.encode(),b'f'*64),body.replace(valid.encode(),b'0'*40)]
+                  assert call(invalid[i])==0 and not list(db.iterdir()),i
+                  assert call(body.ljust(4096))==1 and call(body)==0,i
+          with concurrent.futures.ThreadPoolExecutor(18) as pool:
+              list(pool.map(check,range(18)))
+          print('18/18 JSON rejection, 4096-byte correction and replay')
+          PY

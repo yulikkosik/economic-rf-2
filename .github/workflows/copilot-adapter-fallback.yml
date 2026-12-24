@@ -1,0 +1,60 @@
+name: Copilot adapter fallback
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-adapter-fallback.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: copilot-adapter-fallback
+  cancel-in-progress: false
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-review-gemini
+          run-id: 50095669551
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-adapter-proposal
+          run-id: 50094676888
+          github-token: ${{ github.token }}
+          path: /tmp/original
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          cp /tmp/review/copilot-review.txt review-input.txt
+          cp /tmp/original/gemini-result.json original-input.json
+          copilot -p 'Owner transferred issue 58 to you after Gemini failed twice. Read review-input.txt and original-input.json. Correct all 11 findings against actual table and modules. Previous attempt created both files and passed 28/29 tests; test_comtrade_record_url_is_blocked_and_raw_bytes_remain_archived expected mirror trade but got source_url must identify the exact fetched candidate URL. Resolve validation precedence or correct the fixture while preserving both independent protections and raw archival. Do not weaken tests. Implement isolated independent monthly source adapter and unittest tests, preserve raw evidence, no invented dates or mirror-as-total, block incompatible data. Only create gemini-pilot/source_adapter.py and gemini-pilot/test_source_adapter.py. No shell, push, merge, canonical changes or old code restoration.' --allow-tool write -s --no-ask-user > /tmp/result.txt
+          test -s gemini-pilot/source_adapter.py
+          test -s gemini-pilot/test_source_adapter.py
+          git diff --exit-code
+          mkdir -p /tmp/output
+          cp gemini-pilot/source_adapter.py gemini-pilot/test_source_adapter.py /tmp/result.txt /tmp/output/
+          python3 -m unittest discover -s gemini-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copilot-corrected-adapter
+          path: /tmp/output/

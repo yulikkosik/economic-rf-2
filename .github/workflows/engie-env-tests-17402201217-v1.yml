@@ -1,0 +1,63 @@
+name: Environment gates offline
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-env-tests-17402201217-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-environment-pair-17400854485-v1
+          run-id: 50714877597
+          github-token: ${{ github.token }}
+          path: offline
+      - run: |
+          cd offline/candidate
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          from environment_pair import check_pair
+          import copy
+          roles=['writer','verifier']
+          pins={r:dict(environment_id=101+i,run_id=10+i,attempt=1,initiator_id=301,reviewer_id=401) for i,r in enumerate(roles)}
+          env={r:dict(id=101+i,name='neon-proof-'+r,can_admins_bypass=False,protection_rules=[dict(type='required_reviewers',prevent_self_review=True,reviewers=[dict(type='User',reviewer=dict(id=401))])],deployment_branch_policy=dict(custom_branch_policies=True,protected_branches=False)) for i,r in enumerate(roles)}
+          pol={r:dict(total_count=1,branch_policies=[dict(type='branch',name='dot/neon-proof-run-01')]) for r in roles}
+          failures=[]
+          for role in roles:
+              for i in range(22):
+                  args=copy.deepcopy((env,pol,pins))
+                  e,p,x=[o[role] for o in args]
+                  a=e['protection_rules'][0]
+                  b=p['branch_policies'][0]
+                  if i==0: e['can_admins_bypass']=True
+                  if i==1: del e['can_admins_bypass']
+                  if i==2: a['prevent_self_review']=False
+                  if i==3: a['reviewers']=[]
+                  if i==4: a['reviewers'][0]['type']='Team'
+                  if i==5: a['reviewers'][0]['reviewer']['id']=402
+                  if i==6: x['initiator_id']=401
+                  if i==7: b['type']='tag'
+                  if i==8: b['name']='dot/*'
+                  if i==9: p['total_count']=True
+                  if i==10: p['branch_policies'].append(b)
+                  if i==11: e['deployment_branch_policy']['protected_branches']=True
+                  if i==12: e['deployment_branch_policy']['custom_branch_policies']=False
+                  if i==13: e['protection_rules'].append(a)
+                  if i==14: e['name']='other'
+                  if i==15: x['attempt']=True
+                  if i==16: x['run_id']=args[2][roles[1-roles.index(role)]]['run_id']
+                  if i==17: e['id']=float(e['id'])
+                  if i==18: del args[1][role]
+                  if i==19: a['reviewers'].append(None)
+                  if i==20: e['can_admins_bypass']=0
+                  before=copy.deepcopy(args)
+                  out=check_pair(*args)
+                  if args!=before or out['accepted'] is not (i==21) or out['runtime_verified'] is not False: failures.append((role,i))
+          print('case failures',failures)
+          assert not failures
+          print('44/44 environment gate controls')
+          PY

@@ -1,0 +1,51 @@
+name: Copilot coordinator direct audit repair
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-direct-audit.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coordinator-safety-repaired
+          run-id: 50132595058
+          github-token: ${{ github.token }}
+          path: /tmp/pilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/output
+          cp /tmp/pilot/{core.py,test_core.py,README.md} coordinator-pilot/
+          copilot -p 'Engie direct source audit finds concrete blockers despite Gemini APPROVE PILOT: prepare_dispatch/acquire_lease use _reservation_refs including history, allowing completed historical tasks to be dispatched; reserve checks only same owner slot, not overlapping scopes or participant policy, and requires exactly five tasks despite current policy up to ten; no completion/release path; reconcile can overwrite prepared intent while actual dispatch callback in flight, _mark_dispatched can overwrite conflicting confirmed run_ref; accept_result allows missing intent_id and caller-provided author/reviewer aliases, lacks content hash; lease time sampled outside CAS retries so stale result may pass after delay; reacquire after accepted result conflicts with validation of old result. Fix or explicitly narrow supported scope with safe fail-closed behavior. Preserve existing V7 data and tests where consistent, add targeted regression tests for historical plan, overlap across owners, forbidden owner, late conflicting receipt, no review evidence, lease expiry during CAS retries, finish/release and replay. Keep local pilot isolated; no real external effects, no main/canonical edits. Do not claim exactly-once. Only edit core.py,test_core.py,README.md. No shell tools or push.' --allow-tool write -s --no-ask-user > /tmp/output/result.txt
+          cp coordinator-pilot/{core.py,test_core.py,README.md} /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-direct-audit-repair
+          path: /tmp/output/

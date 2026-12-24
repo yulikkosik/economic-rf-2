@@ -1,0 +1,81 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-test-replay-50678346315.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b40c1c7e040bb27b557fb9c3a14ba7861beb5a5f
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-replay-17386228157
+          run-id: 50678346315
+          github-token: ${{ github.token }}
+          path: replay
+      - run: |
+          cp replay/candidate/proof_replay.py candidate/
+          cp incoming/candidate/proof_bridge.py candidate/
+          cd candidate
+          sed '/^cases = /,$d' test_actions_metadata.py > fixtures.py
+          python3 -B - <<'PY' | tee /tmp/results
+          from fixtures import expected,shape
+          from proof_replay import verify_once
+          from checkout_evidence import PATH
+          from hashlib import sha256
+          from copy import deepcopy
+          raw=b"test"
+          pins={r:dict(checkout_sha="c"*40,path=PATH,file_sha256=sha256(raw).hexdigest()) for r in expected}
+          import multiprocessing as mp, tempfile
+          db=tempfile.mkdtemp()+"/ledger.db"
+          def attempt(args):
+              ids,jobs,receipts,invalid=args
+              e=deepcopy(expected)
+              obs=[]
+              for i,(role,v) in enumerate(e.items()):
+                  v.update(run_id=ids[i],job_id=jobs[i])
+                  obs.append(dict(role=role,run_id=ids[i],attempt=1,job_id=jobs[i],checkout_sha="c"*40,path=PATH,file_bytes=raw,evidence_id=f"{receipts[i]:064x}"))
+              if invalid: obs[1]["file_bytes"]=b"bad"
+              doc=dict(expected=e,github={r:shape(r,v) for r,v in e.items()})
+              result=verify_once(db,doc,pins,obs)
+              assert result["runtime_verified"] is False and type(result["accepted"]) is bool
+              return result["accepted"]
+          pair=((11,12),(21,22),(31,32),False)
+          ctx=mp.get_context("fork")
+          with ctx.Pool(6) as pool:
+              wins=pool.map(attempt,[pair]*6)
+          assert sum(wins)==1,wins
+          print("PASS six workers one winner")
+          with ctx.Pool(1) as pool: assert not pool.apply(attempt,(pair,))
+          print("PASS fresh process rejects replay")
+          new=((13,14),(23,24),(33,34),False)
+          for i in range(3):
+              clash=list(new)
+              clash[i]=(new[i][0],pair[i][1])
+              assert not attempt(clash),i
+              print("PASS conflict",i)
+          assert not attempt((*new[:3],True))
+          print("PASS invalid evidence")
+          assert attempt(new)
+          print("PASS rollback and fresh pair")
+          PY
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-replay-tests
+          path: /tmp/results

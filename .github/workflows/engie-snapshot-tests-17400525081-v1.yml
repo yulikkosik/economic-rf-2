@@ -1,0 +1,92 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-snapshot-tests-17400525081-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - run: |
+          cp snap/candidate/registry_snapshot.py candidate/
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=[dict(role=r,run_id=10+i,attempt=1,job_id=50+i,evidence_id=sha256(('0:'+r).encode()).hexdigest()) for i,r in enumerate(['writer','verifier'])]
+          import json
+          from registry_snapshot import load_snapshot
+          raw=json.dumps(rows).encode()
+          digest=lambda v:sha256(v).hexdigest()
+          valid=load_snapshot(raw,digest(raw))
+          assert valid==load_registry(rows) and len(valid)==2
+          bad=[raw.replace(b'"role":',b'"role":"other","role":',1),b'\xef\xbb\xbf'+raw,b'\xff',raw+b'!',b'[]',b'{}',b'[NaN]',b'['*3000+b']'*3000,raw+b' '*1048576,json.dumps(rows+rows).encode()]
+          for field in ['run_id','job_id']:
+              bad.append(json.dumps([dict(rows[0],**{field:2**63}),rows[1]]).encode())
+          for i,v in enumerate(bad):
+              assert load_snapshot(v,digest(v)) is None,i
+          print('12/12 malformed snapshots rejected')
+          for v,p in [(raw+b' ',digest(raw)),(raw,digest(raw).upper()),(raw,None),(bytearray(raw),digest(raw)),(raw.decode(),digest(raw))]:
+              assert load_snapshot(v,p) is None
+          print('5/5 pin and type checks passed')
+          with tempfile.TemporaryDirectory() as d:
+              def call(): return registered_once(os.path.join(d,'r.db'),*fixture(0),trusted_ids=valid)
+              assert call()==dict(accepted=True,runtime_verified=False)
+              assert call()==dict(accepted=False,runtime_verified=False)
+          print('2/2 integration passed')
+          PY

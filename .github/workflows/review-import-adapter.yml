@@ -1,0 +1,56 @@
+name: Review IMPORT adapter
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/review-import-adapter.yml']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: gemini-shared-quota
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-import-adapter
+          run-id: 50122975034
+          github-token: ${{ github.token }}
+          path: /tmp/adapter
+      - name: Inspect code and result
+        run: |
+          cat /tmp/adapter/result.txt /tmp/adapter/import_adapter.py
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          prompt='Independently review Copilot IMPORT adapter against actual indicator definitions and auto_ingest. Check FOB vs CIF, source endpoint and schema, partner semantics, archival, failure/retry and safe scheduler integration. Do not edit or execute proposed code. Return explicit verdict, blocking findings and recommended live test.'
+          for p in [Path('/tmp/adapter/import_adapter.py'),Path('/tmp/adapter/test_import_adapter.py'),Path('gemini-pilot/dispatcher.py'),Path('gemini-pilot/auto_ingest.py')]:
+              prompt+='\n'+p.name+'\n'+p.read_text()
+          prompt+='\nTable metadata:\n'+'\n'.join(','.join(s.split(',')[:10]) for s in Path('reports/block0051/table1.csv').read_text().splitlines())
+          assert len(prompt.encode())<80000
+          base='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:'
+          contents=[{'parts':[{'text':prompt}]}]
+          def call(method,body):
+              req=urllib.request.Request(base+method,data=json.dumps(body).encode(),headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          assert call('countTokens',{'contents':contents})['totalTokens']<=20000
+          result=call('generateContent',{'contents':contents,'generationConfig':{'maxOutputTokens':4096}})
+          review=''.join(p.get('text','') for p in result['candidates'][0]['content']['parts'])
+          assert review.strip()
+          print(review)
+          Path('/tmp/review.txt').write_text(review)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-review-import-adapter
+          path: /tmp/review.txt

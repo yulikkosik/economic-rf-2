@@ -1,0 +1,151 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-protected-tests-17401798278-v1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c919e954c3e717b1f35f1ccca183812293fc1ccf
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: proof_bridge
+      - run: cp proof_bridge/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: proof_replay
+      - run: cp proof_replay/candidate/proof_replay.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: bind_once
+      - run: cp bind_once/candidate/bind_once.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registered-once-c919e954-17389324377
+          run-id: 50705828949
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-load-c919e954-17398397249
+          run-id: 50708047543
+          github-token: ${{ github.token }}
+          path: loader
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-registry-snapshot-17398844358-v1
+          run-id: 50710227546
+          github-token: ${{ github.token }}
+          path: snap
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: approval
+      - run: cp approval/candidate/review_link.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-reviewed-once-17400525081-17390465995
+          run-id: 50711388487
+          github-token: ${{ github.token }}
+          path: combined
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-atomic-reviews-17399534747-e8dc0cb9
+          run-id: 50712707469
+          github-token: ${{ github.token }}
+          path: atomic
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-history-fix-17401786331-v1
+          run-id: 50714047345
+          github-token: ${{ github.token }}
+          path: guard
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-protected-once-17402201217-17400854485
+          run-id: 50716017771
+          github-token: ${{ github.token }}
+          path: protected
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-environment-pair-17400854485-v1
+          run-id: 50714877597
+          github-token: ${{ github.token }}
+          path: settings
+      - run: |
+          cp protected/candidate/protected_once.py settings/candidate/environment_pair.py candidate/
+          cp guard/candidate/history_fixed.py candidate/
+          cp atomic/candidate/atomic_reviews.py candidate/
+          cp combined/candidate/reviewed_once.py candidate/
+          cp snap/candidate/registry_snapshot.py candidate/
+          cp loader/candidate/registry_load.py candidate/
+          cp source/candidate/registered_once.py candidate/
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures,copy
+          from hashlib import sha256
+          from fixtures import fixture
+          from registered_once import registered_once
+          from registry_load import load_registry
+          rows=[dict(role=r,run_id=10+i,attempt=1,job_id=50+i,evidence_id=sha256(('0:'+r).encode()).hexdigest()) for i,r in enumerate(['writer','verifier'])]
+          import json
+          from registry_snapshot import load_snapshot
+          from atomic_reviews import reviewed_once
+          roles=['writer','verifier']
+          raw=json.dumps(rows).encode()
+          pins={r:dict(environment_id=101+i,run_id=10+i,attempt=1,initiator_id=301,reviewer_id=401) for i,r in enumerate(roles)}
+          ev={r:dict(**pins[r],role=r,environment_name='neon-proof-'+r,review_id=501+i,decision='approved',bypassed=False,prevent_self_review=True,admin_bypass_allowed=False) for i,r in enumerate(roles)}
+          good=dict(expected=pins,evidence=ev,review_ids=dict(writer=501,verifier=502),raw=raw,expected_sha256=sha256(raw).hexdigest())
+          from history_fixed import history_once
+          good['histories']={r:dict(run_id=10+i,attempt=1,reviews=[dict(review_id=501+i,state='approved',user=dict(id=401),environments=[dict(id=101+i,name='neon-proof-'+r)])]) for i,r in enumerate(roles)}
+          env={r:dict(id=101+i,name='neon-proof-'+r,can_admins_bypass=False,protection_rules=[dict(type='required_reviewers',prevent_self_review=True,reviewers=[dict(type='User',reviewer=dict(id=401))])],deployment_branch_policy=dict(custom_branch_policies=True,protected_branches=False)) for i,r in enumerate(roles)}
+          pol={r:dict(total_count=1,branch_policies=[dict(type='branch',name='dot/neon-proof-run-01')]) for r in roles}
+          good.update(environments=env,policies=pol)
+          from protected_once import protected_once
+          def check(i):
+              bad=copy.deepcopy(good)
+              role=roles[i%2]
+              e=bad['environments'][role]
+              rr=e['protection_rules'][0]['reviewers']
+              a=bad['histories'][role]['reviews'][0]
+              if i<2: rr.append(copy.deepcopy(rr[0]))
+              elif i<4: rr.append(dict(type='User',reviewer=dict(id=999)))
+              elif i<6: e['id']=a['environments'][0]['id']=999
+              elif i<8: rr[0]['reviewer']['id']=a['user']['id']=999
+              elif i<10: e['can_admins_bypass']=True
+              elif i<12: a['environments'][0]['name']='neon-proof-'+roles[1-i%2]
+              elif i<14: del a['review_id']
+              elif i<16: bad['policies'][role]['branch_policies'][0]['name']='main'
+              elif i<18: bad['histories'][role]['run_id']=bad['expected'][role]['run_id']=bad['evidence'][role]['run_id']=999
+              else: bad['evidence'][role]['bypassed']=True
+              with tempfile.TemporaryDirectory() as d:
+                  for kw,ok in [(bad,False),(copy.deepcopy(good),True),(copy.deepcopy(good),False)]:
+                      before=copy.deepcopy(kw)
+                      out=protected_once(os.path.join(d,'test.db'),*fixture(0),**kw)
+                      assert kw==before and out['accepted'] is ok and out['runtime_verified'] is False,(i,ok)
+                      if kw is bad: assert not os.listdir(d),i
+          with concurrent.futures.ThreadPoolExecutor(4) as pool: list(pool.map(check,range(20)))
+          print('20/20 combined settings and histories')
+          PY

@@ -1,0 +1,43 @@
+name: Copilot coordinator safety pilot
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-coordinator-core.yml']
+permissions:
+  contents: read
+concurrency:
+  group: engie-coordinator-core-pilot
+  cancel-in-progress: false
+jobs:
+  implement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aa587d4d5c0b78ab935a1f79efc3faaa0ca8df9
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          mkdir -p coordinator-pilot /tmp/coordinator-output
+          copilot -p 'Implement an isolated coordinator safety pilot based on docs/chat-history/ENGIE-HOURLY-AUDIT.md and actual reservations-v7.json. Create only coordinator-pilot/core.py, coordinator-pilot/test_core.py, coordinator-pilot/README.md. Preserve existing V7 schema and use a fixture copy; no production writes. Implement atomic compare-and-swap storage interface and testable local backend, unique dispatch intent before external effect, reconciliation of ambiguous launch without blind retry, lease heartbeat and expiry with fencing, reject stale results, checkpoint referencing authoritative reservations not duplicating statuses, project index references, validation and recovery. Test concurrent manual/scheduled reservation, crash before/after dispatch, ambiguous result, expired but still-running worker, stale fence, duplicate replay, conflict retry, schema compatibility and reviewer gate. No live calls, no paid usage, no new recurring scheduler, no main/canonical changes. Explain limitations including local fixture versus real GitHub CAS. Use stdlib only, no shell tools or push. Write actual files.' --allow-tool write -s --no-ask-user > /tmp/coordinator-output/result.txt
+          cp coordinator-pilot/core.py coordinator-pilot/test_core.py coordinator-pilot/README.md /tmp/coordinator-output/
+          git diff --exit-code
+          python3 -m unittest discover -s coordinator-pilot -v 2>&1 | tee /tmp/coordinator-output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coordinator-safety-pilot
+          path: /tmp/coordinator-output/

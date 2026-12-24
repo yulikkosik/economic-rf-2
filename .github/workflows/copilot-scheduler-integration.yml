@@ -1,0 +1,65 @@
+name: Copilot scheduled collector integration
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/copilot-scheduler-integration.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: copilot-scheduler-integration
+  cancel-in-progress: false
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie/dispatcher-tested-61
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-corrected-adapter
+          run-id: 50120259759
+          github-token: ${{ github.token }}
+          path: /tmp/export
+      - uses: actions/download-artifact@v4
+        with:
+          name: copilot-import-adapter
+          run-id: 50122975034
+          github-token: ${{ github.token }}
+          path: /tmp/import
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-review-import-adapter
+          run-id: 50124043367
+          github-token: ${{ github.token }}
+          path: /tmp/review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>0
+          PY
+          cp /tmp/export/source_adapter.py /tmp/export/test_source_adapter.py /tmp/import/import_adapter.py /tmp/import/test_import_adapter.py gemini-pilot/
+          cp /tmp/review/review.txt import-review.txt
+          copilot -p 'Owner priority: complete executable 15-minute scheduled evidence collection, not another isolated adapter. Read existing dispatcher, adapters, actual table, catalog and admission rules, import-review.txt. Build runner and tests that select genuinely empty compatible cells, fetch bounded free public primary evidence, preserve raw and normalized results persistently with dedup across runs, and expose blocked reasons. No arbitrary FOB to CIF uplift, no relabeling, no Russian official data, no duplicate SANCTION_ADD reserved work. Find at least one compatible independent source for a currently empty indicator; if no validated source, persist evidence only with explicit reason, never fake success. Provide reusable workflow_call YAML with concurrency, bounded requests, persistent evidence branch commit and actual integration test; schedule wrapper remains every 15 minutes. Create only gemini-pilot/scheduled_collect.py, gemini-pilot/test_scheduled_collect.py and .github/workflows/economic-dispatcher.yml. Do not modify canonical table, push, merge or restore deleted code. No model calls inside recurring collector. Return exact operational instructions and limitations.' --allow-tool write -s --no-ask-user > /tmp/result.txt
+          mkdir -p /tmp/output
+          cp /tmp/result.txt /tmp/output/
+          cp gemini-pilot/scheduled_collect.py gemini-pilot/test_scheduled_collect.py .github/workflows/economic-dispatcher.yml /tmp/output/
+          git diff --exit-code
+          python3 -m unittest discover -s gemini-pilot -v 2>&1 | tee /tmp/output/tests.txt
+          test ${PIPESTATUS[0]} -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scheduled-collector-proposal
+          path: /tmp/output/

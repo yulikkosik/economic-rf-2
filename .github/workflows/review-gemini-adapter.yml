@@ -1,0 +1,27 @@
+name: Review Gemini adapter
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/review-gemini-adapter.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gemini-adapter-proposal
+          run-id: 50094676888
+          github-token: ${{ github.token }}
+          path: /tmp/proposal
+      - run: |
+          find /tmp/proposal -type f -printf '%p %s bytes\n'
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('/tmp/proposal').rglob('*'):
+              if p.is_file():
+                  print(p.name)
+                  print(p.read_text(errors='replace')[:40000])
+          PY

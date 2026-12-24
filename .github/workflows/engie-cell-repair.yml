@@ -1,0 +1,44 @@
+name: Engie admission repair
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['engie-queue/cell-repair.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    if: github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - uses: actions/download-artifact@v4
+        with:
+          name: cell-repair
+          run-id: 50043715724
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous-repair
+      - name: Copilot repair proposal
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          copilot -p 'Implement admission guard and atomic adapter in this disposable checkout. You MUST create code and tests in scripts/admission_queue and tests, run tests with synthetic fixtures, and fix failures. Inspect actual schemas. Also implement shared Gemini free-tier rate limiter (10 RPM, 200000 input TPM, 450 RPD, backoff). Never change canonical reports or access secrets, network, push or merge. Output test results.' -s --no-ask-user --allow-tool 'write' --allow-tool 'shell(python)' --allow-tool 'shell(python3)' --allow-tool 'shell(git)' --allow-tool 'shell(ls)' --allow-tool 'shell(cat)' --allow-tool 'shell(grep)' > "$RUNNER_TEMP/repair.txt"
+          git add -N scripts/admission_queue tests
+          git diff -- scripts/admission_queue tests > "$RUNNER_TEMP/repair.patch"
+          test -s "$RUNNER_TEMP/repair.patch"
+          test -s "$RUNNER_TEMP/repair.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-repair
+          path: |
+            ${{ runner.temp }}/repair.txt
+            ${{ runner.temp }}/repair.patch
+          retention-days: 7

@@ -1,0 +1,33 @@
+name: Engie economic cell audit
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['engie-queue/cell-audit.txt']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.actor == 'yulikkosik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engie-chat-sync
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - name: Audit admission pipeline
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          test -n "$COPILOT_GITHUB_TOKEN"
+          copilot -p 'Audit this repository for why economic table cells are not being admitted. Inspect actual scripts, workflows, admission registry, reports/block0051 and logs available in checkout. Identify exact file and line evidence, distinguish missing source evidence from code bugs, propose a minimal patch and regression tests. Do not modify canonical data, bypass source validation, access secrets, push or merge. Return findings and patch as text.' -s --no-ask-user --allow-tool 'shell(git)' --allow-tool 'shell(ls)' --allow-tool 'shell(cat)' --allow-tool 'shell(grep)' > "$RUNNER_TEMP/cell-audit.txt"
+          test -s "$RUNNER_TEMP/cell-audit.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-audit
+          path: ${{ runner.temp }}/cell-audit.txt
+          retention-days: 7

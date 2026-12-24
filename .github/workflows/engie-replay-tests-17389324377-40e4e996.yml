@@ -1,0 +1,73 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-replay-tests-17389324377-40e4e996.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 40e4e99620a00eb42d102c3f2f7fdb114340acb6
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: replay
+      - run: |
+          cp replay/candidate/proof_replay.py candidate/
+          cp incoming/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          run-id: 50685972258
+          github-token: ${{ github.token }}
+          path: once
+      - run: cp once/candidate/bind_once.py candidate/
+      - run: |
+          cd candidate
+          sed '/^used=/,$d' test_bind_proof_pair.py > fixtures.py
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          import tempfile,os,concurrent.futures
+          from fixtures import fixture
+          from bind_once import bind_once
+          with tempfile.TemporaryDirectory() as d:
+              def check(i):
+                  db=os.path.join(d,str(i))
+                  a=fixture(0)
+                  if i<6: a[i]=fixture(100)[i]
+                  if i==1: a[1]["writer"]["file_sha256"]="0"*64
+                  if i==7: a[3]["writer"]+=b" "
+                  if i==8: a[0]["github"]["verifier"]["job"]["conclusion"]="failure"
+                  if i==9: a[2][0]["file_bytes"]+=b"x"
+                  def call(x):
+                      r=bind_once(db,*x)
+                      assert r["runtime_verified"] is False and type(r["accepted"]) is bool
+                      return r["accepted"]
+                  if i!=6:
+                      assert call(a) is False,i
+                  else:
+                      with concurrent.futures.ThreadPoolExecutor(4) as pool:
+                          assert sum(pool.map(call,[fixture(0) for _ in range(4)]))==1
+                      return
+                  assert call(fixture(0)) and not call(fixture(0)),i
+              with concurrent.futures.ThreadPoolExecutor(5) as pool:
+                  jobs=[pool.submit(check,i) for i in range(10)]
+                  for i,j in enumerate(jobs): print("case",i,"passed" if j.exception() is None else "failed")
+                  for j in jobs: j.result()
+          PY

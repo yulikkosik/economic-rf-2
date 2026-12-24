@@ -1,0 +1,101 @@
+name: Independent coordinator checks 20 December
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-bind-pinfix-17388459953-40e4e996.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 40e4e99620a00eb42d102c3f2f7fdb114340acb6
+          persist-credentials: false
+          sparse-checkout: coordinator-pilot/neon-proof-01
+      - run: cp -r coordinator-pilot/neon-proof-01 candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-proof-bridge-b40c1c7e
+          run-id: 50677320939
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-pathfix-17387491027-c968a7e7
+          run-id: 50681529334
+          github-token: ${{ github.token }}
+          path: replay
+      - run: |
+          cp replay/candidate/proof_replay.py candidate/
+          cp incoming/candidate/proof_bridge.py candidate/
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-bind-once-40e4e996-17388154068
+          run-id: 50683686666
+          github-token: ${{ github.token }}
+          path: once
+      - run: cp once/candidate/bind_once.py candidate/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @github/copilot
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_LAUNCH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://api.github.com/copilot_internal/user',headers={'Authorization':'Bearer '+os.environ['COPILOT_GITHUB_TOKEN'],'User-Agent':'Engie-quota-guard'})
+          with urllib.request.urlopen(req,timeout=20) as r: q=json.load(r)['quota_snapshots']['chat']
+          assert q['overage_permitted'] is False and q['quota_remaining']>=1
+          PY
+
+          cd candidate
+          copilot -p 'Edit only bind_once.py. Reproduced failure at line 42: bind_pair succeeds but fixture(0) full pins rejected. Read checkout_evidence.py and test_bind_proof_pair.py. After bind_pair succeeds project each validated FULL pin dict to just checkout_sha,path,file_sha256 for verify_once, do not require pin to contain ONLY 3 fields. Preserve all other checks. No code execution, network or credential access.' --allow-tool write -s --no-ask-user > ../result.txt
+          test -s ../result.txt
+          test -s bind_once.py
+          python3 -m py_compile bind_once.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engie-bind-pinfix-17388459953-40e4e996
+          path: |
+            result.txt
+            candidate/bind_once.py
+  reviewtests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-review-link-3225e941-17388459953
+          run-id: 50685819134
+          github-token: ${{ github.token }}
+          path: result
+      - run: |
+          cd result/candidate
+          env -i PATH="$PATH" python3 -B - <<'PY'
+          from review_link import review_link
+          from copy import deepcopy
+          roles=['writer','verifier']
+          pins={r:dict(environment_id=101+i,run_id=201+i,attempt=1,initiator_id=301,reviewer_id=401) for i,r in enumerate(roles)}
+          ev={r:dict(**pins[r],role=r,environment_name='neon-proof-'+r,review_id=501+i,decision='approved',bypassed=False,prevent_self_review=True,admin_bypass_allowed=False) for i,r in enumerate(roles)}
+          gh={'expected':{r:dict(run_id=201+i,run_attempt=1,job_id=51+i,head_sha='a'*40) for i,r in enumerate(roles)}}
+          def check(g,e,b):
+              v=review_link(g,pins,e)
+              assert v['accepted'] is b and v['runtime_verified'] is False
+          check(gh,ev,True)
+          for role in roles:
+              for field,val in [('run_id',999),('run_attempt',True),('run_attempt',2)]:
+                  g=deepcopy(gh)
+                  g['expected'][role][field]=val
+                  check(g,ev,False)
+              for field,val in [('reviewer_id',301),('decision','pending'),('bypassed',True),('environment_id',True),('review_id',0)]:
+                  e=deepcopy(ev)
+                  e[role][field]=val
+                  check(gh,e,False)
+          print('17/17 review link cases passed')
+          PY

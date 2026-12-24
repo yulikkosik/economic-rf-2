@@ -1,0 +1,48 @@
+name: engie-receipt-test-17436562992-v1
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-receipt-test-17436562992-v1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: engie-receipt-jobs-50fd0b23-v1
+          run-id: 50799622435
+          github-token: ${{ github.token }}
+          path: check
+      - run: |
+          mkdir candidate
+          cp check/candidate/contract_check.py candidate/
+          cd candidate
+          sudo unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env -i PATH="$PATH" python3 -B - <<'PY'
+          from contract_check import check
+          from concurrent.futures import ThreadPoolExecutor
+          import copy
+          run=50684513509
+          sha='50fd0b23dd0e2a621f9820ec98092413d186925d'
+          roles=['writer','verifier']
+          ids=[156397404339,156397404043]
+          jobs=[dict(id=i,run_id=run,name=r+'-proof',status='completed',conclusion='success') for i,r in zip(ids,roles)]
+          rec=[dict(job_id=i,role=r,run_id=run,sha=sha,snapshot='f'*64) for i,r in zip(ids,roles)]
+          reviews=[dict(j,name=r+'-review') for j,r in zip(jobs,roles)]
+          cases=[(jobs,rec[::-1],True),(reviews,[],False),(reviews,rec,False),(jobs,rec[:1],False),(jobs,None,False),(jobs,rec,True)]
+          for key,val in [('job_id',ids[1]),('job_id',True),('role','verifier'),('role',[]),('run_id',run+1),('snapshot','d'*64),('sha','a'*40),('extra',0)]:
+              cases.append((jobs,[dict(rec[0],**{key:val}),rec[1]],False))
+          for key,val in [('id',ids[1]),('run_id',1),('name','writer-review'),('name',{}),('status','queued'),('conclusion','failure'),('extra',0)]:
+              cases.append(([dict(jobs[0],**{key:val}),jobs[1]],rec,False))
+          def test(pair):
+              i,(j,r,ok)=pair
+              actual=check(copy.deepcopy(j),copy.deepcopy(r),run,sha)
+              print('case',i,actual is ok)
+              return actual is ok
+          with ThreadPoolExecutor(10) as pool: results=list(pool.map(test,enumerate(cases)))
+          print(f'{sum(results)}/{len(results)} offline checks')
+          assert all(results)
+          PY

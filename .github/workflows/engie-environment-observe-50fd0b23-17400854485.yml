@@ -1,0 +1,34 @@
+name: Read protected environment settings
+on:
+  push:
+    branches: [engie/copilot-launch-mechanism]
+    paths: ['.github/workflows/engie-environment-observe-50fd0b23-17400854485.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,urllib.error,json
+          def read(path):
+              req=urllib.request.Request('https://api.github.com/repos/yulikkosik/economic-rf-2/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+              with urllib.request.urlopen(req,timeout=12) as res: return json.load(res)
+          seen=set()
+          for role in ('writer','verifier'):
+              path='environments/neon-proof-'+role
+              try:
+                  e=read(path)
+                  seen.add(e['id'])
+                  rules=[r for r in e['protection_rules'] if r['type']=='required_reviewers']
+                  print('case',role,'name',e['name']=='neon-proof-'+role,'admin-bypass',e.get('can_admins_bypass','unknown'),'self-block',len(rules)==1 and rules[0].get('prevent_self_review') is True,'reviewers',sum(len(r.get('reviewers',[])) for r in rules))
+                  p=read(path+'/deployment-branch-policies')
+                  print('case',role,'exact branch',e.get('deployment_branch_policy')==dict(custom_branch_policies=True,protected_branches=False) and p['total_count']==1 and [(a['type'],a['name']) for a in p['branch_policies']]==[('branch','dot/neon-proof-run-01')])
+              except urllib.error.HTTPError as exc: print('case',role,'HTTP',exc.code)
+          print('case distinct environments',len(seen)==2)
+          PY
