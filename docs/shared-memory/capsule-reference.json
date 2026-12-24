@@ -1,0 +1,9 @@
+{
+  "schema": "memory-capsule-public-reference-v1",
+  "canonical_source": "authorized shared workspace",
+  "canonical_revision_sha256": "a1d491dcd9db9ccabe5ed53f0309135bd0a5a25118b6b16ce827d30e8c7c3970",
+  "mode": "metadata-only",
+  "payload_in_repository": false,
+  "policy": "Read authorized source before work; compare revision; acknowledge own read once; do not publish private content, secrets or credentials. This file is a reference, not a receiver or runtime configuration.",
+  "runtime_enabled": false
+}
