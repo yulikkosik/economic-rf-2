@@ -1,0 +1,32 @@
+name: Memory capsule public reference smoke
+on:
+  push:
+    branches:
+      - dot/memory-capsule-projection-20261224
+    paths:
+      - .github/workflows/memory-capsule-smoke.yml
+permissions:
+  contents: read
+jobs:
+  validate-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate public metadata only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          p = pathlib.Path("docs/shared-memory/capsule-reference.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          assert d["schema"] == "memory-capsule-public-reference-v1"
+          assert d["mode"] == "metadata-only"
+          assert d["payload_in_repository"] is False
+          assert d["runtime_enabled"] is False
+          assert re.fullmatch("[0-9a-f]{64}", d["canonical_revision_sha256"])
+          assert d["canonical_revision_sha256"] == "a1d491dcd9db9ccabe5ed53f0309135bd0a5a25118b6b16ce827d30e8c7c3970"
+          print("PASS_METADATA_ONLY_REFERENCE")
+          PY
