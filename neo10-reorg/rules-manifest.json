@@ -1,0 +1,26 @@
+{
+  "version": "NEO10-RULES-20261224-2341-R01",
+  "sha256": "810667eec9404d2a4383658fa8b12c41677c90c37d186e21e7ba09d2dd4f1cef",
+  "encoding": "UTF-8",
+  "line_endings": "LF",
+  "final_newline": true,
+  "canonical_page": "https://chatgpt.com/space/page_407b8394287481919d00885a696eaad3",
+  "replica": "rules.txt",
+  "required_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

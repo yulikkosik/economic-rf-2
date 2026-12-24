@@ -1,0 +1,63 @@
+{
+  "candidate_only": true,
+  "rule_version": "NEO10-RULES-20261224-2341-R01",
+  "rules_sha256": "810667eec9404d2a4383658fa8b12c41677c90c37d186e21e7ba09d2dd4f1cef",
+  "tests": [
+    {
+      "suite": "implementation",
+      "exit_code": 0,
+      "output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 2.781s\n\nOK\n"
+    },
+    {
+      "suite": "registry-independent",
+      "exit_code": 0,
+      "output": "test_exact_sha256_bytes (__main__.IndependentRegistryQA.test_exact_sha256_bytes) ... ok\ntest_order_exactly_1_to_15 (__main__.IndependentRegistryQA.test_order_exactly_1_to_15) ... ok\ntest_pinned_manifest (__main__.IndependentRegistryQA.test_pinned_manifest) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "suite": "engine-independent",
+      "exit_code": 0,
+      "output": "test_authorization_denial_no_fallback_bypass (__main__.IndependentEngineQA.test_authorization_denial_no_fallback_bypass) ... ok\ntest_available_alternative_workers (__main__.IndependentEngineQA.test_available_alternative_workers) ... ok\ntest_complete_fixture_recovery_needs_post_restart_health (__main__.IndependentEngineQA.test_complete_fixture_recovery_needs_post_restart_health) ... ok\ntest_concurrent_duplicate_slot_one_probe (__main__.IndependentEngineQA.test_concurrent_duplicate_slot_one_probe) ... ok\ntest_conflicting_advice_rejected_without_resolution (__main__.IndependentEngineQA.test_conflicting_advice_rejected_without_resolution) ... ok\ntest_crash_unknown_dispatch_reopen_never_replays (__main__.IndependentEngineQA.test_crash_unknown_dispatch_reopen_never_replays) ... ok\ntest_dependency_requires_verified_completion (__main__.IndependentEngineQA.test_dependency_requires_verified_completion) ... ok\ntest_exact_owner_prompt_in_advice (__main__.IndependentEngineQA.test_exact_owner_prompt_in_advice) ... ok\ntest_failure_in_observe_does_not_poison_future_slot (__main__.IndependentEngineQA.test_failure_in_observe_does_not_poison_future_slot) ... ok\ntest_fenced_no_effect_can_reassign_once (__main__.IndependentEngineQA.test_fenced_no_effect_can_reassign_once) ... ok\ntest_independent_tasks_dispatched_in_parallel (__main__.IndependentEngineQA.test_independent_tasks_dispatched_in_parallel) ... ok\ntest_new_diagnostics_replan_after_independent_rejection (__main__.IndependentEngineQA.test_new_diagnostics_replan_after_independent_rejection) ... ok\ntest_old_persisted_pin_does_not_stop_read_only_check (__main__.IndependentEngineQA.test_old_persisted_pin_does_not_stop_read_only_check) ... ok\ntest_pre_send_old_claim_cannot_use_new_claim_generation (__main__.IndependentEngineQA.test_pre_send_old_claim_cannot_use_new_claim_generation) ... ok\ntest_quota_unavailable_does_not_invoke_ai (__main__.IndependentEngineQA.test_quota_unavailable_does_not_invoke_ai) ... ok\ntest_reopened_interrupted_probe_not_falsely_completed (__main__.IndependentEngineQA.test_reopened_interrupted_probe_not_falsely_completed) ... ok\ntest_self_repair_not_waiting_on_ai_but_restart_needs_review (__main__.IndependentEngineQA.test_self_repair_not_waiting_on_ai_but_restart_needs_review) ... ok\ntest_six_slots_missing_ack_and_provider_quota (__main__.IndependentEngineQA.test_six_slots_missing_ack_and_provider_quota) ... ok\ntest_stale_queued_dispatch_must_not_run_on_healthy_state (__main__.IndependentEngineQA.test_stale_queued_dispatch_must_not_run_on_healthy_state) ... ok\ntest_tampered_registry_health_monitor_but_no_effects (__main__.IndependentEngineQA.test_tampered_registry_health_monitor_but_no_effects) ... ok\ntest_unfenced_no_effect_cannot_release_unknown_dispatch (__main__.IndependentEngineQA.test_unfenced_no_effect_cannot_release_unknown_dispatch) ... ok\ntest_wrong_independent_proof_cannot_restart (__main__.IndependentEngineQA.test_wrong_independent_proof_cannot_restart) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 2.417s\n\nOK\n"
+    },
+    {
+      "suite": "neon-diagnosis",
+      "exit_code": 0,
+      "output": "✔ R01 / R13: pending ACK does not suppress independent SQL, logs or trigger reads (7.905482ms)\n✔ R03: exact read-only SQL and observed table/column scope; no side-effect SQL (1.519137ms)\n✔ six observed completed invocations without route evidence are not confirmed /check ticks or health (2.480176ms)\n✔ six authentic route-confirmed control slots still do not imply NeoIn health (22.140891ms)\n✔ /wake is not a /check tick; duplicate invocations in the same slot counted once; incomplete invocation excluded (0.86387ms)\n✔ conflicting route metadata stays unconfirmed (2.712404ms)\n✔ direct, authenticated process evidence can distinguish healthy, stopped, error (3.500551ms)\n✔ unverified or foreign process evidence cannot classify health (2.203589ms)\n✔ reject stale direct evidence and stale provider envelope (0.670498ms)\n✔ DB permission denial and malformed logs are recorded while trigger diagnosis continues (0.547718ms)\n✔ mismatching / duplicate ACK must not be confirmed and no uncaught raw error (2.075591ms)\n✔ trigger foreign scope or mismatched cadence not reported expected (0.690377ms)\n✔ a stalled reader times out while others are collected and later calls independent (44.721898ms)\n✔ metadata whitelist excludes secrets, quotas unknown when not verified (1.580203ms)\n✔ foreign SQL scope and malformed pending inventory fail closed (0.785018ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 327.851171\n"
+    },
+    {
+      "suite": "neon-independent",
+      "exit_code": 0,
+      "output": "✔ missing ACK + aligned log cannot prove stopped, healthy or /check route (8.401866ms)\n✔ authenticated healthy process remains healthy despite missing ACK (2.057305ms)\n✔ conflicting route and trigger do not establish /check (2.239277ms)\n✔ denied direct observation + SQL timeout do not suppress independent logs (21.909787ms)\n✔ stale or foreign direct process cannot infer stop (3.378172ms)\n✔ untrusted direct observation boolean flag does not prove health (1.152605ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 335.370968\n"
+    }
+  ],
+  "source_hashes": {
+    "README.md": "f19dfac26bbb11bbb5f950906c2b7a251022b8a94f5518e6d379d66a0d8f2008",
+    "engine-integration.md": "f278e168ac9c8e6031c2f0249fc3e2827d97ca331b58d2e2250b7439621120a7",
+    "engine.py": "3377736c5fbee91f7ecb2ab49a9014ade7388d5041fa2deeeac9da4bca55b5fb",
+    "neon-diagnosis.mjs": "7bfcf5e6b4b13f57bb3d88aa282cbd5bb123766efc8cc0a89fe0c2ec0dbe1c1b",
+    "preflight.py": "db8104f73aa65088cb0edcfb98efac811eb0284cc2033f56da86cdb7aebe2435",
+    "qa-acceptance.md": "2a99288b8a5566844a45a09e7de90ede776bc0949bceec491d990e44421878b3",
+    "qa_engine_test.py": "76da16c369f1985db0a9bf37d9885ff831accd7a552229a22f8969525fbe11cd",
+    "qa_neon_diagnosis.test.mjs": "a6e8fc6059f63ab7579dfc006c2f15bd6dd2987a6a60cd238f3d7b31a3c0466a",
+    "qa_registry_test.py": "f02b43d136fc226f44cd11484fa8da44aa28c6b2f920d94e6305c1f67398bc16",
+    "rules-manifest.json": "7597f036f22340879a9e52c588045538292719608eb14a0a1f9b40f9372eff0e",
+    "rules.txt": "810667eec9404d2a4383658fa8b12c41677c90c37d186e21e7ba09d2dd4f1cef",
+    "test-neon-diagnosis.mjs": "59a598e1498e2061c378e15c4684fd477161d3e19d37370c12c7f02a7e0d3bb0",
+    "test_engine.py": "4c866a9ed906db777c72c12abdfacaeaaec844fafde6071781ce5b051080df33"
+  },
+  "deploy_authorized": false,
+  "release_status": "HOLD_DEPLOYMENT",
+  "required_external_evidence": [
+    "exact deployment 169 source and complete rollback bundle with independently verified hashes",
+    "exact current NeoIn /wake handler and receiver plus behavioral parity",
+    "authorized, quota-confirmed provider and worker adapters and actual receiving/acceptance receipts",
+    "authoritative durable shared store and concurrency CAS across Neon instances, not local SQLite",
+    "authenticated scheduled trigger and isolated functional trials including actual permitted restart",
+    "independent approval by reviewer distinct from implementer, bound to exact release hash"
+  ],
+  "local_gate": "PASS_LOCAL_ONLY",
+  "fixture_tests_total": 64,
+  "independent_fixture_tests_total": 31,
+  "evidence_class": "LOCAL_FIXTURES_NOT_LIVE",
+  "observed_at_kyiv": "2026-12-24 23:48",
+  "live_test_count": 0
+}
