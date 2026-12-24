@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "43-smoke",
+      "owner": "github-actions",
+      "status": "queued",
+      "priority": 1,
+      "files": ["docs/agent-queue.md"],
+      "prerequisites": [],
+      "acceptance_tests": ["queue-guide"],
+      "lease": null,
+      "attempts": 0,
+      "pr": null,
+      "run_url": null,
+      "outcome": null,
+      "confirmed_new_cells": 0
+    }
+  ],
+  "events": []
+}
